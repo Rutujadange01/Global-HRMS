@@ -1,0 +1,4014 @@
+﻿<section class="la-dashboard-wrapper">
+    <div class="la-main-card">
+        <!-- Fixed header -->
+        <div class="la-main-header">
+            <span>Loan Request</span>
+            <div class="la-header-actions">
+                <button id="btnShowCancellationWidget" class="la-btn la-btn-view-all">
+                    <i class="fas fa-history"></i> Cancellation Requests
+                </button>
+                <button id="btnViewAll" class="la-btn la-btn-view-all">
+                    <i class="fas fa-list"></i> View All
+                </button>
+                <button id="btnAddNew" class="la-btn la-btn-add-new">
+                    <i class="fas fa-plus-circle"></i> Add New
+                </button>
+            </div>
+        </div>
+
+        <!-- Data Container - Card View -->
+        <div id="dataContainer" class="la-body">
+            <!-- Status Filter Section (Fixed at top, Horizontal Line) -->
+            <div class="la-status-filter">
+                <div class="la-filter-buttons">
+                    <button class="la-filter-btn active" data-status="all">All</button>
+                    <button class="la-filter-btn" data-status="pending">Pending</button>
+                    <button class="la-filter-btn" data-status="approved">Approved</button>
+                    <button class="la-filter-btn" data-status="verified">Verified</button>
+                    <button class="la-filter-btn" data-status="rejected">Rejected</button>
+                    <button class="la-filter-btn" data-status="closed">Closed</button>
+                </div>
+            </div>
+
+            <!-- Loan Cards Grid (Scrollable Area) -->
+            <div class="la-cards-scroll-container">
+                <div class="la-cards-grid" id="loan-list">
+                    <div class="la-loading-state">
+                        <div class="la-loading-spinner">
+                            <i class="fas fa-spinner fa-spin"></i>
+                        </div>
+                        <div class="la-loading-text">Loading loan applications...</div>
+                    </div>
+                </div>
+
+                <!-- Empty State -->
+                <div class="la-empty-state" style="display: none;">
+                    <div class="la-empty-icon">
+                        <i class="fas fa-money-bill-wave"></i>
+                    </div>
+                    <h3>No Loan Applications</h3>
+                    <p>There are no loan applications to display.</p>
+                    <button class="la-btn la-btn-primary" id="btnEmptyAdd">
+                        <i class="fas fa-plus"></i> Create First Application
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Form Container - Hidden by Default -->
+        <div id="formContainer" class="la-body la-form-view mb-5" style="display: none;">
+            <div class="la-form-scroll-container">
+                <div class="la-form-card">
+                    <form id="LoanApplication">
+                        <input type="hidden" name="LoanId">
+
+                        <!-- Form Tabs -->
+                        <div class="la-form-tabs">
+                            <button type="button" class="la-form-tab active" data-tab="basic">
+                                <i class="fas fa-info-circle"></i> Basic Details
+                            </button>
+                            <button type="button" class="la-form-tab" data-tab="approval" style="display: none;">
+                                <i class="fas fa-check-circle"></i> Approval Details
+                            </button>
+                        </div>
+
+                        <div class="la-tab-content">
+                            <!-- Basic Details Tab -->
+                            <div class="la-tab-pane active" id="basicTab">
+                                <div class="la-form-grid">
+                                    <div class="la-form-group la-premium" style="display: none;">
+                                        <div class="la-form-icon">
+                                            <i class="fas fa-user"></i>
+                                        </div>
+                                        <label class="la-form-label">User *</label>
+                                        <select id="UserID" class="la-form-control" name="UserID">
+                                            <option value="">Select User</option>
+                                        </select>
+                                    </div>
+                                    <div class="la-form-group la-premium" style="display: none;">
+                                        <div class="la-form-icon">
+                                            <i class="fas fa-building"></i>
+                                        </div>
+                                        <label class="la-form-label">Company *</label>
+                                        <select id="CompanyID" class="la-form-control" name="CompanyID">
+                                            <option value="">Select Company</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="la-form-group la-premium">
+                                        <div class="la-form-icon">
+                                            <i class="fas fa-hand-holding-usd"></i>
+                                        </div>
+                                        <label class="la-form-label">Loan Type *</label>
+                                        <select id="LoanType"class="la-form-control darktheme" name="LoanType">
+                                            <option value="Loan">Loan</option>
+                                            <option value="Advance">Salary Advance</option>
+                                            <option value="Emergency">Emergency Loan</option>
+                                            <option value="Personal">Personal Loan</option>
+                                            <option value="Travel">Travel Advance</option>
+                                            <option value="Medical">Medical Loan</option>
+                                            <option value="Other">Other</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="la-form-group la-premium">
+                                        <div class="la-form-icon">
+                                            <i class="fas fa-dollar-sign"></i>
+                                        </div>
+                                        <label class="la-form-label">Amount *</label>
+                                        <input type="number" step="0.01" class="la-form-control" name="Amount" id="Amount" placeholder="Enter loan amount">
+                                    </div>
+
+                                    <div class="la-form-group la-premium">
+                                        <div class="la-form-icon">
+
+                                        </div>
+                                        <label class="la-form-label">Request Date *</label>
+                                        <input type="date" class="la-form-control" name="RequestDate" id="RequestDate">
+                                    </div>
+
+                                    <div class="la-form-group la-premium">
+                                        <div class="la-form-icon">
+                                            <i class="fas fa-bullseye"></i>
+                                        </div>
+                                        <label class="la-form-label">Purpose *</label>
+                                        <input type="text" class="la-form-control" name="Purpose" id="Purpose" placeholder="Enter loan purpose">
+                                    </div>
+
+                                    <div class="la-form-group la-premium">
+                                        <div class="la-form-icon">
+                                            <i class="fas fa-chart-line"></i>
+                                        </div>
+                                        <label class="la-form-label">Deduction Type *</label>
+                                        <select class="la-form-control darktheme" name="DeductionType" id="DeductionType">
+                                            <option value="">Select Deduction Type</option>
+                                            <option value="Monthly">Monthly</option>
+                                            <option value="One-Time">One-Time</option>
+                                        </select>
+                                    </div>
+                                    <div class="la-form-group la-premium">
+                                        <div class="la-form-icon">
+                                            <i class="fas fa-bullseye"></i>
+                                        </div>
+                                        <label class="la-form-label">No Of Installments *</label>
+                                        <input type="number" class="la-form-control" name="NoOfInstallments" id="NoOfInstallments">
+                                    </div>
+                                    <div class="la-form-group la-premium">
+                                        <div class="la-form-icon">
+                                            <i class="fas fa-bullseye"></i>
+                                        </div>
+                                        <label class="la-form-label">Installment Amount</label>
+                                        <input type="number" class="la-form-control" name="InstallmentAmount" id="InstallmentAmount" step="any" readonly>
+                                    </div>
+
+                                </div>
+                            </div>
+
+                            <!-- Approval Details Tab -->
+                            <div class="la-tab-pane" id="approvalTab">
+                                <div class="la-form-grid">
+                                    <div class="la-form-group la-premium" style="display: none;">
+                                        <div class="la-form-icon">
+                                            <i class="fas fa-building"></i>
+                                        </div>
+                                        <label class="la-form-label">Status</label>
+                                        <select class="la-form-control darktheme" name="Status" id="Status">
+                                            <option value="Pending">Pending</option>
+                                            <option value="Approved">Approved</option>
+                                            <option value="Rejected">Rejected</option>
+                                            <option value="Closed">Closed</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="la-form-group la-premium">
+                                        <div class="la-form-icon">
+                                            <i class="fas fa-user-check"></i>
+                                        </div>
+                                        <label class="la-form-label">Approved By</label>
+                                        <input type="text" class="la-form-control" name="ApprovedBy" id="ApprovedBy"
+                                               placeholder="Enter approver name">
+                                    </div>
+
+                                    <div class="la-form-group la-premium">
+                                        <div class="la-form-icon">
+                                            <i class="fas fa-calendar-check"></i>
+                                        </div>
+                                        <label class="la-form-label">Approved Date</label>
+                                        <input type="date" class="la-form-control" name="ApprovedDate" id="ApprovedDate">
+                                    </div>
+
+                                    <div class="la-form-group la-premium">
+                                        <div class="la-form-icon">
+                                            <i class="fas fa-calendar-times"></i>
+                                        </div>
+                                        <label class="la-form-label">Rejected Date</label>
+                                        <input type="date" class="la-form-control" name="Rejecteddate" id="Rejecteddate">
+                                    </div>
+
+                                    <div class="la-form-group la-full-width">
+                                        <div class="la-form-icon">
+                                            <i class="fas fa-sticky-note"></i>
+                                        </div>
+                                        <label class="la-form-label">Approval Remarks</label>
+                                        <textarea class="la-form-control" id="Remarks" name="Remarks" maxlength="250" rows="3"
+                                                  placeholder="Enter approval/rejection remarks..."></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="la-form-actions">
+                            <button type="button" class="la-btn la-btn-secondary" id="btnCancel">
+                                <i class="fas fa-arrow-left"></i> Back
+                            </button>
+                            <button type="submit" class="la-btn la-btn-primary">
+                                <i class="fas fa-save"></i> Save
+                            </button>
+                            <button type="button" class="la-btn la-btn-secondary" id="btnReset">
+                                <i class="fas fa-redo"></i> Reset
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Cancellation Request Widget -->
+<div id="cancellationWidget" class="la-cancellation-widget">
+    <div class="la-widget-overlay"></div>
+    <div class="la-widget-content">
+        <div class="la-widget-header">
+            <h4>
+                <i class="fas fa-times-circle"></i>
+                Cancel Loan Request
+            </h4>
+            <button class="la-widget-close" id="closeCancellationWidget">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <div class="la-widget-body">
+            <form id="cancellationForm">
+                <input type="hidden" id="cancellationLoanId" name="ID">
+
+                <div class="la-form-group">
+                    <label class="la-form-label">Cancellation Reason *</label>
+                    <textarea class="la-form-control" id="cancellationReason" name="Remarks"
+                              rows="2" placeholder="Enter reason for cancellation..." required></textarea>
+                </div>
+
+                <div class="la-modal-info">
+                    <div class="la-info-row">
+                        <span class="la-info-label">Loan Type:</span>
+                        <span class="la-info-value" id="cancelLoanType"></span>
+                    </div>
+                    <div class="la-info-row">
+                        <span class="la-info-label">Amount:</span>
+                        <span class="la-info-value" id="cancelAmount"></span>
+                    </div>
+                    <div class="la-info-row">
+                        <span class="la-info-label">User:</span>
+                        <span class="la-info-value" id="cancelUserName"></span>
+                    </div>
+                    <div class="la-info-row">
+                        <span class="la-info-label">Request Date:</span>
+                        <span class="la-info-value" id="cancelRequestDate"></span>
+                    </div>
+                    <div class="la-info-row">
+                        <span class="la-info-label">Company:</span>
+                        <span class="la-info-value" id="cancelCompanyName"></span>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <div class="la-widget-footer">
+            <button type="button" class="la-btn la-btn-secondary" id="cancelRequestBtn">
+                <i class="fas fa-times"></i> Cancelled
+            </button>
+            <button type="button" class="la-btn la-btn-primary" id="submitCancellationBtn">
+                <i class="fas fa-paper-plane"></i> Submit Request
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Cancellation Requests Widget -->
+<div id="cancellationRequestsWidget" class="la-cancellation-requests-widget">
+    <div class="la-widget-overlay"></div>
+    <div class="la-widget-content">
+        <div class="la-widget-header">
+            <h4>
+                <i class="fas fa-history"></i>
+                Cancellation Requests
+                <span class="la-widget-badge" id="cancellationBadge">0</span>
+            </h4>
+            <button class="la-widget-close" id="closeCancellationRequestsWidget">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <div class="la-widget-body">
+            <!-- Filter Tabs -->
+            <div class="la-widget-tabs">
+                <button class="la-widget-tab active" data-tab="all" data-count="0">
+                    <i class="fas fa-list"></i> All
+                </button>
+                <button class="la-widget-tab" data-tab="pending" data-count="0">
+                    <i class="fas fa-clock"></i> Pending
+                </button>
+                <button class="la-widget-tab" data-tab="approved" data-count="0">
+                    <i class="fas fa-check-circle"></i> Approved
+                </button>
+                <button class="la-widget-tab" data-tab="rejected" data-count="0">
+                    <i class="fas fa-times-circle"></i> Rejected
+                </button>
+            </div>
+
+            <!-- Search Box -->
+            <div class="la-widget-search">
+                <i class="fas fa-search"></i>
+                <input type="text" id="widgetSearch" placeholder="Search by name, loan type or purpose...">
+                <button class="la-search-clear" id="clearWidgetSearch">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <!-- Cancellation List -->
+            <div class="la-widget-list" id="cancellationList">
+                <div class="la-loading-state">
+                    <div class="la-loading-spinner">
+                        <i class="fas fa-spinner fa-spin"></i>
+                    </div>
+                    <div class="la-loading-text">Loading cancellation requests...</div>
+                </div>
+            </div>
+
+            <!-- Empty State -->
+            <div class="la-widget-empty" style="display: none;">
+                <div class="la-empty-icon">
+                    <i class="fas fa-inbox"></i>
+                </div>
+                <h5>No Cancellation Requests</h5>
+                <p>There are no cancellation requests to display.</p>
+            </div>
+
+            <!-- Error State -->
+            <div class="la-widget-error" style="display: none;">
+                <div class="la-error-icon">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                <h5>Failed to Load Data</h5>
+                <p>Unable to load cancellation requests. Please try again.</p>
+                <button class="la-btn la-btn-secondary" id="retryLoadCancellations">
+                    <i class="fas fa-redo"></i> Retry
+                </button>
+            </div>
+        </div>
+
+        <!-- Widget Footer -->
+        <div class="la-widget-footer">
+            <div class="la-widget-stats">
+                <div class="la-stat-item">
+                    <span class="la-stat-label">Total:</span>
+                    <span class="la-stat-value" id="statTotal">0</span>
+                </div>
+                <div class="la-stat-item">
+                    <span class="la-stat-label">Pending:</span>
+                    <span class="la-stat-value" id="statPending">0</span>
+                </div>
+                <div class="la-stat-item">
+                    <span class="la-stat-label">Today:</span>
+                    <span class="la-stat-value" id="statToday">0</span>
+                </div>
+            </div>
+            <button class="la-btn la-btn-primary" id="refreshCancellations">
+                <i class="fas fa-sync-alt"></i> Refresh
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Keep ALL the same CSS styles - no changes needed -->
+<style>
+    /* ================= ONLY VERIFIED STATUS COLOR ================= */
+    /* For card status badge */
+    .la-card-status.la-status-verified {
+        background: linear-gradient(135deg, #e0f7fa, #b2ebf2) !important;
+        color: #006064 !important;
+        border: 1px solid #80deea !important;
+    }
+
+    /* For the text "Verified" that appears next to HR STATUS or APPROVAL STATUS */
+    .la-detail-value:contains("Verified") {
+        color: #0083b0 !important;
+        font-weight: 700 !important;
+    }
+
+    /* For status badge in HR section */
+    .la-status-verified {
+        background: #e0f7fa !important;
+        color: #00838f !important;
+        padding: 4px 12px !important;
+        border-radius: 20px !important;
+        font-weight: 600 !important;
+        display: inline-block !important;
+    }
+    /* ================= VERIFIED STATUS STYLES ================= */
+.la-status-verified {
+    background: linear-gradient(135deg, #6fbf73 0%, #4caf50 100%);
+    color: white;
+    box-shadow: 0 4px 10px rgba(76, 175, 80, 0.2);
+}
+
+.la-card-item.la-verified {
+    border-left: 4px solid #4caf50;
+    background: linear-gradient(135deg, var(--white) 0%, rgba(76, 175, 80, 0.02) 100%);
+}
+
+.la-status-badge-verified {
+    background: #e8f5e9;
+    color: #2e7d32;
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.la-status-badge-verified i {
+    font-size: 11px;
+}
+
+/* Verified status for card status display */
+    .la-card-status.la-status-verified {
+        background: linear-gradient(135deg, #e0f7fa, #b2ebf2) !important;
+        color: #006064 !important;
+        border: 1px solid #80deea !important;
+    }
+
+/* Verified status for filter button active state (if needed) */
+.la-filter-btn[data-status="verified"].active {
+    background: linear-gradient(135deg, #4caf50, #388e3c);
+}
+
+/* Verified status for cancellation widget */
+.la-cancellation-item.verified::before {
+    background: linear-gradient(180deg, #4caf50 0%, #2e7d32 100%);
+}
+
+.la-status-verified.la-status-badge {
+    background: #e8f5e9;
+    color: #2e7d32;
+}
+
+/* Dark mode support for verified status */
+@@media (prefers-color-scheme: dark) {
+    .la-status-verified {
+        background: linear-gradient(135deg, #2e7d32 0%, #1b5e20 100%);
+    }
+
+    .la-card-status.la-status-verified {
+        background: linear-gradient(135deg, #e0f7fa, #b2ebf2) !important;
+        color: #006064 !important;
+        border: 1px solid #80deea !important;
+    }
+
+    .la-status-badge-verified {
+        background: #1b5e20;
+        color: #c8e6c9;
+    }
+}
+    /* ================= COLOR PALETTE ================= */
+    :root {
+        /* Primary Colors - New Theme */
+        --vivid-crimson: #f15e8c;
+        --orange: #fdac64;
+        --pastel-orange: #fc906e;
+        --text-greyblue: #3f4752;
+        --white: #FEFEFE;
+        --off-white: #F8F9FA;
+        /* Derived Colors */
+        --primary-gradient: linear-gradient(135deg, var(--vivid-crimson) 0%, var(--orange) 100%);
+        --secondary-gradient: linear-gradient(135deg, var(--pastel-orange) 0%, var(--vivid-crimson) 100%);
+        --light-gradient: linear-gradient(135deg, var(--off-white) 0%, var(--white) 100%);
+        /* Supporting Colors */
+        --light-bg: #FFF8F6;
+        --medium-bg: #FFEFEB;
+        --border-color: #FFD8CE;
+        --text-dark: var(--text-greyblue);
+        --text-medium: #6B7A8F;
+        --text-light: #8E9BAE;
+        /* Status Colors (Adjusted to match new theme) */
+        --pending: #FFB74D;
+        --approved: #4CAF50;
+        --rejected: #F44336;
+        --cancelled: #9C27B0;
+        --pending-light: #FFF3E0;
+        --approved-light: #E8F5E9;
+        --rejected-light: #FFEBEE;
+        --cancelled-light: #F3E5F5;
+        /* Card & Shadow Colors */
+        --card-shadow: 0 10px 30px rgba(241, 94, 140, 0.08);
+        --card-shadow-hover: 0 20px 40px rgba(241, 94, 140, 0.12);
+        --border-radius: 12px;
+        /* Modal & Widget Colors */
+        --modal-overlay: rgba(0, 0, 0, 0.5);
+        --widget-bg: #ffffff;
+    }
+
+    /* ================= BASE STYLES ================= */
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        background: var(--light-gradient);
+        font-family: 'Segoe UI', 'Roboto', sans-serif;
+        min-height: 100vh;
+        overflow-x: hidden;
+        color: var(--text-dark);
+    }
+
+    /* ================= DASHBOARD WRAPPER ================= */
+    .la-dashboard-wrapper {
+        width: 100vw;
+        min-height: 100vh;
+        background: transparent;
+    }
+
+    /* ================= MAIN CARD ================= */
+    .la-main-card {
+        width: 100%;
+        margin-top:20px;
+        min-height: 100vh;
+        background: var(--white);
+        border-radius: 0;
+        box-shadow: 0 0 40px rgba(241, 94, 140, 0.08);
+        overflow: hidden;
+        position: relative;
+    }
+
+    /* ================= HEADER ================= */
+    .la-main-header {
+        background: var(--primary-gradient);
+        color: var(--white);
+        padding: 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        box-shadow: 0 4px 20px rgba(241, 94, 140, 0.2);
+        position: relative;
+        overflow: hidden;
+    }
+
+        .la-main-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 100%;
+            background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.15) 50%, transparent 70%);
+            animation: la-shine 3s infinite linear;
+        }
+
+        .la-main-header span {
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            position: relative;
+            z-index: 1;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+    .la-header-actions {
+        display: flex;
+        gap: 8px;
+        position: relative;
+        z-index: 1;
+    }
+
+    /* ================= BUTTONS ================= */
+    .la-btn {
+        padding: 4px 10px;
+        border: none;
+        border-radius: 10px;
+        font-size: 10px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        letter-spacing: 0.3px;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 4px 15px rgba(241, 94, 140, 0.1);
+    }
+
+        .la-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: 0.5s;
+        }
+
+        .la-btn:hover::before {
+            left: 100%;
+        }
+
+        .la-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(241, 94, 140, 0.15);
+        }
+
+        .la-btn:active {
+            transform: translateY(-1px);
+        }
+
+    .la-btn-view-all {
+        background: rgba(255, 255, 255, 0.2);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        color: var(--white);
+    }
+
+        .la-btn-view-all:hover {
+            background: rgba(255, 255, 255, 0.3);
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+
+    .la-btn-add-new {
+        background: var(--secondary-gradient);
+        color: var(--white);
+        border: none;
+    }
+
+        .la-btn-add-new:hover {
+            background: linear-gradient(135deg, var(--orange) 0%, var(--vivid-crimson) 100%);
+        }
+
+    .la-btn-back {
+        background: var(--white) !important;
+        color: var(--vivid-crimson) !important;
+        border: 2px solid var(--vivid-crimson) !important;
+        border-radius: 10px !important;
+        padding: 10px 0 !important;
+        margin: 0 !important;
+        font-size: 10px !important;
+        font-weight: 600 !important;
+        cursor: pointer !important;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 8px !important;
+        width: 100px !important;
+        min-width: 100px !important;
+        height: auto !important;
+        text-decoration: none !important;
+    }
+
+        .la-btn-back:hover {
+            background: var(--light-bg) !important;
+            color: #e04a7a !important;
+            transform: translateY(-2px) !important;
+            box-shadow: 0 4px 15px rgba(241, 94, 140, 0.1) !important;
+        }
+
+    .la-btn-primary {
+        background: var(--primary-gradient);
+        color: var(--white);
+        border: none;
+    }
+
+        .la-btn-primary:hover {
+            background: linear-gradient(135deg, #e04a7a 0%, #fd9a4a 100%);
+        }
+
+    .la-btn-secondary {
+        background: var(--white);
+        color: var(--vivid-crimson);
+        border: 2px solid var(--vivid-crimson);
+    }
+
+        .la-btn-secondary:hover {
+            background: var(--light-bg);
+            color: #e04a7a;
+        }
+
+    /* ================= CARD ACTIONS ================= */
+    .la-card-actions {
+        display: flex;
+        gap: 8px;
+    }
+
+    .la-action-btn {
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        border: none;
+        background: var(--off-white);
+        color: var(--text-medium);
+        cursor: pointer;
+        transition: all 0.3s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        overflow: hidden;
+    }
+
+        .la-action-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: 0.5s;
+        }
+
+        .la-action-btn:hover::before {
+            left: 100%;
+        }
+
+        .la-action-btn:hover {
+            transform: translateY(-3px) scale(1.1);
+            box-shadow: 0 5px 15px rgba(241, 94, 140, 0.1);
+        }
+
+    .la-btn-eye {
+        background: var(--primary-gradient);
+        color: var(--white);
+    }
+
+        .la-btn-eye:hover {
+            background: linear-gradient(135deg, #e04a7a 0%, #fd9a4a 100%);
+            box-shadow: 0 8px 20px rgba(241, 94, 140, 0.3);
+            animation: la-eyePulse 1.5s infinite;
+        }
+
+    .la-btn-cancel {
+        background: var(--rejected-light);
+        color: var(--rejected);
+    }
+
+        .la-btn-cancel:hover {
+            background: var(--rejected);
+            color: var(--white);
+            box-shadow: 0 8px 20px rgba(244, 67, 54, 0.3);
+        }
+
+    /* ================= CANCELLATION REQUEST WIDGET ================= */
+    .la-cancellation-widget {
+        position: fixed;
+        top: 0;
+        right: -450px;
+        width: 450px;
+        height: 100vh;
+        background: var(--white);
+        z-index: 9999;
+        box-shadow: -10px 0 40px rgba(0, 0, 0, 0.2);
+        transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        border-left: 1px solid var(--border-color);
+    }
+
+        .la-cancellation-widget.open {
+            right: 0;
+        }
+
+        .la-cancellation-widget.closing {
+            right: -450px;
+        }
+
+        .la-cancellation-widget .la-widget-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: var(--modal-overlay);
+            backdrop-filter: blur(5px);
+            z-index: 9998;
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+        }
+
+        .la-cancellation-widget.open .la-widget-overlay {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .la-cancellation-widget .la-widget-content {
+            display: flex;
+            flex-direction: column;
+            height: 80%;
+            background: var(--white);
+            z-index: 9999;
+            position: relative;
+        }
+
+        .la-cancellation-widget .la-widget-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            background: var(--primary-gradient);
+            color: var(--white);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            flex-shrink: 0;
+        }
+
+            .la-cancellation-widget .la-widget-header h4 {
+                font-size: 16px;
+                font-weight: 700;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                margin: 0;
+            }
+
+        .la-cancellation-widget .la-widget-close {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: var(--white);
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+            .la-cancellation-widget .la-widget-close:hover {
+                background: rgba(255, 255, 255, 0.2);
+                transform: rotate(90deg);
+            }
+
+        .la-cancellation-widget .la-widget-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 5px;
+        }
+
+        .la-cancellation-widget .la-form-group {
+            margin-bottom: 15px;
+        }
+
+        .la-cancellation-widget .la-form-label {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .la-cancellation-widget .la-form-control {
+            width: 100%;
+            padding: 10px 12px;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 13px;
+            transition: all 0.3s;
+            background: var(--white);
+            color: var(--text-dark);
+            font-weight: 500;
+            resize: vertical;
+            min-height: 80px;
+        }
+
+            .la-cancellation-widget .la-form-control:focus {
+                outline: none;
+                border-color: var(--vivid-crimson);
+                box-shadow: 0 0 0 3px rgba(241, 94, 140, 0.1);
+            }
+
+        .la-cancellation-widget .la-modal-info {
+            background: var(--off-white);
+            border-radius: 8px;
+            padding: 12px;
+            border: 1px solid var(--border-color);
+        }
+
+        .la-cancellation-widget .la-info-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border-color);
+            align-items: center;
+        }
+
+            .la-cancellation-widget .la-info-row:last-child {
+                margin-bottom: 0;
+                padding-bottom: 0;
+                border-bottom: none;
+            }
+
+        .la-cancellation-widget .la-info-label {
+            font-size: 11px;
+            color: var(--text-medium);
+            font-weight: 600;
+            text-transform: uppercase;
+            flex: 1;
+        }
+
+        .la-cancellation-widget .la-info-value {
+            font-size: 12px;
+            color: var(--text-dark);
+            font-weight: 600;
+            text-align: right;
+            flex: 2;
+            padding-left: 10px;
+            word-break: break-word;
+        }
+
+        .la-cancellation-widget .la-widget-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            padding: 15px 20px;
+            border-top: 1px solid var(--border-color);
+            background: var(--off-white);
+            flex-shrink: 0;
+        }
+
+            .la-cancellation-widget .la-widget-footer .la-btn {
+                padding: 8px 16px;
+                font-size: 12px;
+                min-width: 100px;
+                justify-content: center;
+            }
+
+    /* ================= CANCELLATION REQUESTS WIDGET ================= */
+    .la-cancellation-requests-widget {
+        position: fixed;
+        top: 0;
+        right: -450px;
+        width: 450px;
+        height: 100vh;
+        background: var(--white);
+        z-index: 9999;
+        box-shadow: -10px 0 40px rgba(0, 0, 0, 0.2);
+        transition: right 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        border-left: 1px solid var(--border-color);
+    }
+
+        .la-cancellation-requests-widget.open {
+            right: 0;
+        }
+
+        .la-cancellation-requests-widget.closing {
+            right: -450px;
+        }
+
+        .la-cancellation-requests-widget .la-widget-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: var(--modal-overlay);
+            backdrop-filter: blur(5px);
+            z-index: 9998;
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+        }
+
+        .la-cancellation-requests-widget.open ~ .la-widget-overlay {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .la-cancellation-requests-widget .la-widget-content {
+            display: flex;
+            flex-direction: column;
+            height: 75%;
+            background: var(--white);
+        }
+
+        .la-cancellation-requests-widget .la-widget-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            background: var(--primary-gradient);
+            color: var(--white);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            flex-shrink: 0;
+        }
+
+            .la-cancellation-requests-widget .la-widget-header h4 {
+                font-size: 16px;
+                font-weight: 700;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                margin: 0;
+            }
+
+        .la-cancellation-requests-widget .la-widget-badge {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .la-cancellation-requests-widget .la-widget-close {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: var(--white);
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+            .la-cancellation-requests-widget .la-widget-close:hover {
+                background: rgba(255, 255, 255, 0.2);
+                transform: rotate(90deg);
+            }
+
+        .la-cancellation-requests-widget .la-widget-body {
+            flex: 1;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .la-cancellation-requests-widget .la-widget-tabs {
+            display: flex;
+            border-bottom: 1px solid var(--border-color);
+            background: var(--off-white);
+            padding: 0;
+            flex-shrink: 0;
+        }
+
+        .la-cancellation-requests-widget .la-widget-tab {
+            flex: 1;
+            padding: 12px 5px;
+            border: none;
+            background: transparent;
+            color: var(--text-medium);
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            position: relative;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+            white-space: nowrap;
+            overflow: hidden;
+        }
+
+            .la-cancellation-requests-widget .la-widget-tab i {
+                font-size: 12px;
+                margin-bottom: 2px;
+            }
+
+            .la-cancellation-requests-widget .la-widget-tab:hover {
+                color: var(--vivid-crimson);
+                background: rgba(241, 94, 140, 0.05);
+            }
+
+            .la-cancellation-requests-widget .la-widget-tab.active {
+                color: var(--vivid-crimson);
+                background: var(--white);
+            }
+
+                .la-cancellation-requests-widget .la-widget-tab.active::after {
+                    content: '';
+                    position: absolute;
+                    bottom: 0;
+                    left: 50%;
+                    transform: translateX(-50%);
+                    width: 80%;
+                    height: 3px;
+                    background: var(--primary-gradient);
+                    border-radius: 3px 3px 0 0;
+                }
+
+            .la-cancellation-requests-widget .la-widget-tab[data-count]::before {
+                content: attr(data-count);
+                position: absolute;
+                top: 5px;
+                right: 5px;
+                background: var(--vivid-crimson);
+                color: var(--white);
+                font-size: 9px;
+                font-weight: 700;
+                min-width: 16px;
+                height: 16px;
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                line-height: 1;
+            }
+
+        .la-cancellation-requests-widget .la-widget-search {
+            position: relative;
+            padding: 12px 15px;
+            border-bottom: 1px solid var(--border-color);
+            flex-shrink: 0;
+        }
+
+            .la-cancellation-requests-widget .la-widget-search i {
+                position: absolute;
+                left: 25px;
+                top: 50%;
+                transform: translateY(-50%);
+                color: var(--text-light);
+                font-size: 13px;
+            }
+
+    #widgetSearch {
+        width: 100%;
+        padding: 8px 15px 8px 35px;
+        border: 2px solid var(--border-color);
+        border-radius: 8px;
+        font-size: 12px;
+        background: var(--white);
+        color: var(--text-dark);
+        transition: all 0.3s;
+    }
+
+        #widgetSearch:focus {
+            outline: none;
+            border-color: var(--vivid-crimson);
+            box-shadow: 0 0 0 3px rgba(241, 94, 140, 0.1);
+        }
+
+        #widgetSearch::placeholder {
+            color: var(--text-light);
+        }
+
+    .la-search-clear {
+        position: absolute;
+        right: 25px;
+        top: 50%;
+        transform: translateY(-50%);
+        background: transparent;
+        border: none;
+        color: var(--text-light);
+        font-size: 12px;
+        cursor: pointer;
+        display: none;
+        width: 20px;
+        height: 20px;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        transition: all 0.3s;
+    }
+
+        .la-search-clear:hover {
+            background: var(--off-white);
+            color: var(--vivid-crimson);
+        }
+
+    .la-cancellation-requests-widget .la-widget-list {
+        flex: 1;
+        overflow-y: auto;
+        padding: 15px;
+    }
+
+    .la-cancellation-list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .la-cancellation-item {
+        background: var(--white);
+        border-radius: 8px;
+        padding: 12px;
+        border: 1px solid var(--border-color);
+        box-shadow: 0 4px 15px rgba(241, 94, 140, 0.05);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        animation: la-slideIn 0.5s ease-out;
+        position: relative;
+        overflow: hidden;
+    }
+
+        .la-cancellation-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(241, 94, 140, 0.1);
+            border-color: var(--vivid-crimson);
+        }
+
+        .la-cancellation-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 4px;
+            background: var(--primary-gradient);
+        }
+
+        .la-cancellation-item.pending::before {
+            background: linear-gradient(180deg, var(--pending) 0%, var(--pending) 100%);
+        }
+
+        .la-cancellation-item.approved::before {
+            background: linear-gradient(180deg, var(--approved) 0%, var(--approved) 100%);
+        }
+
+        .la-cancellation-item.rejected::before {
+            background: linear-gradient(180deg, var(--rejected) 0%, var(--rejected) 100%);
+        }
+
+    .la-cancellation-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 10px;
+        margin-left: 4px;
+    }
+
+    .la-cancellation-user {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex: 1;
+        min-width: 0;
+    }
+
+    .la-cancellation-avatar {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: var(--primary-gradient);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--white);
+        font-size: 13px;
+        font-weight: 600;
+        flex-shrink: 0;
+        box-shadow: 0 4px 15px rgba(241, 94, 140, 0.2);
+    }
+
+    .la-cancellation-details {
+        flex: 1;
+        min-width: 0;
+    }
+
+        .la-cancellation-details h5 {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 2px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .la-cancellation-details .la-company {
+            font-size: 10px;
+            color: var(--text-medium);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+    .la-cancellation-status {
+        padding: 4px 10px;
+        border-radius: 12px;
+        font-size: 9px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        white-space: nowrap;
+        margin-left: 8px;
+        flex-shrink: 0;
+    }
+
+    .la-status-pending {
+        background: var(--pending-light);
+        color: var(--pending);
+    }
+
+    .la-status-approved {
+        background: var(--approved-light);
+        color: var(--approved);
+    }
+
+    .la-status-rejected {
+        background: var(--rejected-light);
+        color: var(--rejected);
+    }
+
+    .la-cancellation-body {
+        margin: 8px 0 8px 4px;
+    }
+
+    .la-cancellation-row {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 6px;
+        font-size: 11px;
+    }
+
+    .la-cancellation-label {
+        color: var(--text-medium);
+        font-weight: 500;
+        white-space: nowrap;
+        margin-right: 8px;
+    }
+
+    .la-cancellation-value {
+        color: var(--text-dark);
+        font-weight: 600;
+        text-align: right;
+        flex: 1;
+        word-break: break-word;
+        margin-left: 8px;
+    }
+
+    .la-cancellation-reason {
+        background: var(--off-white);
+        border-radius: 6px;
+        padding: 8px 10px;
+        margin-top: 8px;
+        font-size: 11px;
+        color: var(--text-dark);
+        border-left: 3px solid var(--vivid-crimson);
+    }
+
+    .la-cancellation-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 8px;
+        border-top: 1px solid var(--border-color);
+        margin-left: 4px;
+    }
+
+    .la-cancellation-date {
+        font-size: 10px;
+        color: var(--text-medium);
+        display: flex;
+        align-items: center;
+        gap: 4px;
+    }
+
+    .la-cancellation-actions {
+        display: flex;
+        gap: 6px;
+    }
+
+    .la-btn-view-details {
+        background: var(--primary-gradient);
+        color: var(--white);
+        border: none;
+        padding: 5px 12px;
+        border-radius: 16px;
+        font-size: 10px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        white-space: nowrap;
+    }
+
+        .la-btn-view-details:hover {
+            opacity: 0.9;
+        }
+
+    .la-widget-empty,
+    .la-widget-error {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 40px 20px;
+        text-align: center;
+        flex: 1;
+    }
+
+        .la-widget-empty .la-empty-icon,
+        .la-widget-error .la-error-icon {
+            font-size: 50px;
+            color: var(--vivid-crimson);
+            margin-bottom: 15px;
+            opacity: 0.3;
+        }
+
+        .la-widget-error .la-error-icon {
+            color: var(--rejected);
+        }
+
+        .la-widget-empty h5,
+        .la-widget-error h5 {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+        }
+
+        .la-widget-empty p,
+        .la-widget-error p {
+            font-size: 13px;
+            color: var(--text-medium);
+            margin-bottom: 15px;
+            max-width: 250px;
+        }
+
+    .la-cancellation-requests-widget .la-widget-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px 15px;
+        border-top: 1px solid var(--border-color);
+        background: var(--off-white);
+        flex-shrink: 0;
+    }
+
+    .la-widget-stats {
+        display: flex;
+        gap: 12px;
+    }
+
+    .la-stat-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 2px;
+    }
+
+    .la-stat-label {
+        font-size: 9px;
+        color: var(--text-medium);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .la-stat-value {
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--vivid-crimson);
+    }
+
+    #refreshCancellations {
+        padding: 6px 14px;
+        font-size: 11px;
+    }
+
+    /* ================= BODY ================= */
+    .la-body {
+        padding: 0;
+        background: var(--off-white);
+        transition: all 0.3s ease;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        flex: 1;
+        min-height: 0;
+    }
+
+    .la-form-view {
+        background: var(--light-gradient);
+        padding: 0 !important;
+    }
+
+    /* ================= STATUS FILTER SECTION ================= */
+    .la-status-filter {
+        background: var(--white);
+        padding: 15px 20px;
+        box-shadow: 0 4px 15px rgba(241, 94, 140, 0.1);
+        border-bottom: 1px solid var(--border-color);
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        flex-shrink: 0;
+    }
+
+    .la-filter-buttons {
+        display: flex;
+        gap: 10px;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .la-filter-btn {
+        padding: 8px 15px;
+        border: 2px solid var(--border-color);
+        background: var(--white);
+        border-radius: 25px;
+        font-size: 11px;
+        font-weight: 600;
+        color: var(--text-medium);
+        cursor: pointer;
+        transition: all 0.3s;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        white-space: nowrap;
+    }
+
+        .la-filter-btn:hover {
+            border-color: var(--vivid-crimson);
+            color: var(--vivid-crimson);
+            transform: translateY(-2px);
+        }
+
+        .la-filter-btn.active {
+            background: var(--primary-gradient);
+            border-color: transparent;
+            color: var(--white);
+            box-shadow: 0 4px 15px rgba(241, 94, 140, 0.2);
+        }
+
+    /* ================= SCROLLABLE CARDS CONTAINER ================= */
+    .la-cards-scroll-container {
+        flex: 1;
+        overflow-y: auto;
+        padding: 15px;
+        position: relative;
+    }
+
+        /* Custom Scrollbar */
+        .la-cards-scroll-container::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .la-cards-scroll-container::-webkit-scrollbar-track {
+            background: var(--off-white);
+            border-radius: 4px;
+        }
+
+        .la-cards-scroll-container::-webkit-scrollbar-thumb {
+            background: var(--vivid-crimson);
+            border-radius: 4px;
+        }
+
+            .la-cards-scroll-container::-webkit-scrollbar-thumb:hover {
+                background: var(--orange);
+            }
+
+    /* ================= CARDS GRID ================= */
+    .la-cards-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+        gap: 15px;
+        animation: la-fadeIn 0.6s ease-out;
+    }
+
+    /* ================= CARD ITEM ================= */
+    .la-card-item {
+        background: var(--white);
+        border-radius: 12px;
+        padding: 15px;
+        box-shadow: var(--card-shadow);
+        border: 1px solid var(--border-color);
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        position: relative;
+        overflow: hidden;
+        cursor: pointer;
+        animation: la-cardAppear 0.5s ease-out;
+        margin: 0;
+    }
+
+        .la-card-item:hover {
+            transform: translateY(-5px) scale(1.01);
+            box-shadow: var(--card-shadow-hover);
+            border-color: var(--vivid-crimson);
+        }
+
+        .la-card-item::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(241, 94, 140, 0.3), transparent);
+        }
+
+        .la-card-item.la-pending {
+            border-left: 4px solid var(--pending);
+        }
+
+        .la-card-item.la-approved {
+            border-left: 4px solid var(--approved);
+        }
+
+        .la-card-item.la-rejected {
+            border-left: 4px solid var(--rejected);
+        }
+
+        .la-card-item.la-cancelled {
+            border-left: 4px solid var(--cancelled);
+        }
+
+    .la-card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 15px;
+    }
+
+    .la-user-info {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .la-user-avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: var(--primary-gradient);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--white);
+        font-size: 16px;
+        font-weight: 600;
+        box-shadow: 0 4px 15px rgba(241, 94, 140, 0.2);
+    }
+
+    .la-user-details h3 {
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--text-dark);
+        margin-bottom: 3px;
+    }
+
+    .la-user-details .la-company {
+        font-size: 9px;
+        color: var(--text-medium);
+        display: flex;
+        align-items: center;
+        gap: 4px;
+    }
+
+    .la-card-status {
+        padding: 4px 12px;
+        border-radius: 15px;
+        font-size: 9px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .la-status-pending {
+        background: var(--pending-light);
+        color: var(--pending);
+    }
+
+    .la-status-approved {
+        background: var(--approved-light);
+        color: var(--approved);
+    }
+
+    .la-status-rejected {
+        background: var(--rejected-light);
+        color: var(--rejected);
+    }
+
+    .la-status-cancelled {
+        background: var(--cancelled-light);
+        color: var(--cancelled);
+    }
+
+    .la-card-details {
+        margin-bottom: 15px;
+    }
+
+    .la-detail-row {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 8px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    .la-detail-label {
+        font-size: 9px;
+        color: var(--text-medium);
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .la-detail-value {
+        font-size: 11px;
+        font-weight: 600;
+        color: var(--text-dark);
+    }
+
+    .la-card-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 12px;
+        border-top: 1px solid var(--border-color);
+    }
+
+    .la-loan-type {
+        font-size: 12px;
+        color: var(--vivid-crimson);
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    /* ================= FORM VIEW ================= */
+    .la-form-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+        padding: 15px 20px;
+        background: var(--white);
+        box-shadow: 0 4px 15px rgba(241, 94, 140, 0.1);
+        border-bottom: 1px solid var(--border-color);
+        position: sticky;
+        top: 0;
+        z-index: 10;
+    }
+
+        .la-form-header h2 {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+            .la-form-header h2 i {
+                color: var(--vivid-crimson);
+                font-size: 24px;
+            }
+
+    .la-form-scroll-container {
+        flex: 1;
+        overflow-y: auto;
+        padding: 15px;
+    }
+
+    .la-form-card {
+        background: var(--white);
+        border-radius: var(--border-radius);
+        padding: 20px;
+        box-shadow: var(--card-shadow);
+        border: 1px solid var(--border-color);
+        animation: la-formAppear 0.6s ease-out;
+        max-width: 100%;
+        margin: 0 auto;
+    }
+
+    /* ================= FORM TABS ================= */
+    .la-form-tabs {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 20px;
+        border-bottom: 2px solid var(--border-color);
+        padding-bottom: 12px;
+        flex-wrap: wrap;
+    }
+
+    .la-form-tab {
+        padding: 12px 20px;
+        background: var(--off-white);
+        border: none;
+        border-radius: 8px;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--text-medium);
+        cursor: pointer;
+        transition: all 0.3s;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        position: relative;
+        overflow: hidden;
+        white-space: nowrap;
+    }
+
+        .la-form-tab::before {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--primary-gradient);
+            transition: width 0.3s;
+        }
+
+        .la-form-tab:hover {
+            background: var(--medium-bg);
+            color: var(--vivid-crimson);
+            transform: translateY(-2px);
+        }
+
+        .la-form-tab.active {
+            background: var(--primary-gradient);
+            color: var(--white);
+            box-shadow: 0 8px 20px rgba(241, 94, 140, 0.2);
+        }
+
+            .la-form-tab.active::before {
+                width: 100%;
+            }
+
+    /* ================= TAB CONTENT ================= */
+    .la-tab-content {
+        position: relative;
+    }
+
+    .la-tab-pane {
+        display: none;
+        animation: la-fadeIn 0.5s ease-out;
+    }
+
+        .la-tab-pane.active {
+            display: block;
+        }
+
+    /* ================= FORM GRID ================= */
+    .la-form-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 20px;
+        margin-bottom: 25px;
+    }
+
+    .la-form-group {
+        position: relative;
+    }
+
+        .la-form-group.la-premium {
+            background: var(--off-white);
+            padding: 8px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(241, 94, 140, 0.03);
+        }
+
+            .la-form-group.la-premium:hover {
+                border-color: var(--vivid-crimson);
+                transform: translateY(-3px);
+                box-shadow: 0 10px 25px rgba(241, 94, 140, 0.1);
+            }
+
+        .la-form-group.la-full-width {
+            grid-column: 1 / -1;
+        }
+
+    .la-form-icon {
+        position: absolute;
+        left: 20px;
+        top: 40px;
+        color: var(--vivid-crimson);
+        font-size: 16px;
+        z-index: 2;
+    }
+
+    .la-form-label {
+        display: block;
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--text-dark);
+        margin-bottom: 8px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        position: relative;
+        padding-left: 25px;
+    }
+
+        .la-form-label::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 5px;
+            height: 5px;
+            background: var(--vivid-crimson);
+            border-radius: 50%;
+            animation: la-pulse 2s infinite;
+        }
+
+    .la-form-control {
+        width: 100%;
+        padding: 10px 10px 10px 45px;
+        border: 2px solid var(--border-color);
+        border-radius: 8px;
+        font-size: 14px;
+        transition: all 0.3s;
+        background: var(--white);
+        color: var(--text-dark);
+        font-weight: 500;
+    }
+
+        .la-form-control:focus {
+            outline: none;
+            border-color: var(--vivid-crimson);
+            box-shadow: 0 0 0 3px rgba(241, 94, 140, 0.1);
+        }
+
+        .la-form-control::placeholder {
+            color: var(--text-light);
+        }
+
+    select.la-form-control {
+        appearance: none;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%23f15e8c' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 12px center;
+        background-size: 14px;
+        padding-right: 35px;
+    }
+
+    textarea.la-form-control {
+        min-height: 80px;
+        resize: vertical;
+        line-height: 1.4;
+    }
+
+    .la-form-hint {
+        display: block;
+        font-size: 11px;
+        color: var(--text-light);
+        margin-top: 5px;
+        font-style: italic;
+    }
+
+    /* ================= FORM ACTIONS ================= */
+    .la-form-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 12px;
+        padding: 20px 24px;
+        border-top: 1px solid var(--border-color);
+        margin-top: 15px;
+    }
+
+        .la-form-actions .la-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8px 24px;
+            min-width: 120px;
+            font-size: 14px;
+            font-weight: 600;
+            white-space: nowrap;
+            gap: 8px;
+        }
+    /* ===== TABLET & LARGER MOBILE (401px to 768px) - Center buttons ===== */
+    @@media (max-width: 768px) and (min-width: 401px) {
+        .la-form-actions {
+            justify-content: center !important;
+            gap: 16px !important;
+            padding: 16px 20px !important;
+        }
+
+            .la-form-actions .la-btn {
+                padding: 10px 18px !important;
+                min-width: 100px !important;
+                font-size: 13px !important;
+            }
+    }
+
+    /* ===== MOBILE (320px to 400px) - Center, slightly larger buttons ===== */
+    @@media (max-width: 400px) {
+        .la-form-actions {
+            justify-content: center !important; /* Center the buttons */
+            gap: 12px !important;
+            padding: 16px 16px !important;
+            flex-wrap: nowrap !important; /* Keep in single line */
+        }
+
+            .la-form-actions .la-btn {
+                padding: 6px 16px !important;
+                min-width: 85px !important;
+                font-size: 12px !important;
+                gap: 6px !important;
+            }
+
+                .la-form-actions .la-btn i {
+                    font-size: 12px !important;
+                }
+    }
+
+    /* ===== VERY SMALL (300px to 319px) - Still single line but tighter ===== */
+    @@media (max-width: 319px) {
+        .la-form-actions {
+            justify-content: center !important;
+            gap: 8px !important;
+            padding: 12px 12px !important;
+            flex-wrap: nowrap !important;
+        }
+
+            .la-form-actions .la-btn {
+                padding: 6px 10px !important;
+                min-width: 70px !important;
+                font-size: 10px !important;
+                gap: 4px !important;
+            }
+
+                .la-form-actions .la-btn i {
+                    font-size: 10px !important;
+                }
+    }
+
+    /* ===== BELOW 300px - STACK VERTICALLY (wrap to new lines) ===== */
+    @@media (max-width: 259px) {
+        .la-form-actions {
+            flex-direction: column !important; /* Stack vertically */
+            align-items: stretch !important; /* Full width buttons */
+            gap: 10px !important;
+            padding: 15px !important;
+        }
+
+            .la-form-actions .la-btn {
+                width: 100% !important; /* Full width */
+                justify-content: center !important;
+                padding: 6px 16px !important;
+                min-width: unset !important;
+                font-size: 13px !important;
+            }
+
+                .la-form-actions .la-btn i {
+                    font-size: 14px !important;
+                }
+    }
+    /* ================= LOADING STATE ================= */
+    .la-loading-state {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 40px 15px;
+        text-align: center;
+        grid-column: 1 / -1;
+    }
+
+    .la-loading-spinner {
+        font-size: 36px;
+        color: var(--vivid-crimson);
+        margin-bottom: 12px;
+        animation: la-spin 1.5s linear infinite;
+    }
+
+    .la-loading-text {
+        font-size: 13px;
+        color: var(--text-medium);
+        font-weight: 500;
+    }
+
+    /* ================= EMPTY STATE ================= */
+    .la-empty-state {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 50px 15px;
+        text-align: center;
+        grid-column: 1 / -1;
+        animation: la-fadeIn 0.6s ease-out;
+    }
+
+    .la-empty-icon {
+        font-size: 50px;
+        color: var(--vivid-crimson);
+        margin-bottom: 15px;
+        opacity: 0.3;
+        animation: la-float 3s ease-in-out infinite;
+    }
+
+    .la-empty-state h3 {
+        font-size: 18px;
+        font-weight: 700;
+        color: var(--text-dark);
+        margin-bottom: 8px;
+    }
+
+    .la-empty-state p {
+        font-size: 13px;
+        color: var(--text-medium);
+        margin-bottom: 20px;
+        max-width: 300px;
+    }
+
+    /* ================= ANIMATIONS ================= */
+    @@keyframes la-shine {
+        0% {
+            transform: translateX(-100%);
+        }
+
+        100% {
+            transform: translateX(100%);
+        }
+    }
+
+    @@keyframes la-spin {
+        0% {
+            transform: rotate(0deg);
+        }
+
+        100% {
+            transform: rotate(360deg);
+        }
+    }
+
+    @@keyframes la-fadeIn {
+        from {
+            opacity: 0;
+        }
+
+        to {
+            opacity: 1;
+        }
+    }
+
+    @@keyframes la-slideDown {
+        from {
+            opacity: 0;
+            transform: translateY(-30px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @@keyframes la-slideIn {
+        from {
+            opacity: 0;
+            transform: translateX(-30px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+
+    @@keyframes la-formAppear {
+        from {
+            opacity: 0;
+            transform: translateY(30px) scale(0.95);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+    }
+
+    @@keyframes la-cardAppear {
+        from {
+            opacity: 0;
+            transform: translateY(20px) scale(0.98);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+    }
+
+    @@keyframes la-pulse {
+        0%, 100% {
+            opacity: 1;
+        }
+
+        50% {
+            opacity: 0.5;
+        }
+    }
+
+    @@keyframes la-float {
+        0%, 100% {
+            transform: translateY(0);
+        }
+
+        50% {
+            transform: translateY(-15px);
+        }
+    }
+
+    @@keyframes la-eyePulse {
+        0%, 100% {
+            transform: translateY(-3px) scale(1.1);
+            box-shadow: 0 8px 20px rgba(241, 94, 140, 0.3);
+        }
+
+        50% {
+            transform: translateY(-3px) scale(1.15);
+            box-shadow: 0 12px 25px rgba(241, 94, 140, 0.4);
+        }
+    }
+
+    /* ================= RESPONSIVE DESIGN ================= */
+    @@media (max-width: 768px) {
+        .la-main-header {
+            padding: 12px 15px;
+            flex-direction: column;
+            gap: 12px;
+            text-align: center;
+        }
+
+        .la-header-actions {
+            width: 100%;
+            justify-content: center;
+        }
+
+        .la-body {
+            padding: 0;
+        }
+
+        .la-status-filter {
+            padding: 12px 15px;
+        }
+
+        .la-filter-buttons {
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            justify-content: flex-start;
+            padding-bottom: 5px;
+        }
+
+        .la-filter-btn {
+            padding: 6px 12px;
+            font-size: 10px;
+            flex-shrink: 0;
+        }
+
+        .la-cards-scroll-container {
+            padding: 12px;
+        }
+
+        .la-cards-grid {
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        .la-card-item {
+            padding: 12px;
+            border-radius: 10px;
+        }
+
+        .la-form-header {
+            padding: 12px 15px;
+            flex-direction: column;
+            gap: 12px;
+            text-align: center;
+        }
+
+            .la-form-header h2 {
+                font-size: 18px;
+            }
+
+        .la-form-scroll-container {
+            padding: 12px;
+        }
+
+        .la-form-card {
+            padding: 15px;
+        }
+
+        .la-form-tabs {
+            flex-direction: column;
+        }
+
+        .la-form-tab {
+            width: 100%;
+            justify-content: center;
+            padding: 10px 15px;
+            font-size: 11px;
+        }
+
+        .la-form-grid {
+            grid-template-columns: 1fr;
+            gap: 15px;
+        }
+
+        .la-form-group.la-premium {
+            padding: 6px;
+        }
+
+        .la-form-label {
+            font-size: 11px;
+            padding-left: 20px;
+        }
+
+        .la-form-control {
+            padding: 8px 8px 8px 40px;
+            font-size: 13px;
+        }
+
+        .la-form-icon {
+            left: 15px;
+            top: 35px;
+            font-size: 14px;
+        }
+        /* Cancellation Widget responsive */
+        .la-cancellation-widget {
+            width: 100%;
+            right: -100%;
+        }
+
+            .la-cancellation-widget.open {
+                right: 0;
+            }
+
+            .la-cancellation-widget.closing {
+                right: -100%;
+            }
+
+        .la-cancellation-requests-widget {
+            width: 100%;
+            right: -100%;
+        }
+
+            .la-cancellation-requests-widget.open {
+                right: 0;
+            }
+
+            .la-cancellation-requests-widget.closing {
+                right: -100%;
+            }
+
+            .la-cancellation-widget .la-widget-body,
+            .la-cancellation-requests-widget .la-widget-body {
+                padding: 5px;
+            }
+
+            .la-cancellation-requests-widget .la-widget-tabs {
+                overflow-x: auto;
+            }
+
+            .la-cancellation-requests-widget .la-widget-tab {
+                padding: 10px 5px;
+                font-size: 10px;
+                min-width: 70px;
+            }
+
+        .la-cancellation-item {
+            padding: 10px;
+        }
+    }
+
+    @@media (min-width: 769px) and (max-width: 1024px) {
+        .la-cards-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .la-form-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .la-form-group.la-full-width {
+            grid-column: 1 / -1;
+        }
+    }
+
+    /* ================= DARK MODE ================= */
+    @@media (prefers-color-scheme: dark) {
+        :root {
+            --white: #1a1a2e;
+            --off-white: #16213e;
+            --text-dark: #e6e6e6;
+            --text-medium: #b8b8b8;
+            --text-light: #8a8a8a;
+            --border-color: #2d2d4d;
+            --light-bg: #1f1f38;
+            --medium-bg: #252547;
+            --modal-overlay: rgba(0, 0, 0, 0.7);
+            --widget-bg: #1a1a2e;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 100%);
+        }
+
+        .la-main-card {
+            background: var(--white);
+        }
+
+        .la-form-view {
+            background: linear-gradient(135deg, var(--off-white) 0%, var(--white) 100%);
+        }
+
+        .la-status-filter,
+        .la-form-card,
+        .la-card-item,
+        .la-form-group.la-premium,
+        .la-cancellation-item,
+        .la-cancellation-widget,
+        .la-cancellation-requests-widget {
+            background: var(--white);
+            border-color: var(--border-color);
+            color: var(--text-dark);
+        }
+
+        .la-form-control,
+        textarea.la-form-control {
+            background: var(--off-white);
+            border-color: var(--border-color);
+            color: var(--text-dark);
+        }
+
+            .la-form-control::placeholder,
+            textarea.la-form-control::placeholder {
+                color: var(--text-light);
+            }
+
+        .la-form-label,
+        .la-user-details h3,
+        .la-detail-value,
+        .la-info-value,
+        .la-cancellation-details h5,
+        .la-cancellation-value {
+            color: var(--text-dark);
+        }
+
+        .la-filter-btn,
+        .la-widget-tab {
+            background: var(--off-white);
+            color: var(--text-medium);
+        }
+
+        .la-btn-secondary {
+            background: var(--off-white);
+            color: var(--vivid-crimson);
+        }
+
+        .la-empty-state h3 {
+            color: var(--text-dark);
+        }
+
+        .la-empty-icon {
+            color: var(--vivid-crimson);
+        }
+
+        .la-cancellation-widget .la-widget-overlay,
+        .la-cancellation-requests-widget .la-widget-overlay {
+            background: var(--modal-overlay);
+        }
+
+        .la-cancellation-reason {
+            background: var(--off-white);
+            border-left-color: var(--vivid-crimson);
+        }
+
+        .la-cards-scroll-container::-webkit-scrollbar-track {
+            background: var(--off-white);
+        }
+
+        .la-cards-scroll-container::-webkit-scrollbar-thumb {
+            background: var(--vivid-crimson);
+        }
+
+        .la-form-scroll-container::-webkit-scrollbar-track {
+            background: var(--off-white);
+        }
+
+        .la-form-scroll-container::-webkit-scrollbar-thumb {
+            background: var(--vivid-crimson);
+        }
+    }
+
+    /* ================= FIX FOR MOBILE SCROLLING ================= */
+    @@media (max-width: 768px) {
+        .la-dashboard-wrapper {
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .la-main-card {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .la-main-header {
+            flex-shrink: 0;
+            padding: 12px 15px !important;
+        }
+
+        .la-body {
+            flex: 1 1 auto !important;
+            min-height: 0 !important;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        #dataContainer {
+            flex: 1 1 auto;
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .la-status-filter {
+            flex-shrink: 0;
+            padding: 12px 15px !important;
+        }
+
+        .la-filter-buttons {
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            justify-content: flex-start;
+            padding-bottom: 5px;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .la-filter-btn {
+            flex-shrink: 0;
+        }
+
+        .la-cards-scroll-container {
+            flex: 1 1 auto !important;
+            min-height: 0 !important;
+            overflow-y: auto !important;
+            -webkit-overflow-scrolling: touch !important;
+            padding: 12px !important;
+        }
+
+        .la-cards-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            height: auto !important;
+            min-height: min-content;
+        }
+
+        .la-card-item {
+            height: auto !important;
+            min-height: auto !important;
+            max-height: none !important;
+            margin-bottom: 0 !important;
+            padding: 12px !important;
+        }
+
+        #formContainer.la-form-view {
+            flex: 1 1 auto;
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .la-form-scroll-container {
+            flex: 1 1 auto !important;
+            min-height: 0 !important;
+            overflow-y: auto !important;
+            -webkit-overflow-scrolling: touch !important;
+            padding: 12px !important;
+        }
+
+        .la-form-card {
+            margin-bottom: 0 !important;
+        }
+
+
+    }
+
+    @@media (max-width: 480px) {
+        .la-cards-scroll-container {
+            padding: 8px !important;
+        }
+
+        .la-card-item {
+            padding: 10px !important;
+        }
+
+        .la-user-avatar {
+            width: 32px !important;
+            height: 32px !important;
+            font-size: 12px !important;
+        }
+
+        .la-user-details h3 {
+            font-size: 12px !important;
+        }
+
+        .la-card-status {
+            padding: 3px 8px !important;
+            font-size: 8px !important;
+        }
+
+        .la-detail-label {
+            font-size: 8px !important;
+        }
+
+        .la-detail-value {
+            font-size: 10px !important;
+        }
+    }
+
+    /* ================= HEADER BUTTON FIX ================= */
+    .la-main-header .la-btn,
+    .la-header-actions .la-btn {
+        padding: 4px 10px !important;
+        font-size: 10px !important;
+        min-width: 0 !important;
+        width: auto !important;
+        height: 32px !important;
+        line-height: 1 !important;
+        white-space: nowrap !important;
+        border-radius: 10px !important;
+        margin: 0 !important;
+        flex: 0 0 auto !important;
+    }
+
+    .la-header-actions {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        flex-wrap: nowrap;
+    }
+
+    #btnShowCancellationWidget,
+    #btnViewAll,
+    #btnAddNew {
+        padding: 4px 10px !important;
+        font-size: 10px !important;
+    }
+
+    @@media (max-width: 768px) {
+        .la-main-header .la-btn,
+        .la-header-actions .la-btn {
+            padding: 4px 8px !important;
+            height: 30px !important;
+        }
+    }
+    /* HR and Account Section Styles */
+    .la-section-divider {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 12px;
+        margin-top: 10px;
+        font-size: 11px;
+        font-weight: 600;
+        color: var(--vivid-crimson);
+        border-top: 1px solid var(--border-color);
+        background: var(--bg-light, #f9fafb);
+    }
+
+    .la-hr-section,
+    .la-account-section {
+        background: var(--bg-light, #f9fafb);
+        border-radius: 8px;
+        margin: 0 12px 8px 12px;
+        padding: 8px 0;
+    }
+
+    .la-comment-preview {
+        margin-top: 8px;
+        padding: 8px;
+        font-size: 10px;
+        color: var(--text-medium);
+        background: var(--bg-hover, #f3f4f6);
+        border-radius: 6px;
+    }
+
+    .la-card-details {
+        padding: 0 12px;
+    }
+    /* Verified status for card status display */
+    .la-card-status.la-status-verified {
+        background: linear-gradient(135deg, #e0f7fa, #b2ebf2) !important;
+        color: #006064 !important;
+        border: 1px solid #80deea !important;
+    }
+
+    /* For status badge */
+    .la-status-verified {
+        background: linear-gradient(135deg, #6fbf73 0%, #4caf50 100%) !important;
+        color: white !important;
+        box-shadow: 0 4px 10px rgba(76, 175, 80, 0.2) !important;
+    }
+
+    /* For the text "Verified" that appears next to HR STATUS or APPROVAL STATUS */
+    .la-detail-value.la-status-verified {
+        background: linear-gradient(135deg, #e0f7fa, #b2ebf2) !important;
+        color: #006064 !important;
+        border: 1px solid #80deea !important;
+    }
+
+    /* For HR section status */
+    .la-status-badge-verified {
+        background: #e8f5e9 !important;
+        color: #2e7d32 !important;
+        border-radius: 20px !important;
+        padding: 4px 12px !important;
+        font-size: 10px !important;
+        font-weight: 700 !important;
+        text-transform: uppercase !important;
+        letter-spacing: 0.5px !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 6px !important;
+    }
+    /* ================= CLOSED STATUS STYLES ================= */
+
+/* Card status badge - Closed */
+.la-card-status.la-status-closed {
+    background: linear-gradient(135deg, #e8e8e8, #d0d0d0) !important;
+    color: #555555 !important;
+    border: 1px solid #b0b0b0 !important;
+}
+
+/* Card item border - Closed */
+.la-card-item.la-closed {
+    border-left: 4px solid #6c757d !important;
+    background: linear-gradient(135deg, var(--white) 0%, rgba(108, 117, 125, 0.02) 100%) !important;
+}
+
+/* Status text label for Closed */
+.la-status-closed {
+    background: #e9ecef !important;
+    color: #495057 !important;
+    padding: 4px 12px !important;
+    border-radius: 20px !important;
+    font-weight: 600 !important;
+    display: inline-block !important;
+    border: 1px solid #ced4da !important;
+}
+
+/* Status badge for Closed in sections */
+.la-status-badge-closed {
+    background: #f1f3f5 !important;
+    color: #495057 !important;
+    border-radius: 20px !important;
+    padding: 4px 12px !important;
+    font-size: 10px !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.5px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    border: 1px solid #dee2e6 !important;
+}
+
+/* Closed status for filter button active state */
+.la-filter-btn[data-status="closed"].active {
+    background: linear-gradient(135deg, #6c757d, #495057) !important;
+    color: white !important;
+    border-color: #6c757d !important;
+}
+
+/* Closed status for cancellation widget item */
+.la-cancellation-item.closed::before {
+    background: linear-gradient(180deg, #6c757d 0%, #495057 100%) !important;
+}
+
+/* Detail value for Closed status */
+.la-detail-value.la-status-closed {
+    background: #f1f3f5 !important;
+    color: #495057 !important;
+    padding: 2px 10px !important;
+    border-radius: 12px !important;
+    border: 1px solid #dee2e6 !important;
+}
+
+/* Dark mode support for Closed status */
+@@media (prefers-color-scheme: dark) {
+    .la-card-status.la-status-closed {
+        background: linear-gradient(135deg, #2d2d2d, #3d3d3d) !important;
+        color: #b0b0b0 !important;
+        border: 1px solid #555555 !important;
+    }
+
+    .la-status-closed {
+        background: #2d2d2d !important;
+        color: #b0b0b0 !important;
+        border: 1px solid #555555 !important;
+    }
+
+    .la-status-badge-closed {
+        background: #2d2d2d !important;
+        color: #b0b0b0 !important;
+        border: 1px solid #555555 !important;
+    }
+
+    .la-detail-value.la-status-closed {
+        background: #2d2d2d !important;
+        color: #b0b0b0 !important;
+        border: 1px solid #555555 !important;
+    }
+
+    .la-card-item.la-closed {
+        background: linear-gradient(135deg, var(--white) 0%, rgba(108, 117, 125, 0.05) 100%) !important;
+    }
+}
+</style>
+
+<script>
+    // ================= LOAN APPLICATION MANAGER =================
+class LoanApplicationManager {
+    constructor() {
+        this.initializeProperties();
+        this.bindEvents();
+        this.init();
+    }
+
+    // ================= PROPERTIES =================
+    initializeProperties() {
+        this.companiesData = [];
+        this.usersData = [];
+        this.loansData = [];
+        this.allLoanData = [];
+        this.filteredLoanData = [];
+        this.cancellationData = [];
+        this.currentCancellationTab = 'pending';
+        this.isEditMode = false;
+        this.currentFilter = 'all';
+        this.currentUserId = null;
+        this.currentCompanyId = null;
+
+        this.selectors = {
+            form: '#LoanApplication',
+            formContainer: '#formContainer',
+            dataContainer: '#dataContainer',
+            loanList: '#loan-list',
+            btnAddNew: '#btnAddNew',
+            btnCancel: '#btnCancel',
+            btnReset: '#btnReset',
+            btnViewAll: '#btnViewAll',
+            btnEmptyAdd: '#btnEmptyAdd',
+            formTitle: '#formTitle',
+            cancellationWidget: '#cancellationWidget',
+            cancellationRequestsWidget: '#cancellationRequestsWidget',
+            cancellationList: '#cancellationList'
+        };
+
+        this.cancellationWidget = null;
+    }
+
+    // ================= INITIALIZATION =================
+    async init() {
+        try {
+            this.showLoadingState();
+            await Promise.all([
+                this.loadCompanies(),
+                this.loadLoanData()
+            ]);
+
+            this.cancellationWidget = new CancellationWidgetManager(this);
+            this.hideLoadingState();
+            this.updateStats();
+        } catch (error) {
+            console.error("Initialization error:", error);
+            this.showError('Failed to initialize application');
+            this.hideLoadingState();
+        }
+    }
+
+    // ================= EVENT BINDING =================
+    bindEvents() {
+        $('#btnAddNew, #btnEmptyAdd').on('click', () => {
+            this.isEditMode = false;
+            this.resetForm();
+            this.showFormView();
+        });
+
+        $('#btnCancel').on('click', (e) => {
+            e.preventDefault();
+            this.showTableView();
+        });
+
+        $('#Amount, #NoOfInstallments').on('input', () => {
+            this.calculateInstallmentAmount();
+        });
+
+        $('#LoanApplication').on('submit', (e) => this.handleFormSubmit(e));
+        $('#btnReset').on('click', () => this.resetForm());
+        $('#btnViewAll').on('click', () => this.showTableView());
+
+        $('.la-filter-btn').on('click', (e) => this.handleFilterClick(e));
+        $('#Status').on('change', () => this.handleStatusChange());
+
+        $('.la-form-tab').on('click', (e) => this.switchTab(e));
+
+        $(document).on('click', '.la-card-item', (e) => {
+            const loanId = $(e.currentTarget).data('loan-id');
+            const item = this.allLoanData.find(record => record.LoanId == loanId);
+
+            if (item && (item.Status === 'Approved' || item.Status === 'Rejected' || item.Status === 'Cancelled')) {
+                this.viewLoanDetails(loanId);
+            } else if (item && item.Status === 'Pending') {
+                if (!$(e.target).closest('.la-card-actions').length) {
+                    this.handleEdit(loanId);
+                }
+            }
+        });
+
+        $(document).on('click', '.la-btn-eye', (e) => {
+            e.stopPropagation();
+            const loanId = $(e.currentTarget).closest('.la-card-item').data('loan-id');
+            const item = this.allLoanData.find(record => record.LoanId == loanId);
+
+            if (item && item.Status === 'Pending') {
+                this.handleEdit(loanId);
+            } else {
+                this.viewLoanDetails(loanId);
+            }
+        });
+        // Add this to your bindEvents() method to prevent Amount from being changed by calculations
+        $('#Amount').on('blur', function () {
+            let amount = parseFloat($(this).val()) || 0;
+            // Round to 2 decimal places without changing the value
+            amount = Math.round(amount * 100) / 100;
+            $(this).val(amount.toFixed(2));
+        });
+        $('#DeductionType').on('change', () => {
+            const deductionType = $('#DeductionType').val();
+            if (deductionType === 'One-Time') {
+                $('#NoOfInstallments').val(1);
+                $('#NoOfInstallments').prop('readonly', true);
+                // Also recalculate installment amount if Amount exists
+                const amount = parseFloat($('#Amount').val()) || 0;
+                if (amount > 0) {
+                    $('#InstallmentAmount').val(amount.toFixed(2));
+                }
+            } else if (deductionType === 'Monthly') {
+                $('#NoOfInstallments').prop('readonly', false);
+                $('#NoOfInstallments').val('');
+                $('#InstallmentAmount').val('');
+            } else {
+                $('#NoOfInstallments').prop('readonly', false);
+                $('#NoOfInstallments').val('');
+                $('#InstallmentAmount').val('');
+            }
+        });
+        $(document).on('click', '.la-btn-cancel', (e) => {
+            e.stopPropagation();
+            const loanId = $(e.currentTarget).closest('.la-card-item').data('loan-id');
+            this.handleCancelButtonClick(loanId);
+        });
+
+        $('#closeCancellationWidget').on('click', () => this.closeCancellationWidget());
+        $('#cancelRequestBtn').on('click', () => this.closeCancellationWidget());
+        $('.la-cancellation-widget .la-widget-overlay').on('click', () => this.closeCancellationWidget());
+        $('#submitCancellationBtn').on('click', () => this.submitCancellation());
+
+        $(document).on('keydown', (e) => {
+            if (e.key === 'Escape' && $(this.selectors.cancellationWidget).is(':visible')) {
+                this.closeCancellationWidget();
+            }
+        });
+    }
+
+    // ================= CREATE LOAN CARD =================
+    createLoanCard(item) {
+        const companyName = item.CompanyName || 'N/A';
+        const userFullName = item.UserName || item.FullName || 'N/A';
+        const userInitials = this.getUserInitials(userFullName);
+        const statusClass = "la-" + this.getStatusClass(item.Status);
+        const statusText = this.getStatusText(item.Status);
+        const formattedAmount = new Intl.NumberFormat('en-US', {
+            style: 'currency',
+            currency: 'INR',
+            minimumFractionDigits: 2
+        }).format(item.RequestAmount || item.Amount || 0);
+        const requestDate = UniversalDate.formatDisplay(item.RequestDate, false);
+
+        // Check if account data exists
+        const hasAccountData = item.AccountApprovedAmount && item.AccountApprovedAmount > 0;
+
+        // Check if HR Status is Approved
+        const isHRApproved = item.HRStatus === 'Approved';
+
+        // Show message only when: NO account data AND HR Status is Approved
+        const showNextStepMessage = !hasAccountData && isHRApproved;
+
+        // HR Section - shows when HRApprovedAmount exists and > 0
+        const showHRSection = item.HRApprovedAmount && item.HRApprovedAmount > 0;
+
+        // Account Section - shows when AccountApprovedAmount exists and > 0
+        const showAccountSection = hasAccountData;
+
+        const showInstallmentSection = (item.NoOfInstallments && item.NoOfInstallments > 0) ||
+            (item.InstallmentAmount && item.InstallmentAmount > 0);
+
+        const formattedInstallmentAmount = item.InstallmentAmount ? new Intl.NumberFormat('en-US', {
+            style: 'currency',
+            currency: 'INR',
+            minimumFractionDigits: 2
+        }).format(item.InstallmentAmount) : 'N/A';
+
+        let actionButtons = '';
+
+        if (item.Status === 'Pending') {
+            actionButtons = `
+             <button class="la-action-btn la-btn-eye" title="Edit"><i class="fas fa-edit"></i></button>
+             <button class="la-action-btn la-btn-cancel" title="Delete"><i class="fas fa-trash"></i></button>
+         `;
+        } else if (item.Status === 'Approved') {
+            actionButtons = `
+             <button class="la-action-btn la-btn-eye" title="View Details"><i class="fas fa-eye"></i></button>
+             <button class="la-action-btn la-btn-cancel" title="Request Cancellation"><i class="fas fa-times"></i></button>
+         `;
+        } else if (item.Status === 'Rejected' || item.Status === 'Cancelled') {
+            actionButtons = `<button class="la-action-btn la-btn-eye" title="View Details"><i class="fas fa-eye"></i></button>`;
+        }
+
+        let hrSectionHtml = '';
+        if (showHRSection) {
+            hrSectionHtml = `
+             <div class="la-section-divider">
+                 <i class="fas fa-users"></i> HR Approval
+             </div>
+             <div class="la-card-details la-hr-section">
+                 <div class="la-detail-row">
+                     <span class="la-detail-label">HR Approved Amount</span>
+                     <span class="la-detail-value">${new Intl.NumberFormat('en-US', { style: 'currency', currency: 'INR', minimumFractionDigits: 2 }).format(item.HRApprovedAmount)}</span>
+                 </div>
+                 ${item.HRStatus ? `<div class="la-detail-row">
+                     <span class="la-detail-label">HR Status</span>
+                     <span class="la-detail-value">${this.escapeHtml(item.HRStatus)}</span>
+                 </div>` : ''}
+
+                 <!-- Message shows only when: NO account data AND HR Status is Approved -->
+                 ${showNextStepMessage ? `
+                 <div class="la-detail-row la-approval-message">
+                     <span class="la-detail-label">Next Step</span>
+                     <span class="la-detail-value la-status-pending">
+                         <i class="fas fa-clock"></i> Moving to  account department approval
+                     </span>
+                 </div>
+                 ` : ''}
+             </div>
+         `;
+        }
+
+        let accountSectionHtml = '';
+        if (showAccountSection) {
+            accountSectionHtml = `
+             <div class="la-section-divider">
+                 <i class="fas fa-building"></i> Account Approval
+             </div>
+             <div class="la-card-details la-account-section">
+                 ${item.AccountApproverName ? `<div class="la-detail-row">
+                     <span class="la-detail-label">Account Approver</span>
+                     <span class="la-detail-value">${this.escapeHtml(item.AccountApproverName)}</span>
+                 </div>` : ''}
+
+                 <div class="la-detail-row">
+                     <span class="la-detail-label">Approved Amount</span>
+                     <span class="la-detail-value">${new Intl.NumberFormat('en-US', { style: 'currency', currency: 'INR', minimumFractionDigits: 2 }).format(item.AccountApprovedAmount)}</span>
+                 </div>
+
+                 ${item.AccountApprovalStatus ? `<div class="la-detail-row">
+                     <span class="la-detail-label">Approval Status</span>
+                     <span class="la-detail-value la-status-${item.AccountApprovalStatus.toLowerCase()}">${item.AccountApprovalStatus}</span>
+                 </div>` : ''}
+
+                 ${item.AccountApprovalDate ? `<div class="la-detail-row">
+                     <span class="la-detail-label">Approval Date</span>
+                     <span class="la-detail-value">${UniversalDate.formatDisplay(item.AccountApprovalDate, false)}</span>
+                 </div>` : ''}
+             </div>
+         `;
+        }
+
+        let installmentSectionHtml = '';
+        if (showInstallmentSection) {
+            installmentSectionHtml = `
+             <div class="la-section-divider">
+                 <i class="fas fa-calendar-alt"></i> Installment Details
+             </div>
+             <div class="la-card-details la-installment-section">
+                 ${item.NoOfInstallments ? `<div class="la-detail-row">
+                     <span class="la-detail-label">No. of Installments</span>
+                     <span class="la-detail-value">${item.NoOfInstallments}</span>
+                 </div>` : ''}
+                 ${item.InstallmentAmount ? `<div class="la-detail-row">
+                     <span class="la-detail-label">Installment Amount</span>
+                     <span class="la-detail-value">${formattedInstallmentAmount}</span>
+                 </div>` : ''}
+             </div>
+         `;
+        }
+
+        // Sabse last mein Remarks Section - dynamic
+        const displayRemarks = item.Remarks || item.AccountComments || '';
+
+        let remarksSectionHtml = '';
+        if (displayRemarks) {
+            remarksSectionHtml = `
+             <div class="la-section-divider">
+                 <i class="fas fa-comment"></i> Remarks
+             </div>
+             <div class="la-card-details la-remarks-section">
+                 <div class="la-detail-row">
+                     <span class="la-detail-label">Remarks</span>
+                     <span class="la-detail-value la-remarks-text">${this.escapeHtml(displayRemarks)}</span>
+                 </div>
+
+             </div>
+         `;
+        }
+
+        return `
+         <div class="la-card-item ${statusClass}" data-loan-id="${item.LoanId}">
+             <div class="la-card-header">
+                 <div class="la-user-info">
+                     <div class="la-user-avatar">${userInitials}</div>
+                     <div class="la-user-details">
+                         <h3>${this.escapeHtml(userFullName)}</h3>
+                         <div class="la-company"><i class="fas fa-building"></i> ${this.escapeHtml(companyName)}</div>
+                     </div>
+                 </div>
+                 <div class="la-card-status la-status-${this.getStatusClass(item.Status)}">${statusText}</div>
+             </div>
+
+             <div class="la-card-details">
+                 <div class="la-detail-row">
+                     <span class="la-detail-label">Loan Type</span>
+                     <span class="la-detail-value">${item.LoanType || 'N/A'}</span>
+                 </div>
+                 <div class="la-detail-row">
+                     <span class="la-detail-label">Request Amount</span>
+                     <span class="la-detail-value">${formattedAmount}</span>
+                 </div>
+                 <div class="la-detail-row">
+                     <span class="la-detail-label">Request Date</span>
+                     <span class="la-detail-value">${requestDate}</span>
+                 </div>
+                 ${item.Purpose ? `<div class="la-detail-row">
+                     <span class="la-detail-label">Purpose</span>
+                     <span class="la-detail-value">${this.escapeHtml(item.Purpose)}</span>
+                 </div>` : ''}
+             </div>
+
+             ${installmentSectionHtml}
+             ${hrSectionHtml}
+             ${accountSectionHtml}
+             ${remarksSectionHtml}
+
+             <div class="la-card-footer">
+                 <div class="la-loan-type"><i class="fas fa-hand-holding-usd"></i> Loan</div>
+                 <div class="la-card-actions">${actionButtons}</div>
+             </div>
+         </div>
+     `;
+    }
+
+    // ================= VIEW LOAN DETAILS (READ ONLY) =================
+    viewLoanDetails(loanId) {
+        const item = this.allLoanData.find(record => record.LoanId == loanId);
+        if (!item) {
+            this.showError('Record not found');
+            return;
+        }
+        this.isEditMode = false;
+        this.populateForm(item, true);
+        /*this.showFormView();*/
+
+        $('#LoanApplication input, #LoanApplication select, #LoanApplication textarea').prop('disabled', true);
+        $('#btnReset').hide();
+        $('#LoanApplication button[type="submit"]').hide();
+    }
+
+    // ================= HANDLE EDIT (PENDING ONLY) =================
+    handleEdit(loanId) {
+        const item = this.allLoanData.find(record => record.LoanId == loanId);
+        if (!item) {
+            this.showError('Record not found');
+            return;
+        }
+
+        if (item.Status !== 'Pending') {
+            this.showError('Only pending applications can be edited');
+            return;
+        }
+
+        this.isEditMode = true;
+        this.populateForm(item, false);
+
+    }
+
+    // ================= POPULATE FORM WITH DATA =================
+    populateForm(item, readOnly = false) {
+        this.showFormView();
+        $('input[name="LoanId"]').val(item.LoanId || 0);
+        $('#LoanType').val(item.LoanType || '');
+        $('#Amount').val(item.RequestAmount || item.Amount || '');
+        $('#RequestDate').val(UniversalDate.formatForInput(item.RequestDate));
+        $('#Purpose').val(item.Purpose || '');
+        $('#DeductionType').val(item.DeductionType || 'Monthly');
+        $('#NoOfInstallments').val(item.NoOfInstallments || '');
+        $('#InstallmentAmount').val(item.InstallmentAmount || '');
+        $('#Status').val(item.Status === 'Cancelled' ? 'Rejected' : (item.Status || 'Pending'));
+
+        $('#ApprovedBy').val(item.ApprovedBy || '');
+        $('#ApprovedDate').val(UniversalDate.formatForInput(item.ApprovedDate));
+        $('#Rejecteddate').val(UniversalDate.formatForInput(item.Rejecteddate));
+        $('#Remarks').val(item.Remarks || '');
+
+        if (readOnly || item.Status !== 'Pending') {
+            $('#LoanApplication input, #LoanApplication select, #LoanApplication textarea').prop('disabled', true);
+            $('#btnReset').hide();
+            $('#LoanApplication button[type="submit"]').hide();
+        } else {
+            $('#LoanApplication input, #LoanApplication select, #LoanApplication textarea').prop('disabled', false);
+            $('#btnReset').show();
+            $('#LoanApplication button[type="submit"]').show();
+        }
+
+        this.handleStatusChange();
+        this.switchTab(null, 'basic');
+    }
+
+    // ================= HANDLE CANCEL BUTTON CLICK =================
+    async handleCancelButtonClick(loanId) {
+        const item = this.allLoanData.find(record => record.LoanId == loanId);
+        if (!item) {
+            this.showError('Loan application not found');
+            return;
+        }
+
+        if (item.Status === 'Pending') {
+            await this.deleteLoanApplication(loanId);
+        } else if (item.Status === 'Approved') {
+            this.showCancellationWidget(loanId);
+        }
+    }
+
+    // ================= DELETE LOAN APPLICATION =================
+    async deleteLoanApplication(loanId) {
+        const result = await Swal.fire({
+            title: 'Delete Loan Application?',
+            text: 'Are you sure you want to permanently delete this loan application? This action cannot be undone.',
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: 'var(--vivid-crimson)',
+            cancelButtonColor: 'var(--text-medium)',
+            confirmButtonText: 'Yes, delete it!',
+            cancelButtonText: 'Cancelled'
+        });
+
+        if (!result.isConfirmed) return;
+
+        this.showLoading('Deleting...');
+
+        try {
+            const response = await $.post('/Loan/DELETELOAN', { id: loanId });
+
+            if (response?.success) {
+                this.showSuccess('Loan application deleted successfully!');
+                await Promise.all([
+                    this.loadLoanData(),
+                    this.cancellationWidget.refreshData()
+                ]);
+            } else {
+                throw new Error(response?.message || 'Delete failed');
+            }
+        } catch (error) {
+            this.showError(error.message || 'Failed to delete loan application');
+        } finally {
+            this.hideLoading();
+        }
+    }
+
+    // ================= SUBMIT CANCELLATION =================
+    async submitCancellation() {
+        const loanId = $('#cancellationLoanId').val();
+        const reason = $('#cancellationReason').val().trim();
+
+        if (!reason) {
+            this.showError('Please enter cancellation reason');
+            return;
+        }
+
+        const loan = this.allLoanData.find(item => item.LoanId == loanId);
+        if (!loan) {
+            this.showError('Loan application not found');
+            return;
+        }
+
+        const data = {
+            LoanId: parseInt(loanId, 10),
+            UserID: loan.UserId || loan.UserID ? parseInt(loan.UserId || loan.UserID, 10) : 0,
+            Status: 'Cancelled',
+            Remarks: reason,
+        };
+
+        this.showLoading('Submitting cancellation...');
+
+        try {
+            const response = await $.ajax({
+                url: '/Loan/CancleLoan',
+                type: 'POST',
+                contentType: 'application/json',
+                data: JSON.stringify(data)
+            });
+
+            if (response?.success) {
+                this.showSuccess('Cancellation submitted successfully!');
+                this.closeCancellationWidget();
+                await this.loadLoanData();
+                if (this.cancellationWidget) {
+                    await this.cancellationWidget.refreshData();
+                }
+            } else {
+                throw new Error(response?.message || 'Cancellation failed');
+            }
+        } catch (error) {
+            console.error('Cancellation error:', error);
+            this.showError(error.message || 'Failed to submit cancellation request');
+        } finally {
+            this.hideLoading();
+        }
+    }
+
+    // ================= SHOW CANCELLATION WIDGET =================
+    showCancellationWidget(loanId) {
+        const loan = this.allLoanData.find(item => item.LoanId == loanId);
+        if (!loan) {
+            this.showError('Loan application not found');
+            return;
+        }
+
+        if (loan.Status !== 'Approved') {
+            if (loan.Status === 'Cancelled') {
+                this.showError('This loan is already cancelled');
+            } else {
+                this.showError('Only approved loans can be cancelled');
+            }
+            return;
+        }
+
+        const companyName = loan.CompanyName || 'N/A';
+        const userFullName = loan.UserName || loan.FullName || 'N/A';
+        const formattedAmount = new Intl.NumberFormat('en-US', {
+            style: 'currency',
+            currency: 'INR',
+            minimumFractionDigits: 2
+        }).format(loan.RequestAmount || loan.Amount || 0);
+
+        $('#cancellationLoanId').val(loanId);
+        $('#cancellationReason').val('');
+        $('#cancelLoanType').text(loan.LoanType || 'N/A');
+        $('#cancelAmount').text(formattedAmount);
+        $('#cancelUserName').text(userFullName);
+        $('#cancelRequestDate').text(UniversalDate.formatDisplay(loan.RequestDate, false));
+        $('#cancelCompanyName').text(companyName);
+
+        $(this.selectors.cancellationWidget).show();
+        setTimeout(() => {
+            $(this.selectors.cancellationWidget).addClass('open');
+        }, 10);
+
+        $('body').css('overflow', 'hidden');
+    }
+
+    closeCancellationWidget() {
+        $(this.selectors.cancellationWidget).removeClass('open').addClass('closing');
+        setTimeout(() => {
+            $(this.selectors.cancellationWidget).removeClass('closing').hide();
+            $('body').css('overflow', 'auto');
+            $('#cancellationForm')[0].reset();
+        }, 400);
+    }
+
+    // ================= DATA LOADING METHODS =================
+    async loadCompanies() {
+        try {
+            const response = await $.ajax({ url: '/Masters/GETCOMPANYFORUSER', type: 'GET' });
+            const data = response?.data || response || [];
+            this.companiesData = Array.isArray(data) ? data : [];
+
+            const $companyDDL = $('#CompanyID');
+            const $UserIDDL = $('#UserID');
+            $companyDDL.empty().append('<option value="">Select Company</option>');
+            $UserIDDL.empty().append('<option value="">Select User</option>');
+
+            this.companiesData.forEach((item) => {
+                $companyDDL.append(`<option value="${item.CompanyID}">${item.CompanyName}</option>`);
+                $UserIDDL.append(`<option value="${item.UserID}">${item.FullName}</option>`);
+            });
+
+            if (this.companiesData.length > 0) {
+                this.currentCompanyId = this.companiesData[0].CompanyID;
+                this.currentUserId = this.companiesData[0].UserID;
+            }
+
+        } catch (error) {
+            console.error("Error loading companies:", error);
+            this.showError('Failed to load company data');
+        }
+    }
+
+    async loadLoanData() {
+        try {
+            const response = await $.ajax({ url: '/Loan/GETLOANE', type: 'GET' });
+            const data = this.extractDataFromResponse(response) || [];
+            console.log("res:",response)
+            // In loadLoanData() method - replace the status mapping section
+            data.forEach(item => {
+                let status = item.HRStatus || item.Status;
+
+                // Normalize status values
+                if (typeof status === 'string') {
+                    status = status.toLowerCase();
+                    if (status === 'approved' || status === '1') {
+                        status = 'Approved';
+                    } else if (status === 'rejected') {
+                        status = 'Rejected';
+                    } else if (status === 'verified') {
+                        status = 'Verified';
+                    } else if (status === 'closed') {
+                        status = 'Closed';
+                    } else if (status === 'cancelled') {
+                        status = 'Cancelled';
+                    } else {
+                        status = 'Pending';
+                    }
+                } else {
+                    status = 'Pending';
+                }
+
+                item.Status = status;
+                item.StatusText = this.getStatusText(status);
+                item.StatusClass = this.getStatusClass(status);
+            });
+
+            this.allLoanData = data;
+            this.filteredLoanData = [...data];
+            this.populateLoanList();
+            this.updateStats();
+        } catch (error) {
+            console.error("Error loading loan data:", error);
+            this.allLoanData = [];
+            this.filteredLoanData = [];
+            this.populateLoanList();
+            this.updateStats();
+        }
+    }
+
+    extractDataFromResponse(response) {
+        if (Array.isArray(response)) return response;
+        if (response?.data && Array.isArray(response.data)) return response.data;
+        if (response?.records && Array.isArray(response.records)) return response.records;
+        return [];
+    }
+
+    populateLoanList() {
+        const loanList = $(this.selectors.loanList);
+        loanList.empty();
+
+        if (!this.filteredLoanData.length) {
+            this.showEmptyState();
+            return;
+        }
+
+        this.hideEmptyState();
+        this.filteredLoanData.forEach((item, index) => {
+            loanList.append(this.createLoanCard(item));
+        });
+    }
+
+    showEmptyState() {
+        $('.la-cards-grid').hide();
+        $('.la-empty-state').show();
+    }
+
+    hideEmptyState() {
+        $('.la-empty-state').hide();
+        $('.la-cards-grid').show();
+    }
+
+    filterLoanApplications() {
+        this.filteredLoanData = this.allLoanData.filter(item => {
+            let matchesStatus = true;
+            if (this.currentFilter !== 'all') {
+                const statusMap = { 'pending': 'Pending', 'approved': 'Approved', 'verified': 'Verified','closed': 'Closed', 'rejected': 'Rejected' };
+                matchesStatus = item.Status === statusMap[this.currentFilter];
+            }
+            return matchesStatus;
+        });
+        this.populateLoanList();
+        this.updateStats();
+    }
+
+    handleFilterClick(e) {
+        const filterBtn = $(e.currentTarget);
+        const status = filterBtn.data('status');
+        $('.la-filter-btn').removeClass('active');
+        filterBtn.addClass('active');
+        this.currentFilter = status;
+        this.filterLoanApplications();
+    }
+
+    // ================= STATUS METHODS =================
+    getStatusText(status) {
+        switch (status) {
+            case 'Approved': return 'Approved';
+            case 'Rejected': return 'Rejected';
+            case 'Closed': return 'Closed';
+            case 'Pending': return 'Pending';
+            case 'Verified': return 'Verified';
+            case 'Cancelled': return 'Cancelled';
+            default: return 'Pending';
+        }
+    }
+    getStatusClass(status) {
+        switch (status) {
+            case 'Approved': return 'approved';
+            case 'Rejected': return 'rejected';
+            case 'Closed': return 'closed';
+            case 'Pending': return 'pending';
+            case 'Verified': return 'verified';
+            case 'Cancelled': return 'cancelled';
+            default: return 'pending';
+        }
+    }
+
+    // ================= FORM HANDLING =================
+    handleFormSubmit(e) {
+        e.preventDefault();
+        if (!this.validateForm()) {
+            this.showError('Please fill all required fields correctly');
+            return;
+        }
+        this.saveLoanApplication();
+    }
+
+    validateForm() {
+        let isValid = true;
+        $(this.selectors.form).find('[required]').each((_, field) => {
+            if (!$(field).val()?.trim()) {
+                $(field).addClass('la-is-invalid');
+                isValid = false;
+            }
+        });
+        const amount = parseFloat($('#Amount').val());
+        if (isNaN(amount) || amount <= 0) {
+            $('#Amount').addClass('la-is-invalid');
+            this.showError('Amount must be greater than 0');
+            isValid = false;
+        }
+        return isValid;
+    }
+
+    handleStatusChange() {
+        const status = $('#Status').val();
+        const isApprovedOrRejected = (status === 'Approved' || status === 'Rejected');
+        if (isApprovedOrRejected) {
+            $('#ApprovedBy, #ApprovedDate, #Rejecteddate, #Remarks').closest('.la-form-group').show();
+            if (status === 'Approved' && !$('#ApprovedDate').val()) {
+                $('#ApprovedDate').val(UniversalDate.getToday());
+            }
+            if (status === 'Rejected') {
+                $('#Rejecteddate').closest('.la-form-group').show();
+            } else {
+                $('#Rejecteddate').closest('.la-form-group').hide();
+            }
+        } else {
+            $('#ApprovedBy, #ApprovedDate, #Rejecteddate, #Remarks').closest('.la-form-group').hide();
+        }
+    }
+
+    prepareFormData() {
+        const formData = $(this.selectors.form).serializeArray();
+        const data = {};
+        formData.forEach(item => { if (item.value !== '') data[item.name] = item.value; });
+        data.LoanId = parseInt(data.LoanId || 0);
+        data.CompanyID = this.currentCompanyId ? parseInt(this.currentCompanyId) : 0;
+        data.UserID = this.currentUserId ? parseInt(this.currentUserId) : 0;
+        data.Amount = data.Amount ? parseFloat(data.Amount) : 0;
+        data.Status = data.Status || 'Pending';
+        data.NoOfInstallments = parseInt(data.NoOfInstallments || '0');
+        data.InstallmentAmount = parseFloat(data.InstallmentAmount || '0');
+
+        if (data.Status === 'Approved') {
+            data.ApprovedDate = data.ApprovedDate || UniversalDate.getToday();
+            data.Rejecteddate = null;
+        } else if (data.Status === 'Rejected') {
+            data.Rejecteddate = data.Rejecteddate || UniversalDate.getToday();
+            data.ApprovedDate = null;
+            data.ApprovedBy = null;
+        } else {
+            data.ApprovedDate = null;
+            data.ApprovedBy = null;
+            data.Rejecteddate = null;
+            data.Remarks = null;
+        }
+        return data;
+    }
+
+    async saveLoanApplication() {
+        const data = this.prepareFormData();
+        this.showLoading('Saving...');
+
+        try {
+            const response = await $.ajax({
+                url: '/Loan/INSERTLoan',
+                type: 'POST',
+                contentType: 'application/json',
+                data: JSON.stringify(data)
+            });
+
+            if (response?.success) {
+                this.showSuccess('Loan saved successfully!');
+                this.resetForm();
+                await this.loadLoanData();
+                await this.cancellationWidget.refreshData();
+                this.showTableView();
+            } else {
+                throw new Error(response?.message || 'Save failed');
+            }
+        } catch (error) {
+            this.showError(error.message || 'Failed to save loan application');
+        } finally {
+            this.hideLoading();
+        }
+    }
+
+    calculateInstallmentAmount() {
+        const amount = parseFloat($('#Amount').val()) || 0;
+        const noOfInstallments = parseInt($('#NoOfInstallments').val()) || 0;
+        if (amount > 0 && noOfInstallments > 0) {
+            // Use Math.round to avoid floating point precision issues
+            const installmentAmount = Math.round((amount / noOfInstallments) * 100) / 100;
+            $('#InstallmentAmount').val(installmentAmount.toFixed(2));
+        } else {
+            $('#InstallmentAmount').val('');
+        }
+    }
+
+    setDefaultRequestDate() {
+        if (!$('#RequestDate').val()) {
+            $('#RequestDate').val(UniversalDate.getToday());
+        }
+    }
+    // ================= UI NAVIGATION =================
+    switchTab(e, tabName = null) {
+        const tabBtn = e ? $(e.currentTarget) : $(`.la-form-tab[data-tab="${tabName}"]`);
+        const tabId = tabBtn.data('tab');
+        $('.la-form-tab').removeClass('active');
+        tabBtn.addClass('active');
+        $('.la-tab-pane').removeClass('active');
+        $(`#${tabId}Tab`).addClass('active');
+    }
+
+    showFormView() {
+        $(this.selectors.dataContainer).hide();
+        $(this.selectors.formContainer).show();
+        if (!this.isEditMode) {
+            this.resetForm();
+            this.setDefaultRequestDate();
+        }
+        window.scrollTo(0, 0);
+    }
+
+    showTableView() {
+        $(this.selectors.formContainer).hide();
+        $(this.selectors.dataContainer).show();
+        window.scrollTo(0, 0);
+    }
+
+    resetForm() {
+        $(this.selectors.form)[0].reset();
+        $('input[name="LoanId"]').val(0);
+        $('#Status').val('Pending');
+        this.setDefaultRequestDate();
+        $('#InstallmentAmount').val('');
+        $('#NoOfInstallments').val('');
+        $('#NoOfInstallments').prop('readonly', false); // Add this line
+        $('#DeductionType').prop('disabled', false); // Add this line (if you want to enable it)
+        $('#LoanApplication input, #LoanApplication select, #LoanApplication textarea').prop('disabled', false);
+        $('#btnReset').show();
+        $('#LoanApplication button[type="submit"]').show();
+        this.handleStatusChange();
+        this.switchTab(null, 'basic');
+    }
+
+    updateStats() {
+        const total = this.allLoanData.length;
+        const pending = this.allLoanData.filter(item => item.Status === 'Pending').length;
+        const approved = this.allLoanData.filter(item => item.Status === 'Approved').length;
+        const closed = this.allLoanData.filter(item => item.Status === 'Closed').length;
+        const verified = this.allLoanData.filter(item => item.Status === 'Verified').length;
+        const rejected = this.allLoanData.filter(item => item.Status === 'Rejected').length;
+        $('.la-filter-btn[data-status="all"]').text(`All (${total})`);
+        $('.la-filter-btn[data-status="pending"]').text(`Pending (${pending})`);
+        $('.la-filter-btn[data-status="approved"]').text(`Approved (${approved})`);
+        $('.la-filter-btn[data-status="closed"]').text(`Approved (${closed})`);
+        $('.la-filter-btn[data-status="verified"]').text(`Verified (${verified})`);
+        $('.la-filter-btn[data-status="rejected"]').text(`Rejected (${rejected})`);
+    }
+
+    // ================= UTILITY METHODS =================
+    getUserInitials(fullName) {
+        if (!fullName) return '??';
+        return fullName.split(' ').map(word => word[0]).join('').toUpperCase().substring(0, 2);
+    }
+
+    truncateText(text, maxLength) {
+        if (!text || text.length <= maxLength) return text || '-';
+        return text.substring(0, maxLength - 3) + '...';
+    }
+
+    escapeHtml(text) {
+        if (!text) return '';
+        return String(text).replace(/[&<>]/g, function(m) {
+            return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[m];
+        });
+    }
+
+    showLoadingState() {
+        $(this.selectors.loanList).html(`<div class="la-loading-state"><div class="la-loading-spinner"><i class="fas fa-spinner fa-spin"></i></div><div class="la-loading-text">Loading loan applications...</div></div>`);
+    }
+
+    hideLoadingState() {
+        $(this.selectors.loanList).find('.la-loading-state').remove();
+    }
+
+    showLoading(message = 'Loading...') {
+        Swal.fire({ title: message, allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+    }
+
+    hideLoading() {
+        Swal.close();
+    }
+
+    showSuccess(message) {
+        Swal.fire({ icon: 'success', title: 'Success', text: message, toast: true, position: 'top-end', showConfirmButton: false, timer: 3000 });
+    }
+
+    showError(message) {
+        Swal.fire({ icon: 'error', title: 'Error', text: message, toast: true, position: 'top-end', showConfirmButton: false, timer: 3000 });
+    }
+}
+
+// ================= CANCELLATION WIDGET MANAGER =================
+class CancellationWidgetManager {
+    constructor(loanAppManager) {
+        this.loanAppManager = loanAppManager;
+        this.initializeProperties();
+        this.bindEvents();
+    }
+
+    initializeProperties() {
+        this.isOpen = false;
+        this.currentTab = 'all';
+        this.searchTerm = '';
+        this.cancellationData = [];
+        this.filteredData = [];
+        this.stats = { total: 0, pending: 0, approved: 0, rejected: 0, today: 0 };
+    }
+
+    bindEvents() {
+        $('#btnShowCancellationWidget').on('click', () => this.toggleWidget());
+        $('#closeCancellationRequestsWidget').on('click', () => this.closeWidget());
+        $('.la-cancellation-requests-widget .la-widget-overlay').on('click', () => this.closeWidget());
+        $('.la-widget-tab').on('click', (e) => this.handleTabClick(e));
+        $('#widgetSearch').on('input', (e) => this.handleSearch(e));
+        $('#clearWidgetSearch').on('click', () => this.clearSearch());
+        $('#refreshCancellations').on('click', () => this.refreshData());
+        $('#retryLoadCancellations').on('click', () => this.refreshData());
+        $(document).on('click', '.la-btn-view-details', (e) => {
+            const loanId = $(e.currentTarget).closest('.la-cancellation-item').data('loan-id');
+            this.viewLoanDetails(loanId);
+        });
+        $(document).on('keydown', (e) => { if (e.key === 'Escape' && this.isOpen) this.closeWidget(); });
+    }
+
+    async toggleWidget() {
+        if (this.isOpen) await this.closeWidget();
+        else await this.openWidget();
+    }
+
+    async openWidget() {
+        if (this.isOpen) return;
+        await this.loadCancellationData();
+        $('.la-widget-tab').removeClass('active');
+        $(`.la-widget-tab[data-tab="all"]`).addClass('active');
+        this.currentTab = 'all';
+        $('#cancellationRequestsWidget').removeClass('closing').addClass('open');
+        this.isOpen = true;
+        setTimeout(() => $('#widgetSearch').focus(), 300);
+    }
+
+    async closeWidget() {
+        if (!this.isOpen) return;
+        $('#cancellationRequestsWidget').removeClass('open').addClass('closing');
+        setTimeout(() => { $('#cancellationRequestsWidget').removeClass('closing'); this.isOpen = false; }, 500);
+    }
+
+    async loadCancellationData() {
+        try {
+            this.showLoadingState();
+            const cancelledLoans = this.loanAppManager.allLoanData.filter(item => item.Status === 'Cancelled');
+            this.cancellationData = cancelledLoans.map(item => ({ ...item, CancellationStatus: 'Pending' }));
+            this.calculateStats();
+            this.updateTabCounts();
+            this.filterData();
+            this.renderCancellationList();
+            this.updateStatsDisplay();
+            this.hideLoadingState();
+            this.hideErrorState();
+        } catch (error) {
+            console.error('Failed to load cancellation data:', error);
+            this.showErrorState();
+        }
+    }
+
+    calculateStats() {
+        const today = UniversalDate.getToday();
+        this.stats = {
+            total: this.cancellationData.length,
+            pending: this.cancellationData.filter(item => item.CancellationStatus === 'Pending').length,
+            approved: this.cancellationData.filter(item => item.CancellationStatus === 'Approved').length,
+            closed: this.cancellationData.filter(item => item.CancellationStatus === 'Closed').length,
+            rejected: this.cancellationData.filter(item => item.CancellationStatus === 'Rejected').length,
+            today: this.cancellationData.filter(item => item.CancellationDate && UniversalDate.formatForInput(item.CancellationDate) === today).length
+        };
+    }
+
+    updateTabCounts() {
+        $('.la-widget-tab').each((_, tab) => {
+            const $tab = $(tab);
+            const tabType = $tab.data('tab');
+            let count = 0;
+            switch (tabType) {
+                case 'pending': count = this.stats.pending; break;
+                case 'approved': count = this.stats.approved; break;
+                case 'rejected': count = this.stats.rejected; break;
+                case 'all': count = this.stats.total; break;
+            }
+            $tab.attr('data-count', count);
+            const icon = $tab.find('i').clone();
+            const text = $tab.text().replace(/\(\d+\)/g, '').trim();
+            $tab.html(`${icon.prop('outerHTML')} ${text} (${count})`);
+        });
+        $('#cancellationBadge').text(this.stats.pending > 99 ? '99+' : this.stats.pending);
+    }
+
+    handleTabClick(e) {
+        const $tab = $(e.currentTarget);
+        this.currentTab = $tab.data('tab');
+        $('.la-widget-tab').removeClass('active');
+        $tab.addClass('active');
+        this.filterData();
+        this.renderCancellationList();
+    }
+
+    handleSearch(e) {
+        this.searchTerm = $(e.target).val().toLowerCase().trim();
+        if (this.searchTerm) $('#clearWidgetSearch').show();
+        else $('#clearWidgetSearch').hide();
+        this.filterData();
+        this.renderCancellationList();
+    }
+
+    clearSearch() {
+        $('#widgetSearch').val('');
+        this.searchTerm = '';
+        $('#clearWidgetSearch').hide();
+        this.filterData();
+        this.renderCancellationList();
+    }
+
+    filterData() {
+        let filtered = this.cancellationData;
+        if (this.currentTab !== 'all') {
+            const statusMap = { 'pending': 'Pending', 'approved': 'Approved', 'closed': 'Closed', 'rejected': 'Rejected' };
+            filtered = filtered.filter(item => item.CancellationStatus === statusMap[this.currentTab]);
+        }
+        if (this.searchTerm) {
+            filtered = filtered.filter(item => {
+                const searchFields = [item.FullName || '', item.LoanType || '', item.Purpose || '', item.Remarks || ''];
+                return searchFields.some(field => field.toLowerCase().includes(this.searchTerm));
+            });
+        }
+        this.filteredData = filtered;
+    }
+
+    renderCancellationList() {
+        const cancellationList = $('#cancellationList');
+        if (this.filteredData.length === 0) {
+            cancellationList.html(this.searchTerm ?
+                `<div class="la-widget-empty"><div class="la-empty-icon"><i class="fas fa-search"></i></div><h5>No Results Found</h5><p>No cancellation requests match your search.</p><button class="la-btn la-btn-secondary" onclick="window.loanAppManager.cancellationWidget.clearSearch()">Clear Search</button></div>` :
+                `<div class="la-widget-empty"><div class="la-empty-icon"><i class="fas fa-inbox"></i></div><h5>No Cancellation Requests</h5><p>There are no cancellation requests to display.</p></div>`
+            );
+            return;
+        }
+
+        let html = '<div class="la-cancellation-list">';
+        this.filteredData.forEach((request, index) => {
+            const userFullName = request.UserName || request.FullName || `User: ${request.UserId}`;
+            const userInitials = this.loanAppManager.getUserInitials(userFullName);
+            const formattedAmount = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'INR', minimumFractionDigits: 2 }).format(request.RequestAmount || request.Amount || 0);
+            html += `<div class="la-cancellation-item pending" data-loan-id="${request.LoanId}" style="animation-delay: ${index * 0.05}s">
+                <div class="la-cancellation-header">
+                    <div class="la-cancellation-user">
+                        <div class="la-cancellation-avatar">${userInitials}</div>
+                        <div class="la-cancellation-details">
+                            <h5>${this.loanAppManager.escapeHtml(userFullName)}</h5>
+                            <div class="la-company"><i class="fas fa-building"></i> ${request.CompanyName || 'N/A'}</div>
+                        </div>
+                    </div>
+                    <div class="la-cancellation-status la-status-pending">Pending</div>
+                </div>
+                <div class="la-cancellation-body">
+                    <div class="la-cancellation-row"><span class="la-cancellation-label">Loan Type:</span><span class="la-cancellation-value">${request.LoanType || 'N/A'}</span></div>
+                    <div class="la-cancellation-row"><span class="la-cancellation-label">Amount:</span><span class="la-cancellation-value">${formattedAmount}</span></div>
+                    <div class="la-cancellation-row"><span class="la-cancellation-label">Request Date:</span><span class="la-cancellation-value">${UniversalDate.formatDisplay(request.RequestDate, false)}</span></div>
+                    ${request.Purpose ? `<div class="la-cancellation-reason"><strong>Purpose:</strong> ${this.loanAppManager.escapeHtml(request.Purpose)}</div>` : ''}
+                    ${request.Remarks ? `<div class="la-cancellation-reason"><strong>Cancellation Reason:</strong> ${this.loanAppManager.escapeHtml(request.Remarks)}</div>` : ''}
+                </div>
+                <div class="la-cancellation-footer">
+                    <div class="la-cancellation-date"><i class="far fa-clock"></i> ${UniversalDate.formatDisplay(request.RequestDate, true)}</div>
+                    <div class="la-cancellation-actions"><button class="la-btn-view-details" title="View Loan Details"><i class="fas fa-eye"></i> View Details</button></div>
+                </div>
+            </div>`;
+        });
+        html += '</div>';
+        cancellationList.html(html);
+    }
+
+    viewLoanDetails(loanId) {
+        this.closeWidget();
+        setTimeout(() => { this.loanAppManager.viewLoanDetails(loanId); }, 500);
+    }
+
+    async refreshData() {
+        await this.loadCancellationData();
+        await this.loanAppManager.loadLoanData();
+    }
+
+    updateStatsDisplay() {
+        $('#statTotal').text(this.stats.total);
+        $('#statPending').text(this.stats.pending);
+        $('#statToday').text(this.stats.today);
+    }
+
+    showLoadingState() { $('#cancellationList').html(`<div class="la-loading-state"><div class="la-loading-spinner"><i class="fas fa-spinner fa-spin"></i></div><div class="la-loading-text">Loading cancellation requests...</div></div>`); }
+    hideLoadingState() { $('#cancellationList').find('.la-loading-state').remove(); }
+    showErrorState() { $('.la-widget-list').hide(); $('.la-widget-empty').hide(); $('.la-widget-error').show(); }
+    hideErrorState() { $('.la-widget-error').hide(); $('.la-widget-list').show(); }
+}
+// ================= INITIALIZE APPLICATION =================
+$(document).ready(function () {
+    window.loanAppManager = new LoanApplicationManager();
+});
+</script>

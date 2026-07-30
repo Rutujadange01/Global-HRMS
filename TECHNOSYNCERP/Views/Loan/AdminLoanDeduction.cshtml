@@ -1,0 +1,1050 @@
+﻿<!-- Asset Deployment Master with all table fields -->
+<section id="MasterSection">
+    <div class="container-fluid h-100 py-2 py-md-2">
+        <div class="card border-0 shadow-lg rounded-4 overflow-hidden h-100 d-flex flex-column">
+            <!-- Updated header with Add button -->
+            <div class="card-header bg-gradient-primary text-white py-2" style="background: linear-gradient(135deg, #f15e8c 0%, #fdac64 100%);">
+                <div class="row g-2 align-items-center">
+                    <div class="col-12 col-md-6">
+                        <div class="d-flex align-items-center">
+                            <div class="icon-container bg-white bg-opacity-25 rounded-circle p-2 me-2">
+                                <i class="bi bi-laptop fs-5"></i>
+                            </div>
+                            <div class="d-flex flex-column">
+                                <h2 class="h5 mb-0 fw-bold text-truncate">Loan EMI Deductions</h2>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filter Section -->
+            <div class="card-body p-2 p-md-3 flex-grow-1 d-flex flex-column overflow-hidden">
+                <!-- Filter Bar -->
+                <div class="row g-2 mb-3 align-items-center flex-shrink-0">
+                    <div class="col-12 col-md-3">
+                        <label class="form-label small fw-semibold mb-1">Company <span class="text-danger">*</span></label>
+                        <select class="form-select form-select-sm companydropdown" id="filterCompanyID">
+                            <option value="">Select Company</option>
+                        </select>
+                    </div>
+                    <div class="col-12 col-md-2">
+                        <label class="form-label small fw-semibold mb-1">Month <span class="text-danger">*</span></label>
+                        <select class="form-select form-select-sm" id="filterMonth">
+                            <option value="">Select Month</option>
+                            <option value="1">January</option>
+                            <option value="2">February</option>
+                            <option value="3">March</option>
+                            <option value="4">April</option>
+                            <option value="5">May</option>
+                            <option value="6">June</option>
+                            <option value="7">July</option>
+                            <option value="8">August</option>
+                            <option value="9">September</option>
+                            <option value="10">October</option>
+                            <option value="11">November</option>
+                            <option value="12">December</option>
+                        </select>
+                    </div>
+                    <div class="col-12 col-md-2">
+                        <label class="form-label small fw-semibold mb-1">Year <span class="text-danger">*</span></label>
+                        <select class="form-select form-select-sm" id="filterYear">
+                            <option value="">Select Year</option>
+                        </select>
+                    </div>
+                    <div class="col-12 col-md-2 d-flex align-items-end">
+                        <button id="btnFetchData" class="btn btn-orange btn-sm w-100">
+                            <i class="bi bi-search me-1"></i> Fetch Data
+                        </button>
+                    </div>
+                    <div class="col-12 col-md-3 d-flex align-items-end justify-content-md-end gap-2">
+                        <button id="btnSaveSelected" class="btn btn-success btn-sm">
+                            <i class="bi bi-save me-1"></i> Save Selected
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Data Table -->
+                <div class="table-responsive deployment-table-scroll flex-grow-1" style="overflow: auto !important; min-height: 0;">
+                    <table class="table table-hover table-sm align-middle mb-0" id="deploymentsTable">
+                        <thead class="table-light sticky-top">
+                            <tr>
+                                <th class="text-center" style="width: 50px; min-width: 50px;">
+                                    <input type="checkbox" id="selectAllCheckbox">
+                                </th>
+                                <th class="text-center" style="width: 60px; min-width: 60px;">Sr No</th>
+                                <th style="min-width: 150px;">User Name</th>
+                                <th style="min-width: 100px;">Inst. No</th>
+                                <th style="min-width: 130px;">Due Date</th>
+                                <th style="min-width: 130px;">EMI Amount</th>
+                                <th style="min-width: 130px;">Outstanding</th>
+                                <th style="min-width: 120px;">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="deploymentsTableBody">
+                            <!-- Data will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- No Data Message -->
+                <div id="noDataMessageDeployment" class="text-center py-5 d-none flex-shrink-0">
+                    <i class="bi bi-laptop text-muted" style="font-size: 48px;"></i>
+                    <h5 class="text-muted mt-3">No EMI schedules found</h5>
+                    <p class="text-muted">Select company, month, year and click "Fetch Data"</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    /* ===== CSS VARIABLES ===== */
+    :root {
+        --primary: #f15e8c;
+        --secondary: #fdac64;
+        --accent: #f15e8c;
+        --background: #FEFEFE;
+        --card-bg: #FFFFFF;
+        --text-primary: #3f4752;
+        --text-secondary: #6c757d;
+        --border: #e2e8f0;
+        --shadow: rgba(63, 71, 82, 0.08);
+        --hover: #f15e8c;
+        --gradient-primary: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+        --gradient-accent: linear-gradient(135deg, var(--accent) 0%, var(--secondary) 100%);
+        --gradient-light: linear-gradient(135deg, rgba(253, 172, 100, 0.1) 0%, rgba(252, 144, 110, 0.1) 100%);
+        --shadow-sm: 0 2px 8px var(--shadow);
+        --shadow-md: 0 4px 12px var(--shadow);
+        --shadow-lg: 0 8px 24px var(--shadow);
+        --shadow-inner: inset 0 2px 4px rgba(0, 0, 0, 0.06);
+        --transition-fast: all 0.2s ease;
+        --transition-normal: all 0.3s ease;
+        --transition-slow: all 0.4s ease;
+        --radius-sm: 0.375rem;
+        --radius-md: 0.5rem;
+        --radius-lg: 0.75rem;
+        --radius-xl: 1rem;
+    }
+
+    #MasterSection .container-fluid {
+        height: 100%;
+        padding: 0 12px;
+    }
+
+    #MasterSection .card {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow-lg);
+        transition: var(--transition-normal);
+    }
+
+    #MasterSection .card-body {
+        flex: 1;
+        background: var(--background);
+        overflow: hidden;
+    }
+
+    /* ===== HEADER STYLES ===== */
+    .card-header.bg-gradient-primary {
+        background: var(--gradient-primary) !important;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        box-shadow: 0 4px 12px rgba(253, 172, 100, 0.2);
+        transition: var(--transition-normal);
+        flex-shrink: 0;
+    }
+
+    .card-header:hover {
+        background: var(--gradient-accent) !important;
+    }
+
+    .icon-container {
+        background: rgba(255, 255, 255, 0.2) !important;
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        transition: var(--transition-fast);
+    }
+
+    .icon-container:hover {
+        background: rgba(255, 255, 255, 0.3) !important;
+        transform: translateY(-1px);
+    }
+
+    /* ===== BUTTON STYLES ===== */
+    .btn-orange {
+        background: var(--primary) !important;
+        border: 1px solid var(--primary) !important;
+        color: white !important;
+        font-weight: 600;
+        padding: 0.375rem 1rem;
+        border-radius: var(--radius-md);
+        transition: var(--transition-fast);
+        box-shadow: var(--shadow-sm);
+    }
+
+    .btn-orange:hover {
+        background: var(--hover) !important;
+        border-color: var(--hover) !important;
+        color: white !important;
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-md);
+    }
+
+    .btn-success {
+        background: #22c55e !important;
+        border-color: #22c55e !important;
+        font-weight: 600;
+        padding: 0.375rem 1rem;
+        border-radius: var(--radius-md);
+        transition: var(--transition-fast);
+    }
+
+    .btn-success:hover {
+        background: #16a34a !important;
+        border-color: #16a34a !important;
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-md);
+    }
+
+    .btn-outline-secondary {
+        font-weight: 600;
+        padding: 0.375rem 1rem;
+        border-radius: var(--radius-md);
+        transition: var(--transition-fast);
+    }
+
+    .btn-outline-secondary:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-md);
+    }
+
+    /* ===== TABLE STYLES ===== */
+    .table-responsive {
+        overflow: auto !important;
+        -webkit-overflow-scrolling: touch;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        margin-top: 10px;
+        max-height: none !important;
+        height: auto !important;
+        flex: 1 1 auto !important;
+        min-height: 0 !important;
+    }
+
+    #deploymentsTable {
+        width: 100%;
+        table-layout: auto;
+        min-width: 1100px;
+        border-collapse: separate;
+        border-spacing: 0;
+    }
+
+    #deploymentsTable th {
+        background: linear-gradient(to bottom, #f8fafc, #f1f5f9) !important;
+        color: var(--text-primary);
+        font-weight: 700;
+        font-size: 0.875rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        border-bottom: 2px solid var(--border);
+        padding: 0.6rem 0.4rem !important;
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        backdrop-filter: blur(10px);
+        white-space: nowrap !important;
+        text-align: center;
+    }
+
+    #deploymentsTable td {
+        padding: 0.6rem 0.4rem !important;
+        border-bottom: 1px solid var(--border);
+        vertical-align: middle;
+        transition: var(--transition-fast);
+        white-space: nowrap !important;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        text-align: center;
+        font-size: 0.9rem;
+    }
+
+    /* Hover effects */
+    .table-hover tbody tr:hover {
+        background: var(--gradient-light) !important;
+        transform: translateX(2px);
+        box-shadow: inset 4px 0 0 var(--primary);
+    }
+
+    .table-hover tbody tr.selected-row {
+        background: rgba(241, 94, 140, 0.08) !important;
+        border-left: 4px solid var(--primary);
+    }
+
+    /* Checkbox styles */
+    .row-checkbox {
+        width: 18px;
+        height: 18px;
+        cursor: pointer;
+        accent-color: var(--primary);
+    }
+
+    #selectAllCheckbox {
+        width: 18px;
+        height: 18px;
+        cursor: pointer;
+        accent-color: var(--primary);
+    }
+
+    /* Amount input styles - Editable EMI Amount */
+    .amount-input {
+        width: 120px;
+        padding: 4px 8px;
+        border: 2px solid var(--border);
+        border-radius: var(--radius-sm);
+        font-size: 0.9rem;
+        text-align: right;
+        transition: var(--transition-fast);
+        background: white;
+        font-weight: 600;
+        color: var(--text-primary);
+    }
+
+    .amount-input:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(253, 172, 100, 0.2);
+        outline: none;
+        transform: scale(1.02);
+    }
+
+    .amount-input:disabled {
+        background: #f1f5f9;
+        cursor: not-allowed;
+        opacity: 0.7;
+    }
+
+    .amount-input.edited {
+        border-color: var(--primary);
+        background: #fff5f7;
+    }
+
+    /* Status badges */
+    .status-badge {
+        display: inline-block !important;
+        padding: 4px 10px;
+        font-size: 11px;
+        font-weight: 700;
+        border-radius: 20px;
+        min-width: 80px;
+        text-align: center;
+        letter-spacing: 0.5px;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        white-space: nowrap !important;
+    }
+
+    .status-Pending {
+        background: linear-gradient(135deg, #fbbf24, #f59e0b);
+        color: #78350f;
+    }
+
+    .status-Paid {
+        background: linear-gradient(135deg, #4ade80, #22c55e);
+        color: #064e3b;
+    }
+
+    .status-Overdue {
+        background: linear-gradient(135deg, #f87171, #ef4444);
+        color: #7f1d1d;
+    }
+
+    .status-Partial {
+        background: linear-gradient(135deg, #60a5fa, #3b82f6);
+        color: #1e3a8a;
+    }
+
+    /* Form controls */
+    .form-control, .form-select {
+        border: 2px solid var(--border);
+        border-radius: var(--radius-md);
+        padding: 0.5rem 0.75rem;
+        font-size: 0.875rem;
+        transition: var(--transition-fast);
+        background: var(--card-bg);
+        color: var(--text-primary);
+    }
+
+    .form-control:focus, .form-select:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(253, 172, 100, 0.2);
+        outline: none;
+        transform: translateY(-1px);
+    }
+
+    .form-label {
+        color: var(--text-primary);
+        font-weight: 600;
+        font-size: 0.75rem;
+        margin-bottom: 0.25rem;
+    }
+
+    /* ===== CUSTOM SCROLLBAR ===== */
+    .table-responsive::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+    }
+
+    .table-responsive::-webkit-scrollbar-track {
+        background: var(--background);
+        border-radius: 10px;
+    }
+
+    .table-responsive::-webkit-scrollbar-thumb {
+        background: linear-gradient(to bottom, var(--primary), var(--secondary));
+        border-radius: 10px;
+        border: 2px solid var(--background);
+    }
+
+    .table-responsive::-webkit-scrollbar-thumb:hover {
+        background: linear-gradient(to bottom, var(--secondary), var(--accent));
+    }
+
+    /* ===== RESPONSIVE DESIGN ===== */
+    @@media (max-width: 768px) {
+        #MasterSection .container-fluid {
+            padding: 0 8px;
+        }
+
+        #deploymentsTable {
+            min-width: 900px;
+        }
+
+        #deploymentsTable td {
+            font-size: 0.8rem;
+            padding: 0.4rem 0.3rem !important;
+        }
+
+        .amount-input {
+            width: 80px;
+            font-size: 0.8rem;
+        }
+
+        .btn-orange, .btn-success, .btn-outline-secondary {
+            padding: 0.25rem 0.6rem;
+            font-size: 0.75rem;
+        }
+
+        .table-responsive {
+            margin-top: 5px;
+        }
+    }
+
+    @@media (max-width: 480px) {
+        .row.g-2 > [class*="col-"] {
+            margin-bottom: 0.5rem;
+        }
+
+        .d-flex.align-items-end {
+            align-items: flex-start !important;
+        }
+    }
+
+    /* Fix for iOS scrolling */
+    @@supports (-webkit-overflow-scrolling: touch) {
+        .table-responsive {
+            -webkit-overflow-scrolling: touch;
+        }
+
+        #MasterSection {
+            -webkit-overflow-scrolling: touch;
+        }
+    }
+
+    /* Loading spinner overlay */
+    .loading-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(255, 255, 255, 0.7);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 100;
+        border-radius: var(--radius-md);
+    }
+
+    .loading-spinner {
+        width: 40px;
+        height: 40px;
+        border: 4px solid var(--border);
+        border-top: 4px solid var(--primary);
+        border-radius: 50%;
+        animation: spin 0.8s linear infinite;
+    }
+
+    @@keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+    }
+
+    /* Edit indicator */
+    .edit-indicator {
+        display: inline-block;
+        background: var(--primary);
+        color: white;
+        font-size: 10px;
+        padding: 1px 6px;
+        border-radius: 10px;
+        margin-left: 4px;
+        font-weight: 700;
+    }
+</style>
+
+<script>
+    $(document).ready(function () {
+        // State management
+        const state = {
+            deployments: [],
+            selectedRows: new Set(),
+            currentCompanyId: null,
+            currentMonth: null,
+            currentYear: null,
+            editedAmounts: {} // Track edited amounts by ScheduleID
+        };
+
+        // Initialize year dropdown
+        function populateYearDropdown() {
+            const $year = $('#filterYear');
+            const currentYear = new Date().getFullYear();
+            for (let year = currentYear - 10; year <= currentYear + 1; year++) {
+                $year.append(`<option value="${year}">${year}</option>`);
+            }
+            $year.val(currentYear);
+        }
+
+        // Set current month as default
+        function setCurrentMonth() {
+            const currentMonth = new Date().getMonth() + 1;
+            $('#filterMonth').val(currentMonth);
+        }
+
+        // Load companies
+        function loadCompanies() {
+            return $.ajax({
+                url: '@Url.Action("GETALLCOMPANIES", "Masters")',
+                method: 'GET',
+                success: function(data) {
+                    const $ddl = $('#filterCompanyID');
+                    $ddl.empty().append('<option value="">Select Company</option>');
+                    if (data && data.length) {
+                        data.forEach(c => {
+                            $ddl.append(`<option value="${c.CompanyID}">${c.CompanyName}</option>`);
+                        });
+                    }
+                },
+                error: function() {
+                    console.error('Failed to load companies');
+                }
+            });
+        }
+
+        // Fetch data based on filters
+        function fetchDeploymentData() {
+            const companyId = $('#filterCompanyID').val();
+            const month = $('#filterMonth').val();
+            const year = $('#filterYear').val();
+
+            if (!companyId) {
+                Swal.fire('Validation Error', 'Please select a company', 'warning');
+                return;
+            }
+
+            if (!month) {
+                Swal.fire('Validation Error', 'Please select a month', 'warning');
+                return;
+            }
+
+            if (!year) {
+                Swal.fire('Validation Error', 'Please select a year', 'warning');
+                return;
+            }
+
+            state.currentCompanyId = companyId;
+            state.currentMonth = month;
+            state.currentYear = year;
+            state.selectedRows.clear();
+            state.editedAmounts = {};
+
+            // Show loading state
+            showLoading();
+
+            $.ajax({
+                url: '@Url.Action("GetLoanEMIData", "Loan")',
+                method: 'GET',
+                data: {
+                    companyId: companyId,
+                    month: month,
+                    year: year
+                },
+                success: function (response) {
+                    console.log('API Response:', response);
+                    hideLoading();
+
+                    // Handle different response structures
+                    let data = [];
+                    if (response && response.data && Array.isArray(response.data)) {
+                        data = response.data;
+                    } else if (response && Array.isArray(response)) {
+                        data = response;
+                    } else if (response && response.success && response.data) {
+                        data = response.data;
+                    }
+
+                    state.deployments = data || [];
+                    renderTable(state.deployments);
+                    updateSelectAllState();
+                },
+                error: function(xhr, status, error) {
+                    hideLoading();
+                    console.error('Error fetching data:', error);
+                    console.error('Response:', xhr.responseText);
+                    Swal.fire('Error!', 'Failed to fetch EMI data. Please try again.', 'error');
+                    state.deployments = [];
+                    renderTable(state.deployments);
+                }
+            });
+        }
+        // Format currency
+        function formatCurrency(value) {
+            if (value === undefined || value === null) return '-';
+            return Number(value).toLocaleString('en-IN', {
+                minimumFractionDigits: 0,
+                maximumFractionDigits: 2
+            });
+        }
+        // Render table with checkboxes and editable amounts
+        function renderTable(data) {
+            const $tbody = $('#deploymentsTableBody');
+            const $noData = $('#noDataMessageDeployment');
+
+            $tbody.empty();
+
+            if (!data || data.length === 0) {
+                $noData.removeClass('d-none');
+                return;
+            }
+
+            $noData.addClass('d-none');
+
+            data.forEach((item, index) => {
+                const scheduleId = item.ScheduleID || item.scheduleID;
+                const status = item.Status || item.status || 'Pending';
+                const isPaid = status === 'Paid';
+
+                // For Paid status, always select and disable
+                const isChecked = isPaid || state.selectedRows.has(scheduleId);
+                const amount = item.EMIAmount || item.emiAmount || 0;
+                const editedAmount = state.editedAmounts[scheduleId];
+                const displayAmount = editedAmount !== undefined ? editedAmount : amount;
+
+                // Only allow editing if status is Pending AND checkbox is checked
+                const isEditable = !isPaid && isChecked;
+
+                const row = `
+            <tr data-scheduleid="${scheduleId}" class="${isChecked ? 'selected-row' : ''}">
+                <td class="text-center">
+                    <input type="checkbox" class="row-checkbox" 
+                           data-scheduleid="${scheduleId}" 
+                           ${isChecked ? 'checked' : ''}
+                           ${isPaid ? 'disabled' : ''}>
+                </td>
+                <td class="text-center">${index + 1}</td>
+                <td>${escapeHtml(item.UserName || item.userName || '-')}</td>
+                <td>${escapeHtml(item.InstallmentNo || item.installmentNo || '-')}</td>
+                <td>${escapeHtml(item.DueDate || item.dueDate || '-')}</td>
+                <td>
+                    <input type="number" class="amount-input ${editedAmount !== undefined ? 'edited' : ''}"
+                           data-scheduleid="${scheduleId}"
+                           value="${displayAmount}"
+                           step="0.01"
+                           min="0"
+                           ${!isEditable ? 'disabled' : ''}>
+                    ${editedAmount !== undefined ? '<span class="edit-indicator">*</span>' : ''}
+                </td>
+                <td>${escapeHtml(formatCurrency(item.OutstandingBalance || item.outstandingBalance || 0))}</td>
+                <td>
+                    <span class="status-badge status-${escapeHtml(status)}">
+                        ${escapeHtml(status)}
+                    </span>
+                </td>
+            </tr>
+        `;
+                $tbody.append(row);
+            });
+
+            // Bind events for newly added rows
+            bindRowEvents();
+        }
+
+        // Bind row events (checkbox and amount input)
+        function bindRowEvents() {
+            // Checkbox change
+            $('.row-checkbox').off('change').on('change', function () {
+                const scheduleId = $(this).data('scheduleid');
+                const isChecked = $(this).is(':checked');
+                const $row = $(this).closest('tr');
+                const $amountInput = $row.find('.amount-input');
+
+                // Check if status is Paid
+                const status = $row.find('.status-badge').text().trim();
+                const isPaid = status === 'Paid';
+
+                // If Paid, prevent any changes
+                if (isPaid) {
+                    $(this).prop('checked', true);
+                    return;
+                }
+
+                if (isChecked) {
+                    state.selectedRows.add(scheduleId);
+                    $row.addClass('selected-row');
+                    $amountInput.prop('disabled', false);
+                } else {
+                    state.selectedRows.delete(scheduleId);
+                    $row.removeClass('selected-row');
+                    $amountInput.prop('disabled', true);
+                    // Remove edited state if unchecked
+                    delete state.editedAmounts[scheduleId];
+                    $amountInput.removeClass('edited');
+                    $amountInput.siblings('.edit-indicator').remove();
+                }
+
+                updateSelectAllState();
+            });
+
+            // Amount input change - store the edited value
+            $('.amount-input').off('change').on('change', function () {
+                const scheduleId = $(this).data('scheduleid');
+                const amount = parseFloat($(this).val()) || 0;
+                const originalAmount = state.deployments.find(d =>
+                    (d.ScheduleID || d.scheduleID) == scheduleId
+                )?.EMIAmount || 0;
+
+                // Store edited amount if different from original
+                if (amount !== originalAmount) {
+                    state.editedAmounts[scheduleId] = amount;
+                    $(this).addClass('edited');
+                    // Add edit indicator if not present
+                    if (!$(this).siblings('.edit-indicator').length) {
+                        $(this).after('<span class="edit-indicator">*</span>');
+                    }
+                } else {
+                    delete state.editedAmounts[scheduleId];
+                    $(this).removeClass('edited');
+                    $(this).siblings('.edit-indicator').remove();
+                }
+
+                // Update the data in state
+                const item = state.deployments.find(d =>
+                    (d.ScheduleID || d.scheduleID) == scheduleId
+                );
+                if (item) {
+                    item.EMIAmount = amount;
+                }
+            });
+
+            // Highlight edited fields
+            $('.amount-input').on('focus', function () {
+                $(this).select();
+            });
+        }
+
+        // Select/Deselect all rows
+        function toggleSelectAll() {
+            const $selectAll = $('#selectAllCheckbox');
+            const isChecked = $selectAll.is(':checked');
+            const $checkboxes = $('.row-checkbox');
+
+            $checkboxes.each(function () {
+                const scheduleId = $(this).data('scheduleid');
+                const $row = $(this).closest('tr');
+                const $amountInput = $row.find('.amount-input');
+                const status = $row.find('.status-badge').text().trim();
+                const isPaid = status === 'Paid';
+
+                // Skip Paid rows - they should remain checked and disabled
+                if (isPaid) {
+                    $(this).prop('checked', true);
+                    return;
+                }
+
+                if (isChecked) {
+                    state.selectedRows.add(scheduleId);
+                    $(this).prop('checked', true);
+                    $row.addClass('selected-row');
+                    $amountInput.prop('disabled', false);
+                } else {
+                    state.selectedRows.delete(scheduleId);
+                    $(this).prop('checked', false);
+                    $row.removeClass('selected-row');
+                    $amountInput.prop('disabled', true);
+                    // Clear edited state
+                    delete state.editedAmounts[scheduleId];
+                    $amountInput.removeClass('edited');
+                    $amountInput.siblings('.edit-indicator').remove();
+                }
+            });
+
+            updateSelectAllState();
+        }
+
+        // Update select all checkbox state
+        function updateSelectAllState() {
+            const $checkboxes = $('.row-checkbox:not(:disabled)'); // Only consider enabled checkboxes
+            const $checked = $('.row-checkbox:checked:not(:disabled)');
+            const $selectAll = $('#selectAllCheckbox');
+
+            if ($checkboxes.length === 0) {
+                $selectAll.prop('checked', false);
+                $selectAll.prop('indeterminate', false);
+                return;
+            }
+
+            if ($checked.length === $checkboxes.length) {
+                $selectAll.prop('checked', true);
+                $selectAll.prop('indeterminate', false);
+            } else if ($checked.length === 0) {
+                $selectAll.prop('checked', false);
+                $selectAll.prop('indeterminate', false);
+            } else {
+                $selectAll.prop('checked', false);
+                $selectAll.prop('indeterminate', true);
+            }
+        }
+
+        // Save selected rows with updated amounts
+        function saveSelectedData() {
+            if (state.selectedRows.size === 0) {
+                Swal.fire('No Selection', 'Please select at least one row to save.', 'warning');
+                return;
+            }
+
+            // Filter out Paid status rows from save
+            const saveData = [];
+            state.selectedRows.forEach(scheduleId => {
+                const item = state.deployments.find(d =>
+                    (d.ScheduleID || d.scheduleID) == scheduleId
+                );
+                if (item) {
+                    const status = item.Status || item.status || 'Pending';
+                    // Skip Paid status items
+                    if (status === 'Paid') {
+                        return;
+                    }
+
+                    // Get the latest amount from the input field
+                    const $input = $(`.amount-input[data-scheduleid="${scheduleId}"]`);
+                    const amount = parseFloat($input.val()) || 0;
+
+                    saveData.push({
+                        ScheduleID: scheduleId,
+                        EMIAmount: amount,
+                        UserID: item.UserID || item.userID || 0,
+                        CompanyID: parseInt(state.currentCompanyId),
+                        Month: parseInt(state.currentMonth),
+                        Year: parseInt(state.currentYear),
+                        UserName: item.UserName || item.userName || '',
+                        UserCode: item.UserCode || item.userCode || '',
+                        InstallmentNo: item.InstallmentNo || item.installmentNo || 0,
+                        DueDate: UniversalDate.formatForServer(item.DueDate || item.dueDate) || '',
+                        PrincipalAmount: item.PrincipalAmount || item.principalAmount || 0,
+                        InterestAmount: item.InterestAmount || item.interestAmount || 0,
+                        OutstandingBalance: item.OutstandingBalance || item.outstandingBalance || 0,
+                        Status: status
+                    });
+                }
+            });
+
+            if (saveData.length === 0) {
+                Swal.fire('No Data', 'No pending records to save.', 'warning');
+                return;
+            }
+
+            // Show confirmation with edited count
+            const editedCount = Object.keys(state.editedAmounts).filter(id =>
+                state.selectedRows.has(parseInt(id))
+            ).length;
+
+            let confirmMessage = `Are you sure you want to save ${saveData.length} pending record(s)?`;
+            if (editedCount > 0) {
+                confirmMessage += `\n${editedCount} record(s) have edited EMI amounts.`;
+            }
+
+            Swal.fire({
+                title: 'Confirm Save',
+                text: confirmMessage,
+                icon: 'question',
+                showCancelButton: true,
+                confirmButtonColor: '#f15e8c',
+                confirmButtonText: 'Yes, Save!',
+                cancelButtonText: 'Cancel'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    doSave(saveData);
+                }
+            });
+        }
+
+        // Reset only company and month dropdowns, clear table data (keep year)
+         function resetCompanyAndMonth() {
+    // Reset company dropdown to "Select Company"
+    $('#filterCompanyID').val('');
+
+    // Reset month dropdown to "Select Month"
+    $('#filterMonth').val('');
+
+    // Keep year as is - do not change
+
+    // Clear table data
+    $('#deploymentsTableBody').empty();
+    $('#noDataMessageDeployment').removeClass('d-none');
+
+    // Clear state
+    state.selectedRows.clear();
+    state.editedAmounts = {};
+    state.deployments = [];
+    state.currentCompanyId = null;
+    state.currentMonth = null;
+    // Keep currentYear as is
+
+    // Reset UI elements
+    $('#selectAllCheckbox').prop('checked', false);
+    $('#selectAllCheckbox').prop('indeterminate', false);
+    $('.row-checkbox').removeAttr('checked');
+    $('.amount-input').prop('disabled', true).removeClass('edited');
+    $('.edit-indicator').remove();
+    $('tr').removeClass('selected-row');
+}
+
+        // Perform the actual save - sends JSON array
+        function doSave(saveData) {
+    const $btn = $('#btnSaveSelected');
+    $btn.prop('disabled', true).html('<span class="spinner-border spinner-border-sm me-1"></span> Saving...');
+
+    // Log the JSON being sent
+    console.log('Saving JSON data:', JSON.stringify(saveData, null, 2));
+
+    $.ajax({
+        url: '@Url.Action("SAVEEMIAMOUNTS", "Loan")',
+        method: 'POST',
+        contentType: 'application/json',
+        data: JSON.stringify(saveData), // Send as JSON array
+        success: function(response) {
+            $btn.prop('disabled', false).html('<i class="bi bi-save me-1"></i> Save Selected');
+
+            if (response && response.success) {
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Success!',
+                    text: response.message || `${saveData.length} record(s) saved successfully.`,
+                    timer: 2000,
+                    showConfirmButton: false
+                });
+
+                // Reset company and month only (keep year)
+                resetCompanyAndMonth();
+               
+            } else {
+                Swal.fire('Error!', response?.message || 'Failed to save data.', 'error');
+            }
+        },
+        error: function(xhr, status, error) {
+            $btn.prop('disabled', false).html('<i class="bi bi-save me-1"></i> Save Selected');
+            console.error('Save error:', error);
+            console.error('Response:', xhr.responseText);
+
+            let errorMsg = 'Something went wrong while saving.';
+            try {
+                const response = JSON.parse(xhr.responseText);
+                if (response.message) errorMsg = response.message;
+            } catch(e) {}
+
+            Swal.fire('Error!', errorMsg, 'error');
+        }
+    });
+} // Show/hide loading
+        function showLoading() {
+            const $table = $('.table-responsive');
+            if (!$('.loading-overlay').length) {
+                $table.append(`
+                    <div class="loading-overlay">
+                        <div class="loading-spinner"></div>
+                    </div>
+                `);
+            }
+        }
+
+        function hideLoading() {
+            $('.loading-overlay').remove();
+        }
+
+        // Escape HTML helper
+        function escapeHtml(text) {
+            if (!text) return text;
+            const map = {
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#039;'
+            };
+            return text.toString().replace(/[&<>"']/g, function(m) { return map[m]; });
+        }
+
+        // Setup event listeners
+        function setupEventListeners() {
+            // Fetch data button
+            $('#btnFetchData').on('click', function() {
+                fetchDeploymentData();
+            });
+
+            // Select All checkbox
+            $('#selectAllCheckbox').on('change', function() {
+                toggleSelectAll();
+            });
+
+            // Save selected button
+            $('#btnSaveSelected').on('click', function() {
+                saveSelectedData();
+            });
+
+            // Enter key on filter fields to trigger fetch
+            $('#filterMonth, #filterYear').on('keydown', function(e) {
+                if (e.key === 'Enter') {
+                    fetchDeploymentData();
+                }
+            });
+        }
+
+        // Initialize the page
+        function init() {
+            populateYearDropdown();
+            setCurrentMonth(); 
+            loadCompanies().then(() => {
+                // Auto-fetch if company is pre-selected
+                const companyId = $('#filterCompanyID').val();
+                if (companyId) {
+                    fetchDeploymentData();
+                }
+            });
+            setupEventListeners();
+        }
+
+        // Start the application
+        init();
+    });
+</script>

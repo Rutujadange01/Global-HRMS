@@ -1,0 +1,4911 @@
+﻿<section class="la-dashboard-wrapper mt-4">
+    <div class="la-main-card">
+        <!-- Fixed header -->
+        <div class="la-main-header">
+            <span>Employee Work Requests</span>
+            <div class="la-header-actions">
+                <button id="btnShowCancellationWidget" class="la-btn la-btn-view-all">
+                    <i class="fas fa-history"></i> Cancellation Requests
+                </button>
+                <button id="btnViewAll" class="la-btn la-btn-view-all">
+                    <i class="fas fa-list"></i> View All
+                </button>
+                <button id="btnAddNew" class="la-btn la-btn-add-new">
+                    <i class="fas fa-plus-circle"></i> Add New
+                </button>
+            </div>
+        </div>
+
+        <!-- Data Container - Card View -->
+        <div id="dataContainer" class="la-body">
+            <!-- Status Filter Section (Fixed at top, Horizontal Line) -->
+            <div class="la-status-filter">
+                <div class="la-filter-buttons">
+                    <button id="btnDateFilterWork" class="la-filter-btn active"> <i class="fas fa-calendar-alt"> <span class="filter-dot" style="display:none; position:absolute; top:2px; right:2px; width:8px; height:8px; background:#4CAF50; border-radius:50%; border:2px solid white;"></span></i></button>
+                    <button class="la-filter-btn active" data-status="all">All</button>
+                    <button class="la-filter-btn" data-status="pending">Pending</button>
+                    <button class="la-filter-btn" data-status="approved">Approved</button>
+                    <button class="la-filter-btn" data-status="rejected">Rejected</button>
+                </div>
+            </div>
+
+            <!-- Work Request Cards Grid (Scrollable Area) -->
+            <div class="la-cards-scroll-container">
+                <div class="la-cards-grid" id="work-request-list">
+                    <div class="la-loading-state">
+                        <div class="la-loading-spinner">
+                            <i class="fas fa-spinner fa-spin"></i>
+                        </div>
+                        <div class="la-loading-text">Loading work requests...</div>
+                    </div>
+                </div>
+
+                <!-- Empty State -->
+                <div class="la-empty-state" style="display: none;">
+                    <div class="la-empty-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3>No Work Requests</h3>
+                    <p>There are no work requests to display.</p>
+                    <button class="la-btn la-btn-primary" id="btnEmptyAdd">
+                        <i class="fas fa-plus"></i> Create First Request
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Form Container - Hidden by Default -->
+        <div id="formContainer" class="la-body la-form-view" style="display: none;">
+
+            <div class="la-form-scroll-container">
+                <div class="la-form-card">
+                    <form id="WorkRequestForm">
+                        <input type="hidden" name="ID">
+                        <input type="hidden" name="CreatedByUId" id="CreatedByUId">
+                        <input type="hidden" name="CreatedByUName" id="CreatedByUName">
+                        <input type="hidden" name="UpdatedByUId" id="UpdatedByUId">
+                        <input type="hidden" name="UpdatedByUName" id="UpdatedByUName">
+
+                        <!-- Form Tabs -->
+                        <div class="la-form-tabs">
+                            <button type="button" class="la-form-tab active" data-tab="basic">
+                                <i class="fas fa-info-circle"></i> Request Details
+                            </button>
+                            <button type="button" class="la-form-tab" data-tab="dates">
+                                <i class="fas fa-calendar"></i> Date & Time
+                            </button>
+                            <button type="button" class="la-form-tab" data-tab="approval" style="display: none;">
+                                <i class="fas fa-check-circle"></i> Approval Details
+                            </button>
+                        </div>
+
+                        <div class="la-tab-content">
+                            <!-- Basic Details Tab -->
+                            <div class="la-tab-pane active" id="basicTab">
+                                <div class="la-form-grid">
+                                    <!-- User Display -->
+                                    <div class="la-form-group la-premium" style="display:none">
+                                        <div class="la-form-icon">
+                                            <i class="fas fa-user"></i>
+                                        </div>
+
+                                        <label class="la-form-label">User</label>
+
+                                        <div class="la-form-control" style="background-color:#f8f9fa; padding:10px;">
+                                            <span id="userDisplay"></span>
+                                            <input type="hidden" id="UserID" name="UserID" class="hide-input">
+                                        </div>
+                                    </div>
+                                    <!-- Request Type -->
+                                    <div class="la-form-group la-premium">
+                                        <label class="la-form-label">Request Type *</label>
+                                        <select class="la-form-control darktheme" name="request_type" id="request_type" required>
+                                            <option value="">Select Type</option>
+                                            <option value="WFH">Work From Home</option>
+                                            <option value="OT">Overtime</option>
+                                        </select>
+                                    </div>
+
+                                    <!-- Request Date -->
+                                    <div class="la-form-group la-premium">
+                                        <div class="la-form-icon">
+
+                                        </div>
+                                        <label class="la-form-label">Request Date *</label>
+                                        <input type="date" class="la-form-control" name="Request_Date" id="Request_Date">
+                                    </div>
+
+                                    <div class="la-form-group la-full-width">
+                                        <div class="la-form-icon">
+                                            <i class="fas fa-comment-alt"></i>
+                                        </div>
+                                        <label class="la-form-label">Reason *</label>
+                                        <textarea class="la-form-control" name="Reason" id="Reason" maxlength="255" rows="3"
+                                                  placeholder="Enter reason for work request..." required></textarea>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Date & Time Tab -->
+                            <div class="la-tab-pane" id="datesTab">
+                                <div class="la-form-grid">
+                                    <!-- WFH Fields -->
+                                    <div id="wfhFields" style="display: none;">
+                                        <div class="la-form-group la-premium">
+                                            <div class="la-form-icon">
+
+                                            </div>
+                                            <label class="la-form-label">From Date *</label>
+                                            <input type="date" class="la-form-control" name="WFH_FromDate" id="WFH_FromDate" required>
+                                        </div>
+
+                                        <div class="la-form-group la-premium">
+                                            <div class="la-form-icon">
+
+                                            </div>
+                                            <label class="la-form-label">To Date *</label>
+                                            <input type="date" class="la-form-control" name="WFH_ToDate" id="WFH_ToDate" required>
+                                        </div>
+
+                                        <div class="la-form-group la-premium">
+                                            <div class="la-form-icon">
+                                                <i class="fas fa-calendar-alt"></i>
+                                            </div>
+                                            <label class="la-form-label">Days</label>
+                                            <input type="number" class="la-form-control" name="Days" id="Days" min="1" readonly>
+                                        </div>
+                                    </div>
+
+                                    <!-- Overtime Fields -->
+                                    <div id="otFields" style="display: none;">
+                                        <div class="la-form-group la-premium">
+                                            <div class="la-form-icon">
+
+                                            </div>
+                                            <label class="la-form-label">Overtime Date *</label>
+                                            <input type="date" class="la-form-control" name="Overtime_Date" id="Overtime_Date" required>
+                                        </div>
+
+                                        <div class="la-form-group la-premium">
+                                            <div class="la-form-icon">
+                                                <i class="fas fa-clock"></i>
+                                            </div>
+                                            <label class="la-form-label">From Time *</label>
+                                            <input type="time" class="la-form-control" name="Overtime_FromTime" id="Overtime_FromTime" required>
+                                        </div>
+
+                                        <div class="la-form-group la-premium">
+                                            <div class="la-form-icon">
+                                                <i class="fas fa-clock"></i>
+                                            </div>
+                                            <label class="la-form-label">To Time *</label>
+                                            <input type="time" class="la-form-control" name="Overtime_ToTime" id="Overtime_ToTime" required>
+                                        </div>
+                                    </div>
+
+
+                                </div>
+                            </div>
+
+                            <!-- Approval Details Tab -->
+                            <div class="la-tab-pane" id="approvalTab">
+                                <div class="la-form-grid">
+                                    <div class="la-form-group la-premium">
+                                        <label class="la-form-label">Status</label>
+                                        <select id="Status" class="la-form-control darktheme" name="Status">
+                                            <option value="P">Pending</option>
+                                            <option value="A">Approved</option>
+                                            <option value="R">Rejected</option>
+                                            <option value="C">Cancel</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="la-form-group la-premium">
+                                        <div class="la-form-icon">
+                                            <i class="fas fa-user-check"></i>
+                                        </div>
+                                        <label class="la-form-label">Approved By</label>
+                                        <input type="text" class="la-form-control" name="Approved_By" id="Approved_By"
+                                               placeholder="Enter approver name">
+                                    </div>
+
+                                    <div class="la-form-group la-premium">
+
+                                        <label class="la-form-label">Approved Date</label>
+                                        <input type="date" class="la-form-control" name="Approved_Date" id="Approved_Date">
+                                    </div>
+
+                                    <div class="la-form-group la-premium">
+                                        <div class="la-form-icon">
+                                            <i class="fas fa-comment"></i>
+                                        </div>
+                                        <label class="la-form-label">Rejection Reason</label>
+                                        <input type="text" class="la-form-control" name="Rejection_Reason" id="Rejection_Reason"
+                                               placeholder="Enter reason for rejection">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="la-form-actions">
+                            <button type="button" class="la-btn la-btn-secondary " id="btnCancel">
+                                <i class="fas fa-arrow-left"></i> Back
+                            </button>
+                            <button type="submit" class="la-btn la-btn-primary">
+                                <i class="fas fa-save"></i> Save
+                            </button>
+                            <button type="button" class="la-btn la-btn-secondary" id="btnReset">
+                                <i class="fas fa-redo"></i> Reset
+                            </button>
+
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Cancellation Request Widget -->
+<div id="cancellationWidget" class="la-cancellation-widget">
+    <div class="la-widget-overlay"></div>
+    <div class="la-widget-content">
+        <div class="la-widget-header">
+            <h4>
+                <i class="fas fa-times-circle"></i>
+                Cancel Work Request
+            </h4>
+            <button class="la-widget-close" id="closeCancellationWidget">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <div class="la-widget-body">
+            <form id="cancellationForm">
+                <input type="hidden" id="cancellationCorrectionId" name="ID">
+
+                <div class="la-form-group">
+                    <label class="la-form-label">Cancellation Reason *</label>
+                    <textarea class="la-form-control" id="cancellationReason" name="Rejection_Reason"
+                              rows="2" placeholder="Enter reason for cancellation..."></textarea>
+                </div>
+
+                <div class="la-modal-info">
+                    <div class="la-info-row">
+                        <span class="la-info-label">User:</span>
+                        <span class="la-info-value" id="cancelUserName"></span>
+                    </div>
+                    <div class="la-info-row">
+                        <span class="la-info-label">Request Type:</span>
+                        <span class="la-info-value" id="cancelRequestType"></span>
+                    </div>
+                    <div class="la-info-row">
+                        <span class="la-info-label">Date Range:</span>
+                        <span class="la-info-value" id="cancelDateRange"></span>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <div class="la-widget-footer">
+            <button type="button" class="la-btn la-btn-secondary" id="cancelRequestBtn">
+                <i class="fas fa-times"></i> Cancel
+            </button>
+            <button type="button" class="la-btn la-btn-primary" id="submitCancellationBtn">
+                <i class="fas fa-paper-plane"></i> Submit Request
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Cancellation Requests Widget -->
+<div id="cancellationRequestsWidget" class="la-cancellation-requests-widget">
+    <div class="la-widget-overlay"></div>
+    <div class="la-widget-content">
+        <div class="la-widget-header">
+            <h4>
+                <i class="fas fa-history"></i>
+                Cancellation Requests
+                <span class="la-widget-badge" id="cancellationBadge">0</span>
+            </h4>
+            <button class="la-widget-close" id="closeCancellationRequestsWidget">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <div class="la-widget-body">
+            <!-- Filter Tabs -->
+            <div class="la-widget-tabs">
+                <button class="la-widget-tab active" data-tab="all" data-count="0">
+                    <i class="fas fa-list"></i> All
+                </button>
+                <button class="la-widget-tab " data-tab="pending" data-count="0">
+                    <i class="fas fa-clock"></i> Pending
+                </button>
+                <button class="la-widget-tab" data-tab="approved" data-count="0">
+                    <i class="fas fa-check-circle"></i> Approved
+                </button>
+                <button class="la-widget-tab" data-tab="rejected" data-count="0">
+                    <i class="fas fa-times-circle"></i> Rejected
+                </button>
+
+            </div>
+
+            <!-- Search Box -->
+            <div class="la-widget-search">
+                <i class="fas fa-search"></i>
+                <input type="text" id="widgetSearch" placeholder="Search by name, type or reason...">
+                <button class="la-search-clear" id="clearWidgetSearch">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <!-- Cancellation List -->
+            <div class="la-widget-list" id="cancellationList">
+                <div class="la-loading-state">
+                    <div class="la-loading-spinner">
+                        <i class="fas fa-spinner fa-spin"></i>
+                    </div>
+                    <div class="la-loading-text">Loading cancellation requests...</div>
+                </div>
+            </div>
+
+            <!-- Empty State -->
+            <div class="la-widget-empty" style="display: none;">
+                <div class="la-empty-icon">
+                    <i class="fas fa-inbox"></i>
+                </div>
+                <h5>No Cancellation Requests</h5>
+                <p>There are no cancellation requests to display.</p>
+            </div>
+
+            <!-- Error State -->
+            <div class="la-widget-error" style="display: none;">
+                <div class="la-error-icon">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                <h5>Failed to Load Data</h5>
+                <p>Unable to load cancellation requests. Please try again.</p>
+                <button class="la-btn la-btn-secondary" id="retryLoadCancellations">
+                    <i class="fas fa-redo"></i> Retry
+                </button>
+            </div>
+        </div>
+
+        <!-- Widget Footer -->
+        <div class="la-widget-footer">
+            <div class="la-widget-stats">
+                <div class="la-stat-item">
+                    <span class="la-stat-label">Total:</span>
+                    <span class="la-stat-value" id="statTotal">0</span>
+                </div>
+                <div class="la-stat-item">
+                    <span class="la-stat-label">Pending:</span>
+                    <span class="la-stat-value" id="statPending">0</span>
+                </div>
+                <div class="la-stat-item">
+                    <span class="la-stat-label">Today:</span>
+                    <span class="la-stat-value" id="statToday">0</span>
+                </div>
+            </div>
+            <button class="la-btn la-btn-primary" id="refreshCancellations">
+                <i class="fas fa-sync-alt"></i> Refresh
+            </button>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* ================= COLOR PALETTE ================= */
+    :root {
+        /* Primary Colors - New Theme */
+        --vivid-crimson: #f15e8c;
+        --orange: #fdac64;
+        --pastel-orange: #fc906e;
+        --text-greyblue: #3f4752;
+        --white: #FEFEFE;
+        --off-white: #F8F9FA;
+        /* Derived Colors */
+        --primary-gradient: linear-gradient(135deg, var(--vivid-crimson) 0%, var(--orange) 100%);
+        --secondary-gradient: linear-gradient(135deg, var(--pastel-orange) 0%, var(--vivid-crimson) 100%);
+        --light-gradient: linear-gradient(135deg, var(--off-white) 0%, var(--white) 100%);
+        /* Supporting Colors */
+        --light-bg: #FFF8F6;
+        --medium-bg: #FFEFEB;
+        --border-color: #FFD8CE;
+        --text-dark: var(--text-greyblue);
+        --text-medium: #6B7A8F;
+        --text-light: #8E9BAE;
+        /* Status Colors (Adjusted to match new theme) */
+        --pending: #FFB74D;
+        --approved: #4CAF50;
+        --rejected: #F44336;
+        --cancelled: #9C27B0;
+        --pending-light: #FFF3E0;
+        --approved-light: #E8F5E9;
+        --rejected-light: #FFEBEE;
+        --cancelled-light: #F3E5F5;
+        /* Card & Shadow Colors */
+        --card-shadow: 0 10px 30px rgba(241, 94, 140, 0.08);
+        --card-shadow-hover: 0 20px 40px rgba(241, 94, 140, 0.12);
+        --border-radius: 12px;
+        /* Modal & Widget Colors */
+        --modal-overlay: rgba(0, 0, 0, 0.5);
+        --widget-bg: #ffffff;
+    }
+
+    /* ================= BASE STYLES ================= */
+    /* ================= DASHBOARD WRAPPER ================= */
+    .la-dashboard-wrapper {
+        width: 100vw;
+        min-height: 100vh;
+        background: transparent;
+    }
+
+    /* ================= MAIN CARD ================= */
+    .la-main-card {
+        width: 100%;
+        min-height: 100vh;
+        background: var(--white);
+        border-radius: 0;
+        box-shadow: 0 0 40px rgba(241, 94, 140, 0.08);
+        overflow: hidden;
+        position: relative;
+    }
+
+    #userDisplay {
+        padding: 10px 10px 10px 30px;
+    }
+
+    /* ================= HEADER ================= */
+    .la-main-header {
+        background: var(--primary-gradient);
+        color: var(--white);
+        padding: 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        box-shadow: 0 4px 20px rgba(241, 94, 140, 0.2);
+        position: relative;
+        overflow: hidden;
+    }
+
+        .la-main-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 100%;
+            background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.15) 50%, transparent 70%);
+            animation: la-shine 3s infinite linear;
+        }
+
+        .la-main-header span {
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            position: relative;
+            z-index: 1;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+    .la-header-actions {
+        display: flex;
+        gap: 10px;
+        position: relative;
+        z-index: 1;
+    }
+
+    /* ================= BUTTONS ================= */
+    .la-btn {
+        padding: 8px 16px;
+        border: none;
+        border-radius: 10px;
+        font-size: 10px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        letter-spacing: 0.3px;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 4px 15px rgba(241, 94, 140, 0.1);
+    }
+
+        .la-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: 0.5s;
+        }
+
+        .la-btn:hover::before {
+            left: 100%;
+        }
+
+        .la-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(241, 94, 140, 0.15);
+        }
+
+        .la-btn:active {
+            transform: translateY(-1px);
+        }
+
+    .la-btn-view-all {
+        background: rgba(255, 255, 255, 0.2);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        color: var(--white);
+    }
+
+        .la-btn-view-all:hover {
+            background: rgba(255, 255, 255, 0.3);
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+
+    .la-btn-add-new {
+        background: var(--secondary-gradient);
+        color: var(--white);
+        border: none;
+    }
+
+        .la-btn-add-new:hover {
+            background: linear-gradient(135deg, var(--orange) 0%, var(--vivid-crimson) 100%);
+        }
+
+    .la-btn-back {
+        background: var(--white) !important;
+        color: var(--vivid-crimson) !important;
+        border: 2px solid var(--vivid-crimson) !important;
+        border-radius: 10px !important;
+        padding: 10px 20px !important;
+        font-size: 10px !important;
+        font-weight: 600 !important;
+        cursor: pointer !important;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 8px !important;
+        min-width: 80px !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important; /* This pushes it to the left */
+        height: auto !important;
+        text-decoration: none !important;
+    }
+
+        .la-btn-back:hover {
+            background: var(--light-bg) !important;
+            color: #e04a7a !important;
+            transform: translateY(-2px) !important;
+            box-shadow: 0 4px 15px rgba(241, 94, 140, 0.1) !important;
+        }
+
+    .la-btn-primary {
+        background: var(--primary-gradient);
+        color: var(--white);
+        border: none;
+    }
+
+        .la-btn-primary:hover {
+            background: linear-gradient(135deg, #e04a7a 0%, #fd9a4a 100%);
+        }
+
+    .la-btn-secondary {
+        background: var(--white);
+        color: var(--vivid-crimson);
+        border: 2px solid var(--vivid-crimson);
+    }
+
+        .la-btn-secondary:hover {
+            background: var(--light-bg);
+            color: #e04a7a;
+        }
+
+    /* ================= CARD ACTIONS ================= */
+    .la-card-actions {
+        display: flex;
+        gap: 8px;
+    }
+
+    .la-action-btn {
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        border: none;
+        background: var(--off-white);
+        color: var(--text-medium);
+        cursor: pointer;
+        transition: all 0.3s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        overflow: hidden;
+    }
+
+        .la-action-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: 0.5s;
+        }
+
+        .la-action-btn:hover::before {
+            left: 100%;
+        }
+
+        .la-action-btn:hover {
+            transform: translateY(-3px) scale(1.1);
+            box-shadow: 0 5px 15px rgba(241, 94, 140, 0.1);
+        }
+
+    .la-btn-eye {
+        background: var(--primary-gradient);
+        color: var(--white);
+    }
+
+        .la-btn-eye:hover {
+            background: linear-gradient(135deg, #e04a7a 0%, #fd9a4a 100%);
+            box-shadow: 0 8px 20px rgba(241, 94, 140, 0.3);
+            animation: la-eyePulse 1.5s infinite;
+        }
+
+    .la-btn-cancel {
+        background: var(--rejected-light);
+        color: var(--rejected);
+    }
+
+        .la-btn-cancel:hover {
+            background: var(--rejected);
+            color: var(--white);
+            box-shadow: 0 8px 20px rgba(244, 67, 54, 0.3);
+        }
+
+    /* ================= CANCELLATION REQUEST WIDGET ================= */
+    .la-cancellation-widget {
+        position: fixed;
+        top: 0;
+        right: -450px;
+        width: 450px;
+        height: 100vh;
+        background: var(--white);
+        z-index: 9999;
+        box-shadow: -10px 0 40px rgba(0, 0, 0, 0.2);
+        transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        border-left: 1px solid var(--border-color);
+    }
+
+        .la-cancellation-widget.open {
+            right: 0;
+        }
+
+        .la-cancellation-widget.closing {
+            right: -450px;
+        }
+
+        .la-cancellation-widget .la-widget-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: var(--modal-overlay);
+            backdrop-filter: blur(5px);
+            z-index: 9998;
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+        }
+
+        .la-cancellation-widget.open .la-widget-overlay {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .la-cancellation-widget .la-widget-content {
+            display: flex;
+            flex-direction: column;
+            height: 80%;
+            background: var(--white);
+            z-index: 9999;
+            position: relative;
+        }
+
+        .la-cancellation-widget .la-widget-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            background: var(--primary-gradient);
+            color: var(--white);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            flex-shrink: 0;
+        }
+
+            .la-cancellation-widget .la-widget-header h4 {
+                font-size: 18px;
+                font-weight: 700;
+                display: flex;
+                align-items: center;
+                gap: 12px;
+            }
+
+        .la-cancellation-widget .la-widget-close {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: var(--white);
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+            .la-cancellation-widget .la-widget-close:hover {
+                background: rgba(255, 255, 255, 0.2);
+                transform: rotate(90deg);
+            }
+
+        .la-cancellation-widget .la-widget-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 5px;
+        }
+
+        .la-cancellation-widget .la-form-group {
+            margin-bottom: 25px;
+        }
+
+        .la-cancellation-widget .la-form-label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .la-cancellation-widget .la-form-control {
+            width: 100%;
+            padding: 10px 12px;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 13px;
+            transition: all 0.3s;
+            background: var(--white);
+            color: var(--text-dark);
+            font-weight: 500;
+            resize: vertical;
+            min-height: 80px;
+        }
+
+            .la-cancellation-widget .la-form-control:focus {
+                outline: none;
+                border-color: var(--vivid-crimson);
+                box-shadow: 0 0 0 3px rgba(241, 94, 140, 0.1);
+            }
+
+        .la-cancellation-widget .la-modal-info {
+            background: var(--off-white);
+            border-radius: 8px;
+            padding: 12px;
+            border: 1px solid var(--border-color);
+        }
+
+        .la-cancellation-widget .la-info-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border-color);
+            align-items: center;
+        }
+
+            .la-cancellation-widget .la-info-row:last-child {
+                margin-bottom: 0;
+                padding-bottom: 0;
+                border-bottom: none;
+            }
+
+        .la-cancellation-widget .la-info-label {
+            font-size: 11px;
+            color: var(--text-medium);
+            font-weight: 600;
+            text-transform: uppercase;
+            flex: 1;
+        }
+
+        .la-cancellation-widget .la-info-value {
+            font-size: 12px;
+            color: var(--text-dark);
+            font-weight: 600;
+            text-align: right;
+            flex: 2;
+            padding-left: 10px;
+            word-break: break-word;
+        }
+
+        .la-cancellation-widget .la-widget-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+            padding: 20px;
+            border-top: 1px solid var(--border-color);
+            background: var(--off-white);
+            flex-shrink: 0;
+        }
+
+    /* ================= CANCELLATION REQUESTS WIDGET ================= */
+    .la-cancellation-requests-widget {
+        position: fixed;
+        top: 0;
+        right: -450px;
+        width: 450px;
+        height: 100vh;
+        background: var(--white);
+        z-index: 9999;
+        box-shadow: -10px 0 40px rgba(0, 0, 0, 0.2);
+        transition: right 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        border-left: 1px solid var(--border-color);
+    }
+
+        .la-cancellation-requests-widget.open {
+            right: 0;
+        }
+
+        .la-cancellation-requests-widget.closing {
+            right: -450px;
+        }
+
+        .la-cancellation-requests-widget .la-widget-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: var(--modal-overlay);
+            backdrop-filter: blur(5px);
+            z-index: 9998;
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+        }
+
+        .la-cancellation-requests-widget.open ~ .la-widget-overlay {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .la-cancellation-requests-widget .la-widget-content {
+            display: flex;
+            flex-direction: column;
+            height: 80%;
+            background: var(--white);
+        }
+
+        .la-cancellation-requests-widget .la-widget-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            background: var(--primary-gradient);
+            color: var(--white);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            flex-shrink: 0;
+        }
+
+            .la-cancellation-requests-widget .la-widget-header h4 {
+                font-size: 18px;
+                font-weight: 700;
+                display: flex;
+                align-items: center;
+                gap: 12px;
+            }
+
+        .la-cancellation-requests-widget .la-widget-badge {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .la-cancellation-requests-widget .la-widget-close {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: var(--white);
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+            .la-cancellation-requests-widget .la-widget-close:hover {
+                background: rgba(255, 255, 255, 0.2);
+                transform: rotate(90deg);
+            }
+
+        .la-cancellation-requests-widget .la-widget-body {
+            flex: 1;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .la-cancellation-requests-widget .la-widget-tabs {
+            display: flex;
+            border-bottom: 1px solid var(--border-color);
+            background: var(--off-white);
+            padding: 0 15px;
+            flex-shrink: 0;
+        }
+
+        .la-cancellation-requests-widget .la-widget-tab {
+            flex: 1;
+            padding: 15px 10px;
+            border: none;
+            background: transparent;
+            color: var(--text-medium);
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            position: relative;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            white-space: nowrap;
+            overflow: hidden;
+        }
+
+            .la-cancellation-requests-widget .la-widget-tab i {
+                font-size: 14px;
+                margin-bottom: 2px;
+            }
+
+            .la-cancellation-requests-widget .la-widget-tab:hover {
+                color: var(--vivid-crimson);
+                background: rgba(241, 94, 140, 0.05);
+            }
+
+            .la-cancellation-requests-widget .la-widget-tab.active {
+                color: var(--vivid-crimson);
+                background: var(--white);
+            }
+
+                .la-cancellation-requests-widget .la-widget-tab.active::after {
+                    content: '';
+                    position: absolute;
+                    bottom: 0;
+                    left: 50%;
+                    transform: translateX(-50%);
+                    width: 80%;
+                    height: 3px;
+                    background: var(--primary-gradient);
+                    border-radius: 3px 3px 0 0;
+                }
+
+            .la-cancellation-requests-widget .la-widget-tab[data-count]::before {
+                content: attr(data-count);
+                position: absolute;
+                top: 8px;
+                right: 8px;
+                background: var(--vivid-crimson);
+                color: var(--white);
+                font-size: 10px;
+                font-weight: 700;
+                min-width: 18px;
+                height: 18px;
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                line-height: 1;
+            }
+
+        .la-cancellation-requests-widget .la-widget-search {
+            position: relative;
+            padding: 15px;
+            border-bottom: 1px solid var(--border-color);
+            flex-shrink: 0;
+        }
+
+            .la-cancellation-requests-widget .la-widget-search i {
+                position: absolute;
+                left: 25px;
+                top: 50%;
+                transform: translateY(-50%);
+                color: var(--text-light);
+                font-size: 14px;
+            }
+
+    #widgetSearch {
+        width: 100%;
+        padding: 10px 15px 10px 40px;
+        border: 2px solid var(--border-color);
+        border-radius: 8px;
+        font-size: 13px;
+        background: var(--white);
+        color: var(--text-dark);
+        transition: all 0.3s;
+    }
+
+        #widgetSearch:focus {
+            outline: none;
+            border-color: var(--vivid-crimson);
+            box-shadow: 0 0 0 3px rgba(241, 94, 140, 0.1);
+        }
+
+        #widgetSearch::placeholder {
+            color: var(--text-light);
+        }
+
+    .la-search-clear {
+        position: absolute;
+        right: 25px;
+        top: 50%;
+        transform: translateY(-50%);
+        background: transparent;
+        border: none;
+        color: var(--text-light);
+        font-size: 14px;
+        cursor: pointer;
+        display: none;
+        width: 24px;
+        height: 24px;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        transition: all 0.3s;
+    }
+
+        .la-search-clear:hover {
+            background: var(--off-white);
+            color: var(--vivid-crimson);
+        }
+
+    .la-cancellation-requests-widget .la-widget-list {
+        flex: 1;
+        overflow-y: auto;
+        padding: 15px;
+    }
+
+    .la-cancellation-list {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .la-cancellation-item {
+        background: var(--white);
+        border-radius: 10px;
+        padding: 15px;
+        border: 1px solid var(--border-color);
+        box-shadow: 0 4px 15px rgba(241, 94, 140, 0.05);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        animation: la-slideIn 0.5s ease-out;
+        position: relative;
+        overflow: hidden;
+    }
+
+        .la-cancellation-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(241, 94, 140, 0.1);
+            border-color: var(--vivid-crimson);
+        }
+
+        .la-cancellation-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 4px;
+            background: var(--primary-gradient);
+        }
+
+        .la-cancellation-item.pending::before {
+            background: linear-gradient(180deg, var(--pending) 0%, var(--pending) 100%);
+        }
+
+        .la-cancellation-item.approved::before {
+            background: linear-gradient(180deg, var(--approved) 0%, var(--approved) 100%);
+        }
+
+        .la-cancellation-item.rejected::before {
+            background: linear-gradient(180deg, var(--rejected) 0%, var(--rejected) 100%);
+        }
+
+        .la-cancellation-item.cancelled::before {
+            background: linear-gradient(180deg, var(--cancelled) 0%, var(--cancelled) 100%);
+        }
+
+    .la-cancellation-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 12px;
+        margin-left: 4px;
+    }
+
+    .la-cancellation-user {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex: 1;
+        min-width: 0;
+    }
+
+    .la-cancellation-avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: var(--primary-gradient);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--white);
+        font-size: 14px;
+        font-weight: 600;
+        flex-shrink: 0;
+        box-shadow: 0 4px 15px rgba(241, 94, 140, 0.2);
+    }
+
+    .la-cancellation-details {
+        flex: 1;
+        min-width: 0;
+    }
+
+        .la-cancellation-details h5 {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 4px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+    .la-cancellation-status {
+        padding: 6px 12px;
+        border-radius: 15px;
+        font-size: 10px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        white-space: nowrap;
+        margin-left: 8px;
+        flex-shrink: 0;
+    }
+
+    .la-status-pending {
+        background: var(--pending-light);
+        color: var(--pending);
+    }
+
+    .la-status-approved {
+        background: var(--approved-light);
+        color: var(--approved);
+    }
+
+    .la-status-rejected {
+        background: var(--rejected-light);
+        color: var(--rejected);
+    }
+
+    .la-status-cancelled {
+        background: var(--cancelled-light);
+        color: var(--cancelled);
+    }
+
+    .la-cancellation-body {
+        margin: 12px 0 12px 4px;
+    }
+
+    .la-cancellation-row {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 8px;
+        font-size: 12px;
+    }
+
+    .la-cancellation-label {
+        color: var(--text-medium);
+        font-weight: 500;
+        white-space: nowrap;
+        margin-right: 10px;
+    }
+
+    .la-cancellation-value {
+        color: var(--text-dark);
+        font-weight: 600;
+        text-align: right;
+        flex: 1;
+        word-break: break-word;
+        margin-left: 10px;
+    }
+
+    .la-cancellation-reason {
+        background: var(--off-white);
+        border-radius: 8px;
+        padding: 12px;
+        margin-top: 12px;
+        font-size: 12px;
+        color: var(--text-dark);
+        border-left: 3px solid var(--vivid-crimson);
+    }
+
+    .la-cancellation-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 12px;
+        border-top: 1px solid var(--border-color);
+        margin-left: 4px;
+    }
+
+    .la-cancellation-date {
+        font-size: 11px;
+        color: var(--text-medium);
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .la-cancellation-actions {
+        display: flex;
+        gap: 8px;
+    }
+
+    .la-btn-view-details {
+        background: var(--primary-gradient);
+        color: var(--white);
+        border: none;
+        padding: 6px 14px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        white-space: nowrap;
+    }
+
+        .la-btn-view-details:hover {
+            opacity: 0.9;
+        }
+
+    .la-widget-empty,
+    .la-widget-error {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 60px 20px;
+        text-align: center;
+        flex: 1;
+    }
+
+        .la-widget-empty .la-empty-icon,
+        .la-widget-error .la-error-icon {
+            font-size: 60px;
+            color: var(--vivid-crimson);
+            margin-bottom: 20px;
+            opacity: 0.3;
+        }
+
+        .la-widget-error .la-error-icon {
+            color: var(--rejected);
+        }
+
+        .la-widget-empty h5,
+        .la-widget-error h5 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+        }
+
+        .la-widget-empty p,
+        .la-widget-error p {
+            font-size: 14px;
+            color: var(--text-medium);
+            margin-bottom: 20px;
+            max-width: 300px;
+        }
+
+    .la-cancellation-requests-widget .la-widget-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px;
+        border-top: 1px solid var(--border-color);
+        background: var(--off-white);
+        flex-shrink: 0;
+    }
+
+    .la-widget-stats {
+        display: flex;
+        gap: 15px;
+    }
+
+    .la-stat-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+    }
+
+    .la-stat-label {
+        font-size: 10px;
+        color: var(--text-medium);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .la-stat-value {
+        font-size: 16px;
+        font-weight: 700;
+        color: var(--vivid-crimson);
+    }
+
+    #refreshCancellations {
+        padding: 8px 16px;
+        font-size: 12px;
+    }
+
+    /* ================= BODY ================= */
+    .la-body {
+        padding: 0;
+        min-height: calc(100vh - 80px);
+        background: var(--off-white);
+        transition: all 0.3s ease;
+        display: flex;
+        flex-direction: column;
+        height: calc(100vh - 80px);
+        overflow: hidden;
+    }
+
+    .la-form-view {
+        background: var(--light-gradient);
+        padding: 0 !important;
+    }
+
+    /* ================= STATUS FILTER SECTION ================= */
+    .la-status-filter {
+        background: var(--white);
+        padding: 15px 20px;
+        box-shadow: 0 4px 15px rgba(241, 94, 140, 0.1);
+        border-bottom: 1px solid var(--border-color);
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        flex-shrink: 0;
+    }
+
+    .la-filter-buttons {
+        display: flex;
+        gap: 10px;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .la-filter-btn {
+        padding: 8px 15px;
+        border: 2px solid var(--border-color);
+        background: var(--white);
+        border-radius: 25px;
+        font-size: 11px;
+        font-weight: 600;
+        color: var(--text-medium);
+        cursor: pointer;
+        transition: all 0.3s;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        white-space: nowrap;
+    }
+
+        .la-filter-btn:hover {
+            border-color: var(--vivid-crimson);
+            color: var(--vivid-crimson);
+            transform: translateY(-2px);
+        }
+
+        .la-filter-btn.active {
+            background: var(--primary-gradient);
+            border-color: transparent;
+            color: var(--white);
+            box-shadow: 0 4px 15px rgba(241, 94, 140, 0.2);
+        }
+
+    /* ================= SCROLLABLE CARDS CONTAINER ================= */
+    .la-cards-scroll-container {
+        flex: 1;
+        overflow-y: auto;
+        padding: 15px;
+        position: relative;
+    }
+
+        /* Custom Scrollbar */
+        .la-cards-scroll-container::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .la-cards-scroll-container::-webkit-scrollbar-track {
+            background: var(--off-white);
+            border-radius: 4px;
+        }
+
+        .la-cards-scroll-container::-webkit-scrollbar-thumb {
+            background: var(--vivid-crimson);
+            border-radius: 4px;
+        }
+
+            .la-cards-scroll-container::-webkit-scrollbar-thumb:hover {
+                background: var(--orange);
+            }
+
+    /* ================= CARDS GRID ================= */
+    .la-cards-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+        gap: 15px;
+        animation: la-fadeIn 0.6s ease-out;
+    }
+
+    /* ================= CARD ITEM ================= */
+    .la-card-item {
+        background: var(--white);
+        border-radius: 12px;
+        padding: 15px;
+        box-shadow: var(--card-shadow);
+        border: 1px solid var(--border-color);
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        position: relative;
+        overflow: hidden;
+        cursor: pointer;
+        animation: la-cardAppear 0.5s ease-out;
+        margin: 0;
+    }
+
+        .la-card-item:hover {
+            transform: translateY(-5px) scale(1.01);
+            box-shadow: var(--card-shadow-hover);
+            border-color: var(--vivid-crimson);
+        }
+
+        .la-card-item::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(241, 94, 140, 0.3), transparent);
+        }
+
+        .la-card-item.la-pending {
+            border-left: 4px solid var(--pending);
+        }
+
+        .la-card-item.la-approved {
+            border-left: 4px solid var(--approved);
+        }
+
+        .la-card-item.la-rejected {
+            border-left: 4px solid var(--rejected);
+        }
+
+        .la-card-item.la-cancelled {
+            border-left: 4px solid var(--cancelled);
+        }
+
+    .la-card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 15px;
+    }
+
+    .la-user-info {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .hide-input {
+        display: none;
+    }
+
+
+    .la-user-avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: var(--primary-gradient);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--white);
+        font-size: 16px;
+        font-weight: 600;
+        box-shadow: 0 4px 15px rgba(241, 94, 140, 0.2);
+    }
+
+    .la-user-details h3 {
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--text-dark);
+        margin-bottom: 3px;
+    }
+
+    .la-card-status {
+        padding: 4px 12px;
+        border-radius: 15px;
+        font-size: 9px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .la-status-pending {
+        background: var(--pending-light);
+        color: var(--pending);
+    }
+
+    .la-status-approved {
+        background: var(--approved-light);
+        color: var(--approved);
+    }
+
+    .la-status-rejected {
+        background: var(--rejected-light);
+        color: var(--rejected);
+    }
+
+    .la-status-cancelled {
+        background: var(--cancelled-light);
+        color: var(--cancelled);
+    }
+
+    .la-card-details {
+        margin-bottom: 15px;
+    }
+
+    .la-detail-row {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 8px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    .la-detail-label {
+        font-size: 9px;
+        color: var(--text-medium);
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .la-detail-value {
+        font-size: 11px;
+        font-weight: 600;
+        color: var(--text-dark);
+    }
+
+    .la-card-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 12px;
+        border-top: 1px solid var(--border-color);
+    }
+
+    .la-request-type {
+        font-size: 12px;
+        color: var(--vivid-crimson);
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    /* ================= FORM VIEW ================= */
+    .la-form-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+        padding: 15px 20px;
+        background: var(--white);
+        box-shadow: 0 4px 15px rgba(241, 94, 140, 0.1);
+        border-bottom: 1px solid var(--border-color);
+        position: sticky;
+        top: 0;
+        z-index: 10;
+    }
+
+        .la-form-header h2 {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+            .la-form-header h2 i {
+                color: var(--vivid-crimson);
+                font-size: 24px;
+            }
+
+    .la-form-scroll-container {
+        flex: 1;
+        overflow-y: auto;
+        padding: 15px;
+    }
+
+    .la-form-card {
+        background: var(--white);
+        border-radius: var(--border-radius);
+        padding: 20px;
+        box-shadow: var(--card-shadow);
+        border: 1px solid var(--border-color);
+        animation: la-formAppear 0.6s ease-out;
+        max-width: 100%;
+        margin: 0 auto;
+    }
+
+    /* ================= FORM TABS ================= */
+    .la-form-tabs {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 20px;
+        border-bottom: 2px solid var(--border-color);
+        padding-bottom: 12px;
+        flex-wrap: wrap;
+    }
+
+    .la-form-tab {
+        padding: 12px 20px;
+        background: var(--off-white);
+        border: none;
+        border-radius: 8px;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--text-medium);
+        cursor: pointer;
+        transition: all 0.3s;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        position: relative;
+        overflow: hidden;
+        white-space: nowrap;
+    }
+
+        .la-form-tab::before {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--primary-gradient);
+            transition: width 0.3s;
+        }
+
+        .la-form-tab:hover {
+            background: var(--medium-bg);
+            color: var(--vivid-crimson);
+            transform: translateY(-2px);
+        }
+
+        .la-form-tab.active {
+            background: var(--primary-gradient);
+            color: var(--white);
+            box-shadow: 0 8px 20px rgba(241, 94, 140, 0.2);
+        }
+
+            .la-form-tab.active::before {
+                width: 100%;
+            }
+
+    /* ================= TAB CONTENT ================= */
+    .la-tab-content {
+        position: relative;
+    }
+
+    .la-tab-pane {
+        display: none;
+        animation: la-fadeIn 0.5s ease-out;
+    }
+
+        .la-tab-pane.active {
+            display: block;
+        }
+
+    /* ================= FORM GRID ================= */
+    .la-form-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 20px;
+        margin-bottom: 25px;
+    }
+
+    .la-form-group {
+        position: relative;
+    }
+
+    #UserID {
+        display: none;
+    }
+
+
+    .la-form-group.la-premium {
+        background: var(--off-white);
+        padding: 8px;
+        border-radius: 10px;
+        border: 1px solid var(--border-color);
+        transition: all 0.3s;
+        box-shadow: 0 5px 15px rgba(241, 94, 140, 0.03);
+    }
+
+        .la-form-group.la-premium:hover {
+            border-color: var(--vivid-crimson);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(241, 94, 140, 0.1);
+        }
+
+    .la-form-group.la-full-width {
+        grid-column: 1 / -1;
+    }
+
+    .la-form-icon {
+        position: absolute;
+        left: 20px;
+        top: 40px;
+        color: var(--vivid-crimson);
+        font-size: 16px;
+        z-index: 2;
+    }
+
+    .la-form-label {
+        display: block;
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--text-dark);
+        margin-bottom: 8px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        position: relative;
+        padding-left: 25px;
+    }
+
+        .la-form-label::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 5px;
+            height: 5px;
+            background: var(--vivid-crimson);
+            border-radius: 50%;
+            animation: la-pulse 2s infinite;
+        }
+
+    .la-form-control {
+        width: 100%;
+        padding: 10px 10px 10px 45px;
+        border: 2px solid var(--border-color);
+        border-radius: 8px;
+        font-size: 14px;
+        transition: all 0.3s;
+        background: var(--white);
+        color: var(--text-dark);
+        font-weight: 500;
+    }
+
+        .la-form-control:focus {
+            outline: none;
+            border-color: var(--vivid-crimson);
+            box-shadow: 0 0 0 3px rgba(241, 94, 140, 0.1);
+        }
+
+        .la-form-control::placeholder {
+            color: var(--text-light);
+        }
+
+    select.la-form-control:not([multiple]) {
+        appearance: none;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%23f15e8c' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 12px center;
+        background-size: 14px;
+        padding-right: 35px;
+    }
+
+    textarea.la-form-control {
+        min-height: 80px;
+        resize: vertical;
+        line-height: 1.4;
+    }
+
+    .la-form-hint {
+        display: block;
+        font-size: 11px;
+        color: var(--text-light);
+        margin-top: 5px;
+        font-style: italic;
+    }
+    /* ================= LOADING STATE ================= */
+    .la-loading-state {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 60px 15px;
+        text-align: center;
+        grid-column: 1 / -1;
+    }
+
+    .la-loading-spinner {
+        font-size: 40px;
+        color: var(--vivid-crimson);
+        margin-bottom: 15px;
+        animation: la-spin 1.5s linear infinite;
+    }
+
+    .la-loading-text {
+        font-size: 14px;
+        color: var(--text-medium);
+        font-weight: 500;
+    }
+
+    /* ================= EMPTY STATE ================= */
+    .la-empty-state {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 60px 15px;
+        text-align: center;
+        grid-column: 1 / -1;
+        animation: la-fadeIn 0.6s ease-out;
+    }
+
+    .la-empty-icon {
+        font-size: 60px;
+        color: var(--vivid-crimson);
+        margin-bottom: 20px;
+        opacity: 0.3;
+        animation: la-float 3s ease-in-out infinite;
+    }
+
+    .la-empty-state h3 {
+        font-size: 20px;
+        font-weight: 700;
+        color: var(--text-dark);
+        margin-bottom: 10px;
+    }
+
+    .la-empty-state p {
+        font-size: 14px;
+        color: var(--text-medium);
+        margin-bottom: 25px;
+        max-width: 350px;
+    }
+
+    /* ================= ANIMATIONS ================= */
+    @@keyframes la-shine {
+        0% {
+            transform: translateX(-100%);
+        }
+
+        100% {
+            transform: translateX(100%);
+        }
+    }
+
+    @@keyframes la-spin {
+        0% {
+            transform: rotate(0deg);
+        }
+
+        100% {
+            transform: rotate(360deg);
+        }
+    }
+
+    @@keyframes la-fadeIn {
+        from {
+            opacity: 0;
+        }
+
+        to {
+            opacity: 1;
+        }
+    }
+
+    @@keyframes la-slideDown {
+        from {
+            opacity: 0;
+            transform: translateY(-30px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @@keyframes la-slideIn {
+        from {
+            opacity: 0;
+            transform: translateX(-30px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+
+    @@keyframes la-formAppear {
+        from {
+            opacity: 0;
+            transform: translateY(30px) scale(0.95);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+    }
+
+    @@keyframes la-cardAppear {
+        from {
+            opacity: 0;
+            transform: translateY(20px) scale(0.98);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+    }
+
+    @@keyframes la-pulse {
+        0%, 100% {
+            opacity: 1;
+        }
+
+        50% {
+            opacity: 0.5;
+        }
+    }
+
+    @@keyframes la-float {
+        0%, 100% {
+            transform: translateY(0);
+        }
+
+        50% {
+            transform: translateY(-15px);
+        }
+    }
+
+    @@keyframes la-eyePulse {
+        0%, 100% {
+            transform: translateY(-3px) scale(1.1);
+            box-shadow: 0 8px 20px rgba(241, 94, 140, 0.3);
+        }
+
+        50% {
+            transform: translateY(-3px) scale(1.15);
+            box-shadow: 0 12px 25px rgba(241, 94, 140, 0.4);
+        }
+    }
+
+    @@keyframes la-modalAppear {
+        from {
+            opacity: 0;
+            transform: translateY(-30px) scale(0.95);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+    }
+
+    /* ================= RESPONSIVE DESIGN ================= */
+    @@media (max-width: 768px) {
+        .la-main-header {
+            padding: 12px 15px;
+            flex-direction: column;
+            gap: 12px;
+            text-align: center;
+        }
+
+        .la-header-actions {
+            width: 100%;
+            justify-content: center;
+        }
+
+        .la-body {
+            padding: 0;
+        }
+
+        .la-status-filter {
+            padding: 12px 15px;
+        }
+
+        .la-filter-buttons {
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            justify-content: flex-start;
+            padding-bottom: 5px;
+        }
+
+        .la-filter-btn {
+            padding: 6px 12px;
+            font-size: 10px;
+            flex-shrink: 0;
+        }
+
+        .la-cards-scroll-container {
+            padding: 12px;
+        }
+
+        .la-cards-grid {
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        .la-card-item {
+            padding: 12px;
+            border-radius: 10px;
+        }
+
+        .la-form-header {
+            padding: 12px 15px;
+            flex-direction: column;
+            gap: 12px;
+            text-align: center;
+        }
+
+            .la-form-header h2 {
+                font-size: 18px;
+            }
+
+        .la-form-scroll-container {
+            padding: 12px;
+        }
+
+        .la-form-card {
+            padding: 15px;
+        }
+
+        .la-form-tabs {
+            flex-direction: column;
+        }
+
+        .la-form-tab {
+            width: 100%;
+            justify-content: center;
+            padding: 10px 15px;
+            font-size: 11px;
+        }
+
+        .la-form-grid {
+            grid-template-columns: 1fr;
+            gap: 15px;
+        }
+
+        .la-form-group.la-premium {
+            padding: 6px;
+            margin-top: 20px;
+        }
+
+        .la-form-label {
+            font-size: 11px;
+            padding-left: 20px;
+        }
+
+        .la-form-control {
+            padding: 8px 8px 8px 40px;
+            font-size: 13px;
+        }
+
+        .la-form-icon {
+            left: 15px;
+            top: 35px;
+            font-size: 14px;
+        }
+        /* Cancellation Widget responsive */
+        .la-cancellation-widget {
+            width: 100%;
+            right: -100%;
+        }
+
+            .la-cancellation-widget.open {
+                right: 0;
+            }
+
+            .la-cancellation-widget.closing {
+                right: -100%;
+            }
+
+        .la-cancellation-requests-widget {
+            width: 100%;
+            right: -100%;
+        }
+
+            .la-cancellation-requests-widget.open {
+                right: 0;
+            }
+
+            .la-cancellation-requests-widget.closing {
+                right: -100%;
+            }
+
+            .la-cancellation-widget .la-widget-body,
+            .la-cancellation-requests-widget .la-widget-body {
+                padding: 5px;
+            }
+
+        .la-cancellation-widget .la-widget-footer {
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .la-cancellation-requests-widget .la-widget-tabs {
+            overflow-x: auto;
+            padding: 0 10px;
+        }
+
+        .la-cancellation-requests-widget .la-widget-tab {
+            padding: 12px 8px;
+            font-size: 11px;
+            min-width: 80px;
+        }
+
+        .la-cancellation-item {
+            padding: 12px;
+        }
+
+        .la-cancellation-actions {
+            flex-direction: column;
+            width: 100%;
+        }
+
+        .la-btn-view-details {
+            width: 100%;
+            justify-content: center;
+        }
+    }
+
+    @@media (min-width: 769px) and (max-width: 1024px) {
+        .la-cards-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .la-form-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .la-form-group.la-full-width {
+            grid-column: 1 / -1;
+        }
+    }
+
+    /* ================= DARK MODE ================= */
+    @@media (prefers-color-scheme: dark) {
+        :root {
+            --white: #1a1a2e;
+            --off-white: #16213e;
+            --text-dark: #e6e6e6;
+            --text-medium: #b8b8b8;
+            --text-light: #8a8a8a;
+            --border-color: #2d2d4d;
+            --light-bg: #1f1f38;
+            --medium-bg: #252547;
+            --modal-overlay: rgba(0, 0, 0, 0.7);
+            --widget-bg: #1a1a2e;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 100%);
+        }
+
+        .la-main-card {
+            background: var(--white);
+        }
+
+        .la-form-view {
+            background: linear-gradient(135deg, var(--off-white) 0%, var(--white) 100%);
+        }
+
+        .la-status-filter,
+        .la-form-card,
+        .la-card-item,
+        .la-form-group.la-premium,
+        .la-cancellation-item,
+        .la-cancellation-widget,
+        .la-cancellation-requests-widget {
+            background: var(--white);
+            border-color: var(--border-color);
+            color: var(--text-dark);
+        }
+
+        .la-form-control,
+        textarea.la-form-control {
+            background: var(--off-white);
+            border-color: var(--border-color);
+            color: var(--text-dark);
+        }
+
+            .la-form-control::placeholder,
+            textarea.la-form-control::placeholder {
+                color: var(--text-light);
+            }
+
+        .la-form-label,
+        .la-user-details h3,
+        .la-detail-value,
+        .la-info-value,
+        .la-cancellation-details h5,
+        .la-cancellation-value {
+            color: var(--text-dark);
+        }
+
+        .la-filter-btn,
+        .la-widget-tab {
+            background: var(--off-white);
+            color: var(--text-medium);
+        }
+
+        .la-btn-secondary {
+            background: var(--off-white);
+            color: var(--vivid-crimson);
+        }
+
+        .la-empty-state h3 {
+            color: var(--text-dark);
+        }
+
+        .la-empty-icon {
+            color: var(--vivid-crimson);
+        }
+
+        .la-cancellation-widget .la-widget-overlay,
+        .la-cancellation-requests-widget .la-widget-overlay {
+            background: var(--modal-overlay);
+        }
+
+        .la-cancellation-reason {
+            background: var(--off-white);
+            border-left-color: var(--vivid-crimson);
+        }
+        /* Scrollbar for dark mode */
+        .la-cards-scroll-container::-webkit-scrollbar-track {
+            background: var(--off-white);
+        }
+
+        .la-cards-scroll-container::-webkit-scrollbar-thumb {
+            background: var(--vivid-crimson);
+        }
+
+        .la-form-scroll-container::-webkit-scrollbar-track {
+            background: var(--off-white);
+        }
+
+        .la-form-scroll-container::-webkit-scrollbar-thumb {
+            background: var(--vivid-crimson);
+        }
+    }
+    /* ================= EXACT BUTTON FIX FOR LEAVE APPLICATION ================= */
+    /* Make header buttons exactly like Shift Request */
+    .la-main-header .la-btn,
+    .la-header-actions .la-btn {
+        padding: 4px 10px !important; /* Exact padding from Shift Request */
+        font-size: 10px !important; /* Exact font size */
+        min-width: 0 !important; /* Remove any minimum width */
+        width: auto !important; /* Auto width based on content */
+        height: 32px !important; /* Fixed height to match */
+        line-height: 1 !important; /* Proper line height */
+        white-space: nowrap !important; /* Prevent text wrapping */
+        border-radius: 10px !important; /* Match border radius */
+        margin: 0 !important; /* Remove any margins */
+        flex: 0 0 auto !important; /* Prevent flex stretching */
+    }
+
+    /* Fix the header actions container */
+    .la-header-actions {
+        display: flex;
+        gap: 8px; /* Match Shift Request gap */
+        align-items: center;
+        flex-wrap: nowrap;
+    }
+    /* Ensure the three specific buttons are identical */
+    #btnShowCancellationWidget,
+    #btnViewAll,
+    #btnAddNew {
+        padding: 4px 10px !important;
+        font-size: 10px !important;
+    }
+
+    /* Fix for mobile if needed */
+    @@media (max-width: 768px) {
+        .la-main-header .la-btn,
+        .la-header-actions .la-btn {
+            padding: 4px 8px !important; /* Slightly smaller on mobile */
+            height: 30px !important;
+        }
+    }
+    /* ===== ULTIMATE FIX FOR CANCELLATION WIDGET BUTTONS ===== */
+    /* This will override everything */
+    .la-cancellation-widget .la-widget-footer {
+        display: flex !important;
+        flex-direction: row !important;
+        justify-content: flex-end !important;
+        align-items: center !important;
+        gap: 10px !important;
+        flex-wrap: nowrap !important;
+    }
+
+        .la-cancellation-widget .la-widget-footer .la-btn {
+            min-width: 100px !important;
+            width: auto !important;
+            padding: 8px 16px !important;
+            margin: 0 !important;
+            display: inline-flex !important;
+        }
+
+    /* Target the specific buttons by ID for maximum specificity */
+    #cancellationWidget .la-widget-footer #cancelRequestBtn,
+    #cancellationWidget .la-widget-footer #submitCancellationBtn {
+        display: inline-flex !important;
+        margin: 0 5px !important;
+    }
+
+    /* Remove any column styling */
+    .la-cancellation-widget .la-widget-footer {
+        flex-direction: row !important;
+    }
+
+    /* Kill any media queries that might affect this */
+    @@media (max-width: 768px) {
+        .la-cancellation-widget .la-widget-footer {
+            flex-direction: row !important;
+        }
+
+            .la-cancellation-widget .la-widget-footer .la-btn {
+                width: auto !important;
+            }
+    }
+
+    /* Only stack on VERY small screens */
+    @@media (max-width: 400px) {
+        .la-cancellation-widget .la-widget-footer {
+            flex-wrap: wrap !important;
+        }
+
+            .la-cancellation-widget .la-widget-footer .la-btn {
+                width: 100% !important;
+            }
+    }
+
+    .la-form-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 12px;
+        padding: 20px 24px;
+        border-top: 1px solid var(--border-color);
+        margin-top: 15px;
+    }
+
+        .la-form-actions .la-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8px 24px;
+            min-width: 120px;
+            font-size: 14px;
+            font-weight: 600;
+            white-space: nowrap;
+            gap: 8px;
+        }
+
+    /* ===== TABLET & LARGER MOBILE (401px to 768px) - Center buttons ===== */
+    @@media (max-width: 768px) and (min-width: 401px) {
+        .la-form-actions {
+            justify-content: center !important;
+            gap: 16px !important;
+            padding: 16px 20px !important;
+        }
+
+            .la-form-actions .la-btn {
+                padding: 10px 18px !important;
+                min-width: 100px !important;
+                font-size: 13px !important;
+            }
+    }
+
+    /* ===== MOBILE (320px to 400px) - Center, slightly larger buttons ===== */
+    @@media (max-width: 400px) {
+        .la-form-actions {
+            justify-content: center !important; /* Center the buttons */
+            gap: 12px !important;
+            padding: 16px 16px !important;
+            flex-wrap: nowrap !important; /* Keep in single line */
+        }
+
+            .la-form-actions .la-btn {
+                padding: 6px 16px !important;
+                min-width: 85px !important;
+                font-size: 12px !important;
+                gap: 6px !important;
+            }
+
+                .la-form-actions .la-btn i {
+                    font-size: 12px !important;
+                }
+    }
+
+    /* ===== VERY SMALL (300px to 319px) - Still single line but tighter ===== */
+    @@media (max-width: 319px) {
+        .la-form-actions {
+            justify-content: center !important;
+            gap: 8px !important;
+            padding: 12px 12px !important;
+            flex-wrap: nowrap !important;
+        }
+
+            .la-form-actions .la-btn {
+                padding: 6px 10px !important;
+                min-width: 70px !important;
+                font-size: 10px !important;
+                gap: 4px !important;
+            }
+
+                .la-form-actions .la-btn i {
+                    font-size: 10px !important;
+                }
+    }
+
+    /* ===== BELOW 300px - STACK VERTICALLY (wrap to new lines) ===== */
+    @@media (max-width: 259px) {
+        .la-form-actions {
+            flex-direction: column !important; /* Stack vertically */
+            align-items: stretch !important; /* Full width buttons */
+            gap: 10px !important;
+            padding: 15px !important;
+        }
+
+            .la-form-actions .la-btn {
+                width: 100% !important; /* Full width */
+                justify-content: center !important;
+                padding: 6px 16px !important;
+                min-width: unset !important;
+                font-size: 13px !important;
+            }
+
+                .la-form-actions .la-btn i {
+                    font-size: 14px !important;
+                }
+    }
+    /* ===== SIMPLE RESPONSIVE HEADER BUTTONS WITH SCROLL ===== */
+
+    /* Make header actions scrollable on mobile */
+    @@media (max-width: 768px) {
+        .la-header-actions {
+            width: 100%;
+            overflow-x: auto;
+            overflow-y: hidden;
+            -webkit-overflow-scrolling: touch;
+            justify-content: flex-start;
+            flex-wrap: nowrap;
+            padding-bottom: 5px;
+        }
+            /* Style the scrollbar (optional) */
+            .la-header-actions::-webkit-scrollbar {
+                height: 2px;
+            }
+
+            .la-header-actions::-webkit-scrollbar-track {
+                background: rgba(255, 255, 255, 0.1);
+            }
+
+            .la-header-actions::-webkit-scrollbar-thumb {
+                background: rgba(255, 255, 255, 0.3);
+                border-radius: 10px;
+            }
+            /* Prevent buttons from wrapping */
+            .la-header-actions .la-btn {
+                flex-shrink: 0;
+                white-space: nowrap;
+            }
+    }
+
+    /* Adjust button sizes on very small screens */
+    @@media (max-width: 480px) {
+        .la-header-actions .la-btn {
+            padding: 4px 8px !important;
+            font-size: 9px !important;
+        }
+
+            .la-header-actions .la-btn i {
+                font-size: 10px !important;
+            }
+    }
+
+    @@media (prefers-color-scheme: dark) {
+        .la-form-control[type="date"],
+        .la-form-control[type="date"]:focus,
+        .la-form-control[type="date"]:hover,
+        input.la-form-control[type="date"],
+        input[type="date"].la-form-control {
+            background-color: #1a1a2e !important; /* Your dark background color */
+            color: #e6e6e6 !important;
+            border-color: #2d2d4d !important;
+        }
+        /* For the date picker dropdown (calendar popup) */
+        ::-webkit-calendar-picker {
+            background-color: #1a1a2e !important;
+            color: #e6e6e6 !important;
+        }
+    }
+</style>
+
+<script>
+  // ================= WORK REQUEST MANAGER =================
+
+class WorkRequestManager {
+    constructor() {
+        this.initializeProperties();
+        this.bindEvents();
+        this.init();
+    }
+
+    // ================= PROPERTIES =================
+    initializeProperties() {
+        // Data storage
+        this.usersData = [];
+        this.allWorkRequestData = [];
+        this.filteredWorkRequestData = [];
+        this.cancellationData = [];
+        this.currentCancellationTab = 'pending';
+
+        // UI State
+        this.isEditMode = false;
+        this.currentFilter = 'all';
+        this.currentUser = null;
+
+        // Date Filter
+        const today = new Date();
+        const firstDayOfMonth = new Date(today.getFullYear(), today.getMonth(), 1);
+        this.dateFilter = {
+            from: this.formatDateForInput(firstDayOfMonth),
+            to: this.formatDateForInput(today)
+        };
+
+        // Cache selectors
+        this.selectors = {
+            form: '#WorkRequestForm',
+            formContainer: '#formContainer',
+            dataContainer: '#dataContainer',
+            workRequestList: '#work-request-list',
+            btnAddNew: '#btnAddNew',
+            btnCancel: '#btnCancel',
+            btnReset: '#btnReset',
+            btnViewAll: '#btnViewAll',
+            btnEmptyAdd: '#btnEmptyAdd',
+            formTitle: '#formTitle',
+            cancellationWidget: '#cancellationWidget',
+            cancellationRequestsWidget: '#cancellationRequestsWidget',
+            cancellationList: '#cancellationList',
+            btnDateFilter: '#btnDateFilterWork'
+        };
+
+        // Cancellation Widget Manager
+        this.cancellationWidget = null;
+    }
+
+    // ================= DATE FILTER METHODS =================
+    formatDateForInput(date) {
+        const year = date.getFullYear();
+        const month = String(date.getMonth() + 1).padStart(2, '0');
+        const day = String(date.getDate()).padStart(2, '0');
+        return `${year}-${month}-${day}`;
+    }
+
+    formatDateDisplay(dateStr) {
+        if (!dateStr) return '';
+        const parts = dateStr.split('-');
+        if (parts.length !== 3) return dateStr;
+        const date = new Date(parts[0], parts[1] - 1, parts[2]);
+        return date.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+    }
+
+    openDateFilterModal() {
+        // Check if modal already exists
+        let modal = document.getElementById('dateFilterModalWork');
+        if (modal) {
+            this.updateDateFilterModalValues();
+            const bsModal = bootstrap.Modal.getInstance(modal);
+            if (bsModal) {
+                bsModal.show();
+            } else {
+                new bootstrap.Modal(modal, { backdrop: true, keyboard: true }).show();
+            }
+            return;
+        }
+
+        // Create modal HTML
+        const modalHtml = `
+        <div class="modal fade date-filter-modal" id="dateFilterModalWork" tabindex="-1" aria-hidden="true" data-bs-backdrop="true">
+            <div class="modal-dialog modal-dialog-centered" style="max-width: 420px;">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">
+                            <i class="fas fa-calendar-alt me-2"></i> Filter Work by Date
+                        </h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="filter-date-group">
+                            <label><i class="fas fa-calendar-day me-1" style="color:#f15e8c;"></i> From</label>
+                            <input type="date" id="filterFromDateWork" class="form-control" />
+                        </div>
+                        <div class="filter-date-group">
+                            <label><i class="fas fa-calendar-day me-1" style="color:#fdac64;"></i> To</label>
+                            <input type="date" id="filterToDateWork" class="form-control" />
+                        </div>
+
+                        <div class="filter-quick-options">
+                            <button class="quick-filter-btn" data-days="month">This Month</button>
+                            <button class="quick-filter-btn" data-days="7">7 Days</button>
+                            <button class="quick-filter-btn" data-days="1">Today</button>
+                        </div>
+
+                        <div id="activeFilterInfoWork" class="active-filter-info" style="display: none;">
+                            <i class="fas fa-filter"></i>
+                            <span id="filterInfoTextWork">Filtering by date range</span>
+                            <button class="clear-filter-btn" id="clearFilterBtnWork">
+                                <i class="fas fa-times"></i> Clear
+                            </button>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn-filter-clear" id="clearFilterBtnModalWork">
+                            <i class="fas fa-undo-alt me-1"></i> Clear
+                        </button>
+                        <button type="button" class="btn-filter-apply" id="applyFilterBtnWork">
+                            <i class="fas fa-check me-1"></i> Apply
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    `;
+
+        document.body.insertAdjacentHTML('beforeend', modalHtml);
+        modal = document.getElementById('dateFilterModalWork');
+
+        // Set default values to current month's first date to today
+        const today = new Date();
+        const firstDayOfMonth = new Date(today.getFullYear(), today.getMonth(), 1);
+        const todayStr = this.formatDateForInput(today);
+        const firstDayStr = this.formatDateForInput(firstDayOfMonth);
+
+        document.getElementById('filterFromDateWork').value = firstDayStr;
+        document.getElementById('filterToDateWork').value = todayStr;
+
+        const fromDateInput = document.getElementById('filterFromDateWork');
+        const toDateInput = document.getElementById('filterToDateWork');
+        const applyBtn = document.getElementById('applyFilterBtnWork');
+        const clearBtn = document.getElementById('clearFilterBtnModalWork');
+        const clearFilterBtn = document.getElementById('clearFilterBtnWork');
+        const quickBtns = document.querySelectorAll('#dateFilterModalWork .quick-filter-btn');
+
+        // Store reference to this for use inside event handlers
+        const self = this;
+
+        quickBtns.forEach(btn => {
+            btn.addEventListener('click', function () {
+                const days = parseInt(this.dataset.days);
+                const today = new Date();
+
+                if (this.dataset.days === 'month') {
+                    const firstDayOfMonth = new Date(today.getFullYear(), today.getMonth(), 1);
+                    fromDateInput.value = self.formatDateForInput(firstDayOfMonth);
+                    toDateInput.value = self.formatDateForInput(today);
+                } else {
+                    const fromDate = new Date(today);
+                    fromDate.setDate(today.getDate() - days + 1);
+                    fromDateInput.value = self.formatDateForInput(fromDate);
+                    toDateInput.value = self.formatDateForInput(today);
+                }
+
+                quickBtns.forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // Mark "This Month" button as active by default
+        const monthBtn = document.querySelector('#dateFilterModalWork .quick-filter-btn[data-days="month"]');
+        if (monthBtn) monthBtn.classList.add('active');
+
+        applyBtn.addEventListener('click', function () {
+            self.applyDateFilterToRequests();
+            const bsModal = bootstrap.Modal.getInstance(modal);
+            if (bsModal) bsModal.hide();
+        });
+
+        clearBtn.addEventListener('click', function () {
+            self.clearDateFilterFromRequests();
+            const bsModal = bootstrap.Modal.getInstance(modal);
+            if (bsModal) bsModal.hide();
+        });
+
+        clearFilterBtn.addEventListener('click', function () {
+            self.clearDateFilterFromRequests();
+            const bsModal = bootstrap.Modal.getInstance(modal);
+            if (bsModal) bsModal.hide();
+        });
+
+        fromDateInput.addEventListener('change', function () {
+            quickBtns.forEach(b => b.classList.remove('active'));
+        });
+        toDateInput.addEventListener('change', function () {
+            quickBtns.forEach(b => b.classList.remove('active'));
+        });
+
+        const bsModal = new bootstrap.Modal(modal, { backdrop: true, keyboard: true });
+        bsModal.show();
+    }
+
+    applyDateFilterToRequests() {
+        const fromDate = document.getElementById('filterFromDateWork').value;
+        const toDate = document.getElementById('filterToDateWork').value;
+
+        if (!fromDate && !toDate) {
+            this.showError('Please select a date range to filter.');
+            return;
+        }
+
+        if (fromDate && toDate && fromDate > toDate) {
+            this.showError('From date cannot be after To date.');
+            return;
+        }
+
+        this.dateFilter = {
+            from: fromDate || '',
+            to: toDate || ''
+        };
+
+        this.loadWorkRequestData();
+        this.updateDateFilterBadge();
+        this.updateActiveFilterInfo();
+    }
+
+    clearDateFilterFromRequests() {
+        const today = new Date();
+        const firstDayOfMonth = new Date(today.getFullYear(), today.getMonth(), 1);
+        this.dateFilter = {
+            from: this.formatDateForInput(firstDayOfMonth),
+            to: this.formatDateForInput(today)
+        };
+        this.loadWorkRequestData();
+        this.updateDateFilterBadge();
+        this.updateActiveFilterInfo();
+    }
+
+    updateDateFilterModalValues() {
+        const fromInput = document.getElementById('filterFromDateWork');
+        const toInput = document.getElementById('filterToDateWork');
+        if (fromInput) fromInput.value = this.dateFilter.from || '';
+        if (toInput) toInput.value = this.dateFilter.to || '';
+        this.updateActiveFilterInfo();
+    }
+
+    updateActiveFilterInfo() {
+        const infoDiv = document.getElementById('activeFilterInfoWork');
+        const infoText = document.getElementById('filterInfoTextWork');
+        if (!infoDiv || !infoText) return;
+
+        if (this.dateFilter && (this.dateFilter.from || this.dateFilter.to)) {
+            infoDiv.style.display = 'flex';
+            let text = '';
+            if (this.dateFilter.from && this.dateFilter.to) {
+                text = `${this.formatDateDisplay(this.dateFilter.from)} → ${this.formatDateDisplay(this.dateFilter.to)}`;
+            } else if (this.dateFilter.from) {
+                text = `From ${this.formatDateDisplay(this.dateFilter.from)}`;
+            } else {
+                text = `Up to ${this.formatDateDisplay(this.dateFilter.to)}`;
+            }
+            infoText.textContent = text;
+        } else {
+            infoDiv.style.display = 'none';
+        }
+    }
+
+    updateDateFilterBadge() {
+        const btn = document.getElementById('btnDateFilterWork');
+        if (!btn) return;
+        const dot = btn.querySelector('.filter-dot');
+        if (!dot) return;
+
+        if (this.dateFilter && (this.dateFilter.from || this.dateFilter.to)) {
+            dot.style.display = 'block';
+            btn.classList.add('has-filter');
+        } else {
+            dot.style.display = 'none';
+            btn.classList.remove('has-filter');
+        }
+    }
+
+    // ================= EVENT BINDING =================
+    bindEvents() {
+        // Navigation events
+        $(this.selectors.btnAddNew).on('click', () => {
+            this.isEditMode = false;
+            $(this.selectors.formTitle).text('New Work Request');
+            this.resetForm();
+            this.showFormView();
+        });
+
+        $(this.selectors.btnCancel).on('click', () => {
+            this.showTableView();
+        });
+
+        $(this.selectors.btnEmptyAdd).on('click', () => {
+            this.isEditMode = false;
+            $(this.selectors.formTitle).text('New Work Request');
+            this.resetForm();
+            this.showFormView();
+        });
+        $(this.selectors.btnViewAll).on('click', () => {
+            this.showTableView();
+            $('.la-filter-btn[data-status="all"]').click();
+        });
+
+        // Date Filter Button
+        $(this.selectors.btnDateFilter).on('click', () => {
+            this.openDateFilterModal();
+        });
+
+        // Form events
+        $(this.selectors.form).on('submit', (e) => this.handleFormSubmit(e));
+        $(this.selectors.btnReset).on('click', () => this.resetForm());
+
+        // Filter events only
+        $('.la-filter-btn').on('click', (e) => this.handleFilterClick(e));
+
+        // Form field events
+        $(this.selectors.form).on('blur', 'input, select, textarea', (e) => this.validateField(e.target));
+
+        // Request Type change event
+        $('#request_type').on('change', () => this.handleRequestTypeChange());
+
+        // Date validation events
+        $('#WFH_FromDate, #WFH_ToDate').on('change', () => {
+            this.validateWFHDateRange();
+            this.calculateDays();
+        });
+
+        // Time validation events
+        $('#Overtime_FromTime, #Overtime_ToTime').on('change', () => {
+            this.validateOvertimeTime();
+        });
+
+        // Request Date default to today
+        $('#Request_Date').on('focus', function() {
+            if (!$(this).val()) {
+                $(this).val(TSDateUtils.getToday());
+            }
+        });
+
+        // Status change event
+        $('#Status').on('change', () => {
+            this.handleStatusChange();
+            this.handleTabVisibility();
+        });
+
+        // Tab switching
+        $('.la-form-tab').on('click', (e) => this.switchTab(e));
+
+        // Card click events (delegated)
+        $(document).on('click', '.la-card-item', (e) => {
+            const workRequestId = $(e.currentTarget).data('work-request-id');
+            const item = this.allWorkRequestData.find(record => record.ID == workRequestId);
+            if (item && (item.Status === 'R' || item.Status === 'C')) return;
+
+            if (!$(e.target).closest('.la-card-actions').length) {
+                this.handleEdit(workRequestId);
+            }
+        });
+
+        // Eye button events (delegated)
+        $(document).on('click', '.la-btn-eye', (e) => {
+            e.stopPropagation();
+            const workRequestId = $(e.currentTarget).closest('.la-card-item').data('work-request-id');
+            this.handleEdit(workRequestId);
+        });
+
+        // Cancel button events (delegated)
+        $(document).on('click', '.la-btn-cancel', (e) => {
+            e.stopPropagation();
+            const workRequestId = $(e.currentTarget).closest('.la-card-item').data('work-request-id');
+            this.handleCancelButtonClick(workRequestId);
+        });
+
+        // Cancellation Widget events
+        $('#closeCancellationWidget').on('click', () => this.closeCancellationWidget());
+        $('#cancelRequestBtn').on('click', () => this.closeCancellationWidget());
+        $('.la-cancellation-widget .la-widget-overlay').on('click', () => this.closeCancellationWidget());
+        $('#submitCancellationBtn').on('click', () => this.submitCancellation());
+
+        // Escape key for cancellation widget
+        $(document).on('keydown', (e) => {
+            if (e.key === 'Escape' && $(this.selectors.cancellationWidget).is(':visible')) {
+                this.closeCancellationWidget();
+            }
+        });
+    }
+
+    // ================= API INTEGRATION =================
+    async fetchData(url, method = 'GET', data = null) {
+        try {
+            const config = {
+                type: method,
+                url: url,
+                dataType: 'json'
+            };
+
+            // Add date filter parameters for GET requests
+            if (method === 'GET' && url.includes('GetWorkRequests')) {
+                if (this.dateFilter && this.dateFilter.from) {
+                    config.data = config.data || {};
+                    config.data.fromDate = this.dateFilter.from;
+                }
+                if (this.dateFilter && this.dateFilter.to) {
+                    config.data = config.data || {};
+                    config.data.toDate = this.dateFilter.to;
+                }
+            }
+
+            if (data && method === 'POST') {
+                config.contentType = 'application/json; charset=utf-8';
+                config.data = JSON.stringify(data);
+            } else if (data) {
+                config.data = data;
+            }
+
+            return await $.ajax(config);
+        } catch (error) {
+            console.error(`API Error (${url}):`, error);
+            throw error;
+        }
+    }
+
+    // ================= NEW METHOD: HANDLE CANCEL BUTTON CLICK =================
+    async handleCancelButtonClick(workRequestId) {
+        const item = this.allWorkRequestData.find(record => record.ID == workRequestId);
+
+        if (!item) {
+            this.showError('Work request not found');
+            return;
+        }
+
+        if (item.Status === 'P') {
+            await this.DeleteWorkRequest(workRequestId);
+        } else if (item.Status === 'A') {
+            this.showCancellationWidget(workRequestId);
+        }
+    }
+
+    // ================= NEW METHOD: DELETE WORK REQUEST =================
+    async DeleteWorkRequest(workRequestId) {
+        const item = this.allWorkRequestData.find(record => record.ID == workRequestId);
+
+        if (!item) {
+            this.showError('Work request not found');
+            return;
+        }
+
+        const result = await Swal.fire({
+            title: 'Delete Work Request?',
+            text: 'Are you sure you want to permanently delete this work request? This action cannot be undone.',
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: 'var(--vivid-crimson)',
+            cancelButtonColor: 'var(--text-medium)',
+            confirmButtonText: 'Yes, delete it!',
+            cancelButtonText: 'Cancel',
+            background: 'var(--white)',
+            color: 'var(--text-dark)'
+        });
+
+        if (!result.isConfirmed) return;
+
+        this.showLoading('Deleting work request...');
+
+        try {
+            const response = await $.post('@Url.Action("DeleteWorkRequest", "Employee")', { id: workRequestId });
+
+            if (response?.success) {
+                this.showSuccess('Work request deleted successfully!');
+
+                await Promise.all([
+                    this.loadWorkRequestData(),
+                    this.cancellationWidget.refreshData()
+                ]);
+            } else {
+                throw new Error(response?.message || 'Delete failed');
+            }
+        } catch (error) {
+            this.showError(error.message || 'Failed to delete work request');
+        } finally {
+            this.hideLoading();
+        }
+    }
+
+    // ================= CANCELLATION METHODS =================
+    async submitCancellation() {
+        const workRequestId = $('#cancellationCorrectionId').val();
+        const reason = $('#cancellationReason').val().trim();
+
+        if (!reason) {
+            this.showError('Please enter cancellation reason');
+            return;
+        }
+
+        const workRequest = this.allWorkRequestData.find(item => item.ID == workRequestId);
+        if (!workRequest) {
+            this.showError('Work request not found');
+            return;
+        }
+
+        if (workRequest.Status === 'C') {
+            this.showError('This work request is already cancelled');
+            return;
+        }
+
+        const data = {
+            ID: workRequestId,
+            Status: 'C',
+            Rejection_Reason: reason || '',
+            UpdatedByUId: workRequest.UpdatedByUId || 0,
+        };
+
+        this.showLoading('Submitting cancellation request...');
+
+        try {
+            const response = await this.fetchData('@Url.Action("UPDATEWORKREQUESTSTATUS", "Employee")', 'POST', data);
+
+            if (response?.success) {
+                this.showSuccess('Cancellation request submitted successfully!');
+                this.closeCancellationWidget();
+
+                await this.loadWorkRequestData();
+            } else {
+                throw new Error(response?.message || 'Cancellation failed');
+            }
+        } catch (error) {
+            this.showError(error.message || 'Failed to submit cancellation request');
+        } finally {
+            this.hideLoading();
+        }
+    }
+
+    // ================= CANCELLATION UI METHODS =================
+    showCancellationWidget(workRequestId) {
+        const workRequest = this.allWorkRequestData.find(item => item.ID == workRequestId);
+
+        if (!workRequest) {
+            this.showError('Work request not found');
+            return;
+        }
+
+        if (workRequest.Status !== 'A') {
+            if (workRequest.Status === 'C') {
+                this.showError('This work request is already cancelled');
+            } else {
+                this.showError('Only approved work requests can be cancelled');
+            }
+            return;
+        }
+
+        const userFullName = workRequest.UserFullName || `User: ${workRequest.UserID}`;
+        const requestType = this.getRequestTypeText(workRequest.request_type);
+        let dateRange = 'N/A';
+
+        if (workRequest.request_type === 'WFH') {
+            dateRange = `${TSDateUtils.formatDisplay(workRequest.WFH_FromDate, 'MMMM DD, YYYY')} to ${TSDateUtils.formatDisplay(workRequest.WFH_ToDate, 'MMMM DD, YYYY')}`;
+        } else if (workRequest.request_type === 'OT') {
+            dateRange = `${TSDateUtils.formatDisplay(workRequest.Overtime_FromDate, 'MMMM DD, YYYY')} (${workRequest.Overtime_FromTime} - ${workRequest.Overtime_ToTime})`;
+        }
+
+        $('#cancellationCorrectionId').val(workRequestId);
+        $('#cancellationReason').val('');
+        $('#cancelUserName').text(userFullName);
+        $('#cancelRequestType').text(requestType);
+        $('#cancelDateRange').text(dateRange);
+
+        $(this.selectors.cancellationWidget).show();
+        setTimeout(() => {
+            $(this.selectors.cancellationWidget).addClass('open');
+        }, 10);
+
+        $('body').css('overflow', 'hidden');
+    }
+
+    getRequestTypeText(type) {
+        switch(type) {
+            case 'WFH': return 'Work From Home';
+            case 'OT': return 'Overtime';
+            default: return type;
+        }
+    }
+
+    closeCancellationWidget() {
+        $(this.selectors.cancellationWidget).removeClass('open').addClass('closing');
+
+        setTimeout(() => {
+            $(this.selectors.cancellationWidget).removeClass('closing').hide();
+            $('body').css('overflow', 'auto');
+            $('#cancellationForm')[0].reset();
+        }, 400);
+    }
+
+    // ================= WORK REQUEST LIST RENDERING =================
+    createWorkRequestCard(item) {
+        const userFullName = item.UserFullName || `User: ${item.UserID}`;
+        const userInitials = this.getUserInitials(userFullName);
+        const statusClass = "la-" + this.getStatusClass(item.Status);
+        const statusText = this.getStatusText(item.Status);
+        const requestType = this.getRequestTypeText(item.request_type);
+        const requestDate = TSDateUtils.formatDisplay(item.Request_Date, 'MMMM DD, YYYY');
+
+        let details = '';
+
+        if (item.request_type === 'WFH') {
+            const fromDate = TSDateUtils.formatDisplay(item.WFH_FromDate, 'MMMM DD, YYYY');
+            const toDate = TSDateUtils.formatDisplay(item.WFH_ToDate, 'MMMM DD, YYYY');
+            details = `
+                <div class="la-detail-row">
+                    <span class="la-detail-label">From Date</span>
+                    <span class="la-detail-value">${fromDate}</span>
+                </div>
+                <div class="la-detail-row">
+                    <span class="la-detail-label">To Date</span>
+                    <span class="la-detail-value">${toDate}</span>
+                </div>
+                <div class="la-detail-row">
+                    <span class="la-detail-label">Days</span>
+                    <span class="la-detail-value">${item.Days || 0}</span>
+                </div>
+            `;
+        } else if (item.request_type?.trim() === 'OT') {
+            const overtimeDate = item.Overtime_FromDate
+                ? TSDateUtils.formatDisplay(item.Overtime_FromDate, 'MMMM DD, YYYY')
+                : 'N/A';
+
+            const fromTime = item.Overtime_FromTime
+                ? item.Overtime_FromTime.substring(0, 5)
+                : 'N/A';
+
+            const toTime = item.Overtime_ToTime
+                ? item.Overtime_ToTime.substring(0, 5)
+                : 'N/A';
+
+            details = `
+                <div class="la-detail-row">
+                    <span class="la-detail-label">Overtime Date</span>
+                    <span class="la-detail-value">${overtimeDate}</span>
+                </div>
+                <div class="la-detail-row">
+                    <span class="la-detail-label">From Time</span>
+                    <span class="la-detail-value">${fromTime}</span>
+                </div>
+                <div class="la-detail-row">
+                    <span class="la-detail-label">To Time</span>
+                    <span class="la-detail-value">${toTime}</span>
+                </div>
+            `;
+        }
+
+        let actionButtons = '';
+
+        if (item.Status === 'R' || item.Status === 'C') {
+            actionButtons = '';
+        } else if (item.Status === 'P') {
+            actionButtons = `
+                <button class="la-action-btn la-btn-eye" title="View/Edit">
+                    <i class="fas fa-eye"></i>
+                </button>
+                <button class="la-action-btn la-btn-cancel" title="Delete Request">
+                    <i class="fas fa-trash"></i>
+                </button>
+            `;
+        } else if (item.Status === 'A') {
+            actionButtons = `
+                <button class="la-action-btn la-btn-eye" title="View/Edit">
+                    <i class="fas fa-eye"></i>
+                </button>
+                <button class="la-action-btn la-btn-cancel" title="Request Cancellation">
+                    <i class="fas fa-times"></i>
+                </button>
+            `;
+        }
+
+        return `
+            <div class="la-card-item ${statusClass}" data-work-request-id="${item.ID}" ${(item.Status === 'R' || item.Status === 'C') ? 'style="cursor: default;"' : ''}>
+                <div class="la-card-header">
+                    <div class="la-user-info">
+                        <div class="la-user-avatar">
+                            ${userInitials}
+                        </div>
+                        <div class="la-user-details">
+                            <h3>${userFullName}</h3>
+                        </div>
+                    </div>
+                    <div class="la-card-status la-status-${this.getStatusClass(item.Status)}">
+                        ${statusText}
+                    </div>
+                </div>
+
+                <div class="la-card-details">
+                    <div class="la-detail-row">
+                        <span class="la-detail-label">Request Type</span>
+                        <span class="la-detail-value">${requestType}</span>
+                    </div>
+                    <div class="la-detail-row">
+                        <span class="la-detail-label">Request Date</span>
+                        <span class="la-detail-value">${requestDate}</span>
+                    </div>
+                    ${details}
+                    ${item.Reason ? `
+                    <div class="la-detail-row">
+                        <span class="la-detail-label">Reason</span>
+                        <span class="la-detail-value">${this.truncateText(item.Reason, 40)}</span>
+                    </div>
+                    ` : ''}
+
+                  ${( item.Status === 'R') && item.Rejection_Reason ? `
+                    <div class="la-detail-row">
+                        <span class="la-detail-label">Rejected By</span>
+                        <span class="la-detail-value">${item.RejectedByName}</span>
+                    </div>
+                    ` : ''}
+                  ${(item.Status === 'C' || item.Status === 'R') && item.Rejection_Reason ? `
+                    <div class="la-detail-row">
+                        <span class="la-detail-label">Cancellation Reason</span>
+                        <span class="la-detail-value">${this.truncateText(item.Rejection_Reason, 40)}</span>
+                    </div>
+                    ` : ''}
+
+                    ${item.Status === 'A' && item.Approved_By ? `
+                    <div class="la-detail-row">
+                        <span class="la-detail-label">Approved By</span>
+                        <span class="la-detail-value">${item.ApprovedByName}</span>
+                    </div>
+                    ` : ''}
+
+                    ${item.Status === 'A' && item.Approved_Date ? `
+                    <div class="la-detail-row">
+                        <span class="la-detail-label">Approved Date</span>
+                        <span class="la-detail-value">${TSDateUtils.formatDisplay(item.Approved_Date, 'MMMM DD, YYYY')}</span>
+                    </div>
+                    ` : ''}
+                </div>
+
+                <div class="la-card-footer">
+                    <div class="la-request-type">
+                        <i class="fas ${item.request_type === 'WFH' ? 'fa-home' : 'fa-clock'}"></i>
+                        ${requestType}
+                    </div>
+                    ${actionButtons ? `
+                    <div class="la-card-actions">
+                        ${actionButtons}
+                    </div>
+                    ` : ''}
+                </div>
+            </div>
+        `;
+    }
+
+    // ================= DATA LOADING METHODS =================
+    async loadCurrentUser() {
+        try {
+            const response = await this.fetchData('@Url.Action("GETCOMPANYFORUSER", "Masters")');
+            const data = response?.data || response || [];
+
+            if (!Array.isArray(data) || data.length === 0) {
+                this.showError('No user data found');
+                return;
+            }
+
+            this.currentUser = data[0];
+            $('#userDisplay').text(this.currentUser.FullName || 'N/A');
+            $('#UserID').val(this.currentUser.UserID);
+            $('#CreatedByUId').val(this.currentUser.UserID);
+            $('#CreatedByUName').val(this.currentUser.FullName || '');
+            $('#UpdatedByUId').val(this.currentUser.UserID);
+            $('#UpdatedByUName').val(this.currentUser.FullName || '');
+
+        } catch (error) {
+            console.error("Error loading current user:", error);
+            this.showError('Failed to load user data');
+        }
+    }
+
+    async init() {
+        try {
+            this.showLoadingState();
+            await this.loadCurrentUser();
+            await this.loadWorkRequestData();
+
+            this.cancellationWidget = new CancellationWidgetManager(this);
+
+            this.setupDateValidation();
+            this.hideLoadingState();
+            this.updateStats();
+
+            // Update date filter badge
+            this.updateDateFilterBadge();
+            this.updateActiveFilterInfo();
+
+        } catch (error) {
+            this.showError('Failed to initialize application');
+            this.hideLoadingState();
+        }
+    }
+
+    async loadWorkRequestData() {
+        try {
+            const response = await this.fetchData('@Url.Action("GetWorkRequests", "Employee")');
+            console.log(response)
+            const data = this.extractDataFromResponse(response);
+
+            if (!response || (response.status && response.status === 404)) {
+                console.log("GetWorkRequests endpoint not found, using empty array");
+                this.allWorkRequestData = [];
+                this.filteredWorkRequestData = [];
+                this.populateWorkRequestList();
+                this.updateStats();
+                this.updateDateFilterBadge();
+                this.updateActiveFilterInfo();
+                return;
+            }
+
+            data.forEach(item => {
+                item.Status = this.normalizeStatus(item.Status);
+                item.StatusText = this.getStatusText(item.Status);
+                item.StatusClass = this.getStatusClass(item.Status);
+            });
+
+            this.allWorkRequestData = data;
+            this.filteredWorkRequestData = [...data];
+            this.populateWorkRequestList();
+            this.updateStats();
+            this.updateDateFilterBadge();
+            this.updateActiveFilterInfo();
+        } catch (error) {
+            console.error("Error loading work request data:", error);
+            this.showError('Failed to load work request data');
+            this.allWorkRequestData = [];
+            this.filteredWorkRequestData = [];
+            this.populateWorkRequestList();
+            this.updateStats();
+        }
+    }
+
+    extractDataFromResponse(response) {
+        if (Array.isArray(response)) return response;
+        if (response?.data && Array.isArray(response.data)) return response.data;
+        if (response?.records && Array.isArray(response.records)) return response.records;
+        return [];
+    }
+
+    populateWorkRequestList() {
+        const workRequestList = $(this.selectors.workRequestList);
+        workRequestList.empty();
+
+        if (!this.filteredWorkRequestData.length) {
+            this.showEmptyState();
+            return;
+        }
+
+        this.hideEmptyState();
+
+        this.filteredWorkRequestData.forEach((item, index) => {
+            workRequestList.append(this.createWorkRequestCard(item));
+        });
+
+        $('.la-card-item').each(function(index) {
+            $(this).css('animation-delay', `${index * 0.1}s`);
+        });
+    }
+
+    showEmptyState() {
+        $('.la-cards-grid').hide();
+        $('.la-empty-state').show();
+    }
+
+    hideEmptyState() {
+        $('.la-empty-state').hide();
+        $('.la-cards-grid').show();
+    }
+
+    filterWorkRequests() {
+        this.filteredWorkRequestData = this.allWorkRequestData.filter(item => {
+            let matchesStatus = true;
+            if (this.currentFilter !== 'all') {
+                const statusMap = {
+                    'pending': 'P',
+                    'approved': 'A',
+                    'rejected': 'R'
+                };
+                matchesStatus = item.Status === statusMap[this.currentFilter];
+            }
+            return matchesStatus;
+        });
+
+        this.populateWorkRequestList();
+        this.updateStats();
+    }
+
+    handleFilterClick(e) {
+        const filterBtn = $(e.currentTarget);
+        const status = filterBtn.data('status');
+
+        $('.la-filter-btn').removeClass('active');
+        filterBtn.addClass('active');
+
+        this.currentFilter = status;
+        this.filterWorkRequests();
+    }
+
+    // ================= STATUS METHODS =================
+    normalizeStatus(status) {
+        if (status === null || status === undefined || status === '') return 'P';
+
+        const statusStr = status.toString().trim().toUpperCase();
+
+        if (['C', 'CANCEL', 'CANCELLED', '3'].includes(statusStr)) return 'C';
+        if (['A', 'APPROVED', '1', 'TRUE', 'Y', 'YES'].includes(statusStr)) return 'A';
+        if (['R', 'REJECTED', '2', 'FALSE', 'N', 'NO'].includes(statusStr)) return 'R';
+        if (['P', 'PENDING', '0'].includes(statusStr)) return 'P';
+
+        return 'P';
+    }
+
+    getStatusText(status) {
+        const normalized = this.normalizeStatus(status);
+        switch (normalized) {
+            case 'A': return 'Approved';
+            case 'R': return 'Rejected';
+            case 'P': return 'Pending';
+            case 'C': return 'Cancelled';
+            default: return 'Pending';
+        }
+    }
+
+    getStatusClass(status) {
+        const normalized = this.normalizeStatus(status);
+        switch (normalized) {
+            case 'A': return 'approved';
+            case 'R': return 'rejected';
+            case 'P': return 'pending';
+            case 'C': return 'cancelled';
+            default: return 'pending';
+        }
+    }
+
+    // ================= FORM HANDLING METHODS =================
+    handleFormSubmit(e) {
+        e.preventDefault();
+        if (!this.validateForm()) {
+            this.showError('Please fill all required fields correctly');
+            return;
+        }
+        this.saveWorkRequest();
+    }
+
+    validateForm() {
+        return true;
+    }
+
+    validateField(field) {
+        const $field = $(field);
+        const value = $field.val();
+        const isRequired = $field.attr('required');
+
+        if (isRequired && !value?.trim()) {
+            $field.addClass('la-is-invalid');
+        } else {
+            $field.removeClass('la-is-invalid');
+        }
+    }
+
+    handleRequestTypeChange() {
+        const requestType = $('#request_type').val();
+
+        if (requestType === 'WFH') {
+            $('#wfhFields').show();
+            $('#otFields').hide();
+            $('#Overtime_Date, #Overtime_FromTime, #Overtime_ToTime').removeAttr('required');
+            $('#Overtime_Date, #Overtime_FromTime, #Overtime_ToTime').val('').prop('disabled', true);
+            $('#WFH_FromDate, #WFH_ToDate').prop('disabled', false);
+            this.calculateDays();
+        } else if (requestType === 'OT') {
+            $('#wfhFields').hide();
+            $('#otFields').show();
+            $('#WFH_FromDate, #WFH_ToDate, #Days').removeAttr('required');
+            $('#WFH_FromDate, #WFH_ToDate, #Days').val('').prop('disabled', true);
+            $('#Overtime_Date, #Overtime_FromTime, #Overtime_ToTime').prop('disabled', false);
+            $('#Overtime_Date').val(TSDateUtils.getToday());
+        } else {
+            $('#wfhFields').hide();
+            $('#otFields').hide();
+            $('#WFH_FromDate, #WFH_ToDate, #Overtime_Date, #Overtime_FromTime, #Overtime_ToTime').removeAttr('required');
+            $('#WFH_FromDate, #WFH_ToDate, #Days, #Overtime_Date, #Overtime_FromTime, #Overtime_ToTime').val('');
+        }
+    }
+
+    validateWFHDateRange() {
+        let isValid = true;
+        const fromDate = $('#WFH_FromDate').val();
+        const toDate = $('#WFH_ToDate').val();
+        $('#WFH_FromDate, #WFH_ToDate').removeClass('la-is-invalid');
+
+        if (fromDate && toDate) {
+            if (new Date(fromDate) > new Date(toDate)) {
+                $('#WFH_ToDate').addClass('la-is-invalid');
+                this.showError('To date must be on or after from date');
+                isValid = false;
+            }
+        }
+        return isValid;
+    }
+
+    validateOvertimeTime() {
+        let isValid = true;
+        const fromTime = $('#Overtime_FromTime').val();
+        const toTime = $('#Overtime_ToTime').val();
+        $('#Overtime_FromTime, #Overtime_ToTime').removeClass('la-is-invalid');
+
+        if (fromTime && toTime) {
+            if (fromTime >= toTime) {
+                $('#Overtime_ToTime').addClass('la-is-invalid');
+                this.showError('To time must be after from time');
+                isValid = false;
+            }
+        }
+        return isValid;
+    }
+
+    calculateDays() {
+        const fromDate = $('#WFH_FromDate').val();
+        const toDate = $('#WFH_ToDate').val();
+
+        if (fromDate && toDate) {
+            const from = new Date(fromDate);
+            const to = new Date(toDate);
+            const timeDiff = to.getTime() - from.getTime();
+            const daysDiff = Math.ceil(timeDiff / (1000 * 3600 * 24)) + 1;
+            $('#Days').val(daysDiff > 0 ? daysDiff : 1);
+        } else {
+            $('#Days').val('');
+        }
+    }
+
+    handleStatusChange() {
+        const status = $('#Status').val();
+        this.toggleApprovalFields(status);
+    }
+
+    toggleApprovalFields(status) {
+        const isApprovedOrRejected = (status === 'A' || status === 'R');
+
+        if (isApprovedOrRejected) {
+            $('#Approved_By, #Approved_Date, #Rejection_Reason').show();
+            if (status === 'A' && !$('#Approved_Date').val()) {
+                $('#Approved_Date').val(TSDateUtils.getToday());
+            }
+            if (status === 'R') {
+                $('#Rejection_Reason').closest('.la-form-group').show();
+            } else {
+                $('#Rejection_Reason').closest('.la-form-group').hide();
+            }
+        } else {
+            $('#Approved_By, #Approved_Date, #Rejection_Reason').hide();
+        }
+    }
+
+    handleTabVisibility() {
+        const status = $('#Status').val();
+        const approvalTab = $('.la-form-tab[data-tab="approval"]');
+
+        if (status === 'A' || status === 'R') {
+            approvalTab.show();
+        } else {
+            approvalTab.hide();
+            if (approvalTab.hasClass('active')) {
+                this.switchTab(null, 'basic');
+            }
+        }
+    }
+
+    // ================= DATA SAVING METHODS =================
+    prepareFormData() {
+        const formData = $(this.selectors.form).serializeArray();
+        const data = {};
+
+        formData.forEach(item => {
+            if (item.value !== '' && item.value !== null && item.value !== undefined) {
+                data[item.name] = item.value;
+            }
+        });
+
+        data.ID = parseInt(data.ID || 0, 10);
+        data.UserID = parseInt(data.UserID || 0, 10);
+        data.CreatedByUId = parseInt(data.CreatedByUId || 0, 10);
+        data.UpdatedByUId = parseInt(data.UpdatedByUId || 0, 10);
+        data.Days = parseInt(data.Days || 0, 10);
+
+        if (data.Overtime_Date) {
+            data.Overtime_FromDate = data.Overtime_Date;
+            delete data.Overtime_Date;
+        }
+
+        data.Status = data.Status || 'P';
+
+        if (data.request_type === 'WFH') {
+            delete data.Overtime_FromDate;
+            delete data.Overtime_FromTime;
+            delete data.Overtime_ToTime;
+            if (!data.WFH_FromDate) data.WFH_FromDate = '';
+            if (!data.WFH_ToDate) data.WFH_ToDate = '';
+        } else if (data.request_type === 'OT') {
+            delete data.WFH_FromDate;
+            delete data.WFH_ToDate;
+            delete data.Days;
+            if (!data.Overtime_FromDate) data.Overtime_FromDate = '';
+            if (!data.Overtime_FromTime) data.Overtime_FromTime = '';
+            if (!data.Overtime_ToTime) data.Overtime_ToTime = '';
+        }
+
+        const now = new Date();
+        data.CreatedDate = data.CreatedDate || now.toISOString();
+        data.UpdatedDate = now.toISOString();
+
+        return data;
+    }
+
+    async saveWorkRequest() {
+        const data = this.prepareFormData();
+        const isEdit = data.ID > 0;
+
+        this.showLoading(isEdit ? 'Updating...' : 'Saving...');
+
+        try {
+            const response = await $.ajax({
+                url: '@Url.Action("InsertOrUpdateWorkRequest", "Employee")',
+                type: 'POST',
+                contentType: 'application/json; charset=utf-8',
+                data: JSON.stringify(data),
+                dataType: 'json',
+                timeout: 30000
+            });
+
+            if (response?.success) {
+                this.showSuccess(isEdit ? 'Work request updated successfully!' : 'Work request saved successfully!');
+                this.resetForm();
+                await this.loadWorkRequestData();
+                this.showTableView();
+            } else {
+                throw new Error(response?.message || 'Save failed');
+            }
+        } catch (error) {
+            console.error('Save error:', error);
+            let errorMessage = 'Failed to save work request';
+            if (error.responseJSON && error.responseJSON.message) {
+                errorMessage = error.responseJSON.message;
+            } else if (error.statusText) {
+                errorMessage = error.statusText;
+            }
+            this.showError(errorMessage);
+        } finally {
+            this.hideLoading();
+        }
+    }
+
+    async handleEdit(workRequestId) {
+        const item = this.allWorkRequestData.find(record => record.ID == workRequestId);
+
+        if (!item) {
+            this.showError('Record not found');
+            return;
+        }
+
+        this.isEditMode = true;
+        $(this.selectors.formTitle).text('Edit Work Request');
+        this.populateForm(item);
+        this.showFormView();
+    }
+
+    populateForm(item) {
+        this.resetForm();
+
+        $('input[name="ID"]').val(item.ID || 0);
+        $('#UserID').val(item.UserID || '');
+        $('#CreatedByUId').val(item.CreatedByUId || this.currentUser?.UserID || 0);
+        $('#CreatedByUName').val(item.CreatedByUName || this.currentUser?.FullName || '');
+        $('#UpdatedByUId').val(item.UpdatedByUId || this.currentUser?.UserID || 0);
+        $('#UpdatedByUName').val(item.UpdatedByUName || this.currentUser?.FullName || '');
+
+        const requestType = (item.request_type || '').toString().trim();
+
+        if (requestType === 'WFH' || requestType === 'OT') {
+            $('#request_type').val(requestType);
+        } else {
+            console.error('Invalid request type:', requestType);
+            $('#request_type').val('');
+        }
+        this.handleRequestTypeChange();
+        $('#request_type').trigger('change');
+
+        $('#Request_Date').val(TSDateUtils.formatForInput(item.Request_Date));
+        $('#Reason').val(item.Reason || '');
+
+        if (requestType === 'WFH') {
+            $('#WFH_FromDate').val(TSDateUtils.formatForInput(item.WFH_FromDate));
+            $('#WFH_ToDate').val(TSDateUtils.formatForInput(item.WFH_ToDate));
+            $('#Days').val(item.Days || 0);
+        } else if (requestType === 'OT') {
+            const overtimeDateField = item.Overtime_Date || item.Overtime_FromDate || '';
+            $('#Overtime_Date').val(TSDateUtils.formatForInput(overtimeDateField));
+            $('#Overtime_FromTime').val(item.Overtime_FromTime || '');
+            $('#Overtime_ToTime').val(item.Overtime_ToTime || '');
+            $('#wfhFields').hide();
+            $('#otFields').show();
+        }
+
+        const status = this.normalizeStatus(item.Status);
+        $('#Status').val(status);
+        this.toggleApprovalFields(status);
+        this.handleTabVisibility();
+
+        $('#Approved_By').val(item.ApprovedByName || item.Approved_By || '');
+        $('#Approved_Date').val(TSDateUtils.formatForInput(item.Approved_Date));
+        $('#Rejection_Reason').val(item.Rejection_Reason || '');
+
+        if (status !== 'P') {
+            $('#WorkRequestForm input:not([type="hidden"])').prop('disabled', true);
+            $('#WorkRequestForm select').prop('disabled', true);
+            $('#WorkRequestForm textarea').prop('disabled', true);
+            $('#WorkRequestForm button[type="submit"]').prop('disabled', true);
+            $('#btnReset').hide();
+        } else {
+            if (requestType === 'WFH') {
+                $('#WFH_FromDate, #WFH_ToDate').prop('disabled', false);
+            } else if (requestType === 'OT') {
+                $('#Overtime_Date, #Overtime_FromTime, #Overtime_ToTime').prop('disabled', false);
+            }
+            $('#Request_Date, #Reason, #request_type').prop('disabled', false);
+            $('#WorkRequestForm button[type="submit"]').prop('disabled', false);
+            $('#btnReset').show();
+        }
+
+        this.switchTab(null, 'basic');
+    }
+
+    // ================= UI NAVIGATION METHODS =================
+    switchTab(e, tabName = null) {
+        const tabBtn = e ? $(e.currentTarget) : $(`.la-form-tab[data-tab="${tabName}"]`);
+        const tabId = tabBtn.data('tab');
+
+        $('.la-form-tab').removeClass('active');
+        tabBtn.addClass('active');
+
+        $('.la-tab-pane').removeClass('active');
+        $(`#${tabId}Tab`).addClass('active');
+    }
+
+    showFormView() {
+        $(this.selectors.dataContainer).hide();
+        $(this.selectors.formContainer).show();
+        window.scrollTo(0, 0);
+        this.handleTabVisibility();
+    }
+
+    showTableView() {
+        $(this.selectors.formContainer).hide();
+        $(this.selectors.dataContainer).show();
+        window.scrollTo(0, 0);
+    }
+
+    // ================= UTILITY METHODS =================
+    getUserInitials(fullName) {
+        if (!fullName) return '??';
+        return fullName
+            .split(' ')
+            .map(word => word[0])
+            .join('')
+            .toUpperCase()
+            .substring(0, 2);
+    }
+
+    truncateText(text, maxLength) {
+        if (!text || text.length <= maxLength) return text || '-';
+        return text.substring(0, maxLength - 3) + '...';
+    }
+
+    updateStats() {
+        const total = this.allWorkRequestData.length;
+        const pending = this.allWorkRequestData.filter(item => item.Status === 'P').length;
+        const approved = this.allWorkRequestData.filter(item => item.Status === 'A').length;
+        const rejected = this.allWorkRequestData.filter(item => item.Status === 'R').length;
+        const cancelled = this.allWorkRequestData.filter(item => item.Status === 'C').length;
+
+        $('.la-filter-btn[data-status="all"]').text(`All (${total})`);
+        $('.la-filter-btn[data-status="pending"]').text(`Pending (${pending})`);
+        $('.la-filter-btn[data-status="approved"]').text(`Approved (${approved})`);
+        $('.la-filter-btn[data-status="rejected"]').text(`Rejected (${rejected})`);
+    }
+
+    setupDateValidation() {
+        if (!$('#Request_Date').val()) {
+            $('#Request_Date').val(TSDateUtils.getToday());
+        }
+
+        $('#Overtime_Date').on('focus', function() {
+            if (!$(this).val() || $(this).val().trim() === '') {
+                $(this).val(TSDateUtils.getToday());
+            }
+        });
+    }
+
+    resetForm() {
+        $(this.selectors.form)[0].reset();
+        $(this.selectors.form).find('.la-is-invalid').removeClass('la-is-invalid');
+        $('input[name="ID"]').val(0);
+        $('.la-approval-field').hide();
+        this.handleTabVisibility();
+        this.switchTab(null, 'basic');
+
+        $('#wfhFields').hide();
+        $('#otFields').hide();
+
+        $('#Request_Date').val(TSDateUtils.getToday());
+
+        const requestType = $('#request_type').val();
+        if (requestType === 'OT') {
+            $('#Overtime_Date').val(TSDateUtils.getToday());
+        }
+
+        if (this.currentUser) {
+            $('#CreatedByUId').val(this.currentUser.UserID);
+            $('#CreatedByUName').val(this.currentUser.FullName || '');
+            $('#UpdatedByUId').val(this.currentUser.UserID);
+            $('#UpdatedByUName').val(this.currentUser.FullName || '');
+        }
+    }
+
+    showLoadingState() {
+        $(this.selectors.workRequestList).html(`
+            <div class="la-loading-state">
+                <div class="la-loading-spinner">
+                    <i class="fas fa-spinner fa-spin"></i>
+                </div>
+                <div class="la-loading-text">Loading work requests...</div>
+            </div>
+        `);
+    }
+
+    hideLoadingState() {
+        $(this.selectors.workRequestList).find('.la-loading-state').remove();
+    }
+
+    showLoading(message = 'Loading...') {
+        Swal.fire({
+            title: message,
+            allowOutsideClick: false,
+            didOpen: () => Swal.showLoading(),
+            background: 'var(--white)',
+            color: 'var(--text-dark)'
+        });
+    }
+
+    hideLoading() {
+        Swal.close();
+    }
+
+    showSuccess(message) {
+        Swal.fire({
+            icon: 'success',
+            title: message,
+            toast: true,
+            position: 'top-end',
+            showConfirmButton: false,
+            timer: 3000,
+            background: 'var(--primary-gradient)',
+            color: 'var(--white)',
+            iconColor: 'var(--white)'
+        });
+    }
+
+    showError(message) {
+        Swal.fire({
+            icon: 'error',
+            title: 'Error',
+            text: message,
+            toast: true,
+            position: 'top-end',
+            showConfirmButton: false,
+            timer: 3000,
+            background: 'var(--white)',
+            color: 'var(--text-dark)',
+            iconColor: 'var(--rejected)'
+        });
+    }
+}
+
+// ================= CANCELLATION WIDGET MANAGER =================
+class CancellationWidgetManager {
+    constructor(workRequestManager) {
+        this.workRequestManager = workRequestManager;
+        this.initializeProperties();
+        this.bindEvents();
+    }
+
+    initializeProperties() {
+        this.isOpen = false;
+        this.currentTab = 'all';
+        this.searchTerm = '';
+        this.cancellationData = [];
+        this.filteredData = [];
+        this.stats = {
+            total: 0,
+            pending: 0,
+            approved: 0,
+            rejected: 0,
+            today: 0
+        };
+    }
+
+    bindEvents() {
+        $('#btnShowCancellationWidget').on('click', () => this.toggleWidget());
+        $('#closeCancellationRequestsWidget').on('click', () => this.closeWidget());
+        $('.la-cancellation-requests-widget .la-widget-overlay').on('click', () => this.closeWidget());
+
+        $('.la-widget-tab').on('click', (e) => this.handleTabClick(e));
+
+        $('#widgetSearch').on('input', (e) => this.handleSearch(e));
+        $('#clearWidgetSearch').on('click', () => this.clearSearch());
+
+        $('#refreshCancellations').on('click', () => this.refreshData());
+        $('#retryLoadCancellations').on('click', () => this.refreshData());
+
+        $(document).on('click', '.la-btn-view-details', (e) => {
+            const workRequestId = $(e.currentTarget).closest('.la-cancellation-item').data('work-request-id');
+            this.viewWorkRequestDetails(workRequestId);
+        });
+
+        $(document).on('keydown', (e) => {
+            if (e.key === 'Escape' && this.isOpen) {
+                this.closeWidget();
+            }
+        });
+    }
+
+    async toggleWidget() {
+        if (this.isOpen) {
+            await this.closeWidget();
+        } else {
+            await this.openWidget();
+        }
+    }
+
+    async openWidget() {
+        if (this.isOpen) return;
+
+        await this.loadCancellationData();
+
+        $('#cancellationRequestsWidget').removeClass('closing').addClass('open');
+        this.isOpen = true;
+
+        setTimeout(() => $('#widgetSearch').focus(), 300);
+    }
+
+    async closeWidget() {
+        if (!this.isOpen) return;
+
+        $('#cancellationRequestsWidget').removeClass('open').addClass('closing');
+
+        setTimeout(() => {
+            $('#cancellationRequestsWidget').removeClass('closing');
+            this.isOpen = false;
+        }, 500);
+    }
+
+    async loadCancellationData() {
+        try {
+            this.showLoadingState();
+
+            const allRequests = this.workRequestManager.allWorkRequestData;
+            this.cancellationData = [];
+
+            allRequests.forEach(item => {
+                if (item.Status === 'C') {
+                    this.cancellationData.push({
+                        ...item,
+                        cancellationStatus: 'pending',
+                        originalStatus: 'C'
+                    });
+                }
+
+                if (item.Status === 'A' && item.Rejection_Reason) {
+                    this.cancellationData.push({
+                        ...item,
+                        cancellationStatus: 'pending',
+                        originalStatus: 'A'
+                    });
+                }
+
+                if (item.Status === 'R' && item.Rejection_Reason) {
+                    this.cancellationData.push({
+                        ...item,
+                        cancellationStatus: 'rejected',
+                        originalStatus: 'R'
+                    });
+                }
+            });
+
+            this.calculateStats();
+            this.updateTabCounts();
+            this.filterData();
+            this.renderCancellationList();
+            this.updateStatsDisplay();
+
+            this.hideLoadingState();
+            this.hideErrorState();
+
+        } catch (error) {
+            console.error('Failed to load cancellation data:', error);
+            this.showErrorState();
+        }
+    }
+
+    calculateStats() {
+        const today = new Date().toISOString().split('T')[0];
+
+        this.stats = {
+            total: this.cancellationData.length,
+            pending: this.cancellationData.filter(item => item.cancellationStatus === 'pending').length,
+            approved: this.cancellationData.filter(item => item.cancellationStatus === 'approved').length,
+            rejected: this.cancellationData.filter(item => item.cancellationStatus === 'rejected').length,
+            today: this.cancellationData.filter(item => {
+                const itemDate = item.CreatedDate ? new Date(item.CreatedDate).toISOString().split('T')[0] : '';
+                return itemDate === today;
+            }).length
+        };
+    }
+
+    updateTabCounts() {
+        $('.la-widget-tab').each((_, tab) => {
+            const $tab = $(tab);
+            const tabType = $tab.data('tab');
+            const count = this.getTabCount(tabType);
+            $tab.attr('data-count', count);
+        });
+
+        const pendingCount = this.getTabCount('pending');
+        $('#cancellationBadge').text(pendingCount > 99 ? '99+' : pendingCount);
+    }
+
+    getTabCount(tabType) {
+        switch (tabType) {
+            case 'pending': return this.stats.pending;
+            case 'approved': return this.stats.approved;
+            case 'rejected': return this.stats.rejected;
+            case 'all': return this.stats.total;
+            default: return 0;
+        }
+    }
+
+    handleTabClick(e) {
+        const $tab = $(e.currentTarget);
+        const tab = $tab.data('tab');
+
+        $('.la-widget-tab').removeClass('active');
+        $tab.addClass('active');
+
+        this.currentTab = tab;
+        this.filterData();
+        this.renderCancellationList();
+    }
+
+    handleSearch(e) {
+        this.searchTerm = $(e.target).val().toLowerCase().trim();
+
+        if (this.searchTerm) {
+            $('#clearWidgetSearch').show();
+        } else {
+            $('#clearWidgetSearch').hide();
+        }
+
+        this.filterData();
+        this.renderCancellationList();
+    }
+
+    clearSearch() {
+        $('#widgetSearch').val('');
+        this.searchTerm = '';
+        $('#clearWidgetSearch').hide();
+        this.filterData();
+        this.renderCancellationList();
+    }
+
+    filterData() {
+        let filtered = this.cancellationData;
+
+        if (this.currentTab !== 'all') {
+            filtered = filtered.filter(item =>
+                item.cancellationStatus === this.currentTab
+            );
+        }
+
+        if (this.searchTerm) {
+            filtered = filtered.filter(item => {
+                const searchFields = [
+                    item.CreatedByUName || '',
+                    this.workRequestManager.getRequestTypeText(item.request_type) || '',
+                    item.Reason || '',
+                    item.Rejection_Reason || ''
+                ];
+                return searchFields.some(field =>
+                    field.toLowerCase().includes(this.searchTerm)
+                );
+            });
+        }
+
+        this.filteredData = filtered;
+    }
+
+    renderCancellationList() {
+        const cancellationList = $('#cancellationList');
+
+        if (this.filteredData.length === 0) {
+            if (this.searchTerm) {
+                cancellationList.html(`
+                    <div class="la-widget-empty">
+                        <div class="la-empty-icon">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <h5>No Results Found</h5>
+                        <p>No cancellation requests match your search.</p>
+                        <button class="la-btn la-btn-secondary" onclick="window.workRequestManager.cancellationWidget.clearSearch()">
+                            Clear Search
+                        </button>
+                    </div>
+                `);
+            } else {
+                cancellationList.html(`
+                    <div class="la-widget-empty">
+                        <div class="la-empty-icon">
+                            <i class="fas fa-inbox"></i>
+                        </div>
+                        <h5>No Cancellation Requests</h5>
+                        <p>There are no cancellation requests to display.</p>
+                    </div>
+                `);
+            }
+            return;
+        }
+
+        let html = '<div class="la-cancellation-list">';
+
+        this.filteredData.forEach((request, index) => {
+            const statusClass = this.getCancellationStatusClass(request.cancellationStatus);
+            const statusText = this.getCancellationStatusText(request.cancellationStatus);
+            const userFullName = request.UserFullName || `User: ${request.UserID}`;
+            const userInitials = this.workRequestManager.getUserInitials(userFullName);
+            const requestType = this.workRequestManager.getRequestTypeText(request.request_type);
+
+            let details = '';
+            if (request.request_type === 'WFH') {
+                const fromDate = TSDateUtils.formatDisplay(request.WFH_FromDate, 'MMMM DD, YYYY');
+                const toDate = TSDateUtils.formatDisplay(request.WFH_ToDate, 'MMMM DD, YYYY');
+                details = `${fromDate} to ${toDate} (${request.Days || 0} days)`;
+            } else if (request.request_type === 'OT') {
+                const overtimeDate = TSDateUtils.formatDisplay(request.Overtime_FromDate || request.Overtime_Date, 'MMMM DD, YYYY');
+                details = `${overtimeDate} (${request.Overtime_FromTime} - ${request.Overtime_ToTime})`;
+            }
+
+            let reasonLabel = 'Cancellation Reason';
+            if (request.cancellationStatus === 'approved') {
+                reasonLabel = 'Approved Cancellation';
+            } else if (request.cancellationStatus === 'rejected') {
+                reasonLabel = 'Rejected Cancellation';
+            } else if (request.cancellationStatus === 'pending') {
+                reasonLabel = 'Pending Cancellation';
+            }
+
+            html += `
+                <div class="la-cancellation-item ${statusClass}"
+                     data-work-request-id="${request.ID}"
+                     style="animation-delay: ${index * 0.05}s">
+
+                    <div class="la-cancellation-header">
+                        <div class="la-cancellation-user">
+                            <div class="la-cancellation-avatar">
+                                ${userInitials}
+                            </div>
+                            <div class="la-cancellation-details">
+                                <h5>${userFullName}</h5>
+                            </div>
+                        </div>
+                        <div class="la-cancellation-status la-status-${statusClass}">
+                            ${statusText}
+                        </div>
+                    </div>
+
+                    <div class="la-cancellation-body">
+                        <div class="la-cancellation-row">
+                            <span class="la-cancellation-label">Request Type:</span>
+                            <span class="la-cancellation-value">${requestType}</span>
+                        </div>
+                        <div class="la-cancellation-row">
+                            <span class="la-cancellation-label">Details:</span>
+                            <span class="la-cancellation-value">${details}</span>
+                        </div>
+                        <div class="la-cancellation-row">
+                            <span class="la-cancellation-label">Requested:</span>
+                            <span class="la-cancellation-value">${TSDateUtils.formatDisplay(request.CreatedDate, 'MMMM DD, YYYY')}</span>
+                        </div>
+
+                        ${request.Reason ? `
+                        <div class="la-cancellation-reason">
+                            <strong>Original Reason:</strong> ${request.Reason}
+                        </div>
+                        ` : ''}
+
+                        ${request.Rejection_Reason ? `
+                        <div class="la-cancellation-reason">
+                            <strong>${reasonLabel}:</strong> ${request.Rejection_Reason}
+                        </div>
+                        ` : ''}
+
+                        ${request.cancellationStatus === 'approved' && request.Approved_By ? `
+                        <div class="la-cancellation-row">
+                            <span class="la-cancellation-label">Approved By:</span>
+                            <span class="la-cancellation-value">${request.Approved_By}</span>
+                        </div>
+                        <div class="la-cancellation-row">
+                            <span class="la-cancellation-label">Approved Date:</span>
+                            <span class="la-cancellation-value">${TSDateUtils.formatDisplay(request.Approved_Date, 'MMMM DD, YYYY')}</span>
+                        </div>
+                        ` : ''}
+                    </div>
+
+                    <div class="la-cancellation-footer">
+                        <div class="la-cancellation-date">
+                            <i class="far fa-clock"></i>
+                            ${TSDateUtils.formatDisplay(request.CreatedDate, 'MMMM DD, YYYY')}
+                        </div>
+
+                        <div class="la-cancellation-actions">
+                            <button class="la-btn-view-details" title="View Work Request Details">
+                                <i class="fas fa-eye"></i> View Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        });
+
+        html += '</div>';
+        cancellationList.html(html);
+    }
+
+    getCancellationStatusClass(status) {
+        switch (status) {
+            case 'pending': return 'pending';
+            case 'approved': return 'approved';
+            case 'rejected': return 'rejected';
+            default: return 'pending';
+        }
+    }
+
+    getCancellationStatusText(status) {
+        switch (status) {
+            case 'pending': return 'Pending';
+            case 'approved': return 'Approved';
+            case 'rejected': return 'Rejected';
+            default: return 'Pending';
+        }
+    }
+
+    viewWorkRequestDetails(workRequestId) {
+        this.closeWidget();
+        setTimeout(() => {
+            this.workRequestManager.handleEdit(workRequestId);
+        }, 500);
+    }
+
+    async refreshData() {
+        await this.loadCancellationData();
+        await this.workRequestManager.loadWorkRequestData();
+    }
+
+    updateStatsDisplay() {
+        $('#statTotal').text(this.stats.total);
+        $('#statPending').text(this.stats.pending);
+        $('#statToday').text(this.stats.today);
+    }
+
+    showLoadingState() {
+        $('#cancellationList').html(`
+            <div class="la-loading-state">
+                <div class="la-loading-spinner">
+                    <i class="fas fa-spinner fa-spin"></i>
+                </div>
+                <div class="la-loading-text">Loading cancellation requests...</div>
+            </div>
+        `);
+        $('.la-widget-empty').hide();
+        $('.la-widget-error').hide();
+    }
+
+    hideLoadingState() {
+        $('#cancellationList').find('.la-loading-state').remove();
+    }
+
+    showErrorState() {
+        $('.la-widget-list').hide();
+        $('.la-widget-empty').hide();
+        $('.la-widget-error').show();
+    }
+
+    hideErrorState() {
+        $('.la-widget-error').hide();
+        $('.la-widget-list').show();
+    }
+}
+
+// ================= INITIALIZE APPLICATION =================
+$(document).ready(function () {
+    window.workRequestManager = new WorkRequestManager();
+});
+</script>
+<script>
+    (function ($) {
+        'use strict';
+
+        // ================= CONFIGURATION =================
+        const CONFIG = {
+            selectors: {
+                basicTab: '.la-form-tab[data-tab="basic"]',
+                datesTab: '.la-form-tab[data-tab="dates"]',
+                saveButton: '#WorkRequestForm button[type="submit"]',
+                form: '#WorkRequestForm',
+                requestType: '#request_type',
+                reason: '#Reason',
+                requestDate: '#Request_Date',
+                // WFH fields
+                wfhFromDate: '#WFH_FromDate',
+                wfhToDate: '#WFH_ToDate',
+                wfhDays: '#Days',
+                // OT fields
+                overtimeDate: '#Overtime_Date',
+                overtimeFromTime: '#Overtime_FromTime',
+                overtimeToTime: '#Overtime_ToTime'
+            },
+            dateRegex: /^\d{4}-\d{2}-\d{2}$/,
+            timeRegex: /^([0-1]?[0-9]|2[0-3]):[0-5][0-9]$/,
+            toastDuration: 4000
+        };
+
+        let state = {
+            hasBasicDetailsFilled: false,
+            hasDatesDetailsFilled: false,
+            hasVisitedDatesTab: false
+        };
+
+        let originalRequestType = null;
+        const $els = {};
+
+        // ================= MODE HELPERS =================
+        const isEditMode = () => window.workRequestManager?.isEditMode === true;
+        const getCurrentRequestType = () => $els.requestType.val();
+        const isWFH = () => getCurrentRequestType() === 'WFH';
+        const isOT = () => getCurrentRequestType() === 'OT';
+        const isDatesTabActive = () => $('#datesTab').hasClass('active');
+
+        const isRequestTypeChangedInEdit = () => {
+            return isEditMode() && originalRequestType !== getCurrentRequestType();
+        };
+
+        // ================= VALIDATION CORE =================
+
+        // Basic Details: Request Type + Reason + Request Date
+        const checkBasicDetailsFilled = () => {
+            // In edit mode with no type change → auto-pass
+            if (isEditMode() && !isRequestTypeChangedInEdit()) {
+                state.hasBasicDetailsFilled = true;
+                return true;
+            }
+
+            const hasRequestType = !!getCurrentRequestType();
+            const hasReason = !!$els.reason.val()?.trim();
+            const hasRequestDate = !!$els.requestDate.val();
+
+            highlightField($els.requestType, !hasRequestType);
+            highlightField($els.reason, !hasReason);
+            highlightField($els.requestDate, !hasRequestDate);
+
+            state.hasBasicDetailsFilled = hasRequestType && hasReason && hasRequestDate;
+            return state.hasBasicDetailsFilled;
+        };
+
+        // Dates & Details based on Request Type
+        const checkDatesDetailsFilled = () => {
+            // EDIT MODE: if request type unchanged → skip strict validation
+            if (isEditMode() && !isRequestTypeChangedInEdit()) {
+                return true;
+            }
+
+            let isValid = true;
+
+            if (isWFH()) {
+                // WFH validation: From Date, To Date, Date Order
+                const fromDate = $els.wfhFromDate.val();
+                const toDate = $els.wfhToDate.val();
+
+                // From Date validation
+                if (!fromDate) {
+                    highlightField($els.wfhFromDate, true);
+                    showError($els.wfhFromDate, 'From Date is required');
+                    isValid = false;
+                } else if (!CONFIG.dateRegex.test(fromDate)) {
+                    highlightField($els.wfhFromDate, true);
+                    showError($els.wfhFromDate, 'Invalid date format');
+                    isValid = false;
+                } else {
+                    highlightField($els.wfhFromDate, false);
+                    clearInlineError($els.wfhFromDate);
+                }
+
+                // To Date validation
+                if (!toDate) {
+                    highlightField($els.wfhToDate, true);
+                    showError($els.wfhToDate, 'To Date is required');
+                    isValid = false;
+                } else if (!CONFIG.dateRegex.test(toDate)) {
+                    highlightField($els.wfhToDate, true);
+                    showError($els.wfhToDate, 'Invalid date format');
+                    isValid = false;
+                } else {
+                    highlightField($els.wfhToDate, false);
+                    clearInlineError($els.wfhToDate);
+                }
+
+                // Date order validation (From Date <= To Date)
+                if (fromDate && toDate && CONFIG.dateRegex.test(fromDate) && CONFIG.dateRegex.test(toDate)) {
+                    const from = new Date(fromDate);
+                    const to = new Date(toDate);
+                    if (from > to) {
+                        highlightField($els.wfhToDate, true);
+                        showError($els.wfhToDate, 'To Date must be on or after From Date');
+                        isValid = false;
+                    } else {
+                        highlightField($els.wfhToDate, false);
+                        clearInlineError($els.wfhToDate);
+                    }
+                }
+            }
+            else if (isOT()) {
+                // Overtime validation: Date, From Time, To Time
+                const overtimeDate = $els.overtimeDate.val();
+                const fromTime = $els.overtimeFromTime.val();
+                const toTime = $els.overtimeToTime.val();
+
+                // Overtime Date validation
+                if (!overtimeDate) {
+                    highlightField($els.overtimeDate, true);
+                    showError($els.overtimeDate, 'Overtime Date is required');
+                    isValid = false;
+                } else if (!CONFIG.dateRegex.test(overtimeDate)) {
+                    highlightField($els.overtimeDate, true);
+                    showError($els.overtimeDate, 'Invalid date format');
+                    isValid = false;
+                } else {
+                    highlightField($els.overtimeDate, false);
+                    clearInlineError($els.overtimeDate);
+                }
+
+                // From Time validation
+                if (!fromTime) {
+                    highlightField($els.overtimeFromTime, true);
+                    showError($els.overtimeFromTime, 'From Time is required');
+                    isValid = false;
+                } else if (!CONFIG.timeRegex.test(fromTime)) {
+                    highlightField($els.overtimeFromTime, true);
+                    showError($els.overtimeFromTime, 'From Time must be in HH:MM format');
+                    isValid = false;
+                } else {
+                    highlightField($els.overtimeFromTime, false);
+                    clearInlineError($els.overtimeFromTime);
+                }
+
+                // To Time validation
+                if (!toTime) {
+                    highlightField($els.overtimeToTime, true);
+                    showError($els.overtimeToTime, 'To Time is required');
+                    isValid = false;
+                } else if (!CONFIG.timeRegex.test(toTime)) {
+                    highlightField($els.overtimeToTime, true);
+                    showError($els.overtimeToTime, 'To Time must be in HH:MM format');
+                    isValid = false;
+                } else {
+                    highlightField($els.overtimeToTime, false);
+                    clearInlineError($els.overtimeToTime);
+                }
+
+                // Time order validation (From Time < To Time)
+                if (fromTime && toTime && CONFIG.timeRegex.test(fromTime) && CONFIG.timeRegex.test(toTime)) {
+                    if (fromTime >= toTime) {
+                        highlightField($els.overtimeToTime, true);
+                        showError($els.overtimeToTime, 'To Time must be after From Time');
+                        isValid = false;
+                    } else {
+                        highlightField($els.overtimeToTime, false);
+                        clearInlineError($els.overtimeToTime);
+                    }
+                }
+            }
+            else {
+                // No valid request type selected
+                isValid = false;
+            }
+
+            state.hasDatesDetailsFilled = isValid;
+            return isValid;
+        };
+
+        // ================= UI HELPER FUNCTIONS =================
+        const highlightField = ($f, invalid) => {
+            if (!$f || !$f.length) return;
+            if (invalid) {
+                $f.addClass('la-is-invalid');
+            } else {
+                $f.removeClass('la-is-invalid');
+            }
+        };
+
+        const showError = ($f, msg) => {
+            if (!$f || !$f.length) return;
+            $f.siblings('.la-inline-error').remove();
+            $f.after(`<div class="la-inline-error" style="font-size: 11px; color: #f44336; margin-top: 4px;">${msg}</div>`);
+        };
+
+        const clearInlineError = ($f) => {
+            if (!$f || !$f.length) return;
+            $f.siblings('.la-inline-error').remove();
+        };
+
+        const showToast = (msg, type = 'warning') => {
+            if ($('#la-toast-container').length === 0) {
+                $('body').append(`
+                <div id="la-toast-container" style="position: fixed; top: 20px; right: 20px; z-index: 9999;"></div>
+            `);
+            }
+            const colors = {
+                success: '#4caf50',
+                warning: '#ff9800',
+                error: '#f44336',
+                info: '#2196f3'
+            };
+            const $toast = $(`
+            <div style="background: #fff; border-left: 4px solid ${colors[type]}; padding: 12px 16px; margin-bottom: 10px; border-radius: 6px; box-shadow: 0 5px 15px rgba(0,0,0,0.15); font-size: 13px; min-width: 250px; display: flex; justify-content: space-between; align-items: center;">
+                <span>${msg}</span>
+                <span style="cursor:pointer; margin-left:10px;">✖</span>
+            </div>
+        `);
+            $('#la-toast-container').append($toast);
+            setTimeout(() => {
+                $toast.fadeOut(300, () => $toast.remove());
+            }, 3000);
+            $toast.find('span:last').on('click', () => $toast.remove());
+        };
+
+        const switchToTab = (tab) => {
+            $('.la-form-tab').removeClass('active');
+            $(`.la-form-tab[data-tab="${tab}"]`).addClass('active');
+            $('.la-tab-pane').removeClass('active');
+            $(`#${tab}Tab`).addClass('active');
+            state.hasVisitedDatesTab = (tab === 'dates');
+        };
+
+        // Calculate WFH days automatically
+        const calculateWFHDays = () => {
+            const fromDate = $els.wfhFromDate.val();
+            const toDate = $els.wfhToDate.val();
+
+            if (!fromDate || !toDate) {
+                $els.wfhDays.val('');
+                return;
+            }
+
+            const from = new Date(fromDate);
+            const to = new Date(toDate);
+
+            if (from > to) {
+                $els.wfhDays.val('');
+                return;
+            }
+
+            const timeDiff = to.getTime() - from.getTime();
+            const days = Math.ceil(timeDiff / (1000 * 3600 * 24)) + 1;
+            $els.wfhDays.val(days);
+        };
+
+        // Auto-set default values
+        const setDefaultDates = () => {
+            const today = new Date().toISOString().split('T')[0];
+
+            if (!$els.requestDate.val()) {
+                $els.requestDate.val(today);
+            }
+
+            if (isOT() && !$els.overtimeDate.val()) {
+                $els.overtimeDate.val(today);
+            }
+        };
+
+        // ================= MAIN VALIDATION BEFORE SAVE =================
+        const validateFormBeforeSave = () => {
+            // 1. Basic details validation
+            const basicOk = checkBasicDetailsFilled();
+            if (!basicOk) {
+                showToast('⚠️ Please select Request Type, enter Reason and Request Date');
+                switchToTab('basic');
+                return false;
+            }
+
+            // 2. In ADD mode: if dates tab never visited and basic is valid, redirect to Dates tab first
+            if (!isEditMode() && !isDatesTabActive()) {
+                switchToTab('dates');
+                state.hasVisitedDatesTab = true;
+                showToast('📅 Please fill in the request details based on selected type', 'info');
+                return false;
+            }
+
+            // 3. Dates validation (type-specific)
+            const datesOk = checkDatesDetailsFilled();
+            if (!datesOk) {
+                const typeName = isWFH() ? 'WFH' : 'OT';
+                showToast(`📅 Please fill all ${typeName} details correctly`);
+                switchToTab('dates');
+                return false;
+            }
+
+            return true;
+        };
+
+        // ================= EVENT HANDLERS =================
+        const bindEvents = () => {
+            // Real-time validation for WFH fields
+            $(document).on('input change',
+                `${CONFIG.selectors.wfhFromDate}, ${CONFIG.selectors.wfhToDate}`,
+                function () {
+                    calculateWFHDays();
+                    if (state.hasVisitedDatesTab && isWFH()) {
+                        checkDatesDetailsFilled();
+                    }
+                }
+            );
+
+            // Real-time validation for OT fields
+            $(document).on('input change',
+                `${CONFIG.selectors.overtimeDate}, ${CONFIG.selectors.overtimeFromTime}, ${CONFIG.selectors.overtimeToTime}`,
+                function () {
+                    if (state.hasVisitedDatesTab && isOT()) {
+                        checkDatesDetailsFilled();
+                    }
+                }
+            );
+
+            // Real-time basic fields validation
+            $(document).on('input change',
+                `${CONFIG.selectors.requestType}, ${CONFIG.selectors.reason}, ${CONFIG.selectors.requestDate}`,
+                function () {
+                    checkBasicDetailsFilled();
+                    setDefaultDates();
+                }
+            );
+
+            // Tab switching
+            $('.la-form-tab').on('click', function () {
+                const tabName = $(this).data('tab');
+                switchToTab(tabName);
+                if (tabName === 'basic') checkBasicDetailsFilled();
+                if (tabName === 'dates') checkDatesDetailsFilled();
+            });
+
+            // Request Type change: update visibility and validation
+            $els.requestType.on('change', function () {
+                const newType = getCurrentRequestType();
+
+                // Show/hide appropriate fields
+                if (newType === 'WFH') {
+                    $('#wfhFields').show();
+                    $('#otFields').hide();
+                    // Remove OT required attributes
+                    $els.overtimeDate.removeAttr('required');
+                    $els.overtimeFromTime.removeAttr('required');
+                    $els.overtimeToTime.removeAttr('required');
+                    // Add WFH required attributes
+                    $els.wfhFromDate.attr('required', true);
+                    $els.wfhToDate.attr('required', true);
+                    // Calculate days
+                    calculateWFHDays();
+                } else if (newType === 'OT') {
+                    $('#wfhFields').hide();
+                    $('#otFields').show();
+                    // Remove WFH required attributes
+                    $els.wfhFromDate.removeAttr('required');
+                    $els.wfhToDate.removeAttr('required');
+                    // Add OT required attributes
+                    $els.overtimeDate.attr('required', true);
+                    $els.overtimeFromTime.attr('required', true);
+                    $els.overtimeToTime.attr('required', true);
+                    // Auto-set overtime date
+                    if (!$els.overtimeDate.val()) {
+                        $els.overtimeDate.val(new Date().toISOString().split('T')[0]);
+                    }
+                } else {
+                    $('#wfhFields').hide();
+                    $('#otFields').hide();
+                    $els.wfhFromDate.removeAttr('required');
+                    $els.wfhToDate.removeAttr('required');
+                    $els.overtimeDate.removeAttr('required');
+                    $els.overtimeFromTime.removeAttr('required');
+                    $els.overtimeToTime.removeAttr('required');
+                }
+
+                // If in edit mode and type changed, redirect to dates tab
+                if (isRequestTypeChangedInEdit()) {
+                    state.hasVisitedDatesTab = true;
+                    switchToTab('dates');
+                    checkBasicDetailsFilled();
+                    checkDatesDetailsFilled();
+                    showToast('Request type changed. Please update the details.', 'info');
+                }
+            });
+
+            // Save button click
+            $els.saveButton.on('click', function (e) {
+                e.preventDefault();
+
+                if (!validateFormBeforeSave()) return;
+
+                // Trigger the manager's save method
+                if (window.workRequestManager && window.workRequestManager.saveWorkRequest) {
+                    window.workRequestManager.saveWorkRequest();
+                } else {
+                    $('#WorkRequestForm').trigger('submit');
+                }
+            });
+
+            // Form submit (double guard)
+            $els.form.on('submit', function (e) {
+                e.preventDefault();
+
+                if (!validateFormBeforeSave()) return;
+
+                if (window.workRequestManager && window.workRequestManager.saveWorkRequest) {
+                    window.workRequestManager.saveWorkRequest();
+                }
+            });
+
+            // When opening form (new or edit), capture original request type and reset state
+            $(document).on('click', '#btnAddNew, .la-btn-eye', function () {
+                setTimeout(() => {
+                    originalRequestType = $els.requestType.val();
+                    setDefaultDates();
+
+                    // Trigger change to show correct fields
+                    $els.requestType.trigger('change');
+
+                    if (!isEditMode()) {
+                        state.hasBasicDetailsFilled = false;
+                        state.hasDatesDetailsFilled = false;
+                        state.hasVisitedDatesTab = false;
+                    } else {
+                        // In edit: if type unchanged, mark as okay
+                        if (!isRequestTypeChangedInEdit()) {
+                            state.hasBasicDetailsFilled = true;
+                            state.hasDatesDetailsFilled = true;
+                        } else {
+                            state.hasBasicDetailsFilled = true;
+                            state.hasDatesDetailsFilled = false;
+                        }
+                    }
+                }, 100);
+            });
+        };
+
+        // ================= INITIALIZE =================
+        const init = () => {
+            // Map DOM elements
+            Object.keys(CONFIG.selectors).forEach(k => {
+                $els[k] = $(CONFIG.selectors[k]);
+            });
+
+            // Store original request type for edit mode detection
+            originalRequestType = $els.requestType.val();
+
+            bindEvents();
+
+            // Set default request date
+            setDefaultDates();
+
+            // Trigger change to set initial field visibility
+            $els.requestType.trigger('change');
+
+            // Initial validation check
+            checkBasicDetailsFilled();
+
+        };
+
+        $(init);
+
+    })(jQuery);
+</script>

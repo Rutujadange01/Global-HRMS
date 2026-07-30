@@ -1,0 +1,707 @@
+﻿<!-- ================= Department Shift Master ================= -->
+<section id="MasterSection">
+    <div class="container-fluid">
+
+        <!-- ================= LIST CARD ================= -->
+        <div class="card master-card" id="listCard">
+
+            <div class="master-header">
+                <div class="header-left">
+                    <div class="header-icon">
+                        <i class="bi bi-diagram-3"></i>
+                    </div>
+                    <div>
+                        <h6 class="dept mb-0">DepartmentShift</h6>
+                     </div>
+                </div>
+            </div>
+
+            <div class="master-body">
+
+                <!-- Search + Add -->
+                <div class="row align-items-center mb-3">
+                    <div class="col-md-6 col-12">
+                        <div class="search-row">
+                            <i class="bi bi-search"></i>
+                            <input type="text" placeholder="Search by company, department or shift" id="searchDeptShift">
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-12 text-md-end text-start mt-2 mt-md-0">
+                        <button class="btn btn-add" id="btnAddDept">
+                            <i class="bi bi-plus-circle me-1"></i>Shift
+                        </button>
+
+                    </div>
+                </div>
+
+                <!-- TABLE -->
+                <div class="table-responsive">
+                    <table class="table master-table">
+                        <thead>
+                            <tr>
+                                <th>SR NO</th>
+                                <th>ACTIONS</th>
+                                <th>COMPANY</th>
+                                <th>DEPARTMENT</th>
+                                <th>SHIFT</th>
+                                <th>FROM DATE</th>
+                                <th>TO DATE</th>
+                                <th>STATUS</th>
+                            </tr>
+                        </thead>
+                        <tbody id="departmentShiftTableBody">
+                            <!-- dynamic rows -->
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- ================= FORM CARD ================= -->
+        <div class="card master-card mt-3 d-none" id="formCard">
+
+            <div class="master-header">
+                <div class="header-left">
+                    <div class="header-icon">
+                        <i class="bi bi-pencil-square"></i>
+                    </div>
+                    <div>
+                        <h6 class="mb-0">Add Department Shift</h6>
+                        <small>Create / Update department shift</small>
+                    </div>
+                </div>
+
+                <button class="btn btn-back">
+                    <i class="bi bi-arrow-left"></i> Back
+                </button>
+            </div>
+
+            <!-- ===== HIDDEN FIELDS (DB MATCH) ===== -->
+            <input type="hidden" id="DepartmentShiftID">
+            <input type="hidden" id="DepartmentID">
+            <input type="hidden" id="CompanyIDHidden">
+
+            <input type="hidden" id="CreatedByUId">
+            <input type="hidden" id="CreatedByUName">
+            <input type="hidden" id="CreatedDate">
+
+            <input type="hidden" id="UpdatedByUId">
+            <input type="hidden" id="UpdatedByUName">
+            <input type="hidden" id="UpdatedDate">
+
+            <div class="master-body">
+                <div class="row g-3">
+
+                    <!-- Company -->
+                    <div class="col-md-4 col-sm-6 col-12">
+                        <label>Company</label>
+                        <select class="form-control" id="CompanyID">
+                            <option value="">Select Company</option>
+                        </select>
+                    </div>
+
+                    <!-- Department -->
+                    <div class="col-md-4 col-sm-6 col-12">
+                        <label>Department</label>
+                        <select class="form-control" id="Department">
+                            <option value="">Select Department</option>
+                        </select>
+                    </div>
+
+                    <!-- Shift -->
+                    <div class="col-md-4 col-sm-6 col-12">
+                        <label>Shift</label>
+                        <select class="form-control" id="ShiftId">
+                            <option value="">Select Shift</option>
+                        </select>
+                    </div>
+
+                    <!-- From Date -->
+                    <div class="col-md-4 col-sm-6 col-12">
+                        <label>From Date</label>
+                        <input type="date" class="form-control" id="FromDate">
+                    </div>
+
+                    <!-- To Date -->
+                    <div class="col-md-4 col-sm-6 col-12">
+                        <label>To Date</label>
+                        <input type="date" class="form-control" id="ToDate">
+                    </div>
+
+                    <!-- Status -->
+                    <div class="col-md-4 col-sm-6 col-12">
+                        <label>Status</label>
+                        <div class="status-wrapper">
+                            <span class="status-label">Active</span>
+                            <label class="switch">
+                                <input type="checkbox" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="form-actions">
+                    <button class="btn save-btn" id="btnSave">Save</button>
+                    <button class="btn cancel-btn" id="btnCancel">Cancel</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<style>
+    :root {
+        --pink: #f15e8c;
+        --orange: #fdac64;
+        --text-primary: #3f4752;
+        --text-muted: #6b7280;
+        --text-light: #9ca3af;
+        --border: #e5e7eb;
+        --bg-light: #f8fafc;
+        --white: #ffffff;
+        --shadow: rgba(0,0,0,.12);
+        --gradient: linear-gradient(135deg, var(--pink), var(--orange));
+    }
+
+
+    .master-card {
+        max-width: 1500px;
+        border-radius: 1rem;
+        border: none;
+        box-shadow: 0 14px 36px var(--shadow);
+        overflow: hidden;
+        background: #fff;
+        margin-left: 10px;
+     }
+
+    .master-header {
+        background: var(--gradient);
+        padding: 0.5rem 1.4rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        color: #fff;
+     }
+
+    .header-left {
+        display: flex;
+        align-items: center;
+        gap: .75rem;
+    }
+
+    .header-icon {
+        width: 36px;
+        height: 36px;
+        background: rgba(255,255,255,.25);
+        border-radius: .6rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .btn-add, .btn-back {
+        background: #ff5c8a;
+        border: none;
+        color: black;
+        font-size: .8rem;
+        padding: .55rem .7rem;
+        border-radius: .6rem;
+        font-weight: 700;
+    }
+
+    .master-body {
+        padding: 1.2rem 1.4rem;
+    }
+
+    .search-row {
+        position: relative;
+        max-width: 420px;
+    }
+
+        .search-row i {
+            position: absolute;
+            top: 50%;
+            left: 10px;
+            transform: translateY(-50%);
+             color: var(--text-light);
+        }
+
+        .search-row input {
+            width: 100%;
+            padding: .45rem .6rem .45rem 2rem;
+            border: 1px solid var(--border);
+            border-radius: .6rem;
+            font-size: .8rem;
+        }
+
+    /* ===== TABLE SCROLL FIX ===== */
+    
+
+    .table-responsive {
+        overflow-x: auto;
+        overflow-y: hidden;
+        width: 100%;
+    }
+
+     
+
+    .master-table {
+        min-width: 1500px;  
+        width: max-content; /* important */
+        white-space: nowrap;
+        border-collapse: collapse;
+    }
+
+    .dept{
+        font-weight:bold;
+        font-size:20px;
+    }
+
+
+
+        .master-table thead th {
+            padding: 6px 10px; /* reduced */
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text-primary);
+            background: var(--bg-light);
+            white-space: nowrap;
+        }
+
+        .master-table td {
+            padding: 6px 10px;
+            font-size: 14.5px;
+            color: var(--text-primary);
+            white-space: nowrap;
+        }
+
+
+        
+
+    .icon-btn {
+        border: 1px solid var(--border);
+        background: #fff;
+        border-radius: .5rem;
+        padding: .25rem .4rem;
+    }
+
+    /* ===== STATUS SWITCH ===== */
+    .status-wrapper {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .status-label {
+        font-size: 14px;
+        font-weight: 600;
+        color: #ec4899;
+    }
+
+    .switch {
+        position: relative;
+        width: 44px;
+        height: 22px;
+    }
+
+        .switch input {
+            display: none;
+        }
+
+    .slider {
+        position: absolute;
+        inset: 0;
+        background: #e5e7eb;
+        border-radius: 20px;
+        transition: .3s;
+    }
+
+        .slider::before {
+            content: "";
+            position: absolute;
+            height: 16px;
+            width: 16px;
+            left: 3px;
+            top: 3px;
+            background: #fff;
+            border-radius: 50%;
+            transition: .3s;
+            box-shadow: 0 2px 6px rgba(0,0,0,.25);
+        }
+
+    .switch input:checked + .slider {
+        background: var(--gradient);
+    }
+
+        .switch input:checked + .slider::before {
+            transform: translateX(22px);
+        }
+
+    /* ===== FORM ===== */
+    label {
+        font-size: 14.5px;
+        font-weight: 600;
+        color: var(--text-primary);
+    }
+
+    .form-control {
+        font-size: 13px;
+        border-radius: .6rem;
+        padding: 6px 10px;
+    }
+
+    .form-actions {
+        margin-top: 1.5rem;
+        display: flex;
+        justify-content: flex-end;
+        gap: .6rem;
+    }
+
+    .save-btn {
+        background: #ff5c8a;
+        color: #fff;
+        border-radius: .6rem;
+    }
+
+    .cancel-btn {
+        background: #e5e7eb;
+        border-radius: .6rem;
+    }
+
+    /* ===== STATUS PILL ===== */
+    .status-pill {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 4px 12px;
+        border-radius: 999px;
+        font-size: 12.5px;
+        font-weight: 700;
+        letter-spacing: .3px;
+        min-width: 70px;
+        text-transform: uppercase;
+    }
+
+        /* Active */
+        .status-pill.active {
+            background-color: #86efac; /* green bg */
+            color: #065f46; /* dark green text */
+        }
+
+        /* Inactive */
+        .status-pill.inactive {
+            background-color: #e5e7eb; /* gray bg */
+            color: #374151;
+        }
+
+        /* Optional hover polish */
+        .status-pill:hover {
+            filter: brightness(0.95);
+        }
+
+    /* ===== TABLE STATUS BADGE ===== */
+    .td-status {
+        display: inline-block;
+        padding: 4px 14px;
+        border-radius: 999px;
+        font-size: 12.5px;
+        font-weight: 700;
+        line-height: 1;
+    }
+
+        /* ACTIVE */
+        .td-status.active {
+            background-color: #86efac; /* Shift Master sarkha green */
+            color: #065f46;
+        }
+
+        /* INACTIVE (future use) */
+        .td-status.inactive {
+            background-color: #e5e7eb;
+            color: #374151;
+        }
+
+
+</style>
+
+
+<script>
+    let deptShiftList = [];
+    let editIndex = -1;
+
+    $(document).ready(function () {
+           $("#searchDeptShift").on("input", function () {
+        const term = $(this).val().toLowerCase().trim();
+        const termNum = Number(term);
+
+        let filtered = deptShiftList.filter((v, i) => {
+            // Text match
+            const matchesText = (
+                v.CompanyName?.toLowerCase().includes(term) ||
+                v.DepartmentName?.toLowerCase().includes(term) ||
+                v.ShiftName?.toLowerCase().includes(term) ||
+                (v.IsActive === "Y" && "active".includes(term)) ||
+                (v.IsActive === "N" && "inactive".includes(term))
+            );
+
+            // Number match: SR NO or numeric parts of dates
+            const matchesNumber = !isNaN(termNum) && (
+                (i + 1 === termNum) ||                              // SR NO
+                (v.From_Date && v.From_Date.includes(term)) ||      // From Date
+                (v.To_Date && v.To_Date.includes(term))            // To Date
+            );
+
+            return matchesText || matchesNumber;
+        });
+
+        renderDepartmentShiftTable(filtered, term);
+    });
+
+
+
+            $("#btnAddDept").click(function () {
+            resetForm();
+            $("#listCard").addClass("d-none");
+            $("#formCard").removeClass("d-none");
+        });
+
+        $(".btn-back, #btnCancel").click(function () {
+            $("#formCard").addClass("d-none");
+            $("#listCard").removeClass("d-none");
+        });
+
+        $("#btnSave").click(function () {
+            saveDepartmentShift();
+        });
+
+        loadDepartmentFromMaster();
+        loadShiftFromMaster();
+        loadDepartmentShiftList();
+    });
+
+    /* ================= DEPARTMENT + COMPANY ================= */
+    function loadDepartmentFromMaster() {
+        $.get('@Url.Action("GETDEPARTMENT", "Masters")', function (res) {
+            bindDepartmentDropdown(res || []);
+            bindCompanyDropdown(res || []);
+        });
+    }
+
+    function bindDepartmentDropdown(res) {
+        let ddl = $("#Department");
+        ddl.empty().append(`<option value="">Select Department</option>`);
+        $.each(res, function (i, v) {
+            ddl.append(`<option value="${v.DepartmentID}">${v.DepartmentName}</option>`);
+        });
+    }
+
+    function bindCompanyDropdown(res) {
+        let ddl = $("#CompanyID");
+        ddl.empty().append(`<option value="">Select Company</option>`);
+        $.each(res, function (i, v) {
+            ddl.append(`<option value="${v.CompanyID}">${v.CompanyName}</option>`);
+        });
+    }
+
+    /* ================= SHIFT ================= */
+    function loadShiftFromMaster() {
+        $.get('@Url.Action("GETSHIFT", "Masters")', function (res) {
+            bindShiftDropdown(res || []);
+        });
+    }
+
+    function bindShiftDropdown(data) {
+        let ddl = $("#ShiftId");
+        ddl.empty().append(`<option value="">Select Shift</option>`);
+        $.each(data, function (i, v) {
+            ddl.append(`<option value="${v.ShiftID}">${v.ShiftName}</option>`);
+        });
+    }
+
+    /* ================= LIST ================= */
+    function loadDepartmentShiftList() {
+        $.get('@Url.Action("GETDEPARTMENTSHIFT", "Masters")', function (data) {
+            deptShiftList = data || [];
+            renderDepartmentShiftTable(deptShiftList);
+        });
+    }
+
+           function renderDepartmentShiftTable(data, highlightTerm = "") {
+
+        let tbody = $("#departmentShiftTableBody");
+        tbody.empty();
+
+        if (!data.length) {
+            tbody.append(`<tr><td colspan="8" class="text-center">No Data Found</td></tr>`);
+            return;
+        }
+
+        $.each(data, function (i, v) {
+
+            let active = v.IsActive === "Y";
+            let statusClass = active ? "active" : "inactive";
+            let statusText = active ? "ACTIVE" : "INACTIVE";
+
+            // Function to highlight search term
+            function highlight(text) {
+                if (!highlightTerm) return text || "-";
+                const regex = new RegExp(`(${highlightTerm})`, "gi");
+                return (text || "-").replace(regex, `<mark>$1</mark>`);
+            }
+
+               tbody.append(`
+        <tr>
+            <td>${i + 1}</td>
+
+            <td>
+                <button class="icon-btn" onclick="editDeptShift(${i})">
+                    <i class="bi bi-pencil"></i>
+                </button>
+                <button class="icon-btn" onclick="deleteDeptShift('${v.DepartmentShiftID}')">
+                    <i class="bi bi-trash text-danger"></i>
+                </button>
+            </td>
+
+            <td>${highlight(v.CompanyName)}</td>
+            <td>${highlight(v.DepartmentName)}</td>
+            <td>${highlight(v.ShiftName)}</td>
+            <td>${highlight(formatDate(v.From_Date))}</td>   <!-- Apply highlight here -->
+            <td>${highlight(formatDate(v.To_Date))}</td>     <!-- Apply highlight here -->
+
+            <td>
+                <span class="td-status ${statusClass}">${statusText}</span>
+            </td>
+        </tr>
+    `);
+
+        });
+    }
+
+        function formatDate(dateStr) {
+        if (!dateStr) return "-";
+
+        let d = new Date(dateStr);
+        if (isNaN(d)) return "-";
+
+        let day = String(d.getDate()).padStart(2, '0');
+        let month = String(d.getMonth() + 1).padStart(2, '0');
+        let year = d.getFullYear();
+
+        return `${day}-${month}-${year}`;
+    }
+
+    /* ================= SAVE ================= */
+    function saveDepartmentShift() {
+
+              let payload = {
+            DepartmentShiftID: $("#DepartmentShiftID").val() || "0",
+            DeptShiftName: $("#Department option:selected").text() + " - " + $("#ShiftId option:selected").text(),
+            CompanyID: $("#CompanyID").val(),
+            DepartmentID: $("#Department").val(),
+            ShiftID: $("#ShiftId").val(),
+            From_Date: toSqlDate($("#FromDate").val()),
+            To_Date: toSqlDate($("#ToDate").val()),
+            IsActive: $(".switch input").is(":checked") ? "Y" : "N"
+        };
+
+
+
+        if (!payload.CompanyID || !payload.DepartmentID) {
+            alert("Please select Company and Department");
+            return;
+        }
+
+        $.ajax({
+            url: '@Url.Action("SAVEDEPARTMENTSHIFT", "Masters")',
+            type: 'POST',
+            contentType: 'application/json',
+            data: JSON.stringify(payload),
+            success: function (res) {
+                 loadDepartmentShiftList();
+                $("#formCard").addClass("d-none");
+                $("#listCard").removeClass("d-none");
+            },
+            error: function () {
+                alert("Save failed");
+            }
+        });
+    }
+        function toSqlDate(d) {
+        if (!d) return null;
+
+        // if already yyyy-MM-dd (from input type=date)
+        if (d.includes("-") && d.length === 10) {
+            let p = d.split("-");
+            if (p[0].length === 4) return d;
+            return `${p[2]}-${p[1]}-${p[0]}`;
+        }
+        return null;
+    }
+
+
+    /* ================= EDIT ================= */
+    function editDeptShiftById(id) {
+
+        $.get('@Url.Action("GETDEPARTMENTSHIFTBYID", "Masters")', { id: id }, function (d) {
+
+            if (!d) {
+                alert("Data not found");
+                return;
+            }
+
+            $("#DepartmentShiftID").val(d.DepartmentShiftID);
+            $("#CompanyID").val(d.CompanyID);
+            $("#Department").val(d.DepartmentID);
+            $("#ShiftId").val(d.ShiftID);
+
+            $("#FromDate").val(d.From_Date?.split('T')[0]);
+            $("#ToDate").val(d.To_Date?.split('T')[0]);
+            $(".switch input").prop("checked", d.IsActive === "Y");
+
+            $("#btnSave").text("Update");
+            $("#listCard").addClass("d-none");
+            $("#formCard").removeClass("d-none");
+        });
+    }
+
+    /* ================= RESET ================= */
+    function resetForm() {
+        $("#DepartmentShiftID").val("");
+        $("#CompanyID").val("");
+        $("#Department").val("");
+        $("#ShiftId").val("");
+        $("#FromDate").val("");
+        $("#ToDate").val("");
+        $(".switch input").prop("checked", true);
+        $("#btnSave").text("Save");
+        editIndex = -1;
+    }
+
+    /* ================= DELETE (OPTIONAL) ================= */
+           function deleteDeptShift(id) {
+
+        $.ajax({
+            url: '@Url.Action("DELETEDEPARTMENTSHIFT", "Masters")',
+            type: 'POST',
+            data: { id: id },
+            success: function () {
+                loadDepartmentShiftList(); // refresh list
+            },
+            error: function () {
+                console.log("Delete failed");
+            }
+        });
+    }
+
+        
+    
+
+</script>
+
+
+ 

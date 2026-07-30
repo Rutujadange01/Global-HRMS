@@ -1,0 +1,1674 @@
+﻿@{
+    ViewBag.Title = "Salary Notification";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<section id="MasterSection">
+    <div class="container-fluid py-2 py-md-2">
+        <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+            <!-- Header with Theme Colors -->
+            <div class="card-header text-white py-2" style="background: linear-gradient(135deg, #f15e8c 0%, #fdac64 100%);">
+                <div class="row g-2 align-items-center">
+                    <div class="col-12">
+                        <div class="d-flex align-items-center">
+                            <div class="icon-container bg-white bg-opacity-25 rounded-circle p-2 me-2">
+                                <i class="bi bi-cash-stack fs-5"></i>
+                            </div>
+                            <div class="d-flex flex-column">
+                                <h2 class="h5 mb-0 fw-bold text-truncate">Salary Notification</h2>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- NOTIFICATION GENERATION SECTION -->
+            <div class="card-body p-2 p-md-3 border-bottom">
+                <div class="row g-3 align-items-end">
+                    <div class="col-12 col-md-2">
+                        <label class="form-label small fw-semibold mb-1">Company <span class="text-danger">*</span></label>
+                        <select id="companySelect" class="form-select form-select-sm">
+                            <option value="">-- Select Company --</option>
+                        </select>
+                    </div>
+                    <div class="col-12 col-md-2">
+                        <label class="form-label small fw-semibold mb-1">Month <span class="text-danger">*</span></label>
+                        <select id="monthSelect" class="form-select form-select-sm">
+                            <option value="">-- Select Month --</option>
+                            <option value="1">January</option>
+                            <option value="2">February</option>
+                            <option value="3">March</option>
+                            <option value="4">April</option>
+                            <option value="5">May</option>
+                            <option value="6">June</option>
+                            <option value="7">July</option>
+                            <option value="8">August</option>
+                            <option value="9">September</option>
+                            <option value="10">October</option>
+                            <option value="11">November</option>
+                            <option value="12">December</option>
+                        </select>
+                    </div>
+                    <div class="col-12 col-md-2">
+                        <label class="form-label small fw-semibold mb-1">Year <span class="text-danger">*</span></label>
+                        <select id="yearSelect" class="form-select form-select-sm">
+                            <option value="">-- Select Year --</option>
+                        </select>
+                    </div>
+                    <div class="col-12 col-md-3">
+                        <button id="btnGenerateNotification" class="btn btn-primary btn-sm px-4">
+                            <i class="bi bi-send-check me-1"></i> Generate Notification
+                        </button>
+                    </div>
+                    <div class="col-12 col-md-2 text-end">
+                        <button id="btnAddNew" class="btn btn-primary btn-sm">
+                            <i class="bi bi-plus-circle me-1"></i> Add Salary Entry
+                        </button>
+                    </div>
+                </div>
+                <!-- Notification Status -->
+                <div id="notificationStatus" class="mt-2 small d-none">
+                    <div class="alert alert-info py-1 px-2 mb-0">
+                        <i class="bi bi-info-circle me-1"></i>
+                        <span id="notificationMessage"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- List View -->
+            <div id="listView" class="card-body p-2 p-md-3">
+                <!-- Search Bar and Filters -->
+                <div class="row g-2 mb-3 align-items-center">
+                    <div class="col-12 col-md-3">
+                        <div class="input-group input-group-sm">
+                            <span class="input-group-text bg-light border-end-0">
+                                <i class="bi bi-search text-muted"></i>
+                            </span>
+                            <input type="text" id="searchSalary" class="form-control form-control-sm border-start-0"
+                                   placeholder="Search by username, month, or amount...">
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-2">
+                        <div class="input-group input-group-sm">
+                            <select id="statusFilter" class="form-select form-select-sm">
+                                <option value="">All Status</option>
+                                <option value="P">Pending (P)</option>
+                                <option value="A">Approved (A)</option>
+                                <option value="R">Rejected (R)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-2">
+                        <div class="input-group input-group-sm">
+                            <select id="tableMonthFilter" class="form-select form-select-sm">
+                                <option value="">All Months</option>
+                                <option value="1">January</option>
+                                <option value="2">February</option>
+                                <option value="3">March</option>
+                                <option value="4">April</option>
+                                <option value="5">May</option>
+                                <option value="6">June</option>
+                                <option value="7">July</option>
+                                <option value="8">August</option>
+                                <option value="9">September</option>
+                                <option value="10">October</option>
+                                <option value="11">November</option>
+                                <option value="12">December</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-2">
+                        <div class="input-group input-group-sm">
+                            <select id="tableYearFilter" class="form-select form-select-sm">
+                                <option value="">All Years</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-3">
+                        <button id="btnClearFilters" class="btn btn-outline-secondary btn-sm w-100">
+                            <i class="bi bi-eraser me-1"></i> Clear All Filters
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Salary Grid -->
+                <div class="table-responsive" style="max-height: 400px; overflow-y: auto;">
+                    <table class="table table-hover table-sm align-middle mb-0" id="salaryTable">
+                        <thead class="table-light sticky-top" style="top: -1px;">
+                            <tr>
+                                <th class="text-center" style="width: 50px;">Sr No</th>
+                                <th class="text-center" style="width: 100px;">Actions</th>
+                                <th>Username</th>
+                                <th>Month</th>
+                                <th class="text-center">Monthly Salary</th>
+                                <th class="text-center">Late Marks</th>
+                                <th class="text-center">Late Penalty</th>
+                                <th class="text-center">Per Day</th>
+                                <th class="text-center">Per Hour</th>
+                                <th class="text-center">Daily Hours</th>
+                                <th class="text-center">Total Hours</th>
+                                <th class="text-center">Net Payable</th>
+                                <th class="text-center">Status</th>
+                                <th class="text-center">Created Date</th>
+                            </tr>
+                        </thead>
+                        <tbody id="salaryTableBody">
+                            <!-- Data will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- No Data Message -->
+                <div id="noDataMessage" class="text-center py-5 d-none">
+                    <i class="bi bi-cash text-muted" style="font-size: 3rem;"></i>
+                    <h5 class="text-muted mt-3">No salary records found</h5>
+                    <p class="text-muted">Click "Add New" to create your first salary entry</p>
+                </div>
+            </div>
+
+            <!-- Form View -->
+            <div id="formView" class="card-body p-2 p-md-3 d-none">
+                <form id="salaryForm">
+                    <input type="hidden" id="ID" name="ID">
+
+                    <!-- Row 1: User Selection and Month Selection -->
+                    <div class="row g-2 mb-3">
+                        <div class="col-12 col-md-4">
+                            <label for="UserID" class="form-label small fw-semibold mb-1">
+                                <span class="text-primary">*</span> Select User
+                            </label>
+                            <select class="form-select form-select-sm" id="UserID" name="UserID" required>
+                                <option value="">Select User</option>
+                                <!-- Users will be populated dynamically -->
+                            </select>
+                            <div class="invalid-feedback">Please select a user.</div>
+                        </div>
+
+                        <div class="col-12 col-md-4">
+                            <label for="MonthSelect" class="form-label small fw-semibold mb-1">
+                                <span class="text-primary">*</span> Month
+                            </label>
+                            <select class="form-select form-select-sm" id="MonthSelect" name="MonthSelect" required>
+                                <option value="">Select Month</option>
+                                <option value="1">January</option>
+                                <option value="2">February</option>
+                                <option value="3">March</option>
+                                <option value="4">April</option>
+                                <option value="5">May</option>
+                                <option value="6">June</option>
+                                <option value="7">July</option>
+                                <option value="8">August</option>
+                                <option value="9">September</option>
+                                <option value="10">October</option>
+                                <option value="11">November</option>
+                                <option value="12">December</option>
+                            </select>
+                            <div class="invalid-feedback">Please select a month.</div>
+                        </div>
+                        <div class="col-12 col-md-4">
+                            <label class="form-label small fw-semibold mb-1">Year <span class="text-primary">*</span></label>
+                            <select id="YearSelect" class="form-select form-select-sm">
+                                <option value="">-- Select Year --</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Row 2: Monthly Salary and Working Days Info -->
+                    <div class="row g-2 mb-3">
+                        <div class="col-12 col-md-4">
+                            <label for="MonthlyPayAmt" class="form-label small fw-semibold mb-1">
+                                <span class="text-primary">*</span> Monthly Salary (₹)
+                            </label>
+                            <input type="number" class="form-control form-control-sm editable-field"
+                                   id="MonthlyPayAmt" name="MonthlyPayAmt"
+                                   placeholder="Enter monthly salary" required min="0" step="any">
+                            <div class="invalid-feedback">Please enter monthly salary amount.</div>
+                        </div>
+
+                        <div class="col-12 col-md-4">
+                            <label for="LateMark" class="form-label small fw-semibold mb-1">
+                                Late Marks Count
+                            </label>
+                            <input type="number" class="form-control form-control-sm editable-field"
+                                   id="LateMark" name="LateMark"
+                                   placeholder="Enter late marks count" min="0" step="1" value="0">
+                            <div class="invalid-feedback">Please enter late marks count.</div>
+                        </div>
+
+                        <div class="col-12 col-md-4">
+                            <label class="form-label small fw-semibold mb-1">Working Days Info</label>
+                            <div class="input-group input-group-sm">
+                                <span class="input-group-text bg-light">Working Days:</span>
+                                <input type="text" class="form-control bg-light" id="WorkingDaysInfo" readonly>
+                                <span class="input-group-text bg-light">Total Days:</span>
+                                <input type="text" class="form-control bg-light" id="TotalMonthDays" readonly>
+                            </div>
+                            <small class="text-muted" id="DaysCalculationInfo"></small>
+                        </div>
+                    </div>
+
+                    <!-- Row 3: Calculated Fields -->
+                    <div class="row g-2 mb-3">
+                        <div class="col-12 col-md-4">
+                            <label for="LatePenalty" class="form-label small fw-semibold mb-1">
+                                Late Penalty (₹)
+                            </label>
+                            <div class="input-group input-group-sm">
+                                <span class="input-group-text bg-danger text-white">-</span>
+                                <input type="number" class="form-control editable-field text-danger"
+                                       id="LatePenalty" name="LatePenalty" min="0" step="any" readonly>
+                                <button type="button" class="btn btn-sm btn-outline-danger" id="btnCalculatePenalty" title="Calculate Penalty">
+                                    <i class="bi bi-calculator"></i>
+                                </button>
+                            </div>
+                            <small class="text-muted" id="PenaltyCalculationInfo"></small>
+                        </div>
+
+                        <div class="col-12 col-md-4">
+                            <label for="PerDaySalary" class="form-label small fw-semibold mb-1">
+                                Per Day Salary (₹)
+                            </label>
+                            <div class="input-group input-group-sm">
+                                <span class="input-group-text bg-light">=</span>
+                                <input type="number" class="form-control editable-field"
+                                       id="PerDaySalary" name="PerDaySalary" min="0" step="any">
+                                <button type="button" class="btn btn-sm btn-outline-secondary" id="btnCalculatePerDay" title="Calculate Per Day">
+                                    <i class="bi bi-calculator"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-md-4">
+                            <div class="row g-2">
+                                <div class="col-6">
+                                    <label for="DailyHours" class="form-label small fw-semibold mb-1">
+                                        Daily Hours
+                                    </label>
+                                    <div class="input-group input-group-sm">
+                                        <input type="number" class="form-control editable-field"
+                                               id="DailyHours" name="DailyHours" min="0" step="any" value="10">
+                                        <span class="input-group-text">hrs/day</span>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <label for="PerHourSalary" class="form-label small fw-semibold mb-1">
+                                        Per Hour Salary (₹)
+                                    </label>
+                                    <div class="input-group input-group-sm">
+                                        <span class="input-group-text bg-light">=</span>
+                                        <input type="number" class="form-control editable-field"
+                                               id="PerHourSalary" name="PerHourSalary" min="0" step="any">
+                                        <button type="button" class="btn btn-sm btn-outline-secondary" id="btnCalculatePerHour" title="Calculate Per Hour">
+                                            <i class="bi bi-calculator"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Row 4: Status and Net Payable -->
+                    <div class="row g-2 mb-3">
+                        <div class="col-12 col-md-4">
+                            <label for="TotalHrs" class="form-label small fw-semibold mb-1">
+                                <span class="text-primary">*</span> Total Hours
+                            </label>
+                            <input type="text" class="form-control form-control-sm editable-field"
+                                   id="TotalHrs" name="TotalHrs"
+                                   placeholder="Enter hours like 272.25 (272h 25m)" required>
+                            <div class="invalid-feedback">Please enter total hours worked.</div>
+                        </div>
+
+                        <div class="col-12 col-md-4">
+                            <label for="Status" class="form-label small fw-semibold mb-1">
+                                Status
+                            </label>
+                            <select class="form-select form-select-sm editable-field" id="Status" name="Status">
+                                <option value="P">Pending</option>
+                                <option value="A">Approved</option>
+                                <option value="R">Rejected</option>
+                            </select>
+                        </div>
+
+                        <div class="col-12 col-md-4">
+                            <label for="NetPayable" class="form-label small fw-semibold mb-1">
+                                Net Payable Amount (₹)
+                            </label>
+                            <div class="input-group input-group-sm">
+                                <span class="input-group-text bg-success text-white">=</span>
+                                <input type="number" class="form-control editable-field bg-success text-white fw-bold"
+                                       id="NetPayable" name="NetPayable" min="0" step="any">
+                                <button type="button" class="btn btn-sm btn-outline-success" id="btnCalculateNetPayable" title="Calculate Net Payable">
+                                    <i class="bi bi-calculator"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Remark Field -->
+                    <div class="row g-2 mb-3">
+                        <div class="col-12">
+                            <label for="Remark" class="form-label small fw-semibold mb-1">
+                                Remark
+                            </label>
+                            <textarea class="form-control form-control-sm editable-field" id="Remark" name="Remark"
+                                      rows="2" placeholder="Enter any remarks..."></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="row g-2">
+                        <div class="col-12">
+                            <div class="d-flex justify-content-end gap-2 border-top pt-3">
+                                <button type="button" id="btnCancel" class="btn btn-outline-secondary btn-sm px-3">
+                                    <i class="bi bi-x-circle me-1"></i> Cancel
+                                </button>
+                                <button type="submit" id="btnSave" class="btn btn-primary btn-sm px-3">
+                                    <i class="bi bi-save me-1"></i> Save Salary
+                                </button>
+                                <button type="button" id="btnDelete" class="btn btn-danger btn-sm px-3 d-none">
+                                    <i class="bi bi-trash me-1"></i> Delete
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Print Template (Hidden) -->
+<div id="printTemplate" class="d-none">
+    <div class="print-header text-center">
+        <h3>Salary Notification Report</h3>
+        <p>Generated on: <span id="printDate"></span></p>
+    </div>
+    <table class="print-table" border="1" cellpadding="5" cellspacing="0" width="100%">
+        <thead>
+            <tr>
+                <th>Sr No</th>
+                <th>Username</th>
+                <th>Month</th>
+                <th>Working Days</th>
+                <th>Monthly Salary (₹)</th>
+                <th>Late Marks</th>
+                <th>Late Penalty (₹)</th>
+                <th>Per Day (₹)</th>
+                <th>Per Hour (₹)</th>
+                <th>Daily Hours</th>
+                <th>Total Hours</th>
+                <th>Net Payable (₹)</th>
+                <th>Status</th>
+                <th>Created Date</th>
+            </tr>
+        </thead>
+        <tbody id="printTableBody">
+            <!-- Print data will be populated here -->
+        </tbody>
+    </table>
+</div>
+
+<style>
+    /* ================= THEME COLOR PALETTE ================= */
+    :root {
+        --vivid-crimson: #f15e8c;
+        --orange: #fdac64;
+        --pastel-orange: #fc906e;
+        --text-greyblue: #3f4752;
+        --white: #FEFEFE;
+        --off-white: #F8F9FA;
+        --primary-gradient: linear-gradient(135deg, #f15e8c 0%, #fdac64 100%);
+        --secondary-gradient: linear-gradient(135deg, #fc906e 0%, #f15e8c 100%);
+        --card-shadow: 0 10px 30px rgba(241, 94, 140, 0.08);
+        --card-shadow-hover: 0 20px 40px rgba(241, 94, 140, 0.12);
+        --border-radius: 12px;
+        --border: #e2e8f0;
+    }
+
+    /* ================= PRIMARY BUTTON STYLING ================= */
+    .btn-primary {
+        background: linear-gradient(135deg, #f15e8c 0%, #fdac64 100%) !important;
+        border: none !important;
+        color: white !important;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+        box-shadow: 0 4px 15px rgba(241, 94, 140, 0.1) !important;
+    }
+
+    .btn-primary:hover {
+        background: linear-gradient(135deg, #e04a7a 0%, #fd9a4a 100%) !important;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(241, 94, 140, 0.25) !important;
+    }
+
+    .btn-primary:active {
+        transform: translateY(0);
+    }
+
+    .btn-primary:disabled {
+        background: linear-gradient(135deg, #e0a0b0 0%, #e0c0a0 100%) !important;
+        transform: none;
+        cursor: not-allowed;
+    }
+
+    /* ================= OUTLINE PRIMARY BUTTON ================= */
+    .btn-outline-primary {
+        color: #f15e8c !important;
+        border-color: #f15e8c !important;
+        background: transparent !important;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    }
+
+    .btn-outline-primary:hover {
+        background: linear-gradient(135deg, #f15e8c 0%, #fdac64 100%) !important;
+        color: white !important;
+        border-color: transparent !important;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(241, 94, 140, 0.2);
+    }
+
+    /* ================= TEXT PRIMARY COLOR ================= */
+    .text-primary {
+        color: #f15e8c !important;
+    }
+
+    /* ================= FOCUS STATES ================= */
+    .form-control:focus,
+    .form-select:focus,
+    .editable-field:focus {
+        border-color: #f15e8c !important;
+        box-shadow: 0 0 0 0.2rem rgba(241, 94, 140, 0.25) !important;
+        outline: none;
+    }
+
+    /* ================= TABLE STYLES - FORCE NO WRAP ================= */
+    .table-responsive {
+        overflow-x: auto !important;
+        overflow-y: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+        max-height: 400px;
+    }
+
+    /* FORCE all table cells to NEVER wrap - THIS IS THE KEY FIX */
+    #salaryTable thead th,
+    #salaryTable tbody td,
+    .table thead th,
+    .table td {
+        white-space: nowrap !important;
+    }
+
+    /* Ensure table has minimum width to prevent wrapping */
+    #salaryTable {
+        min-width: 1400px;
+        width: auto;
+        margin-bottom: 0;
+    }
+
+    /* Sticky header */
+    .table-responsive thead th {
+        position: sticky;
+        top: 0;
+        background-color: #f8f9fa !important;
+        z-index: 10;
+        box-shadow: 0 2px 2px -1px rgba(0,0,0,0.1);
+    }
+
+    /* Hide scrollbar but keep functionality (optional) */
+    .table-responsive::-webkit-scrollbar {
+        height: 6px;
+        width: 6px;
+    }
+
+    .table-responsive::-webkit-scrollbar-track {
+        background: #f1f1f1;
+        border-radius: 4px;
+    }
+
+    .table-responsive::-webkit-scrollbar-thumb {
+        background: #f15e8c;
+        border-radius: 4px;
+    }
+
+    /* ================= STATUS BADGE STYLING ================= */
+    .status-badge {
+        font-size: 0.7rem;
+        padding: 0.25rem 0.5rem;
+        border-radius: 0.25rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        white-space: nowrap !important;
+    }
+
+    .badge-pending {
+        background-color: #ffc107 !important;
+        color: #212529 !important;
+    }
+
+    .badge-approved {
+        background-color: #198754 !important;
+        color: white !important;
+    }
+
+    .badge-rejected {
+        background-color: #dc3545 !important;
+        color: white !important;
+    }
+
+    .badge-paid {
+        background-color: #0d6efd !important;
+        color: white !important;
+    }
+
+    /* ================= EDITABLE FIELD STYLING ================= */
+    .editable-field:focus {
+        border-color: #f15e8c !important;
+        box-shadow: 0 0 0 0.2rem rgba(241, 94, 140, 0.25) !important;
+    }
+
+    /* ================= FORM STYLING ================= */
+    .form-control-sm {
+        height: calc(1.8rem + 2px) !important;
+        padding: 0.25rem 0.5rem !important;
+        font-size: 0.8rem !important;
+    }
+
+    .form-select-sm {
+        height: calc(1.8rem + 2px) !important;
+        padding: 0.25rem 0.5rem !important;
+        font-size: 0.8rem !important;
+    }
+
+    /* ================= NET PAYABLE FIELD ================= */
+    #NetPayable {
+        font-size: 1.1rem !important;
+        background-color: #198754 !important;
+        color: white !important;
+    }
+
+    #NetPayable:focus {
+        background-color: #157347 !important;
+        color: white !important;
+    }
+
+    /* ================= PENALTY FIELD ================= */
+    #LatePenalty {
+        font-weight: bold;
+        color: #dc3545;
+    }
+
+    /* ================= TABLE ROW HIGHLIGHTING ================= */
+    .salary-amount {
+        font-weight: 600;
+        color: #198754;
+        white-space: nowrap !important;
+    }
+
+    .net-payable {
+        font-weight: 700;
+        color: #dc3545;
+        font-size: 1.1rem;
+        white-space: nowrap !important;
+    }
+
+    .penalty-amount {
+        font-weight: 600;
+        color: #dc3545;
+        white-space: nowrap !important;
+    }
+
+    /* ================= INPUT GROUP ================= */
+    .input-group-text {
+        font-size: 0.8rem !important;
+        padding: 0.25rem 0.5rem !important;
+    }
+
+    /* ================= ANIMATION FOR CALCULATED VALUES ================= */
+    @@keyframes highlightChange {
+        0% {
+            background-color: rgba(241, 94, 140, 0.2);
+        }
+        100% {
+            background-color: transparent;
+        }
+    }
+
+    .value-changed {
+        animation: highlightChange 1.5s ease-in-out;
+    }
+
+    /* ================= SEARCH MATCH HIGHLIGHTING ================= */
+    .search-match-row {
+        background-color: rgba(241, 94, 140, 0.1) !important;
+    }
+
+    .highlight {
+        background-color: #fdac64;
+        padding: 0.1rem 0.2rem;
+        border-radius: 0.2rem;
+        font-weight: bold;
+    }
+
+    /* ================= TABLE ACTION BUTTONS ================= */
+    .btn-edit, .btn-delete {
+        transition: all 0.3s ease;
+        margin: 0 2px;
+        white-space: nowrap !important;
+    }
+
+    .btn-edit {
+        background-color: transparent;
+        border: 1px solid #f15e8c;
+        color: #f15e8c;
+    }
+
+    .btn-edit:hover {
+        background: linear-gradient(135deg, #f15e8c 0%, #fdac64 100%) !important;
+        color: white !important;
+        border-color: transparent !important;
+        transform: translateY(-2px);
+    }
+
+    .btn-delete:hover {
+        transform: translateY(-2px);
+    }
+
+    /* ================= CARD HOVER EFFECT ================= */
+    .card {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 20px 40px rgba(241, 94, 140, 0.15) !important;
+    }
+
+    /* ================= COMPANY HOURS INFO ================= */
+    .company-hours-info {
+        font-size: 0.7rem;
+        margin-top: 4px;
+        display: inline-block;
+        color: #f15e8c !important;
+    }
+
+    /* ================= RESPONSIVE - MAINTAIN NO WRAP ON ALL SCREENS ================= */
+    /* On ALL screens, keep no-wrap for table cells */
+    @@media screen and (max-width: 1200px) {
+        .table thead th,
+        .table td,
+        #salaryTable thead th,
+        #salaryTable tbody td {
+            white-space: nowrap !important;
+        }
+    }
+
+    /* Even on large screens, keep no-wrap */
+    @@media screen and (min-width: 1201px) {
+        .table thead th,
+        .table td,
+        #salaryTable thead th,
+        #salaryTable tbody td {
+            white-space: nowrap !important;
+        }
+    }
+
+    /* Mobile responsive - still no wrap */
+    @@media screen and (max-width: 768px) {
+        .container-fluid {
+            padding-left: 5px !important;
+            padding-right: 5px !important;
+        }
+
+        .btn, .btn-sm, .btn-edit, .btn-delete {
+            white-space: nowrap !important;
+        }
+
+        .table thead th,
+        .table td,
+        #salaryTable thead th,
+        #salaryTable tbody td {
+            white-space: nowrap !important;
+        }
+
+        .status-badge {
+            white-space: nowrap !important;
+        }
+
+        .table-responsive {
+            overflow-x: auto !important;
+            -webkit-overflow-scrolling: touch !important;
+        }
+    }
+
+    @@media print {
+        body * {
+            visibility: hidden;
+        }
+
+        #printTemplate, #printTemplate * {
+            visibility: visible;
+        }
+
+        #printTemplate {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 100%;
+            padding: 20px;
+        }
+
+        .print-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px;
+        }
+
+        .print-table th {
+            background-color: #f2f2f2;
+            font-weight: bold;
+        }
+
+        .print-table td, .print-table th {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: center;
+        }
+
+        .print-header {
+            margin-bottom: 20px;
+            border-bottom: 2px solid #333;
+            padding-bottom: 10px;
+        }
+    }
+</style>
+<script>
+// ===== COMPLETE JAVASCRIPT WITH ALL FUNCTIONALITY PRESERVED =====
+$(document).ready(function() {
+    // Initialize variables
+    let salaryData = [];
+    let usersData = [];
+    let companiesData = [];
+    let employeesData = [];
+    let isEditMode = false;
+    let currentSalaryId = null;
+    let lastSearchTerm = '';
+    let currentStatusFilter = '';
+    let currentTableMonthFilter = '';
+    let currentTableYearFilter = '';
+    let currentYear = new Date().getFullYear();
+    let autoCalculateEnabled = true;
+
+    // Initialize the module
+    initSalaryNotification();
+
+    function initSalaryNotification() {
+        loadUsers();
+        loadCompanies();
+        bindEvents();
+        populateYearDropdown();
+        populateTableYearDropdown();
+    }
+
+    function populateTableYearDropdown() {
+        const $select = $('#tableYearFilter');
+        $select.empty();
+        $select.append('<option value="">All Years</option>');
+
+        const startYear = currentYear - 5;
+        const endYear = currentYear + 1;
+        for (let year = endYear; year >= startYear; year--) {
+            $select.append(`<option value="${year}">${year}</option>`);
+        }
+    }
+
+    function loadUsers() {
+        $.ajax({
+            type: "GET",
+            url: '@Url.Action("GETUSERS", "Masters")',
+            contentType: "application/json; charset=utf-8",
+            success: function(data) {
+                if (data && data.length > 0) {
+                    usersData = data;
+                }
+            },
+            error: function(xhr) {
+                console.log('Error loading users');
+            }
+        });
+    }
+
+    function loadCompanies() {
+        $.ajax({
+            type: "GET",
+            url: '@Url.Action("GETCOMPANYY", "Masters")',
+            contentType: "application/json; charset=utf-8",
+            success: function (data) {
+                if (data && data.length > 0) {
+                    companiesData = data;
+                    populateCompanyDropdown();
+                }
+            },
+            error: function(xhr) {
+                console.log('Error loading companies');
+            }
+        });
+    }
+
+    function loadEmployees(companyId) {
+        if (!companyId) {
+            $('#UserID').empty().append('<option value="">Select Employee</option>');
+            return;
+        }
+
+        $.ajax({
+            type: "GET",
+            url: '@Url.Action("GETUSERBYCOMPANYY", "Masters")',
+            data: { companyId: companyId },
+            contentType: "application/json; charset=utf-8",
+            success: function (data) {
+                employeesData = data || [];
+                const $select = $('#UserID');
+                $select.empty();
+                $select.append('<option value="">Select Employee</option>');
+                employeesData.forEach(emp => {
+                    const fullName = [emp.FullName || emp.FristName, emp.MiddleName, emp.LastName].filter(Boolean).join(' ');
+                    $select.append(`<option value="${emp.UserID}" data-salary="${emp.MonthlyPayAmt || 0}">${fullName}</option>`);
+                });
+            },
+            error: function(xhr) {
+                console.log('Error loading employees');
+                $('#UserID').empty().append('<option value="">Error loading employees</option>');
+            }
+        });
+    }
+
+    function populateCompanyDropdown() {
+        const $select = $('#companySelect');
+        $select.empty();
+        $select.append('<option value="">-- Select Company --</option>');
+
+        companiesData.forEach(company => {
+            $select.append(
+                `<option value="${company.CompanyID}" data-full-day-hours="${company.FullDayHours || 10}">
+                    ${company.CompanyName}
+                </option>`
+            );
+        });
+    }
+
+    $('#UserID').change(function () {
+        const selectedOption = $(this).find('option:selected');
+        const userSalary = selectedOption.data('salary') || 0;
+        $('#MonthlyPayAmt').val(userSalary);
+
+        if (autoCalculateEnabled) {
+            autoCalculateAll();
+        }
+    });
+
+    $('#companySelect').change(function () {
+        const companyId = $(this).val();
+        const selectedOption = $(this).find('option:selected');
+        let fullDayHours = selectedOption.data('full-day-hours');
+
+        if (!fullDayHours && companyId && typeof companiesData !== 'undefined') {
+            const selectedCompany = companiesData.find(c => c.CompanyID == companyId);
+            fullDayHours = selectedCompany?.FullDayHours || 10;
+        }
+
+        if (companyId) {
+            loadEmployees(companyId);
+            loadSalaryData(companyId);
+
+            if (fullDayHours) {
+                $('#DailyHours').val(fullDayHours);
+                $('#DailyHours').addClass('value-changed');
+                setTimeout(() => $('#DailyHours').removeClass('value-changed'), 1500);
+
+                const $infoMsg = $('<small class="text-primary ms-2 company-hours-info">')
+                    .html(`<i class="bi bi-building"></i> Company: ${fullDayHours} hrs/day`);
+
+                $('.company-hours-info').remove();
+                $('#DailyHours').closest('.col-6').append($infoMsg);
+
+                if (typeof autoCalculateEnabled !== 'undefined' && autoCalculateEnabled) {
+                    if ($('#MonthlyPayAmt').val() && $('#TotalHrs').val()) {
+                        if (typeof autoCalculateAll === 'function') autoCalculateAll();
+                    }
+                }
+            }
+        } else {
+            $('#UserID').empty().append('<option value="">Select Employee</option>');
+            $('#DailyHours').val(10);
+            $('.company-hours-info').remove();
+        }
+
+        const month = $('#monthSelect').val();
+        const year = $('#yearSelect').val();
+
+        if (companyId && month && year) {
+            $('#btnGenerateNotification').prop('disabled', false);
+        } else {
+            $('#btnGenerateNotification').prop('disabled', true);
+        }
+    });
+
+    $('#monthSelect, #yearSelect').change(function() {
+        const companyId = $('#companySelect').val();
+        const month = $('#monthSelect').val();
+        const year = $('#yearSelect').val();
+
+        if (companyId && month && year) {
+            $('#btnGenerateNotification').prop('disabled', false);
+        } else {
+            $('#btnGenerateNotification').prop('disabled', true);
+        }
+    });
+
+    function populateYearDropdown() {
+        const $select = $('#yearSelect,#YearSelect');
+        const currentYear = new Date().getFullYear();
+
+        $select.empty();
+        $select.append('<option value="">-- Select Year --</option>');
+
+        for (let year = currentYear + 1; year >= currentYear - 4; year--) {
+            $select.append(`<option value="${year}" ${year === currentYear ? 'selected' : ''}>${year}</option>`);
+        }
+    }
+
+    function loadSalaryData(companyId) {
+        $.ajax({
+            type: "GET",
+            url: '@Url.Action("GETSALARYNOTIFICATIONS", "Masters")' + '?CompanyID=' + companyId,
+            contentType: "application/json; charset=utf-8",
+            success: function (data) {
+                salaryData = data || [];
+                renderSalaryTable(salaryData);
+            },
+            error: function(xhr) {
+                console.log('Error loading salary data');
+            }
+        });
+    }
+
+    function generateNotification() {
+        const companyId = $('#companySelect').val();
+        const month = $('#monthSelect').val();
+        const year = $('#yearSelect').val();
+
+        if (!companyId || !month || !year) {
+            showNotification('Please select Company, Month, and Year', 'warning');
+            return;
+        }
+
+        const $btn = $('#btnGenerateNotification');
+        const originalText = $btn.html();
+        $btn.prop('disabled', true).html('<span class="spinner-border spinner-border-sm me-1"></span> Generating...');
+
+        $('#notificationStatus').addClass('d-none');
+
+        const requestData = {
+            companyId: parseInt(companyId),
+            month: parseInt(month),
+            year: parseInt(year)
+        };
+
+        $.ajax({
+            type: "POST",
+            url: '@Url.Action("GenerateNotification", "Payroll")',
+            contentType: "application/json; charset=utf-8",
+            data: JSON.stringify(requestData),
+            dataType: "json",
+            success: function (response) {
+                $btn.prop('disabled', false).html(originalText);
+                $('#notificationStatus').removeClass('d-none');
+
+                if (response && response.success === true) {
+                    $('#notificationMessage').text(response.message || 'Notification generated successfully');
+                    $('#notificationStatus .alert')
+                        .removeClass('alert-warning alert-danger')
+                        .addClass('alert-success');
+
+                    const companyId = $('#companySelect').val();
+                    if (companyId) {
+                        loadSalaryData(companyId);
+                    }
+                } else {
+                    const errorMsg = response?.message || 'Error generating notification';
+                    $('#notificationMessage').text(errorMsg);
+                    $('#notificationStatus .alert')
+                        .removeClass('alert-success alert-warning')
+                        .addClass('alert-danger');
+                }
+            },
+            error: function(xhr, status, error) {
+                $btn.prop('disabled', false).html(originalText);
+                $('#notificationStatus').removeClass('d-none');
+
+                let errorMessage = 'Error generating notification. Please try again.';
+
+                if (xhr.responseJSON) {
+                    errorMessage = xhr.responseJSON.Message || xhr.responseJSON.message || errorMessage;
+                } else if (xhr.responseText) {
+                    try {
+                        const response = JSON.parse(xhr.responseText);
+                        errorMessage = response.Message || response.message || errorMessage;
+                    } catch(e) {
+                        console.log('Could not parse error response');
+                    }
+                }
+
+                $('#notificationMessage').text(errorMessage);
+                $('#notificationStatus .alert').removeClass('alert-success alert-warning').addClass('alert-danger');
+            }
+        });
+    }
+
+    function showNotification(message, type) {
+        $('#notificationStatus').removeClass('d-none');
+        $('#notificationMessage').text(message);
+
+        if (type === 'success') {
+            $('#notificationStatus .alert').removeClass('alert-warning alert-danger').addClass('alert-success');
+        } else if (type === 'warning') {
+            $('#notificationStatus .alert').removeClass('alert-success alert-danger').addClass('alert-warning');
+        } else {
+            $('#notificationStatus .alert').removeClass('alert-success alert-warning').addClass('alert-danger');
+        }
+
+        setTimeout(() => {
+            $('#notificationStatus').addClass('d-none');
+        }, 5000);
+    }
+
+    function convertHoursMinutesToDecimal(inputValue) {
+        if (!inputValue && inputValue !== 0) return 0;
+        const strValue = inputValue.toString().trim();
+
+        if (!strValue.includes('.') || strValue.endsWith('.')) {
+            return parseFloat(strValue) || 0;
+        }
+
+        const parts = strValue.split('.');
+        if (parts.length !== 2) {
+            return parseFloat(strValue) || 0;
+        }
+
+        const hours = parseFloat(parts[0]) || 0;
+        const minutesPart = parts[1];
+
+        let minutes;
+        if (minutesPart.length === 1) {
+            minutes = parseFloat(minutesPart) * 10;
+        } else if (minutesPart.length === 2) {
+            minutes = parseFloat(minutesPart);
+        } else {
+            return parseFloat(strValue) || 0;
+        }
+
+        if (minutes < 0 || minutes >= 60) {
+            return parseFloat(strValue) || 0;
+        }
+
+        return hours + (minutes / 60);
+    }
+
+    function calculateLatePenalty(lateMarkCount) {
+        let penalty = 0;
+        let penaltyInfo = "No penalty";
+
+        if (lateMarkCount <= 3) {
+            penalty = 0;
+            penaltyInfo = `First ${lateMarkCount} late marks: No penalty`;
+        } else if (lateMarkCount === 4) {
+            penalty = 500;
+            penaltyInfo = "4th late mark: ₹500 penalty";
+        } else if (lateMarkCount > 4) {
+            penalty = 500 + ((lateMarkCount - 4) * 200);
+            penaltyInfo = `4th: ₹500 + ${lateMarkCount - 4} × ₹200 = ₹${penalty}`;
+        }
+
+        return { penalty: penalty, info: penaltyInfo };
+    }
+
+    function formatCurrency(amount) {
+        if (amount === null || amount === undefined || amount === '') {
+            return '₹0.00';
+        }
+        const num = typeof amount === 'string' ? parseFloat(amount) : amount;
+        if (isNaN(num)) return '₹0.00';
+        const truncated = Math.floor(num * 100) / 100;
+        return '₹' + truncated.toLocaleString('en-IN', {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        });
+    }
+
+    function getExactValue(amount) {
+        if (amount === null || amount === undefined || amount === '') return 0;
+        const num = typeof amount === 'string' ? parseFloat(amount) : amount;
+        return isNaN(num) ? 0 : num;
+    }
+
+    function formatHoursDisplay(hours) {
+        if (hours === null || hours === undefined) return '0.00 hrs';
+        const num = getExactValue(hours);
+        return num.toFixed(2) + ' hrs';
+    }
+
+    function formatHoursMinutes(hours) {
+        const num = getExactValue(hours);
+        const strValue = hours.toString();
+
+        if (strValue.includes('.')) {
+            const parts = strValue.split('.');
+            if (parts.length === 2) {
+                const hoursInt = parseInt(parts[0]) || 0;
+                const minutesPart = parts[1];
+                let minutes;
+                if (minutesPart.length === 1) {
+                    minutes = parseInt(minutesPart) * 10;
+                } else if (minutesPart.length === 2) {
+                    minutes = parseInt(minutesPart);
+                } else {
+                    const decimalHours = convertHoursMinutesToDecimal(hours);
+                    const totalHours = Math.floor(decimalHours);
+                    const mins = Math.round((decimalHours - totalHours) * 60);
+                    return `${totalHours}h ${mins}m`;
+                }
+                return `${hoursInt}h ${minutes}m`;
+            }
+        }
+
+        const totalHours = Math.floor(num);
+        const decimalPart = num - totalHours;
+        const minutes = Math.round(decimalPart * 60);
+        return minutes === 0 ? `${totalHours}h` : `${totalHours}h ${minutes}m`;
+    }
+
+    function formatDate(dateString) {
+        if (!dateString) return '';
+        return UniversalDate.formatDisplay(dateString);
+    }
+
+    function getMonthName(monthNumber) {
+        const months = ['January', 'February', 'March', 'April', 'May', 'June',
+                        'July', 'August', 'September', 'October', 'November', 'December'];
+        const monthIndex = parseInt(monthNumber) - 1;
+        return (monthIndex >= 0 && monthIndex < 12) ? months[monthIndex] : '';
+    }
+
+    function getStatusInfo(status) {
+        switch(status) {
+            case 'P': return { text: 'Pending', badgeClass: 'badge-pending' };
+            case 'A': return { text: 'Approved', badgeClass: 'badge-approved' };
+            case 'R': return { text: 'Rejected', badgeClass: 'badge-rejected' };
+            default: return { text: 'Pending', badgeClass: 'badge-pending' };
+        }
+    }
+
+    function filterSalaries() {
+        lastSearchTerm = $('#searchSalary').val().toLowerCase().trim();
+        currentStatusFilter = $('#statusFilter').val();
+        currentTableMonthFilter = $('#tableMonthFilter').val();
+        currentTableYearFilter = $('#tableYearFilter').val();
+        renderSalaryTable(salaryData);
+    }
+
+    function renderSalaryTable(data) {
+        console.log(data)
+        const $tbody = $('#salaryTableBody');
+        const $noData = $('#noDataMessage');
+
+        if (!$tbody.length) return;
+        $tbody.empty();
+
+        if (!data || data.length === 0) {
+            $noData.removeClass('d-none');
+            return;
+        }
+
+        $noData.addClass('d-none');
+
+        let filteredData = [...data];
+
+        if (lastSearchTerm && lastSearchTerm.trim() !== '') {
+            filteredData = filteredData.filter(salary => {
+                const fieldsToSearch = [
+                    salary.Username || '',
+                    getMonthName(salary.Months || ''),
+                    salary.MonthlyPayAmt ? salary.MonthlyPayAmt.toString() : '',
+                    salary.NetPayable ? salary.NetPayable.toString() : '',
+                    formatDate(salary.CreatedDate),
+                    getStatusInfo(salary.Status || 'P').text
+                ];
+                return fieldsToSearch.some(field =>
+                    field && field.toLowerCase().includes(lastSearchTerm.toLowerCase())
+                );
+            });
+        }
+
+        if (currentStatusFilter && currentStatusFilter !== '') {
+            filteredData = filteredData.filter(salary => salary.Status === currentStatusFilter);
+        }
+
+        if (currentTableMonthFilter && currentTableMonthFilter !== '') {
+            filteredData = filteredData.filter(salary =>
+                salary.Months && salary.Months.toString() === currentTableMonthFilter
+            );
+        }
+
+        if (currentTableYearFilter && currentTableYearFilter !== '') {
+            filteredData = filteredData.filter(salary =>
+                salary.Year && salary.Year.toString() === currentTableYearFilter
+            );
+        }
+
+        if (filteredData.length === 0) {
+            $noData.removeClass('d-none');
+            return;
+        }
+
+        const fragment = document.createDocumentFragment();
+
+        filteredData.forEach((salary, index) => {
+            const tr = document.createElement('tr');
+            tr.setAttribute('data-id', salary.ID);
+            tr.setAttribute('data-month', salary.Months || '');
+            tr.setAttribute('data-year', salary.Year || '');
+
+            tr.innerHTML = `
+                <td class="text-center">${index + 1}</td>
+                <td class="text-center">
+                    <button class="btn btn-sm btn-outline-primary btn-edit action-btn" title="Edit">
+                        <i class="bi bi-pencil"></i>
+                    </button>
+                    <button class="btn btn-sm btn-outline-danger btn-delete action-btn" title="Delete">
+                        <i class="bi bi-trash"></i>
+                    </button>
+                </td>
+                <td>${(salary.Username || '').replace(/[&<>]/g, function(m) {
+                    return m === '&' ? '&amp;' : (m === '<' ? '&lt;' : '&gt;');
+                })}</td>
+                <td class="text-center">${getMonthName(parseInt(salary.Months) || 1)} ${salary.Year ? '(' + salary.Year + ')' : ''}</td>
+                <td class="text-center salary-amount">${formatCurrency(getExactValue(salary.MonthlyPayAmt))}</td>
+                <td class="text-center">${parseInt(salary.LateMark) || 0}</td>
+                <td class="text-center penalty-amount">${formatCurrency(getExactValue(salary.LateMPenalty))}</td>
+                <td class="text-center">${formatCurrency(getExactValue(salary.PerDaySalary))}</td>
+                <td class="text-center">${formatCurrency(getExactValue(salary.PerHourSalary))}</td>
+                <td class="text-center">${(salary.WorkHrs) || 10} hrs</td>
+                <td class="text-center" title="${formatHoursMinutes(getExactValue(salary.TotalHrs))}">
+                    ${formatHoursDisplay(getExactValue(salary.TotalHrs))}
+                </td>
+                <td class="text-center net-payable">${formatCurrency(getExactValue(salary.NetPayable))}</td>
+                <td class="text-center">
+                    <span class="status-badge ${getStatusInfo(salary.Status || 'P').badgeClass}">
+                        ${getStatusInfo(salary.Status || 'P').text}
+                    </span>
+                </td>
+                <td class="text-center">${formatDate(salary.CreatedDate)}</td>
+            `;
+
+            fragment.appendChild(tr);
+        });
+
+        $tbody[0].appendChild(fragment);
+        adjustTableHeight();
+    }
+
+    function clearAllFilters() {
+        $('#searchSalary').val('');
+        $('#statusFilter').val('');
+        $('#tableMonthFilter').val('');
+        $('#tableYearFilter').val('');
+
+        lastSearchTerm = '';
+        currentStatusFilter = '';
+        currentTableMonthFilter = '';
+        currentTableYearFilter = '';
+
+        renderSalaryTable(salaryData);
+
+        const $clearBtn = $('#btnClearFilters');
+        const originalText = $clearBtn.html();
+        $clearBtn.html('<i class="bi bi-check-circle me-1"></i> Filters Cleared!');
+        setTimeout(() => {
+            $clearBtn.html(originalText);
+        }, 1500);
+    }
+
+    function showFormView() {
+        $('#listView').addClass('d-none');
+        $('#formView').removeClass('d-none');
+    }
+
+    function showListView() {
+        $('#formView').addClass('d-none');
+        $('#listView').removeClass('d-none');
+        resetForm();
+        $('html, body').animate({
+            scrollTop: $('#MasterSection').offset().top
+        }, 300);
+    }
+
+    function resetForm() {
+        isEditMode = false;
+        currentSalaryId = null;
+        $('#salaryForm')[0].reset();
+        $('#ID').val('');
+        $('#Status').val('P');
+        $('#LateMark').val('0');
+        $('#DailyHours').val('10');
+        $('#btnDelete').addClass('d-none');
+        $('#btnSave').html('<i class="bi bi-save me-1"></i> Save Salary');
+
+        $('#PerDaySalary').val('');
+        $('#PerHourSalary').val('');
+        $('#LatePenalty').val('');
+        $('#NetPayable').val('');
+        $('#WorkingDaysInfo').val('');
+        $('#TotalMonthDays').val('');
+        $('#DaysCalculationInfo').text('');
+        $('#PenaltyCalculationInfo').text('');
+
+        const currentMonth = new Date().getMonth() + 1;
+        $('#MonthSelect').val(currentMonth);
+
+        autoCalculateEnabled = true;
+    }
+
+    function loadSalaryForEdit(salaryId) {
+        const salary = salaryData.find(s => s.ID == salaryId);
+        if (!salary) return;
+
+        isEditMode = true;
+        currentSalaryId = salaryId;
+        console.log(salary)
+        $('#ID').val(salary.ID);
+        $('#UserID').val(salary.UserID);
+        $('#MonthlyPayAmt').val(getExactValue(salary.MonthlyPayAmt));
+        $('#TotalHrs').val(salary.TotalHrs || '');
+        $('#LateMark').val(salary.LateMark || 0);
+        $('#DailyHours').val(salary.WorkHrs) ;
+        $('#MonthSelect').val(salary.Months || new Date().getMonth() + 1);
+        $('#YearSelect').val(salary.Year || new Date().getFullYear());
+        $('#Status').val(salary.Status || 'P');
+        $('#Remark').val(salary.Remark || '');
+
+        $('#PerDaySalary').val(getExactValue(salary.PerDaySalary));
+        $('#PerHourSalary').val(getExactValue(salary.PerHourSalary));
+        $('#LatePenalty').val(getExactValue(salary.LateMPenalty));
+        $('#NetPayable').val(getExactValue(salary.NetPayable));
+
+        updateWorkingDaysInfoForDisplay(salary.Months || new Date().getMonth() + 1);
+
+        $('#btnDelete').removeClass('d-none');
+        $('#btnSave').html('<i class="bi bi-save me-1"></i> Update Salary');
+
+        showFormView();
+    }
+
+    function updateWorkingDaysInfoForDisplay(monthNumber) {
+        const year = currentYear;
+        const daysInMonth = new Date(year, monthNumber, 0).getDate();
+        let sundays = 0;
+
+        for (let day = 1; day <= daysInMonth; day++) {
+            const date = new Date(year, monthNumber - 1, day);
+            if (date.getDay() === 0) sundays++;
+        }
+
+        const workingDays = daysInMonth - sundays;
+
+        $('#WorkingDaysInfo').val(workingDays);
+        $('#TotalMonthDays').val(daysInMonth);
+
+        const monthName = getMonthName(monthNumber);
+        $('#DaysCalculationInfo').text(
+            `${monthName}: ${daysInMonth} days - ${sundays} Sundays = ${workingDays} working days`
+        );
+    }
+
+    function autoCalculateAll() {
+        if (!autoCalculateEnabled) return;
+
+        const monthlySalary = getExactValue($('#MonthlyPayAmt').val());
+        const totalHoursInput = $('#TotalHrs').val();
+        const dailyHours = getExactValue($('#DailyHours').val()) || 10;
+        const monthNumber = parseInt($('#MonthSelect').val()) || new Date().getMonth() + 1;
+        const lateMarkCount = parseInt($('#LateMark').val()) || 0;
+
+        if (monthNumber && monthlySalary > 0 && totalHoursInput && dailyHours > 0) {
+            const totalHoursDecimal = convertHoursMinutesToDecimal(totalHoursInput);
+            const year = currentYear;
+            const daysInMonth = new Date(year, monthNumber, 0).getDate();
+            let sundays = 0;
+
+            for (let day = 1; day <= daysInMonth; day++) {
+                const date = new Date(year, monthNumber - 1, day);
+                if (date.getDay() === 0) sundays++;
+            }
+
+            const workingDays = daysInMonth - sundays;
+
+            $('#WorkingDaysInfo').val(workingDays);
+            $('#TotalMonthDays').val(daysInMonth);
+
+            const monthName = getMonthName(monthNumber);
+            $('#DaysCalculationInfo').text(
+                `${monthName}: ${daysInMonth} days - ${sundays} Sundays = ${workingDays} working days`
+            );
+
+            if (workingDays > 0) {
+                const perDaySalary = monthlySalary / workingDays;
+                const perHourSalary = perDaySalary / dailyHours;
+                const salaryAmount = perHourSalary * totalHoursDecimal;
+                const penaltyData = calculateLatePenalty(lateMarkCount);
+                const latePenalty = penaltyData.penalty;
+                const netPayable = salaryAmount - latePenalty;
+
+                if ($('#PerDaySalary').data('manual-edit') !== true) {
+                    $('#PerDaySalary').addClass('value-changed').val(perDaySalary.toFixed(4));
+                }
+
+                if ($('#PerHourSalary').data('manual-edit') !== true) {
+                    $('#PerHourSalary').addClass('value-changed').val(perHourSalary.toFixed(4));
+                }
+
+                if ($('#LatePenalty').data('manual-edit') !== true) {
+                    $('#LatePenalty').addClass('value-changed').val(latePenalty);
+                    $('#PenaltyCalculationInfo').text(penaltyData.info);
+                }
+
+                if ($('#NetPayable').data('manual-edit') !== true) {
+                    $('#NetPayable').addClass('value-changed').val(netPayable.toFixed(2));
+                }
+
+                setTimeout(() => {
+                    $('#PerDaySalary, #PerHourSalary, #LatePenalty, #NetPayable').removeClass('value-changed');
+                }, 1500);
+            }
+        }
+    }
+
+    function calculateSpecificField(field) {
+        switch(field) {
+            case 'perDay':
+                const monthlySalary = getExactValue($('#MonthlyPayAmt').val());
+                const workingDays = parseInt($('#WorkingDaysInfo').val()) || 1;
+                if (workingDays > 0) {
+                    const perDaySalary = monthlySalary / workingDays;
+                    $('#PerDaySalary').val(perDaySalary.toFixed(4)).addClass('value-changed');
+                    setTimeout(() => $('#PerDaySalary').removeClass('value-changed'), 1500);
+                }
+                break;
+
+            case 'perHour':
+                const perDaySalaryVal = getExactValue($('#PerDaySalary').val());
+                const dailyHours = getExactValue($('#DailyHours').val()) || 10;
+                if (dailyHours > 0) {
+                    const perHourSalary = perDaySalaryVal / dailyHours;
+                    $('#PerHourSalary').val(perHourSalary.toFixed(4)).addClass('value-changed');
+                    setTimeout(() => $('#PerHourSalary').removeClass('value-changed'), 1500);
+                }
+                break;
+
+            case 'penalty':
+                const lateMarkCount = parseInt($('#LateMark').val()) || 0;
+                const penaltyData = calculateLatePenalty(lateMarkCount);
+                $('#LatePenalty').val(penaltyData.penalty).addClass('value-changed');
+                $('#PenaltyCalculationInfo').text(penaltyData.info);
+                setTimeout(() => $('#LatePenalty').removeClass('value-changed'), 1500);
+                break;
+
+            case 'netPayable':
+                const perHourSalaryVal = getExactValue($('#PerHourSalary').val());
+                const totalHoursInput = $('#TotalHrs').val();
+                const totalHoursDecimal = convertHoursMinutesToDecimal(totalHoursInput);
+                const latePenaltyVal = getExactValue($('#LatePenalty').val());
+                const salaryAmount = perHourSalaryVal * totalHoursDecimal;
+                const netPayable = salaryAmount - latePenaltyVal;
+                $('#NetPayable').val(netPayable.toFixed(2)).addClass('value-changed');
+                setTimeout(() => $('#NetPayable').removeClass('value-changed'), 1500);
+                break;
+        }
+    }
+
+    function saveSalary() {
+        const salaryDataObj = {
+            ID: parseInt($('#ID').val()) || 0,
+            CompanyID: $('#companySelect').val() || 0,
+            UserID: parseInt($('#UserID').val()) || 0,
+            Username: $('#UserID option:selected').text().trim(),
+            Months: $('#MonthSelect').val()?.toString() || "",
+            Year: $('#YearSelect').val()?.toString() || "",
+            MonthlyPayAmt: $('#MonthlyPayAmt').val()?.toString() || "",
+            PerDaySalary: $('#PerDaySalary').val()?.toString() || "",
+            PerHourSalary: $('#PerHourSalary').val()?.toString() || "",
+            TotalHrs: $('#TotalHrs').val()?.toString() || "",
+            DailyHours: $('#DailyHours').val()?.toString() || "10",
+            LateMark: $('#LateMark').val()?.toString() || "0",
+            LateMPenalty: $('#LatePenalty').val()?.toString() || "0",
+            NetPayable: $('#NetPayable').val()?.toString() || "",
+            Status: $('#Status').val() || "P",
+            Remark: $('#Remark').val() || "",
+            CreatedByUId: 0,
+            CreatedByUName: "",
+            CreatedDate: UniversalDate.getToday(),
+            UpdatedByUId: 0,
+            UpdatedByUName: "",
+            UpdatedDate: null
+        };
+
+        $.ajax({
+            type: isEditMode ? 'PUT' : 'POST',
+            url: '@Url.Action("CREATESALARY", "Masters")',
+            contentType: "application/json",
+            data: JSON.stringify(salaryDataObj),
+            success: function(response) {
+                if (response && response.success) {
+                    showNotification(response.message || 'Saved successfully', 'success');
+                    const companyId = $('#companySelect').val();
+                    if (companyId) {
+                        loadSalaryData(companyId);
+                    }
+                    resetForm();
+                    showListView();
+                } else {
+                    showNotification(response?.message || 'Something went wrong', 'danger');
+                }
+            },
+            error: function(err) {
+                console.log(err);
+                showNotification('Error saving salary record', 'danger');
+            }
+        });
+    }
+
+    function deleteSalary(salaryId) {
+        if (!confirm('Are you sure you want to delete this salary record?')) return;
+
+        $.ajax({
+            url: '@Url.Action("DELETESALARY", "Masters")',
+            type: "DELETE",
+            data: { id: salaryId },
+            success: function(response) {
+                if (response && response.success) {
+                    showNotification(response.message || 'Salary deleted successfully', 'success');
+                    const companyId = $('#companySelect').val();
+                    if (companyId) {
+                        loadSalaryData(companyId);
+                    }
+                    resetForm();
+                    showListView();
+                } else {
+                    showNotification(response?.message || 'Error deleting salary', 'danger');
+                }
+            },
+            error: function() {
+                showNotification('Error deleting salary', 'danger');
+            }
+        });
+    }
+
+    function adjustTableHeight() {
+        const $tableResponsive = $('.table-responsive');
+        const rowCount = $('#salaryTableBody tr').length;
+
+        if (rowCount === 0) {
+            $tableResponsive.css('max-height', '200px');
+        } else if (rowCount <= 5) {
+            $tableResponsive.css('max-height', '300px');
+        } else {
+            $tableResponsive.css('max-height', '400px');
+        }
+    }
+
+    function bindEvents() {
+        $('#btnGenerateNotification').click(generateNotification);
+        $('#btnAddNew').click(function() { resetForm(); showFormView(); });
+        $('#btnCancel').click(showListView);
+        $('#salaryForm').submit(function(e) { e.preventDefault(); saveSalary(); });
+        $('#btnDelete').click(function() { if (currentSalaryId) deleteSalary(currentSalaryId); });
+
+        $(document).on('click', '.btn-edit', function() {
+            const salaryId = $(this).closest('tr').data('id');
+            loadSalaryForEdit(salaryId);
+        });
+
+        $(document).on('click', '.btn-delete', function() {
+            const salaryId = $(this).closest('tr').data('id');
+            deleteSalary(salaryId);
+        });
+
+        $('#btnCalculatePerDay').click(function() { calculateSpecificField('perDay'); });
+        $('#btnCalculatePerHour').click(function() { calculateSpecificField('perHour'); });
+        $('#btnCalculatePenalty').click(function() { calculateSpecificField('penalty'); });
+        $('#btnCalculateNetPayable').click(function() { calculateSpecificField('netPayable'); });
+
+        $('#MonthSelect').change(function() {
+            autoCalculateAll();
+            updateWorkingDaysInfoForDisplay($(this).val());
+        });
+
+        $('#MonthlyPayAmt, #TotalHrs, #LateMark, #DailyHours').on('input', function() {
+            if (autoCalculateEnabled) autoCalculateAll();
+        });
+
+        $('#PerDaySalary, #PerHourSalary, #LatePenalty, #NetPayable').on('input', function() {
+            $(this).data('manual-edit', true);
+            autoCalculateEnabled = false;
+        });
+
+        let searchTimeout;
+        $('#searchSalary').on('input', function() {
+            clearTimeout(searchTimeout);
+            searchTimeout = setTimeout(() => filterSalaries(), 300);
+        });
+
+        $('#statusFilter, #tableMonthFilter, #tableYearFilter').change(function() { filterSalaries(); });
+        $('#btnClearFilters').click(clearAllFilters);
+        $(window).resize(adjustTableHeight);
+    }
+});
+</script>

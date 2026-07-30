@@ -1,0 +1,1120 @@
+﻿<section id="MasterSection" >
+    <div class="container-fluid">
+        <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+            <!-- Header -->
+            <div class="card-header bg-gradient-primary text-white py-2" style="background: linear-gradient(135deg, #f15e8c 0%, #fdac64 100%);">
+                <div class="container-fluid px-0">
+                    <div class="d-flex align-items-center justify-content-between w-100">
+                        <div class="d-flex align-items-center">
+                            <div class="icon-container bg-white bg-opacity-25 rounded-circle p-2 me-2">
+                                <i class="bi bi-clock-history fs-5"></i>
+                            </div>
+                            <div class="d-flex flex-column">
+                                <h2 class="h5 mb-0 fw-bold text-truncate">Bulk Posting Form</h2>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Content Container -->
+            <div class="card-body p-2 p-md-3">
+                <!-- Company Selection Row -->
+                <div class="row g-2 mb-3 align-items-end">
+                    <div class="col-12 col-md-4">
+                        <label class="form-label small fw-semibold mb-1">Select Company</label>
+                        <select id="filterCompanyID" class="form-select form-select-sm">
+                            <option value="">-- Select Company --</option>
+                        </select>
+                    </div>
+                    <div class="col-12 col-md-auto">
+                        <button type="button" id="loadEmployeesBtn" class="btn btn-sm btn-primary" style="background: linear-gradient(135deg, #f15e8c 0%, #fdac64 100%); border: none;">
+                            <i class="bi bi-people-fill"></i> Load Employees
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Selected Company Info -->
+                <div id="selectedCompanyInfo" class="alert alert-light border mb-3 p-2 small d-none">
+                    <i class="bi bi-building"></i> Company: <strong id="selectedCompanyName">--</strong>
+                    <button type="button" id="clearCompanyBtn" class="btn btn-sm btn-link text-danger float-end">Clear</button>
+                </div>
+
+                <!-- Employee Table Section -->
+                <div id="employeeTableSection" class="mt-3 d-none">
+                    <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+                        <h6 class="fw-bold mb-0">
+                            <i class="bi bi-people-fill text-primary"></i> Employee List
+                        </h6>
+                        <span class="text-muted small">
+                            <i class="bi bi-database"></i> Total employees: <span id="totalEmployeeCount">0</span>
+                        </span>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-hover table-sm" id="employeeTable">
+                            <thead class="table-light">
+                                <tr>
+                                    <th width="60">Sr. No.</th>
+                                    <th>Employee Code</th>
+                                    <th>Name</th>
+                                    <th>Department</th>
+                                    <th width="220">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="employeeTableBody">
+                                <tr>
+                                    <td colspan="5" class="text-center text-muted py-4">
+                                        <i class="bi bi-info-circle"></i> Select a company and click "Load Employees"
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div id="listView" class="d-none">
+                    <div id="noDataMessage" class="text-center py-5 d-none">
+                        <i class="bi bi-clock-history text-muted" style="font-size: 48px;"></i>
+                        <h5 class="text-muted mt-3">No attendance records found</h5>
+                        <p class="text-muted">Click "Add New Punch" to create manual attendance</p>
+                    </div>
+                </div>
+
+                <div id="formView" class="d-none">
+                    <form id="attendanceForm">
+                        <input type="hidden" id="MPunchID" name="MPunchID" value="0">
+                        <div class="row g-3 mb-3">
+                            <div class="col-12 col-md-4">
+                                <label class="form-label small fw-semibold mb-1">
+                                    <span class="text-danger">*</span> Company
+                                </label>
+                                <select id="CompanyID" class="form-select form-select-sm" required>
+                                    <option value="">-- Select Company --</option>
+                                </select>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Month/Year Selection Modal for Export Template -->
+<div class="modal fade" id="exportMonthYearModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-sm modal-dialog-centered">
+        <div class="modal-content rounded-4 shadow-lg">
+            <div class="modal-header bg-gradient-primary text-white" style="background: linear-gradient(135deg, #f15e8c 0%, #fdac64 100%);">
+                <h6 class="modal-title fw-bold"><i class="bi bi-calendar-month"></i> Select Month & Year</h6>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-3">
+                <div class="mb-3">
+                    <label class="form-label small fw-semibold">Month</label>
+                    <select id="exportMonth" class="form-select form-select-sm">
+                        <option value="1">January</option>
+                        <option value="2">February</option>
+                        <option value="3">March</option>
+                        <option value="4">April</option>
+                        <option value="5">May</option>
+                        <option value="6">June</option>
+                        <option value="7">July</option>
+                        <option value="8">August</option>
+                        <option value="9">September</option>
+                        <option value="10">October</option>
+                        <option value="11">November</option>
+                        <option value="12">December</option>
+                    </select>
+                </div>
+                <div class="mb-2">
+                    <label class="form-label small fw-semibold">Year</label>
+                    <select id="exportYear" class="form-select form-select-sm"></select>
+                </div>
+                <div class="alert alert-info small mt-2 mb-0 p-2">
+                    <i class="bi bi-info-circle"></i> Template columns: PostingDate, InTime, OutTime, UserID, UserName, CompanyID
+                </div>
+            </div>
+            <div class="modal-footer bg-light py-2">
+                <button type="button" class="btn btn-sm btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" id="confirmExportBtn" class="btn btn-sm btn-primary">Generate Template</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Preview & Confirm Import Modal -->
+<div class="modal fade" id="previewImportModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
+    <div class="modal-dialog modal-xl modal-dialog-scrollable">
+        <div class="modal-content rounded-4 shadow-lg">
+            <div class="modal-header bg-gradient-primary text-white" style="background: linear-gradient(135deg, #f15e8c 0%, #fdac64 100%);">
+                <div class="d-flex align-items-center">
+                    <i class="bi bi-eye-fill fs-4 me-2"></i>
+                    <h5 class="modal-title fw-bold">Preview Attendance Data</h5>
+                </div>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-3">
+                <div class="alert alert-info small mb-3">
+                    <i class="bi bi-info-circle-fill"></i> Please review the data below before posting. Only records with valid InTime or OutTime will be processed.
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-bordered table-hover table-sm" id="previewTable">
+                        <thead class="table-light">
+                            <tr>
+                                <th width="50">Sr.No</th>
+                                <th>Posting Date</th>
+                                <th>In Time</th>
+                                <th>Out Time</th>
+                                <th>User ID</th>
+                                <th>User Name</th>
+                                <th>Company ID</th>
+                            </tr>
+                        </thead>
+                        <tbody id="previewTableBody"></tbody>
+                    </table>
+                </div>
+                <div class="d-flex justify-content-between align-items-center mt-3">
+                    <div>
+                        <span class="badge bg-primary" id="validRecordCount">0</span> valid records found
+                    </div>
+                    <div class="text-muted small">
+                        <i class="bi bi-shield-check"></i> Click "Post Bulk Data" to confirm and save
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer bg-light">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" id="confirmPostBtn" class="btn btn-success">
+                    <i class="bi bi-cloud-upload"></i> Post Bulk Data
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Hidden file input for import -->
+<input type="file" id="excelImportInput" accept=".xlsx, .xls, .csv" style="display: none;">
+
+<!-- Toast Notification -->
+<div class="position-fixed bottom-0 end-0 p-3" style="z-index: 1100">
+    <div id="liveToast" class="toast align-items-center text-white bg-dark border-0" role="alert" aria-live="assertive" aria-atomic="true" data-bs-autohide="true" data-bs-delay="3000">
+        <div class="d-flex">
+            <div class="toast-body" id="toastMessage">Notification message</div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* ===== BULK POSTING FORM - FULL RESPONSIVE CSS ===== */
+
+    /* Base responsive fixes */
+    @@media (max-width: 768px) {
+            #MasterSection .card {
+                height: auto !important;
+                min-height: 100% !important;
+            }
+
+            #MasterSection .card-body {
+                padding: 10px !important;
+            }
+
+        /* Header adjustments */
+        .card-header .d-flex {
+            flex-wrap: wrap !important;
+            gap: 10px !important;
+        }
+
+        .card-header h2 {
+            font-size: 0.9rem !important;
+        }
+
+        /* Company selection row */
+        .row.g-2.mb-3.align-items-end {
+            display: flex !important;
+            flex-direction: column !important;
+            gap: 10px !important;
+        }
+
+            .row.g-2.mb-3.align-items-end .col-12.col-md-4 {
+                width: 100% !important;
+            }
+
+        .col-12.col-md-auto {
+            width: 100% !important;
+        }
+
+            .col-12.col-md-auto button {
+                width: 100% !important;
+            }
+
+        /* Selected company info */
+        #selectedCompanyInfo {
+            padding: 8px !important;
+            font-size: 0.75rem !important;
+        }
+
+            #selectedCompanyInfo .float-end {
+                float: none !important;
+                margin-top: 5px !important;
+                display: inline-block !important;
+            }
+
+        /* Employee table section */
+        #employeeTableSection h6 {
+            font-size: 0.85rem !important;
+        }
+
+        .d-flex.justify-content-between.align-items-center {
+            flex-direction: column !important;
+            align-items: flex-start !important;
+            gap: 8px !important;
+        }
+
+        /* Table container - horizontal scroll */
+        .table-responsive {
+            overflow-x: auto !important;
+            overflow-y: auto !important;
+            -webkit-overflow-scrolling: touch !important;
+        }
+
+        #employeeTable {
+            min-width: 600px !important;
+            width: auto !important;
+        }
+
+            #employeeTable th,
+            #employeeTable td {
+                white-space: nowrap !important;
+                padding: 8px 6px !important;
+                font-size: 0.75rem !important;
+            }
+
+        /* Action buttons in table */
+        .btn-sm {
+            font-size: 0.65rem !important;
+            padding: 0.25rem 0.5rem !important;
+            margin-bottom: 5px !important;
+        }
+
+            .btn-sm i {
+                font-size: 0.65rem !important;
+            }
+
+        /* Action column buttons layout */
+        #employeeTable td:last-child {
+            white-space: nowrap !important;
+            min-width: 180px !important;
+        }
+
+        .btn-sm.me-1 {
+            margin-right: 4px !important;
+        }
+    }
+
+    /* Small mobile devices */
+    @@media (max-width: 576px) {
+        .card-header .d-flex {
+            flex-direction: column !important;
+            align-items: flex-start !important;
+        }
+
+        .form-label {
+            font-size: 0.7rem !important;
+        }
+
+        .form-select-sm {
+            font-size: 0.7rem !important;
+            padding: 0.3rem 0.5rem !important;
+        }
+
+        /* Employee table */
+        #employeeTable {
+            min-width: 500px !important;
+        }
+
+            #employeeTable th,
+            #employeeTable td {
+                padding: 6px 4px !important;
+                font-size: 0.7rem !important;
+            }
+
+                /* Hide less important columns */
+                #employeeTable th:nth-child(3),
+                #employeeTable td:nth-child(3) {
+                    display: none !important;
+                }
+
+        #employeeTable {
+            min-width: 400px !important;
+        }
+
+        /* Action buttons */
+        .btn-sm {
+            font-size: 0.6rem !important;
+            padding: 0.2rem 0.4rem !important;
+        }
+
+            .btn-sm i {
+                font-size: 0.6rem !important;
+            }
+
+        #employeeTable td:last-child {
+            min-width: 150px !important;
+        }
+
+        /* Alert info */
+        .alert-light {
+            padding: 6px !important;
+            font-size: 0.7rem !important;
+        }
+
+            .alert-light .btn-sm {
+                font-size: 0.6rem !important;
+                padding: 0.15rem 0.3rem !important;
+            }
+    }
+
+    /* Tablet devices */
+    @@media (min-width: 769px) and (max-width: 1024px) {
+        #employeeTable {
+            min-width: 550px !important;
+        }
+
+            #employeeTable th,
+            #employeeTable td {
+                padding: 8px 5px !important;
+                font-size: 0.75rem !important;
+            }
+    }
+
+   
+
+    /* Modal responsive */
+    @@media (max-width: 576px) {
+        .modal-dialog {
+            margin: 10px !important;
+        }
+
+            .modal-dialog.modal-sm {
+                max-width: calc(100% - 20px) !important;
+                margin: 10px !important;
+            }
+
+        .modal-body {
+            padding: 12px !important;
+        }
+
+        .modal-footer {
+            flex-direction: column !important;
+            gap: 8px !important;
+            padding: 10px !important;
+        }
+
+            .modal-footer .btn {
+                width: 100% !important;
+                margin: 0 !important;
+            }
+
+        .modal-header {
+            padding: 10px 12px !important;
+        }
+
+            .modal-header h5, .modal-header h6 {
+                font-size: 0.9rem !important;
+            }
+
+        /* Preview modal table */
+        #previewTable {
+            min-width: 550px !important;
+        }
+
+            #previewTable th,
+            #previewTable td {
+                padding: 6px 4px !important;
+                font-size: 0.7rem !important;
+                white-space: nowrap !important;
+            }
+
+        .preview-modal .modal-dialog {
+            margin: 10px !important;
+        }
+    }
+
+    /* Toast notification responsive */
+    @@media (max-width: 576px) {
+        .position-fixed.bottom-0.end-0 {
+            left: 10px !important;
+            right: 10px !important;
+            bottom: 10px !important;
+        }
+
+        .toast {
+            width: calc(100% - 20px) !important;
+            max-width: none !important;
+        }
+    }
+
+    /* Fix for horizontal scroll on all devices */
+    .table-responsive {
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+    }
+
+    /* Ensure no body horizontal scroll */
+    body {
+        overflow-x: hidden !important;
+        max-width: 100% !important;
+    }
+
+    /* Loading spinner alignment */
+    .spinner-border-sm {
+        width: 0.8rem !important;
+        height: 0.8rem !important;
+        border-width: 0.15em !important;
+    }
+
+    /* Alert info styling */
+    .alert-info {
+        font-size: 0.75rem !important;
+        padding: 8px !important;
+    }
+
+    @@media (max-width: 576px) {
+        .alert-info {
+            font-size: 0.65rem !important;
+            padding: 6px !important;
+        }
+    }
+</style>
+
+<script>
+    $(document).ready(function () {
+        // Global variables
+        let currentCompanyId = 0;
+        let currentCompanyName = '';
+        let employeesList = [];
+        let pendingExportData = null;
+        let pendingImportPayload = null;
+        let pendingEmployeeInfo = null;
+        let exportModal = null;
+        let previewModal = null;
+
+        const exportModalElement = document.getElementById('exportMonthYearModal');
+        if (exportModalElement) {
+            exportModal = new bootstrap.Modal(exportModalElement);
+        }
+        const previewModalElement = document.getElementById('previewImportModal');
+        if (previewModalElement) {
+            previewModal = new bootstrap.Modal(previewModalElement);
+        }
+
+        function populateYears() {
+            const currentYear = new Date().getFullYear();
+            const yearSelect = $('#exportYear');
+            yearSelect.empty();
+            for (let year = currentYear - 5; year <= currentYear + 2; year++) {
+                yearSelect.append($('<option>', { value: year, text: year }));
+            }
+            yearSelect.val(currentYear);
+        }
+
+        function getDaysInMonth(year, month) {
+            return new Date(year, month, 0).getDate();
+        }
+
+        function formatDate(year, month, day) {
+            const date = new Date(year, month - 1, day);
+            return UniversalDate.formatForServer(date);
+        }
+
+        function getMonthName(month) {
+            const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+            return months[month - 1];
+        }
+
+        function convertExcelTimeToTimeString(excelTime) {
+            if (!excelTime || excelTime === '' || excelTime === null) return null;
+
+            if (typeof excelTime === 'string' && /^([0-1][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]$/.test(excelTime)) {
+                return excelTime;
+            }
+
+            if (typeof excelTime === 'string' && /^([0-1][0-9]|2[0-3]):[0-5][0-9]$/.test(excelTime)) {
+                return excelTime + ':00';
+            }
+
+            if (typeof excelTime === 'number') {
+                const totalSeconds = Math.round(excelTime * 86400);
+                const hours = Math.floor(totalSeconds / 3600);
+                const minutes = Math.floor((totalSeconds % 3600) / 60);
+                const seconds = totalSeconds % 60;
+                return `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+            }
+
+            if (typeof excelTime === 'string' && !isNaN(parseFloat(excelTime))) {
+                const numValue = parseFloat(excelTime);
+                const totalSeconds = Math.round(numValue * 86400);
+                const hours = Math.floor(totalSeconds / 3600);
+                const minutes = Math.floor((totalSeconds % 3600) / 60);
+                const seconds = totalSeconds % 60;
+                return `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+            }
+
+            return null;
+        }
+
+        function showToast(message, isError = false) {
+            const toast = $('#liveToast');
+            const toastBody = $('#toastMessage');
+            toastBody.text(message);
+            if (isError) {
+                toast.removeClass('bg-dark').addClass('bg-danger');
+            } else {
+                toast.removeClass('bg-danger').addClass('bg-dark');
+            }
+            const bsToast = new bootstrap.Toast(toast);
+            bsToast.show();
+            setTimeout(() => {
+                toast.removeClass('bg-danger').addClass('bg-dark');
+            }, 3000);
+        }
+
+        function loadCompanies() {
+            $.ajax({
+                url: '/Masters/GETCOMPANYY',
+                type: 'GET',
+                dataType: 'json',
+                success: function (response) {
+                    let companies = Array.isArray(response) ? response : (response.data || []);
+                    populateCompanyDropdown('#filterCompanyID', companies, '-- Select Company --');
+                    populateCompanyDropdown('#CompanyID', companies, '-- Select Company --');
+                },
+                error: function (xhr) {
+                    console.error('Error loading companies:', xhr);
+                    showToast('Failed to load companies', true);
+                }
+            });
+        }
+
+        function populateCompanyDropdown(selector, companies, defaultText) {
+            const $dropdown = $(selector);
+            $dropdown.empty();
+            $dropdown.append($('<option>', { value: '', text: defaultText }));
+            if (Array.isArray(companies) && companies.length > 0) {
+                $.each(companies, function (index, company) {
+                    $dropdown.append($('<option>', {
+                        value: company.CompanyID || company.ID,
+                        text: company.CompanyName || company.Name || 'Unnamed Company'
+                    }));
+                });
+            }
+        }
+
+        function loadEmployeesByCompany(companyId, companyName) {
+            if (!companyId || companyId === '') {
+                showToast('Please select a company first', true);
+                return;
+            }
+            $('#employeeTableBody').html(`
+                <tr>
+                    <td colspan="5" class="text-center py-4">
+                        <div class="spinner-border spinner-border-sm text-primary me-2" role="status"></div>
+                        Loading employees...
+                    </td>
+                </tr>
+            `);
+            $('#employeeTableSection').removeClass('d-none');
+            $.ajax({
+                url: '/Masters/GETUSERBYCOMPANYY',
+                type: 'GET',
+                data: { companyId: companyId },
+                dataType: 'json',
+                success: function (response) {
+                    let users = Array.isArray(response) ? response : (response.data || []);
+                    employeesList = users;
+                    renderEmployeeTable(users);
+                    $('#totalEmployeeCount').text(users.length);
+                    $('#selectedCompanyName').text(companyName || `Company ID: ${companyId}`);
+                    $('#selectedCompanyInfo').removeClass('d-none');
+                },
+                error: function (xhr) {
+                    console.error('Error loading employees:', xhr);
+                    $('#employeeTableBody').html(`
+                        <tr>
+                            <td colspan="5" class="text-center text-danger py-4">
+                                <i class="bi bi-exclamation-triangle-fill"></i> Failed to load employees
+                            </td>
+                        </tr>
+                    `);
+                    showToast('Failed to load employees', true);
+                }
+            });
+        }
+
+        function renderEmployeeTable(employees) {
+            if (!employees || employees.length === 0) {
+                $('#employeeTableBody').html(`
+                    <tr>
+                        <td colspan="5" class="text-center text-muted py-4">
+                            <i class="bi bi-people"></i> No employees found for this company
+                        </td>
+                    </tr>
+                `);
+                return;
+            }
+            let html = '';
+            $.each(employees, function (index, emp) {
+                const employeeId = emp.UserID || emp.ID || emp.EmployeeID || index;
+                const employeeCode = emp.EmployeeCode || emp.Code || emp.UserCode || `EMP${employeeId}`;
+                const employeeName = emp.FullName || emp.Name || emp.EmployeeName || `Employee ${employeeId}`;
+                const departmentName = emp.DepartmentName || emp.Department || '--';
+
+                html += `
+                    <tr>
+                        <td class="text-center">${index + 1}</td>
+                        <td>${escapeHtml(employeeCode)}</td>
+                        <td>${escapeHtml(employeeName)}</td>
+                        <td>${escapeHtml(departmentName)}</td>
+                        <td class="text-center">
+                            <button type="button" class="btn btn-sm btn-success me-1 mb-1 mb-md-0 import-excel-btn"
+                                data-employee-id="${employeeId}"
+                                data-employee-name="${escapeHtml(employeeName)}"
+                                data-employee-code="${escapeHtml(employeeCode)}">
+                                <i class="bi bi-file-earmark-spreadsheet"></i> Import
+                            </button>
+                            <button type="button" class="btn btn-sm btn-primary export-excel-btn"
+                                data-employee-id="${employeeId}"
+                                data-employee-name="${escapeHtml(employeeName)}"
+                                data-employee-code="${escapeHtml(employeeCode)}">
+                                <i class="bi bi-download"></i> Export
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            });
+            $('#employeeTableBody').html(html);
+
+            $('.import-excel-btn').off('click').on('click', function () {
+                const empId = $(this).data('employee-id');
+                const empName = $(this).data('employee-name');
+                const empCode = $(this).data('employee-code');
+                triggerImportForEmployee(empId, empName, empCode);
+            });
+
+            $('.export-excel-btn').off('click').on('click', function () {
+                const empId = $(this).data('employee-id');
+                const empName = $(this).data('employee-name');
+                const empCode = $(this).data('employee-code');
+                pendingExportData = { empId, empName, empCode };
+                populateYears();
+                if (exportModal) {
+                    exportModal.show();
+                }
+            });
+        }
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return String(str).replace(/[&<>]/g, function (m) {
+                if (m === '&') return '&amp;';
+                if (m === '<') return '&lt;';
+                if (m === '>') return '&gt;';
+                return m;
+            });
+        }
+
+        function generateExcelTemplate(employeeId, employeeName, employeeCode, month, year) {
+            // Fetch username from database using AJAX
+            let username = employeeName; // Default to passed name
+
+            $.ajax({
+                url: '/Masters/GetUserById',
+                type: 'GET',
+                data: { userId: employeeId },
+                dataType: 'json',
+                async: false,
+                success: function (response) {
+                    console.log("User data:", response);
+                    // FIX: Check for 'username' (lowercase) which your API returns
+                    if (response && response.username) {
+                        username = response.username;
+                    } else if (response && response.Username) {
+                        username = response.Username;
+                    }
+                    console.log("Final username:", username);
+                },
+                error: function (xhr) {
+                    console.error('Error fetching username:', xhr);
+                }
+            });
+
+            const daysInMonth = getDaysInMonth(year, month);
+            const monthName = getMonthName(month);
+            const templateData = [];
+
+            // Keep camelCase field names for SP
+            for (let day = 1; day <= daysInMonth; day++) {
+                const currentDate = UniversalDate.formatForServer(new Date(year, month - 1, day));
+                templateData.push({
+                    postingDate: currentDate,
+                    inTime: '',
+                    outTime: '',
+                    userID: employeeId,
+                    userName: username,  // This will now get "Admin" instead of full name
+                    companyID: currentCompanyId
+                });
+            }
+
+            const instructionRow = {
+                postingDate: 'INSTRUCTION: Format YYYY-MM-DD',
+                inTime: 'Format: HH:MM:SS (e.g., 09:00:00) or HH:MM (e.g., 09:00) - Leave blank for absent',
+                outTime: 'Format: HH:MM:SS (e.g., 19:00:00) or HH:MM (e.g., 19:00) - Leave blank for absent',
+                userID: 'Auto-filled',
+                userName: 'Auto-filled',
+                companyID: 'Auto-filled'
+            };
+            templateData.unshift(instructionRow);
+
+            const worksheet = XLSX.utils.json_to_sheet(templateData);
+            worksheet['!cols'] = [
+                { wch: 15 }, { wch: 12 }, { wch: 12 }, { wch: 10 }, { wch: 20 }, { wch: 10 }
+            ];
+
+            const workbook = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(workbook, worksheet, `${employeeCode}_${year}_${monthName}`);
+            const fileName = `${employeeCode}_${username}_Attendance_Template_${year}_${monthName}.xlsx`;
+            XLSX.writeFile(workbook, fileName);
+            showToast(`Template generated for ${username} - ${monthName} ${year}. Fill InTime/OutTime and save before Import.`, false);
+        }
+        function triggerImportForEmployee(employeeId, employeeName, employeeCode) {
+            const fileInput = $('#excelImportInput');
+            fileInput.data('employee-id', employeeId);
+            fileInput.data('employee-name', employeeName);
+            fileInput.data('employee-code', employeeCode);
+            fileInput.val('');
+            fileInput.trigger('click');
+        }
+
+        function convertToJsonPayload(employeeId, employeeName, companyId, excelData) {
+            const attendanceData = [];
+
+            for (const row of excelData) {
+                // Try both camelCase and PascalCase for each field
+                let postingDate = row.postingDate || row.PostingDate ? String(row.postingDate || row.PostingDate).trim() : '';
+
+                if (postingDate && postingDate.toString().includes('INSTRUCTION')) {
+                    continue;
+                }
+
+                if (postingDate && postingDate !== '') {
+                    let formattedDate = postingDate;
+                    if (typeof (row.postingDate || row.PostingDate) === 'number') {
+                        const dateObj = XLSX.SSF.parse_date_code(row.postingDate || row.PostingDate);
+                        const date = new Date(dateObj.y, dateObj.m - 1, dateObj.d);
+                        formattedDate = UniversalDate.formatForServer(date);
+                    } else if (typeof (row.postingDate || row.PostingDate) === 'string') {
+                        const parsedDate = UniversalDate.parse(row.postingDate || row.PostingDate);
+                        if (parsedDate) {
+                            formattedDate = UniversalDate.formatForServer(parsedDate);
+                        } else {
+                            formattedDate = (row.postingDate || row.PostingDate).trim();
+                        }
+                    }
+
+                    // Try both camelCase and PascalCase for InTime
+                    let rawInTime = row.inTime || row.InTime;
+                    if (typeof rawInTime === 'string') {
+                        rawInTime = rawInTime.trim();
+                    }
+                    let inTime = convertExcelTimeToTimeString(rawInTime);
+
+                    // Try both camelCase and PascalCase for OutTime
+                    let rawOutTime = row.outTime || row.OutTime;
+                    if (typeof rawOutTime === 'string') {
+                        rawOutTime = rawOutTime.trim();
+                    }
+                    let outTime = convertExcelTimeToTimeString(rawOutTime);
+
+                    // Try both camelCase and PascalCase for UserID
+                    let userId = employeeId;
+                    let rawUserId = row.userID || row.UserID;
+                    if (rawUserId !== undefined && rawUserId !== null) {
+                        if (typeof rawUserId === 'string') {
+                            const trimmedUserId = rawUserId.trim();
+                            if (trimmedUserId !== '') {
+                                userId = parseInt(trimmedUserId) || employeeId;
+                            }
+                        } else if (typeof rawUserId === 'number') {
+                            userId = rawUserId;
+                        }
+                    }
+
+                    // Try both camelCase and PascalCase for UserName
+                    let userName = employeeName;
+                    let rawUserName = row.userName || row.UserName;
+                    if (rawUserName !== undefined && rawUserName !== null) {
+                        const trimmedUserName = typeof rawUserName === 'string' ? rawUserName.trim() : String(rawUserName).trim();
+                        if (trimmedUserName !== '') {
+                            userName = trimmedUserName;
+                        }
+                    }
+
+                    // Try both camelCase and PascalCase for CompanyID
+                    let compId = companyId;
+                    let rawCompId = row.companyID || row.CompanyID;
+                    if (rawCompId !== undefined && rawCompId !== null) {
+                        if (typeof rawCompId === 'string') {
+                            const trimmedCompId = rawCompId.trim();
+                            if (trimmedCompId !== '') {
+                                compId = parseInt(trimmedCompId) || companyId;
+                            }
+                        } else if (typeof rawCompId === 'number') {
+                            compId = rawCompId;
+                        }
+                    }
+
+                    if (inTime !== null || outTime !== null) {
+                        attendanceData.push({
+                            postingDate: formattedDate,
+                            inTime: inTime,
+                            outTime: outTime,
+                            userID: parseInt(userId),
+                            userName: userName,
+                            companyID: parseInt(compId)
+                        });
+                    }
+                }
+            }
+
+            return {
+                attendanceData: attendanceData
+            };
+        }
+
+        function showPreviewModal(employeeName, jsonPayload) {
+            const attendanceData = jsonPayload.attendanceData;
+            const validRecords = attendanceData.filter(record => record.inTime !== null || record.outTime !== null);
+
+            $('#previewTableBody').empty();
+            if (validRecords.length === 0) {
+                $('#previewTableBody').html(`
+                    <tr>
+                        <td colspan="7" class="text-center text-muted py-4">
+                            <i class="bi bi-exclamation-triangle"></i> No valid records found. Please ensure InTime or OutTime is filled.
+                        </td>
+                    </tr>
+                `);
+                $('#validRecordCount').text('0');
+                $('#confirmPostBtn').prop('disabled', true);
+            } else {
+                $.each(validRecords, function (index, record) {
+                    $('#previewTableBody').append(`
+                        <tr>
+                            <td class="text-center">${index + 1}</td>
+                            <td>${escapeHtml(record.postingDate)}</td>
+                            <td>${record.inTime ? escapeHtml(record.inTime) : '<span class="text-muted">-</span>'}</td>
+                            <td>${record.outTime ? escapeHtml(record.outTime) : '<span class="text-muted">-</span>'}</td>
+                            <td>${record.userID}</td>
+                            <td>${escapeHtml(record.userName)}</td>
+                            <td>${record.companyID}</td>
+                        </tr>
+                    `);
+                });
+                $('#validRecordCount').text(validRecords.length);
+                $('#confirmPostBtn').prop('disabled', false);
+            }
+
+            pendingImportPayload = {
+                attendanceData: validRecords
+            };
+            pendingEmployeeInfo = { name: employeeName };
+            if (previewModal) {
+                previewModal.show();
+            }
+        }
+
+        // Single Excel file import handler
+        $('#excelImportInput').off('change').on('change', function (e) {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            const employeeId = $(this).data('employee-id');
+            const employeeName = $(this).data('employee-name');
+            const employeeCode = $(this).data('employee-code');
+
+            if (!employeeId) {
+                showToast('Employee information missing', true);
+                return;
+            }
+
+            const fileExtension = file.name.split('.').pop().toLowerCase();
+            if (!['xlsx', 'xls', 'csv'].includes(fileExtension)) {
+                showToast('Please upload valid Excel or CSV file', true);
+                $(this).val('');
+                return;
+            }
+
+            showToast(`Reading file for ${employeeName}...`, false);
+
+            const reader = new FileReader();
+            reader.onload = function (evt) {
+                try {
+                    const data = new Uint8Array(evt.target.result);
+                    const workbook = XLSX.read(data, { type: 'array' });
+                    const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
+                    const jsonData = XLSX.utils.sheet_to_json(firstSheet);
+
+                    if (!jsonData || jsonData.length === 0) {
+                        showToast('No data found in Excel file', true);
+                        return;
+                    }
+
+                    console.log('Raw Excel data:', jsonData);
+
+                    const jsonPayload = convertToJsonPayload(employeeId, employeeName, currentCompanyId, jsonData);
+
+                    console.log('Converted payload:', jsonPayload);
+
+                    if (jsonPayload.attendanceData.length === 0) {
+                        showToast('No valid attendance records found. Please check the file format.', true);
+                        return;
+                    }
+
+                    showPreviewModal(employeeName, jsonPayload);
+
+                } catch (error) {
+                    console.error('Parse error:', error);
+                    showToast('Error parsing Excel file: ' + error.message, true);
+                }
+                $('#excelImportInput').val('');
+            };
+
+            reader.onerror = function () {
+                showToast('Error reading file', true);
+                $('#excelImportInput').val('');
+            };
+
+            reader.readAsArrayBuffer(file);
+        });
+
+        function processImportData() {
+            if (!pendingImportPayload || !pendingImportPayload.attendanceData || pendingImportPayload.attendanceData.length === 0) {
+                showToast('No data to post', true);
+                return;
+            }
+
+            const recordCount = pendingImportPayload.attendanceData.length;
+            const employeeName = pendingEmployeeInfo?.name || 'Employee';
+
+            showToast(`Posting ${recordCount} records for ${employeeName}...`, false);
+
+            console.log('Sending payload:', JSON.stringify(pendingImportPayload, null, 2));
+
+            $.ajax({
+                url: '/Masters/ImportBulkAttendance',
+                type: 'POST',
+                contentType: 'application/json',
+                data: JSON.stringify(pendingImportPayload),
+                dataType: 'json',
+                success: function (response) {
+                    if (response.Success === true || response.success === true) {
+                        showToast(`Successfully posted ${recordCount} records for ${employeeName}`);
+                        if (previewModal) {
+                            previewModal.hide();
+                        }
+                        pendingImportPayload = null;
+                        pendingEmployeeInfo = null;
+                    } else {
+                        showToast(response.Message || 'Post completed with warnings', false);
+                    }
+                },
+                error: function (xhr) {
+                    console.error('Import error:', xhr);
+                    let errorMsg = 'Failed to post data';
+                    if (xhr.responseJSON && xhr.responseJSON.Message) {
+                        errorMsg = xhr.responseJSON.Message;
+                    } else if (xhr.responseText) {
+                        errorMsg = xhr.responseText;
+                    }
+                    showToast(errorMsg, true);
+                }
+            });
+        }
+
+        $('#confirmPostBtn').on('click', function () {
+            processImportData();
+        });
+
+        $('#confirmExportBtn').on('click', function () {
+            if (!pendingExportData) return;
+            const month = parseInt($('#exportMonth').val());
+            const year = parseInt($('#exportYear').val());
+            generateExcelTemplate(pendingExportData.empId, pendingExportData.empName, pendingExportData.empCode, month, year);
+            if (exportModal) {
+                exportModal.hide();
+            }
+            pendingExportData = null;
+        });
+
+        $('#loadEmployeesBtn').on('click', function () {
+            const selectedCompanyId = $('#filterCompanyID').val();
+            const selectedCompanyName = $('#filterCompanyID option:selected').text();
+            if (!selectedCompanyId || selectedCompanyId === '') {
+                showToast('Please select a company first', true);
+                return;
+            }
+            currentCompanyId = parseInt(selectedCompanyId);
+            currentCompanyName = selectedCompanyName;
+            loadEmployeesByCompany(currentCompanyId, currentCompanyName);
+        });
+
+        $('#clearCompanyBtn').on('click', function () {
+            $('#filterCompanyID').val('');
+            $('#employeeTableSection').addClass('d-none');
+            $('#selectedCompanyInfo').addClass('d-none');
+            currentCompanyId = 0;
+            currentCompanyName = '';
+            showToast('Company selection cleared', false);
+        });
+
+        loadCompanies();
+
+        const style = document.createElement('style');
+        style.textContent = `
+            @@media (max-width: 768px) {
+                .btn-sm {
+                    font-size: 0.7rem;
+                    padding: 0.25rem 0.4rem;
+                }
+                .table td, .table th {
+                    padding: 0.5rem;
+                    font-size: 0.8rem;
+                }
+            }
+            .table-hover tbody tr:hover {
+                background-color: rgba(241, 94, 140, 0.05);
+            }
+            .bg-gradient-primary {
+                background: linear-gradient(135deg, #f15e8c 0%, #fdac64 100%);
+            }
+            .btn-success {
+                background-color: #28a745;
+                border-color: #28a745;
+            }
+            .btn-success:hover {
+                background-color: #218838;
+                border-color: #1e7e34;
+            }
+            .btn-primary {
+                background-color: #007bff;
+                border-color: #007bff;
+            }
+            .btn-primary:hover {
+                background-color: #0069d9;
+                border-color: #0062cc;
+            }
+        `;
+        document.head.appendChild(style);
+    });
+</script>

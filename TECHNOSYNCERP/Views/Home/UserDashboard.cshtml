@@ -1,0 +1,4001 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+    Layout = "_Layout";
+    var userName = ViewBag.Name ?? "Employee";
+    var userPhoto = ViewBag.UserPhoto;
+    var companyName = ViewBag.CompanyName ?? "Company";
+    var userRole = ViewBag.UserRole ?? "Employee";
+    var currentDate = DateTime.Now.ToString("dddd, MMMM dd");
+}
+
+<style>
+    /* ===================== ROOT CUSTOM PROPERTIES ===================== */
+    :root {
+        /* Theme Colors */
+        --white: #FEFEFE;
+        --primary: #f15e8c; /* Vivid Crimson */
+        --secondary: #fdac64; /* Orange */
+        --accent: #fc906e; /* Pastel Orange */
+        --text-dark: #3f4752; /* Greyblue for text */
+        /* Derived Colors */
+        --primary-light: rgba(241, 94, 140, 0.1);
+        --primary-dark: #d54e7a;
+        --secondary-light: rgba(253, 172, 100, 0.1);
+        --accent-light: rgba(252, 144, 110, 0.1);
+        --text-light: #6c757d;
+        --text-lighter: #adb5bd;
+        /* Backgrounds */
+        --bg-primary: #f8f9fa;
+        --bg-secondary: #ffffff;
+        --bg-card: var(--white);
+        --bg-glass: rgba(255, 255, 255, 0.9);
+        /* Gradients */
+        --gradient-primary: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+        --gradient-warm: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 50%, var(--accent) 100%);
+        --gradient-subtle: linear-gradient(135deg, rgba(241, 94, 140, 0.08) 0%, rgba(253, 172, 100, 0.08) 100%);
+        /* Shadows */
+        --shadow-sm: 0 2px 8px rgba(63, 71, 82, 0.08);
+        --shadow-md: 0 4px 12px rgba(63, 71, 82, 0.12);
+        --shadow-lg: 0 8px 24px rgba(63, 71, 82, 0.16);
+        --shadow-xl: 0 16px 32px rgba(63, 71, 82, 0.2);
+        /* Borders */
+        --border-light: 1px solid rgba(63, 71, 82, 0.1);
+        --border-medium: 1px solid rgba(63, 71, 82, 0.15);
+        /* Border Radius */
+        --radius-sm: 8px;
+        --radius-md: 12px;
+        --radius-lg: 16px;
+        --radius-xl: 20px;
+        --radius-2xl: 24px;
+        --radius-full: 9999px;
+        /* Spacing */
+        --mobile-padding: 16px;
+        /* Transitions */
+        --transition-base: all 0.3s ease;
+        --transition-smooth: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* ===================== BASE STYLES ===================== */
+    body {
+        background: var(--bg-primary);
+        color: var(--text-dark);
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+        overflow-x: hidden;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* ===================== DASHBOARD WRAPPER ===================== */
+    .dashboard-wrapper {
+        min-height: auto !important;
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        background: var(--bg-primary);
+        position: relative;
+    }
+
+    /* ===================== MAIN CONTENT ===================== */
+    .dashboard-main {
+        flex: 1;
+        min-height: auto !important;
+        width: 100%;
+        overflow-x: hidden;
+    }
+
+    .dashboard-content {
+        width: 100%;
+        padding: var(--mobile-padding);
+        padding-bottom: 20px;
+        max-width: 1400px;
+        margin: 0 auto;
+    }
+
+    /* ===================== WELCOME SECTION ===================== */
+    .welcome-section-container {
+        position: relative;
+        margin-bottom: 24px;
+        width: 100%;
+    }
+
+    .welcome-section {
+        background: var(--gradient-subtle);
+        backdrop-filter: blur(20px);
+        border: var(--border-light);
+        border-radius: var(--radius-xl);
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+        position: relative;
+        overflow: hidden;
+        box-shadow: var(--shadow-md);
+        width: 100%;
+    }
+
+        .welcome-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-warm);
+            z-index: 1;
+        }
+
+    .welcome-content {
+        width: 100%;
+        position: relative;
+        z-index: 2;
+    }
+
+    .welcome-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 16px;
+        background: var(--bg-glass);
+        border: var(--border-light);
+        border-radius: var(--radius-full);
+        color: var(--primary);
+        font-size: 0.875rem;
+        font-weight: 600;
+        margin-bottom: 16px;
+        backdrop-filter: blur(10px);
+    }
+
+        .welcome-badge i {
+            color: var(--primary);
+        }
+
+    .welcome-title {
+        font-size: 1.875rem;
+        font-weight: 800;
+        color: var(--text-dark);
+        margin-bottom: 8px;
+        line-height: 1.2;
+        position: relative;
+    }
+
+        .welcome-title .highlight {
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+            display: inline-block;
+        }
+
+    .welcome-subtitle {
+        font-size: 0.9375rem;
+        color: var(--text-light);
+        margin-bottom: 16px;
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+        .welcome-subtitle i {
+            color: var(--primary);
+        }
+
+    .separator {
+        color: var(--text-lighter);
+        font-weight: 300;
+    }
+
+    .welcome-message {
+        font-size: 0.9375rem;
+        color: var(--text-light);
+        width: 100%;
+        margin-bottom: 24px;
+        line-height: 1.6;
+        padding: 12px 16px;
+        background: var(--bg-glass);
+        border-radius: var(--radius-md);
+        border-left: 3px solid var(--primary);
+    }
+
+        .welcome-message i {
+            color: var(--primary);
+            margin-right: 8px;
+        }
+
+    /* ===================== COMPACT QUICK STATS (Mobile: icon + text same line) ===================== */
+    .quick-stats-row {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+        width: 100%;
+    }
+
+    .quick-stat {
+        background: var(--bg-glass);
+        backdrop-filter: blur(10px);
+        border: var(--border-light);
+        border-radius: var(--radius-md);
+        padding: 8px 10px;
+        transition: var(--transition-base);
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+        .quick-stat:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary);
+        }
+
+        .quick-stat::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 3px;
+            height: 100%;
+            background: var(--gradient-warm);
+            border-radius: var(--radius-full) 0 0 var(--radius-full);
+        }
+
+    .quick-stat-icon {
+        width: 38px;
+        height: 38px;
+        border-radius: var(--radius-md);
+        background: var(--gradient-subtle);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--primary);
+        font-size: 1rem;
+        border: 1px solid var(--primary-light);
+        flex-shrink: 0;
+    }
+
+    .quick-stat-content {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+    }
+
+    .quick-stat-value {
+        font-size: 1.125rem;
+        font-weight: 800;
+        color: var(--text-dark);
+        line-height: 1.2;
+        background: var(--gradient-primary);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .quick-stat-label {
+        font-size: 0.65rem;
+        color: var(--text-light);
+        margin-top: 2px;
+    }
+
+    /* ===================== MODAL BUTTONS ===================== */
+    .modal-buttons-container {
+        display: flex;
+        gap: 12px;
+        margin: 16px 0 24px 0;
+        width: 100%;
+    }
+
+    .modal-trigger-btn {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 12px 16px;
+        background: var(--bg-card);
+        border: var(--border-light);
+        border-radius: var(--radius-lg);
+        color: var(--text-dark);
+        font-weight: 600;
+        font-size: 0.875rem;
+        cursor: pointer;
+        transition: var(--transition-base);
+        box-shadow: var(--shadow-sm);
+    }
+
+        .modal-trigger-btn i {
+            font-size: 1rem;
+            color: var(--primary);
+        }
+
+        .modal-trigger-btn:hover {
+            background: var(--primary-light);
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+    /* ===================== MODAL STYLES ===================== */
+    .modal-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.7);
+        backdrop-filter: blur(4px);
+        z-index: 1000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        visibility: hidden;
+        opacity: 0;
+        transition: visibility 0.3s, opacity 0.3s;
+    }
+
+        .modal-overlay.active {
+            visibility: visible;
+            opacity: 1;
+        }
+
+    .modal-container {
+        background: var(--bg-card);
+        border-radius: var(--radius-xl);
+        width: 90%;
+        max-width: 500px;
+        max-height: 85vh;
+        overflow: hidden;
+        box-shadow: var(--shadow-xl);
+        border: var(--border-light);
+        animation: modalSlideIn 0.3s ease;
+    }
+
+        .modal-container.large-modal {
+            max-width: 800px;
+        }
+
+    @@keyframes modalSlideIn {
+        from {
+            transform: translateY(30px);
+            opacity: 0;
+        }
+
+        to {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    }
+
+    .modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 16px 20px;
+        border-bottom: var(--border-light);
+        background: var(--gradient-subtle);
+    }
+
+        .modal-header h3 {
+            font-size: 1.125rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+            .modal-header h3 i {
+                color: var(--primary);
+            }
+
+    .modal-close {
+        background: none;
+        border: none;
+        font-size: 1.5rem;
+        cursor: pointer;
+        color: var(--text-light);
+        transition: var(--transition-base);
+        line-height: 1;
+    }
+
+        .modal-close:hover {
+            color: var(--primary);
+            transform: rotate(90deg);
+        }
+
+    .modal-body {
+        padding: 20px;
+        max-height: 60vh;
+        overflow-y: auto;
+    }
+
+    /* Modal Team List */
+    .modal-team-list {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .modal-team-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px;
+        border: var(--border-light);
+        border-radius: var(--radius-md);
+        transition: var(--transition-base);
+    }
+
+        .modal-team-item:hover {
+            background: var(--gradient-subtle);
+        }
+
+    .modal-team-avatar {
+        width: 44px;
+        height: 44px;
+        border-radius: var(--radius-full);
+        background: var(--gradient-primary);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: 600;
+        font-size: 0.875rem;
+        flex-shrink: 0;
+        position: relative;
+    }
+
+    .modal-team-info {
+        flex: 1;
+    }
+
+    .modal-team-name {
+        font-weight: 600;
+        color: var(--text-dark);
+        font-size: 0.9375rem;
+    }
+
+    .modal-team-status {
+        font-size: 0.75rem;
+        color: var(--text-light);
+        margin-top: 4px;
+    }
+
+    .modal-team-hours {
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: var(--primary);
+        background: var(--primary-light);
+        padding: 4px 8px;
+        border-radius: var(--radius-full);
+    }
+
+    /* Modal Announcements List */
+    .modal-announcements-list {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .modal-announcement-item {
+        padding: 12px;
+        border-left: 3px solid var(--primary);
+        background: var(--gradient-subtle);
+        border-radius: var(--radius-md);
+    }
+
+    .modal-announcement-title {
+        font-weight: 700;
+        color: var(--primary);
+        font-size: 0.875rem;
+        margin-bottom: 6px;
+    }
+
+    .modal-announcement-desc {
+        font-size: 0.875rem;
+        color: var(--text-dark);
+        line-height: 1.4;
+    }
+
+    .modal-announcement-date {
+        font-size: 0.7rem;
+        color: var(--text-light);
+        margin-top: 6px;
+    }
+
+    .modal-empty {
+        text-align: center;
+        padding: 40px;
+        color: var(--text-light);
+    }
+
+        .modal-empty i {
+            font-size: 2.5rem;
+            margin-bottom: 12px;
+            opacity: 0.5;
+        }
+
+    /* ===================== USER STATUS CARD ===================== */
+    .user-status-card {
+        background: var(--bg-card);
+        border-radius: var(--radius-lg);
+        padding: 20px;
+        width: 100%;
+        border: var(--border-light);
+        box-shadow: var(--shadow-md);
+        transition: var(--transition-base);
+        position: relative;
+        overflow: hidden;
+    }
+
+        .user-status-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-primary);
+        }
+
+    .status-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+    }
+
+    .status-title {
+        font-size: 1rem;
+        font-weight: 600;
+        color: var(--text-dark);
+    }
+
+    .status-time {
+        font-size: 0.875rem;
+        font-weight: 600;
+        padding: 4px 12px;
+        background: var(--primary-light);
+        color: var(--primary);
+        border-radius: var(--radius-full);
+        border: 1px solid var(--primary-light);
+    }
+
+    .status-display {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin-bottom: 24px;
+    }
+
+    .status-icon-bg {
+        width: 60px;
+        height: 60px;
+        border-radius: var(--radius-full);
+        background: var(--gradient-subtle);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        color: var(--primary);
+        border: 2px solid var(--primary-light);
+        flex-shrink: 0;
+    }
+
+    .status-details {
+        flex: 1;
+    }
+
+    .status-current {
+        font-size: 1.125rem;
+        font-weight: 700;
+        color: var(--text-dark);
+        margin-bottom: 4px;
+    }
+
+    .status-since {
+        font-size: 0.875rem;
+        color: var(--text-light);
+    }
+
+    /* ===================== PRIMARY ACTION BUTTON ===================== */
+    .primary-action-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        width: 100%;
+        padding: 14px 24px;
+        background: var(--gradient-primary);
+        color: var(--white);
+        text-decoration: none;
+        border-radius: var(--radius-lg);
+        font-weight: 600;
+        font-size: 0.9375rem;
+        transition: var(--transition-smooth);
+        border: none;
+        cursor: pointer;
+        position: relative;
+        overflow: hidden;
+    }
+
+        .primary-action-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: 0.5s;
+        }
+
+        .primary-action-btn:hover::before {
+            left: 100%;
+        }
+
+        .primary-action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(241, 94, 140, 0.3);
+        }
+
+        .primary-action-btn i {
+            font-size: 1.125rem;
+        }
+
+    /* ===================== STATS OVERVIEW SECTION ===================== */
+    .stats-overview-section {
+        width: 100%;
+        margin-bottom: 32px;
+    }
+
+    .section-header {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        margin-bottom: 24px;
+    }
+
+    .section-title {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--text-dark);
+        margin-bottom: 4px;
+        position: relative;
+        display: inline-block;
+    }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--gradient-primary);
+            border-radius: var(--radius-full);
+        }
+
+    .section-subtitle {
+        font-size: 0.9375rem;
+        color: var(--text-light);
+    }
+
+    .header-actions {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        width: 100%;
+    }
+    /* Period Selector */
+    .period-selector {
+        flex: 1;
+        position: relative;
+    }
+
+    .period-dropdown {
+        width: 100%;
+        padding: 10px 40px 10px 16px;
+        background: var(--bg-glass);
+        border: var(--border-light);
+        border-radius: var(--radius-md);
+        color: var(--text-dark);
+        font-size: 0.875rem;
+        font-weight: 500;
+        cursor: pointer;
+        appearance: none;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23f15e8c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 12px center;
+        background-size: 16px;
+        transition: var(--transition-base);
+    }
+
+        .period-dropdown:hover {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(241, 94, 140, 0.1);
+        }
+
+        .period-dropdown:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(241, 94, 140, 0.2);
+        }
+
+    /* ===================== STATS GRID ===================== */
+    .stats-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 20px;
+        width: 100%;
+    }
+
+    .stat-card {
+        background: var(--bg-card);
+        border: var(--border-light);
+        border-radius: var(--radius-xl);
+        padding: 24px;
+        box-shadow: var(--shadow-sm);
+        transition: var(--transition-smooth);
+        display: flex;
+        flex-direction: column;
+        position: relative;
+        overflow: hidden;
+    }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary-light);
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--gradient-primary);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.5s ease;
+        }
+
+        .stat-card:hover::before {
+            transform: scaleX(1);
+        }
+
+    .stat-card-header {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin-bottom: 20px;
+    }
+
+    .icon-wrapper {
+        width: 52px;
+        height: 52px;
+        border-radius: var(--radius-lg);
+        background: var(--gradient-subtle);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--primary);
+        font-size: 1.375rem;
+        border: 1px solid var(--primary-light);
+        flex-shrink: 0;
+    }
+
+    .stat-card-title {
+        flex: 1;
+    }
+
+        .stat-card-title h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 4px;
+        }
+
+        .stat-card-title p {
+            font-size: 0.875rem;
+            color: var(--text-light);
+        }
+
+    .stat-card-content {
+        flex: 1;
+        margin-bottom: 24px;
+    }
+
+    .stat-card-footer {
+        border-top: var(--border-light);
+        padding-top: 20px;
+    }
+
+    /* ===================== STATUS INDICATOR CARD ===================== */
+    .status-indicator-large {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+        width: 100%;
+    }
+
+    .status-visual {
+        position: relative;
+    }
+
+    .status-circle {
+        width: 100px;
+        height: 100px;
+        position: relative;
+    }
+
+    .circle-progress {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        background: conic-gradient(var(--primary) 0%, var(--primary-light) 0%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+    }
+
+        .circle-progress::before {
+            content: '';
+            position: absolute;
+            width: 84px;
+            height: 84px;
+            background: var(--bg-card);
+            border-radius: 50%;
+        }
+
+    .status-inner {
+        position: relative;
+        z-index: 1;
+        width: 72px;
+        height: 72px;
+        background: var(--gradient-primary);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--white);
+        font-size: 1.5rem;
+    }
+
+    .status-info {
+        text-align: center;
+    }
+
+    .status-label {
+        font-size: 1.125rem;
+        font-weight: 700;
+        color: var(--text-dark);
+        margin-bottom: 8px;
+    }
+
+    .status-time-large {
+        font-size: 1.5rem;
+        font-weight: 800;
+        color: var(--primary);
+        font-family: 'SF Mono', 'Monaco', monospace;
+        margin-bottom: 8px;
+    }
+
+    .status-duration {
+        font-size: 0.9375rem;
+        color: var(--text-light);
+        background: var(--bg-glass);
+        padding: 6px 12px;
+        border-radius: var(--radius-full);
+        display: inline-block;
+    }
+
+
+    /* ===================== HOURS DISPLAY ===================== */
+    .hours-display-large {
+        display: flex;
+        flex-direction: column;
+        gap: 16px; /* Reduced from 20px */
+    }
+
+    .hours-main {
+        display: flex;
+        align-items: baseline;
+        gap: 6px;
+        justify-content: center;
+    }
+
+    .hours-number {
+        font-size: 1rem;
+        font-weight: 500;
+        background: var(--gradient-primary);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        line-height: 1.1;
+    }
+
+    .hours-label {
+        font-size: 0.875rem; /* Smaller label */
+        color: var(--text-light);
+        font-weight: 500;
+    }
+
+    .hours-details {
+        display: flex;
+        flex-direction: column;
+        gap: 12px; /* Reduced from 16px */
+    }
+
+    .hours-target {
+        display: flex;
+        align-items: baseline;
+        gap: 6px;
+        justify-content: center;
+    }
+
+    .target-value {
+        font-size: 1.125rem; /* Slightly smaller */
+        font-weight: 700;
+        color: var(--text-dark);
+    }
+
+    .target-label {
+        font-size: 0.875rem;
+        color: var(--text-light);
+    }
+
+    .hours-progress-container {
+        display: flex;
+        flex-direction: column;
+        gap: 8px; /* Reduced from 12px */
+    }
+
+    .progress-info {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .progress-percent {
+        font-size: 1rem; /* Reduced from 1.25rem */
+        font-weight: 700;
+        color: var(--primary);
+    }
+
+    .progress-text {
+        font-size: 0.75rem; /* Smaller */
+        color: var(--text-light);
+    }
+
+    .progress-bar-modern {
+        position: relative;
+        height: 8px; /* Reduced from 12px */
+        background: var(--bg-glass);
+        border-radius: var(--radius-full);
+        overflow: hidden;
+        border: var(--border-light);
+    }
+
+    .hours-remaining {
+        font-size: 0.875rem; /* Smaller */
+        color: var(--text-light);
+        font-weight: 500;
+        text-align: center;
+        padding: 6px 12px; /* Reduced padding */
+        background: var(--bg-glass);
+        border-radius: var(--radius-full);
+        border: var(--border-light);
+    }
+
+    /* ===================== ATTENDANCE DISPLAY ===================== */
+    .attendance-display-modern {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 24px;
+    }
+
+    .chart-donut {
+        width: 100px;
+        height: 100px;
+        position: relative;
+    }
+
+    .donut-ring-background {
+        stroke: var(--bg-glass);
+        fill: transparent;
+        stroke-width: 8;
+    }
+
+    .donut-ring-progress {
+        stroke: var(--primary);
+        fill: transparent;
+        stroke-width: 8;
+        stroke-linecap: round;
+        transform: rotate(-90deg);
+        transform-origin: 50% 50%;
+        transition: stroke-dashoffset 1s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .donut-center {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        text-align: center;
+    }
+
+    .donut-percent {
+        font-size: 1.25rem;
+        font-weight: 800;
+        color: var(--primary);
+    }
+
+    .attendance-stats {
+        width: 100%;
+        text-align: center;
+    }
+
+    .attendance-row {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 24px;
+        margin-bottom: 20px;
+    }
+
+    .attendance-metric {
+        flex: 1;
+        max-width: 120px;
+    }
+
+    .metric-value {
+        font-size: 1.75rem;
+        font-weight: 800;
+        line-height: 1;
+        margin-bottom: 4px;
+    }
+
+    .present-value {
+        color: var(--primary);
+    }
+
+    .total-value {
+        color: var(--text-dark);
+    }
+
+    .metric-label {
+        font-size: 0.875rem;
+        color: var(--text-light);
+    }
+
+    .attendance-divider {
+        width: 1px;
+        height: 40px;
+        background: var(--border-light);
+    }
+
+    .attendance-trend-modern {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 16px;
+        background: var(--bg-glass);
+        border-radius: var(--radius-full);
+        border: var(--border-light);
+    }
+
+    .trend-text-modern {
+        font-size: 0.875rem;
+        color: var(--text-light);
+    }
+
+    .view-details-link {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        color: var(--primary);
+        text-decoration: none;
+        font-size: 0.9375rem;
+        font-weight: 500;
+        transition: var(--transition-base);
+        padding: 10px 16px;
+        border-radius: var(--radius-md);
+        border: var(--border-light);
+        background: var(--bg-glass);
+    }
+
+        .view-details-link:hover {
+            background: var(--primary-light);
+            transform: translateX(4px);
+        }
+
+    /* ===================== PUNCTUALITY SCORE ===================== */
+    .score-display-modern {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 24px;
+    }
+
+    .gauge-circle {
+        width: 100px;
+        height: 100px;
+        position: relative;
+    }
+
+    .gauge-ring-background {
+        stroke: var(--bg-glass);
+        fill: transparent;
+        stroke-width: 6;
+    }
+
+    .gauge-ring-progress {
+        stroke: var(--accent);
+        fill: transparent;
+        stroke-width: 6;
+        stroke-linecap: round;
+        transform: rotate(-90deg);
+        transform-origin: 50% 50%;
+        transition: stroke-dashoffset 1s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .gauge-center {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        text-align: center;
+    }
+
+    .gauge-value {
+        font-size: 1.25rem;
+        font-weight: 800;
+        color: var(--accent);
+    }
+
+    .score-details {
+        width: 100%;
+        text-align: center;
+    }
+
+    .score-stars {
+        display: flex;
+        justify-content: center;
+        gap: 4px;
+        margin-bottom: 12px;
+        font-size: 1.125rem;
+    }
+
+        .score-stars i {
+            color: var(--text-lighter);
+        }
+
+            .score-stars i.bi-star-fill,
+            .score-stars i.bi-star-half {
+                color: var(--accent);
+            }
+
+    .score-rating-modern {
+        font-size: 1rem;
+        font-weight: 600;
+        color: var(--accent);
+        margin-bottom: 12px;
+    }
+
+    .score-comparison {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+    }
+
+        .score-comparison i {
+            color: var(--accent);
+        }
+
+    .comparison-text {
+        font-size: 0.875rem;
+        color: var(--text-light);
+    }
+
+    .score-improvement {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        color: var(--text-light);
+        font-size: 0.875rem;
+    }
+
+        .score-improvement i {
+            color: var(--accent);
+        }
+
+    /* ===================== ANIMATIONS ===================== */
+    @@keyframes shimmer {
+        0% {
+            transform: translateX(-100%);
+        }
+
+        100% {
+            transform: translateX(100%);
+        }
+    }
+
+    @@keyframes pulse {
+        0% {
+            box-shadow: 0 0 0 0 rgba(241, 94, 140, 0.4);
+        }
+
+        70% {
+            box-shadow: 0 0 0 10px rgba(241, 94, 140, 0);
+        }
+
+        100% {
+            box-shadow: 0 0 0 0 rgba(241, 94, 140, 0);
+        }
+    }
+
+    @@keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @@keyframes greetingFade {
+        0% {
+            opacity: 0;
+            transform: translateY(-10px);
+        }
+
+        100% {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .pulse-animation {
+        animation: pulse 2s infinite;
+    }
+
+    .greeting-animation {
+        animation: greetingFade 0.8s ease-out;
+    }
+
+    .stat-card {
+        animation: fadeInUp 0.6s ease-out;
+    }
+
+        .stat-card:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+
+        .stat-card:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .stat-card:nth-child(3) {
+            animation-delay: 0.3s;
+        }
+
+        .stat-card:nth-child(4) {
+            animation-delay: 0.4s;
+        }
+
+    /* ===================== RESPONSIVE STYLES ===================== */
+    @@media (min-width: 768px) {
+        .dashboard-content {
+            padding: 24px;
+            padding-bottom: 32px;
+        }
+
+        .welcome-section {
+            flex-direction: row;
+            align-items: center;
+            padding: 32px;
+        }
+
+        .welcome-content {
+            flex: 1;
+        }
+
+        .user-status-card {
+            min-width: 320px;
+            margin-left: 32px;
+        }
+
+        .quick-stats-row {
+            grid-template-columns: repeat(4, 1fr);
+        }
+
+        .quick-stat {
+            flex-direction: column;
+            text-align: center;
+            align-items: center;
+        }
+
+        .quick-stat-icon {
+            margin-bottom: 6px;
+        }
+
+        .quick-stat-value {
+            font-size: 1.25rem;
+        }
+
+        .quick-stat-label {
+            font-size: 0.7rem;
+        }
+
+        .stats-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .attendance-display-modern,
+        .score-display-modern {
+            flex-direction: row;
+            text-align: left;
+        }
+
+        .attendance-stats,
+        .score-details {
+            text-align: left;
+        }
+
+        .attendance-row {
+            justify-content: flex-start;
+        }
+
+        .view-details-link {
+            justify-content: flex-start;
+        }
+
+        .section-header {
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        .header-actions {
+            width: auto;
+        }
+
+
+        .period-selector {
+            flex: none;
+            width: auto;
+        }
+
+        .period-selector {
+            width: 160px;
+        }
+    }
+
+    @@media (min-width: 1024px) {
+        .dashboard-content {
+            padding: 32px;
+        }
+
+        .stats-grid {
+            grid-template-columns: repeat(4, 1fr);
+        }
+
+        .welcome-title {
+            font-size: 2.25rem;
+        }
+
+        .section-title {
+            font-size: 1.75rem;
+        }
+    }
+
+    @@media (max-width: 480px) {
+        .dashboard-content {
+            padding: 16px;
+            padding-bottom: 20px;
+        }
+
+        .welcome-section {
+            padding: 20px;
+        }
+
+        .welcome-title {
+            font-size: 1.5rem;
+        }
+
+        .quick-stats-row {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+        }
+
+        .stat-card {
+            padding: 20px;
+        }
+
+        .icon-wrapper {
+            width: 44px;
+            height: 44px;
+            font-size: 1.25rem;
+        }
+
+        .hours-number {
+            font-size: 1.4rem;
+        }
+
+        .status-circle,
+        .chart-donut,
+        .gauge-circle {
+            width: 80px;
+            height: 80px;
+        }
+
+        .status-inner {
+            width: 60px;
+            height: 60px;
+            font-size: 1.25rem;
+        }
+    }
+    /* Marquee specific styles */
+    .marquee-card {
+        background: linear-gradient(135deg, rgba(241, 94, 140, 0.05) 0%, rgba(253, 172, 100, 0.05) 100%);
+    }
+    /* Add these styles to your existing CSS */
+    .marquee-container marquee {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+        white-space: nowrap;
+    }
+
+        .marquee-container marquee div {
+            display: inline-block;
+            white-space: nowrap;
+        }
+
+    .marquee-item {
+        display: inline-block;
+        margin-right: 20px;
+        white-space: nowrap;
+        font-size: 0.9375rem;
+        padding: 4px 0;
+    }
+
+    .marquee-separator {
+        display: inline-block;
+        margin: 0 15px;
+        color: var(--primary);
+        font-size: 0.875rem;
+        font-weight: 400;
+        opacity: 0.6;
+    }
+
+    .birthday-item {
+        color: var(--text-dark);
+    }
+
+        .birthday-item i {
+            margin-right: 8px;
+        }
+
+    .anniversary-item {
+        color: var(--text-dark);
+    }
+
+        .anniversary-item i {
+            margin-right: 8px;
+        }
+
+    .holiday-item {
+        color: var(--text-dark);
+    }
+
+        .holiday-item i {
+            margin-right: 8px;
+        }
+
+    .summary-item {
+        color: var(--primary);
+        font-weight: 500;
+    }
+
+    .default-item {
+        color: var(--text-light);
+    }
+
+    /* Ensure marquee container has proper overflow */
+    .marquee-card {
+        background: linear-gradient(135deg, rgba(241, 94, 140, 0.05) 0%, rgba(253, 172, 100, 0.05) 100%);
+    }
+
+    /* Updated marquee container - ensure full visibility */
+    .marquee-container {
+        width: 100%;
+        position: relative;
+        margin: 0;
+        padding: 12px 0 !important;
+        background: transparent;
+        overflow-x: auto;
+        overflow-y: hidden;
+        white-space: nowrap;
+        scrollbar-width: thin;
+    }
+
+        /* Hide scrollbar but keep functionality */
+        .marquee-container::-webkit-scrollbar {
+            height: 4px;
+        }
+
+        .marquee-container::-webkit-scrollbar-track {
+            background: var(--border-light);
+            border-radius: 4px;
+        }
+
+        .marquee-container::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 4px;
+        }
+
+    /* Horizontal scroll container */
+    .marquee-scroll-container {
+        display: inline-block;
+        white-space: nowrap;
+        animation: marqueeScroll 35s linear infinite;
+        will-change: transform;
+    }
+
+        .marquee-scroll-container:hover {
+            animation-play-state: paused;
+        }
+
+    /* Slower smooth scrolling animation */
+    @@keyframes marqueeScroll {
+        0% {
+            transform: translateX(0);
+        }
+
+        100% {
+            transform: translateX(-50%);
+        }
+    }
+
+    /* Marquee items styling - ensure full visibility */
+    .marquee-item {
+        display: inline-block;
+        margin-right: 40px;
+        white-space: nowrap;
+        font-size: 0.9375rem;
+        padding: 8px 0;
+        vertical-align: middle;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    }
+
+        .marquee-item i {
+            margin-right: 8px;
+            vertical-align: middle;
+        }
+
+    /* Separator between items */
+    .marquee-separator {
+        display: inline-block;
+        margin: 0 25px;
+        color: var(--primary);
+        font-size: 1rem;
+        font-weight: 400;
+        opacity: 0.6;
+        vertical-align: middle;
+    }
+
+    /* Remove default marquee styles */
+    .marquee-container marquee {
+        display: none;
+    }
+
+    /* Item type specific colors */
+    .birthday-item {
+        color: var(--text-dark);
+    }
+
+        .birthday-item i {
+            color: #E34D6F;
+        }
+
+    .anniversary-item {
+        color: var(--text-dark);
+    }
+
+        .anniversary-item i {
+            color: #FF8C42;
+        }
+
+    .holiday-item {
+        color: var(--text-dark);
+    }
+
+        .holiday-item i {
+            color: #10B981;
+        }
+
+    .summary-item {
+        color: var(--primary);
+        font-weight: 500;
+    }
+
+        .summary-item i {
+            color: #6B6F7A;
+        }
+
+    .default-item {
+        color: var(--text-light);
+    }
+
+        .default-item i {
+            color: var(--text-light);
+        }
+
+    /* Responsive adjustments */
+    @@media (max-width: 768px) {
+        .marquee-container {
+            padding: 10px 0 !important;
+        }
+
+        .marquee-item {
+            font-size: 0.875rem !important;
+            margin-right: 25px;
+        }
+
+        .marquee-separator {
+            margin: 0 15px;
+            font-size: 0.875rem;
+        }
+
+        .view-details-link {
+            width: 100%;
+            justify-content: center;
+        }
+
+        .marquee-scroll-container {
+            animation-duration: 30s;
+        }
+    }
+
+    @@media (max-width: 480px) {
+        .marquee-item {
+            font-size: 0.8125rem !important;
+            margin-right: 20px;
+        }
+
+        .marquee-separator {
+            margin: 0 10px;
+        }
+
+        .marquee-scroll-container {
+            animation-duration: 25s;
+        }
+    }
+    /* Team Attendance Card with Graph */
+    .team-attendance-card {
+        grid-column: 1 / -1 !important;
+        background: var(--bg-card);
+    }
+
+    .team-summary-stats {
+        display: flex;
+        align-items: center;
+        justify-content: space-around;
+        padding: 20px;
+        background: var(--gradient-subtle);
+        border-radius: var(--radius-lg);
+        margin-bottom: 24px;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .summary-stat {
+        text-align: center;
+        flex: 1;
+        min-width: 100px;
+    }
+
+    .summary-value {
+        font-size: 1.75rem;
+        font-weight: 800;
+        color: var(--text-dark);
+        line-height: 1.2;
+        margin-bottom: 4px;
+    }
+
+    .present-stat .summary-value {
+        color: #10B981;
+    }
+
+    .absent-stat .summary-value {
+        color: #EF4444;
+    }
+
+    .working-stat .summary-value {
+        color: #F59E0B;
+    }
+
+    .summary-label {
+        font-size: 0.8125rem;
+        color: var(--text-light);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .summary-divider {
+        width: 1px;
+        height: 40px;
+        background: var(--border-light);
+    }
+
+    /* Graph Section */
+    .team-graph-section {
+        background: var(--bg-glass);
+        border-radius: var(--radius-lg);
+        padding: 20px;
+        margin-bottom: 24px;
+        border: var(--border-light);
+    }
+
+    .graph-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+        .graph-header h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin: 0;
+        }
+
+    .graph-legend {
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+    }
+
+    .legend-item {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 0.75rem;
+        color: var(--text-light);
+    }
+
+    .legend-color {
+        width: 12px;
+        height: 12px;
+        border-radius: 3px;
+    }
+
+        .legend-color.present-color {
+            background: #10B981;
+        }
+
+        .legend-color.working-color {
+            background: #F59E0B;
+        }
+
+        .legend-color.completed-color {
+            background: #3B82F6;
+        }
+
+        .legend-color.absent-color {
+            background: #EF4444;
+        }
+
+    .bar-graph-container {
+        width: 100%;
+        min-height: 400px;
+        position: relative;
+        overflow-x: auto;
+    }
+
+    #teamAttendanceGraph {
+        max-width: 100%;
+        height: auto;
+        min-height: 400px;
+    }
+
+    /* Team Members Section */
+    .team-members-section {
+        margin-top: 8px;
+    }
+
+    .members-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 16px;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+        .members-header h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin: 0;
+        }
+
+    .view-toggle-btn {
+        padding: 6px 12px;
+        background: var(--bg-glass);
+        border: var(--border-light);
+        border-radius: var(--radius-md);
+        color: var(--text-dark);
+        font-size: 0.8125rem;
+        cursor: pointer;
+        transition: var(--transition-base);
+    }
+
+        .view-toggle-btn:hover {
+            background: var(--primary-light);
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+    .team-members-list {
+        max-height: 500px;
+        overflow-y: auto;
+        padding-right: 8px;
+    }
+
+        /* Grid View for Members */
+        .team-members-list.grid-view {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 16px;
+            max-height: none;
+        }
+
+            .team-members-list.grid-view .member-item {
+                border: var(--border-light);
+                border-radius: var(--radius-lg);
+                padding: 16px;
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .team-members-list.grid-view .member-avatar {
+                width: 80px;
+                height: 80px;
+                margin: 0 auto 12px;
+            }
+
+            .team-members-list.grid-view .member-info {
+                text-align: center;
+            }
+
+            .team-members-list.grid-view .member-name {
+                justify-content: center;
+            }
+
+            .team-members-list.grid-view .member-status {
+                justify-content: center;
+            }
+
+            .team-members-list.grid-view .member-work-hours {
+                margin-top: 8px;
+                display: inline-block;
+            }
+
+        /* List View */
+        .team-members-list.list-view .member-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            border-bottom: var(--border-light);
+            transition: var(--transition-base);
+            border-radius: var(--radius-md);
+        }
+
+            .team-members-list.list-view .member-item:hover {
+                background: var(--gradient-subtle);
+                transform: translateX(4px);
+            }
+
+    .member-avatar {
+        width: 48px;
+        height: 48px;
+        border-radius: var(--radius-full);
+        background: var(--gradient-primary);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: 600;
+        font-size: 1rem;
+        flex-shrink: 0;
+        position: relative;
+    }
+
+    .status-dot {
+        position: absolute;
+        bottom: 2px;
+        right: 2px;
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        border: 2px solid white;
+    }
+
+        .status-dot.present {
+            background: #10B981;
+            animation: pulse 2s infinite;
+        }
+
+        .status-dot.working {
+            background: #F59E0B;
+            animation: pulse 1.5s infinite;
+        }
+
+        .status-dot.completed {
+            background: #3B82F6;
+        }
+
+        .status-dot.absent {
+            background: #EF4444;
+        }
+
+    .member-info {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .member-name {
+        font-size: 0.9375rem;
+        font-weight: 600;
+        color: var(--text-dark);
+        margin-bottom: 4px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+
+    .member-code {
+        font-size: 0.75rem;
+        color: var(--text-light);
+        font-weight: normal;
+    }
+
+    .member-status {
+        font-size: 0.75rem;
+        color: var(--text-light);
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .status-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 4px 10px;
+        border-radius: var(--radius-full);
+        font-size: 0.6875rem;
+        font-weight: 600;
+    }
+
+        .status-badge.present {
+            background: rgba(16, 185, 129, 0.1);
+            color: #10B981;
+        }
+
+        .status-badge.absent {
+            background: rgba(239, 68, 68, 0.1);
+            color: #EF4444;
+        }
+
+        .status-badge.working {
+            background: rgba(245, 158, 11, 0.1);
+            color: #F59E0B;
+        }
+
+        .status-badge.completed {
+            background: rgba(59, 130, 246, 0.1);
+            color: #3B82F6;
+        }
+
+    .member-time {
+        font-size: 0.75rem;
+        color: var(--text-light);
+        font-family: monospace;
+    }
+
+    .member-work-hours {
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: var(--primary);
+        background: var(--primary-light);
+        padding: 4px 10px;
+        border-radius: var(--radius-full);
+        white-space: nowrap;
+    }
+
+    .footer-actions {
+        display: flex;
+        gap: 12px;
+        justify-content: flex-end;
+    }
+
+    .export-btn {
+        cursor: pointer;
+        background: none;
+        border: none;
+    }
+
+    .loading-members {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        padding: 40px;
+        color: var(--text-light);
+    }
+
+    .empty-team-message {
+        text-align: center;
+        padding: 40px;
+        color: var(--text-light);
+    }
+
+        .empty-team-message i {
+            font-size: 3rem;
+            margin-bottom: 12px;
+            opacity: 0.5;
+        }
+
+    .spin {
+        animation: spin 1s linear infinite;
+    }
+
+    @@keyframes spin {
+        from {
+            transform: rotate(0deg);
+        }
+
+        to {
+            transform: rotate(360deg);
+        }
+    }
+
+    @@keyframes pulse {
+        0% {
+            transform: scale(1);
+            opacity: 1;
+        }
+
+        50% {
+            transform: scale(1.2);
+            opacity: 0.7;
+        }
+
+        100% {
+            transform: scale(1);
+            opacity: 1;
+        }
+    }
+
+    /* Responsive */
+    @@media (max-width: 768px) {
+        .team-summary-stats {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        .summary-divider {
+            display: none;
+        }
+
+        .summary-stat {
+            text-align: left;
+            padding: 8px 0;
+        }
+
+        .graph-header {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .footer-actions {
+            flex-direction: column;
+        }
+
+        .team-members-list.grid-view {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @@media (max-width: 480px) {
+        .member-item {
+            flex-wrap: wrap;
+        }
+
+        .member-work-hours {
+            margin-left: auto;
+        }
+
+        .graph-legend {
+            gap: 8px;
+        }
+
+        .legend-item {
+            font-size: 0.6875rem;
+        }
+    }
+    /* Reporting To Highlight Badge */
+    .reporting-to-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 3px 10px;
+        background: linear-gradient(135deg, #f15e8c 0%, #fc906e 100%);
+        border-radius: 20px;
+        font-size: 0.7rem;
+        font-weight: 600;
+        color: white;
+        margin-left: 8px;
+        border: none;
+    }
+
+        .reporting-to-badge i {
+            font-size: 0.7rem;
+            color: white;
+        }
+
+    .reporting-highlight-row {
+        background: linear-gradient(135deg, rgba(241, 94, 140, 0.08) 0%, rgba(252, 144, 110, 0.08) 100%);
+        border-left: 3px solid #f15e8c;
+    }
+    /* Quick fix for mobile alignment */
+@@media (max-width: 768px) {
+    .dashboard-content {
+        padding-left: 12px !important;
+        padding-right: 12px !important;
+    }
+
+    .stats-overview-section {
+        padding-left: 4px;
+        padding-right: 4px;
+    }
+
+    .section-header {
+        padding-left: 4px;
+    }
+
+    .stat-card {
+        margin: 0 2px;
+    }
+
+    .welcome-section {
+        margin: 0 2px;
+    }
+}
+</style>
+<!-- Modern Professional Dashboard -->
+<div class="dashboard-wrapper mt-2">
+    <!-- Main Dashboard Content -->
+    <div class="dashboard-main mt-5">
+        <!-- Dashboard Content -->
+        <div class="dashboard-content">
+            <!-- Enhanced Welcome Section -->
+            <div class="welcome-section-container">
+                <div class="welcome-section">
+                    <div class="welcome-content">
+                        <div class="welcome-badge">
+                            <i class="bi bi-stars"></i>
+                            <span>
+                                @(userRole == "E" ? "Employee" : userRole == "A" ? "Admin" : "User") Dashboard
+                            </span>
+                        </div>
+
+                        <h1 class="welcome-title">Good <span id="greetingTime" class="greeting-animation">Morning</span>, <span class="highlight">@userName</span></h1>
+                        <p class="welcome-subtitle">
+                            <i class="bi bi-calendar3"></i> @currentDate
+                            <span class="separator">•</span>
+                            <i class="bi bi-clock"></i> <span id="liveTime">@DateTime.Now.ToString("hh:mm:ss tt")</span>
+                        </p>
+                        <p class="welcome-message">
+                            <i class="bi bi-lightbulb"></i> Welcome to your professional workspace. Stay productive and manage your attendance efficiently.
+                        </p>
+                        <!-- Quick Stats Row - COMPACT (icon and text on same line) -->
+                        <div class="quick-stats-row">
+                            <div class="quick-stat">
+                                <div class="quick-stat-icon">
+                                    <i class="bi bi-check-circle"></i>
+                                </div>
+                                <div class="quick-stat-content">
+                                    <span class="quick-stat-value" id="quickPresentDays">0</span>
+                                    <span class="quick-stat-label">Days Present</span>
+                                </div>
+                            </div>
+                            <div class="quick-stat">
+                                <div class="quick-stat-icon">
+                                    <i class="bi bi-clock-history"></i>
+                                </div>
+                                <div class="quick-stat-content">
+                                    <span class="quick-stat-value" id="quickAvgHours">0</span>
+                                    <span class="quick-stat-label">Avg. Hours/Day</span>
+                                </div>
+                            </div>
+                            <div class="quick-stat">
+                                <div class="quick-stat-icon">
+                                    <i class="bi bi-fire"></i>
+                                </div>
+                                <div class="quick-stat-content">
+                                    <span class="quick-stat-value" id="latemark">0</span>
+                                    <span class="quick-stat-label">Late Marks</span>
+                                </div>
+                            </div>
+                            <div class="quick-stat">
+                                <div class="quick-stat-icon">
+                                    <i class="bi bi-trophy"></i>
+                                </div>
+                                <div class="quick-stat-content">
+                                    <span class="quick-stat-value" id="quickScore">0%</span>
+                                    <span class="quick-stat-label">Punctuality</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Modal Buttons - Only visible on mobile -->
+                        <div class="modal-buttons-container">
+                            <button class="modal-trigger-btn team-btn" id="showTeamModalBtn">
+                                <i class="bi bi-people-fill"></i>
+                                Team Attendance
+                            </button>
+                            <button class="modal-trigger-btn announce-btn" id="showAnnounceModalBtn">
+                                <i class="bi bi-megaphone-fill"></i>
+                                Announcements
+                            </button>
+                        </div>
+                    </div>
+                    <div class="welcome-actions">
+                        <!-- User Status Card -->
+                        <div class="user-status-card">
+                            <div class="status-header">
+                                <h3 class="status-title">Today's Status</h3>
+                                <div class="status-time" id="statusTimeCompact">Not Checked In</div>
+                            </div>
+                            <div class="status-display">
+                                <div class="status-icon-bg">
+                                    <i class="bi bi-person-check" id="statusIcon"></i>
+                                </div>
+                                <div class="status-details">
+                                    <div class="status-current" id="currentStatusText">Ready to Start</div>
+                                    <div class="status-since" id="statusSince">--:--</div>
+                                </div>
+                            </div>
+                            <a href="@Url.Action("ManualAttendance", "ManualAttendance")" class="primary-action-btn pulse-animation">
+                                <i class="bi bi-plus-lg"></i>
+                                <span>Mark Attendance</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Team Modal -->
+            <div class="modal-overlay" id="teamModal">
+                <div class="modal-container large-modal">
+                    <div class="modal-header">
+                        <h3><i class="bi bi-people-fill"></i> Team Members Attendance</h3>
+                        <button class="modal-close" onclick="closeModal('teamModal')">&times;</button>
+                    </div>
+                    <div class="modal-body">
+                        <div id="modalTeamContent">
+                            <div class="loading-members">
+                                <i class="bi bi-arrow-repeat spin"></i>
+                                <span>Loading team members...</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Announcements Modal -->
+            <div class="modal-overlay" id="announceModal">
+                <div class="modal-container">
+                    <div class="modal-header">
+                        <h3><i class="bi bi-megaphone-fill"></i> Announcements & Celebrations</h3>
+                        <button class="modal-close" onclick="closeModal('announceModal')">&times;</button>
+                    </div>
+                    <div class="modal-body">
+                        <div id="modalAnnounceContent">
+                            <div class="loading-members">
+                                <i class="bi bi-arrow-repeat spin"></i>
+                                <span>Loading announcements...</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Enhanced Status Overview -->
+            <div class="stats-overview-section">
+                <div class="section-header">
+                    <div class="header-content">
+                        <h2 class="section-title">Performance Overview</h2>
+                        <p class="section-subtitle">Your work analytics and productivity metrics</p>
+                    </div>
+
+                </div>
+                <div class="stats-grid">
+                    <!-- Current Status Card -->
+                    <div class="stat-card status-highlight-card">
+                        <div class="stat-card-header">
+                            <div class="stat-card-icon">
+                                <div class="icon-wrapper">
+                                    <i class="bi bi-person-workspace"></i>
+                                </div>
+                            </div>
+                            <div class="stat-card-title">
+                                <h3>Work Status</h3>
+                                <p>Current session details</p>
+                            </div>
+                        </div>
+                        <div class="stat-card-content">
+                            <div class="status-indicator-large">
+                                <div class="status-visual">
+                                    <div class="status-circle" id="statusCircle">
+                                        <div class="circle-progress">
+                                            <div class="status-inner">
+                                                <i class="bi bi-person" id="statusVisualIcon"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="status-info">
+                                    <div class="status-label" id="statusLabel">OFFLINE</div>
+                                    <div class="status-time-large" id="statusTimeLarge">--:--</div>
+                                    <div class="status-duration" id="statusDuration">0h 0m today</div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                    <!-- Today's Hours Card -->
+                    <div class="stat-card">
+                        <div class="stat-card-header">
+                            <div class="stat-card-icon">
+                                <div class="icon-wrapper hours-icon">
+                                    <i class="bi bi-graph-up-arrow"></i>
+                                </div>
+                            </div>
+                            <div class="stat-card-title">
+                                <h3>Today's Hours</h3>
+                                <p>Progress towards daily target</p>
+                                <p class="shift-info" id="shiftInfo" style="font-size: 0.75rem; color: var(--primary); margin-top: 4px;">
+                            </div>
+                        </div>
+                        <div class="stat-card-content">
+                            <div class="hours-display-large">
+                                <div class="hours-main">
+                                    <div>
+                                        <span class="hours-number" id="todayHoursMain">0</span>
+                                        <span class="hours-label">hours</span>
+                                    </div>
+                                </div>
+                                <div class="hours-details">
+                                    <div class="hours-target">
+                                        <span class="target-value">8</span>
+                                        <span class="target-label">target hours</span>
+                                    </div>
+                                    <div class="hours-progress-container">
+                                        <div class="progress-info">
+                                            <span class="progress-percent" id="hoursProgressPercent">0%</span>
+                                            <span class="progress-text">completed</span>
+                                        </div>
+                                        <div class="progress-bar-modern">
+                                            <div class="progress-fill-modern" id="hoursProgressModern" style="width: 0%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="stat-card-footer">
+                            <div class="hours-remaining" id="hoursRemaining">8h 0m remaining</div>
+                        </div>
+                    </div>
+                    <!-- Monthly Attendance Card -->
+                    <div class="stat-card">
+                        <div class="stat-card-header">
+                            <div class="stat-card-icon">
+                                <div class="icon-wrapper attendance-icon">
+                                    <i class="bi bi-calendar2-check"></i>
+                                </div>
+                            </div>
+                            <div class="stat-card-title">
+                                <h3>Monthly Attendance</h3>
+                                <p>@DateTime.Now.ToString("MMMM yyyy")</p>
+                            </div>
+                        </div>
+                        <div class="stat-card-content">
+                            <div class="attendance-display-modern">
+                                <div class="attendance-visual">
+                                    <div class="attendance-chart">
+                                        <div class="chart-donut">
+                                            <svg class="donut-ring" width="100" height="100">
+                                                <circle class="donut-ring-background" cx="50" cy="50" r="40" />
+                                                <circle class="donut-ring-progress" cx="50" cy="50" r="40" stroke-dasharray="251.2" stroke-dashoffset="251.2" />
+                                            </svg>
+                                            <div class="donut-center">
+                                                <span class="donut-percent" id="attendancePercentCircle">0%</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="attendance-stats">
+                                    <div class="attendance-row">
+                                        <div class="attendance-metric">
+                                            <div class="metric-value present-value" id="presentDaysModern">0</div>
+                                            <div class="metric-label">Days Present</div>
+                                        </div>
+                                        <div class="attendance-divider"></div>
+                                        <div class="attendance-metric">
+                                            <div class="metric-value total-value" id="totalDaysModern">0</div>
+                                            <div class="metric-label">Total Days</div>
+                                        </div>
+                                    </div>
+                                    <div class="attendance-trend-modern" id="attendanceTrendModern">
+                                        <i class="bi bi-dash-circle"></i>
+                                        <span class="trend-text-modern">Loading trend...</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="stat-card-footer">
+                            <a href="@Url.Action("History", "ManualAttendance")" class="view-details-link">
+                                View Detailed Report
+                                <i class="bi bi-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- After the Monthly Attendance Card, add this new section -->
+                    <div class="stat-card marquee-card" style="grid-column: 1 / -1; margin-top: 20px;">
+                        <div class="stat-card-header">
+                            <div class="icon-wrapper" style="background: var(--gradient-subtle);">
+                                <i class="bi bi-megaphone"></i>
+                            </div>
+                            <div class="stat-card-title">
+                                <h3>Announcements & Celebrations</h3>
+                                <p>Stay updated with company events and milestones</p>
+                            </div>
+                        </div>
+                        <div class="marquee-container">
+                            <div class="marquee-scroll-container" id="marqueeScrollContainer">
+                                <div id="marqueeContent" style="display: inline-block; white-space: nowrap;">
+                                    <i class="bi bi-star-fill" style="color: var(--primary); margin-right: 8px;"></i>
+                                    <span>Loading announcements...</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="stat-card-footer" style="display: flex; justify-content: flex-end;">
+                            <a href="@Url.Action("ViewEmployees", "ManualAttendance")" class="view-details-link" style="background: var(--gradient-primary); color: var(--white); border: none;">
+                                <i class="bi bi-people"></i>
+                                View Employees
+                                <i class="bi bi-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+   $(document).ready(function () {
+
+    // Initialize greeting based on time
+    function updateGreeting() {
+        const hour = new Date().getHours();
+        let greeting = 'Morning';
+        if (hour >= 12 && hour < 17) greeting = 'Afternoon';
+        else if (hour >= 17 && hour < 21) greeting = 'Evening';
+        else if (hour >= 21 || hour < 5) greeting = 'Night';
+
+        $('#greetingTime').fadeOut(200, function() {
+            $(this).text(greeting).fadeIn(200);
+        });
+    }
+
+    // Team Members Section
+    let attendanceChart = null;
+    let currentView = 'list';
+    let teamAttendanceData = [];
+    let currentAnnouncementsData = null;
+    let isDashboardDataLoaded = false;
+    let isMonthlyStatsLoaded = false;
+
+    window.openModal = function(modalId) {
+        $('#' + modalId).addClass('active');
+        $('body').css('overflow', 'hidden');
+    }
+
+    window.closeModal = function(modalId) {
+        $('#' + modalId).removeClass('active');
+        $('body').css('overflow', '');
+    }
+
+    $('.modal-overlay').click(function(e) {
+        if (e.target === this) {
+            $(this).removeClass('active');
+            $('body').css('overflow', '');
+        }
+    });
+
+    $('#showTeamModalBtn').click(function() {
+        updateModalTeamContent();
+        openModal('teamModal');
+    });
+
+    $('#showAnnounceModalBtn').click(function() {
+        updateModalAnnounceContent();
+        openModal('announceModal');
+    });
+
+    // Function to load today's hours from API
+    function loadTodayHoursFromAPI() {
+        return new Promise((resolve, reject) => {
+            const now = new Date();
+            const currentMonth = now.getMonth() + 1;
+            const currentYear = now.getFullYear();
+            const today = now.toISOString().split('T')[0];
+
+            $.ajax({
+                type: "GET",
+                url: '@Url.Action("GETATTENDENCEDATA", "ManualAttendance")',
+                data: {
+                    month: currentMonth,
+                    year: currentYear
+                },
+                success: function(response) {
+                    let todayRecord = null;
+
+                    if (response && Array.isArray(response)) {
+                        todayRecord = response.find(record => {
+                            if (record.date) {
+                                const recordDate = new Date(record.date);
+                                const recordDateStr = recordDate.toISOString().split('T')[0];
+                                return recordDateStr === today;
+                            }
+                            return false;
+                        });
+                    }
+
+                    if (todayRecord) {
+                        let hoursWorked = 0;
+
+                        if (todayRecord.totalHours) {
+                            const hoursStr = todayRecord.totalHours.toString();
+                            const match = hoursStr.match(/^([\d.]+)h/);
+                            if (match) {
+                                hoursWorked = parseFloat(match[1]);
+                            }
+                        }
+
+                        if (!hoursWorked && todayRecord.WorkHours) {
+                            hoursWorked = parseFloat(todayRecord.WorkHours);
+                        }
+
+                        if (!hoursWorked && todayRecord.checkIn && todayRecord.checkOut) {
+                            hoursWorked = calculateHoursBetween(todayRecord.checkIn, todayRecord.checkOut);
+                        }
+
+                        const status = todayRecord.status || '';
+                        const isHoliday = status === 'Holiday';
+                        const isAbsent = status === 'Absent';
+
+                        if (isHoliday) {
+                            updateTodayHoursDisplay(0, 'Holiday - No work today 🎉');
+                        } else if (isAbsent) {
+                            updateTodayHoursDisplay(0, 'No attendance recorded today');
+                        } else {
+                            updateTodayHoursDisplay(hoursWorked, null);
+                        }
+                    } else {
+                        updateTodayHoursDisplay(0, 'No attendance data available');
+                    }
+                    resolve();
+                },
+                error: function(xhr, status, error) {
+                    console.error("Error fetching attendance data:", error);
+                    updateTodayHoursDisplay(0, 'Error loading data');
+                    resolve();
+                }
+            });
+        });
+    }
+
+    // Helper function to calculate hours between two times
+    function calculateHoursBetween(inTime, outTime) {
+        if (!inTime || !outTime) return 0;
+
+        try {
+            const inParts = inTime.toString().split(':');
+            const outParts = outTime.toString().split(':');
+
+            const inHours = parseInt(inParts[0]);
+            const inMinutes = parseInt(inParts[1]);
+            const outHours = parseInt(outParts[0]);
+            const outMinutes = parseInt(outParts[1]);
+
+            let totalMinutes = (outHours * 60 + outMinutes) - (inHours * 60 + inMinutes);
+
+            if (totalMinutes < 0) {
+                totalMinutes += 24 * 60;
+            }
+
+            return parseFloat((totalMinutes / 60).toFixed(1));
+        } catch (e) {
+            console.error("Error calculating hours:", e);
+            return 0;
+        }
+    }
+
+    // Function to update the Today's Hours display
+    function updateTodayHoursDisplay(hoursWorked, customMessage = null) {
+        let targetHours = 8;
+        const targetValueElement = document.querySelector(".target-value");
+        if (targetValueElement) {
+            targetHours = parseFloat(targetValueElement.innerText) || 8;
+        }
+
+        const hoursWorkedNum = parseFloat(hoursWorked) || 0;
+        const progressPercent = Math.min((hoursWorkedNum / targetHours) * 100, 100);
+        const remainingHours = Math.max(targetHours - hoursWorkedNum, 0);
+
+        const hrs = Math.floor(hoursWorkedNum);
+        const mins = Math.round((hoursWorkedNum % 1) * 60);
+        const formattedHours = `${hrs}h ${mins}m`;
+
+        $('#todayHoursMain').text(formattedHours);
+        $('#hoursProgressModern').css('width', progressPercent + '%');
+        $('#hoursProgressPercent').text(progressPercent.toFixed(0) + '%');
+
+        const hoursRemainingElement = $('#hoursRemaining');
+        if (customMessage) {
+            hoursRemainingElement.text(customMessage);
+            if (customMessage.includes('Holiday')) {
+                hoursRemainingElement.css('color', '#10B981');
+            } else if (customMessage.includes('No attendance')) {
+                hoursRemainingElement.css('color', '#EF4444');
+            } else {
+                hoursRemainingElement.css('color', 'var(--text-light)');
+            }
+        } else if (hoursWorkedNum >= targetHours) {
+            hoursRemainingElement.text('Target achieved! 🎉').css('color', 'var(--primary)');
+        } else if (remainingHours > 0) {
+            const remHours = Math.floor(remainingHours);
+            const remMinutes = Math.round((remainingHours % 1) * 60);
+            hoursRemainingElement.text(`${remHours}h ${remMinutes}m remaining`).css('color', 'var(--text-light)');
+        } else {
+            hoursRemainingElement.text('0h 0m remaining').css('color', 'var(--text-light)');
+        }
+    }
+
+    // Function to load monthly attendance stats (only for charts, not for quick stats)
+    function loadMonthlyAttendanceStats() {
+        return new Promise((resolve, reject) => {
+            const now = new Date();
+            const currentMonth = now.getMonth() + 1;
+            const currentYear = now.getFullYear();
+
+            $.ajax({
+                type: "GET",
+                url: '@Url.Action("GETATTENDENCEDATA", "ManualAttendance")',
+                data: {
+                    month: currentMonth,
+                    year: currentYear
+                },
+                success: function (response) {
+                    if (response && Array.isArray(response)) {
+                        let presentDays = 0;
+                        let totalWorkingDays = 0;
+                        let totalHoursSum = 0;
+
+                        response.forEach(record => {
+                            const status = record.status || '';
+                            const isHoliday = status === 'Holiday';
+                            const isSunday = record.notes === 'Sunday';
+                            const isPresentOrLate = (status === 'Present' || status === 'Late');
+
+                            if (isPresentOrLate && !isHoliday && !isSunday) {
+                                presentDays++;
+                                totalWorkingDays++;
+
+                                if (record.totalHours) {
+                                    const match = record.totalHours.toString().match(/^([\d.]+)h/);
+                                    if (match) {
+                                        totalHoursSum += parseFloat(match[1]);
+                                    }
+                                }
+                            }
+                            else if (!isHoliday && !isSunday && status !== 'Holiday') {
+                                totalWorkingDays++;
+                            }
+                        });
+
+                        // Only update display elements that are NOT updated by dashboard data
+                        $('#presentDaysModern').text(presentDays);
+                        $('#totalDaysModern').text(totalWorkingDays);
+
+                        const attendancePercent = totalWorkingDays > 0 ? (presentDays * 100 / totalWorkingDays) : 0;
+                        $('#attendancePercentCircle').text(attendancePercent.toFixed(0) + '%');
+
+                        const donutCircle = $('.donut-ring-progress');
+                        const circumference = 2 * Math.PI * 40;
+                        const offset = circumference - (attendancePercent / 100 * circumference);
+                        donutCircle.css('stroke-dashoffset', offset);
+
+                        // Store avg hours for potential use
+                        const avgHoursPerDay = presentDays > 0 ? (totalHoursSum / presentDays).toFixed(1) : 0;
+
+                        // Only update quick stats if dashboard data hasn't loaded yet
+                        const currentPresentDays = $('#quickPresentDays').text();
+                        if (currentPresentDays === '0' || currentPresentDays === '...' || currentPresentDays === 'Loading...') {
+                            $('#quickPresentDays').text(presentDays);
+                            $('#quickAvgHours').text(avgHoursPerDay);
+                        }
+                    }
+                    isMonthlyStatsLoaded = true;
+                    resolve();
+                },
+                error: function(xhr, status, error) {
+                    console.error("Error loading monthly stats:", error);
+                    isMonthlyStatsLoaded = true;
+                    resolve();
+                }
+            });
+        });
+    }
+
+    // Function to load today's hours card with shift info
+    async function loadTodayHoursCard() {
+        try {
+            const companyRes = await fetch('/Masters/GETCOMPANYFORUSER');
+            const companyData = await companyRes.json();
+
+            if (!companyData || companyData.length === 0) return;
+
+            const shiftIds = companyData[0].ShiftIDs?.split(',').map(x => x.trim());
+            const shiftNames = companyData[0].ShiftNames || 'General Shift';
+
+            const shiftRes = await fetch('/Employee/GETSHIFTROASTER');
+            const shiftData = await shiftRes.json();
+
+            if (!shiftData || shiftData.length === 0) return;
+
+            let currentShift = null;
+            for (let s of shiftData) {
+                if (shiftIds.includes(s.ShiftID.toString())) {
+                    currentShift = s;
+                    break;
+                }
+            }
+
+            if (!currentShift) return;
+
+            const formatTimeForDisplay = (timeStr) => {
+                if (!timeStr) return '--:--';
+                const [hours, minutes] = timeStr.split(':');
+                const hour = parseInt(hours);
+                const ampm = hour >= 12 ? 'PM' : 'AM';
+                const displayHour = hour % 12 || 12;
+                return `${displayHour}:${minutes} ${ampm}`;
+            };
+
+            const startTimeDisplay = formatTimeForDisplay(currentShift.StartTime);
+            const endTimeDisplay = formatTimeForDisplay(currentShift.EndTime);
+
+            const shiftInfoElement = document.getElementById('shiftInfo');
+            if (shiftInfoElement) {
+                shiftInfoElement.innerHTML = `
+                    <i class="bi bi-briefcase-fill"></i>
+                    📅 ${shiftNames} : ${startTimeDisplay} - ${endTimeDisplay}
+                `;
+            }
+
+            const today = new Date();
+            let startTime = new Date(today.toDateString() + ' ' + currentShift.StartTime);
+            let endTime = new Date(today.toDateString() + ' ' + currentShift.EndTime);
+
+            if (endTime < startTime) {
+                endTime.setDate(endTime.getDate() + 1);
+            }
+
+            const targetMs = endTime - startTime;
+            const targetHoursDecimal = parseFloat((targetMs / (1000 * 60 * 60)).toFixed(1));
+
+            const currentTarget = $('.target-value').text();
+            if (currentTarget === '8' || currentTarget === '0' || parseFloat(currentTarget) !== targetHoursDecimal) {
+                $('.target-value').text(targetHoursDecimal);
+            }
+
+        } catch (error) {
+            console.error("Error loading shift info:", error);
+            const shiftInfoElement = document.getElementById('shiftInfo');
+            if (shiftInfoElement) {
+                shiftInfoElement.innerHTML = `<i class="bi bi-clock"></i> Unable to load shift info`;
+            }
+        }
+    }
+
+    // Modal content update functions
+       function updateModalTeamContent() {
+           const modalContent = $('#modalTeamContent');
+           if (!teamAttendanceData || teamAttendanceData.length === 0) {
+               modalContent.html(`
+            <div class="modal-empty">
+                <i class="bi bi-people"></i>
+                <p>No team data available</p>
+                <small>Loading team members...</small>
+            </div>
+        `);
+               return;
+           }
+
+           // Find logged user and reporting to person
+           const loggedUser = teamAttendanceData.find(m => m.IsLoggedUser === 1);
+           let reportingToPerson = null;
+           if (loggedUser && loggedUser.ReportingToID) {
+               reportingToPerson = teamAttendanceData.find(m => m.UserID === loggedUser.ReportingToID);
+           }
+
+           let html = '<div class="modal-team-list">';
+           teamAttendanceData.forEach(function (member) {
+               const status = member.AttendanceStatus || 'Unknown';
+               const currentStatus = member.CurrentStatus || 'Not Present';
+               const statusLower = status.toLowerCase();
+
+               // Check if this member is the Reporting To person
+               const isReportingTo = reportingToPerson && member.UserID === reportingToPerson.UserID;
+
+               let inTimeFormatted = 'Not checked in';
+               if (member.InTime && member.InTime !== '00:00:00') {
+                   try {
+                       let timeStr = member.InTime;
+                       let parts = timeStr.split(':');
+                       let hours = parseInt(parts[0]);
+                       let minutes = parts[1];
+                       let ampm = hours >= 12 ? 'PM' : 'AM';
+                       let displayHours = hours % 12 || 12;
+                       inTimeFormatted = `${displayHours}:${minutes} ${ampm}`;
+                   } catch (e) {
+                       inTimeFormatted = member.InTime;
+                   }
+               }
+
+               let outTimeFormatted = 'Not checked out';
+               if (member.OutTime && member.OutTime !== '00:00:00') {
+                   try {
+                       let timeStr = member.OutTime;
+                       let parts = timeStr.split(':');
+                       let hours = parseInt(parts[0]);
+                       let minutes = parts[1];
+                       let ampm = hours >= 12 ? 'PM' : 'AM';
+                       let displayHours = hours % 12 || 12;
+                       outTimeFormatted = `${displayHours}:${minutes} ${ampm}`;
+                   } catch (e) {
+                       outTimeFormatted = member.OutTime;
+                   }
+               }
+
+               let workingHours = '';
+               if (member.InTime && member.OutTime && member.InTime !== '00:00:00' && member.OutTime !== '00:00:00') {
+                   try {
+                       let inParts = member.InTime.split(':');
+                       let outParts = member.OutTime.split(':');
+                       let inHours = parseInt(inParts[0]);
+                       let inMinutes = parseInt(inParts[1]);
+                       let outHours = parseInt(outParts[0]);
+                       let outMinutes = parseInt(outParts[1]);
+
+                       let inTotal = inHours * 60 + inMinutes;
+                       let outTotal = outHours * 60 + outMinutes;
+                       let diffMinutes = outTotal - inTotal;
+
+                       if (diffMinutes > 0) {
+                           let hrs = Math.floor(diffMinutes / 60);
+                           let mins = diffMinutes % 60;
+                           workingHours = `${hrs}h ${mins}m`;
+                       }
+                   } catch (e) {
+                       workingHours = '';
+                   }
+               }
+
+               let workingStatusText = '';
+               if (currentStatus === 'Working') {
+                   workingStatusText = 'Working: Currently Active';
+               } else if (currentStatus === 'Work from Home') {
+                   workingStatusText = 'Working: Work from Home';
+               } else if (status === 'Present' && inTimeFormatted !== 'Not checked in' && outTimeFormatted !== 'Not checked out') {
+                   workingStatusText = `Session Ended`;
+               } else if (status === 'Present' && inTimeFormatted !== 'Not checked in') {
+                   workingStatusText = 'Working: Present';
+               } else if (status === 'Present') {
+                   workingStatusText = 'Working: Present';
+               } else {
+                   workingStatusText = `In: ${currentStatus}`;
+               }
+
+               // Add special style for Reporting To person in modal
+               const modalItemStyle = isReportingTo ? 'style="background: linear-gradient(135deg, rgba(241, 94, 140, 0.08) 0%, rgba(252, 144, 110, 0.08) 100%); border-left: 3px solid #f15e8c;"' : '';
+
+               html += `
+            <div class="modal-team-item" ${modalItemStyle}>
+                <div class="modal-team-avatar">
+                    ${getInitials(member.EmployeeName)}
+                    <div class="status-dot ${statusLower}"></div>
+                </div>
+                <div class="modal-team-info">
+                    <div class="modal-team-name">
+                        ${escapeHtml(member.EmployeeName)}
+                        ${isReportingTo ? '<span class="reporting-to-badge" style="margin-left: 8px;"><i class="bi bi-flag-fill"></i> Reporting To</span>' : ''}
+                    </div>
+                    <div class="modal-team-status">${status} • ${workingStatusText}</div>
+                </div>
+                ${workingHours ? `<div class="modal-team-hours">${workingHours}</div>` : ''}
+            </div>
+        `;
+           });
+           html += '</div>';
+           modalContent.html(html);
+       }
+
+    function updateModalAnnounceContent() {
+        const modalContent = $('#modalAnnounceContent');
+
+        if (currentAnnouncementsData) {
+            let items = [];
+
+            if (currentAnnouncementsData.SummaryMessage) {
+                items.push({
+                    title: '📊 Summary',
+                    desc: currentAnnouncementsData.SummaryMessage,
+                    icon: 'bi-info-circle-fill'
+                });
+            }
+
+            if (currentAnnouncementsData.Birthdays && currentAnnouncementsData.Birthdays.length > 0) {
+                currentAnnouncementsData.Birthdays.forEach(function (employee) {
+                    const greetingMessage = employee.GreetingMessage || `🎉 Happy Birthday ${employee.FullName}! 🎂`;
+                    items.push({
+                        title: '🎂 Birthday Celebration',
+                        desc: greetingMessage,
+                        icon: 'bi-gift-fill'
+                    });
+                });
+            }
+
+            if (currentAnnouncementsData.Anniversaries && currentAnnouncementsData.Anniversaries.length > 0) {
+                currentAnnouncementsData.Anniversaries.forEach(function (anniversary) {
+                    const yearsCompleted = anniversary.YearsCompleted || 0;
+                    const greetingMessage = anniversary.GreetingMessage || `🏆 Congratulations ${anniversary.FullName} on completing ${yearsCompleted} years! 🎉`;
+                    items.push({
+                        title: '🏆 Work Anniversary',
+                        desc: greetingMessage,
+                        icon: 'bi-trophy-fill'
+                    });
+                });
+            }
+
+            if (currentAnnouncementsData.Holidays && currentAnnouncementsData.Holidays.length > 0) {
+                currentAnnouncementsData.Holidays.forEach(function (holiday) {
+                    const greetingMessage = holiday.GreetingMessage || `📅 ${holiday.HolidayName}`;
+                    items.push({
+                        title: '📅 Holiday',
+                        desc: greetingMessage,
+                        icon: 'bi-calendar-heart'
+                    });
+                });
+            }
+
+            if (items.length > 0) {
+                let html = '<div class="modal-announcements-list">';
+                items.forEach(function (item) {
+                    html += `
+                        <div class="modal-announcement-item">
+                            <div class="modal-announcement-title">
+                                <i class="bi ${item.icon}"></i> ${item.title}
+                            </div>
+                            <div class="modal-announcement-desc">${escapeHtml(item.desc)}</div>
+                            <div class="modal-announcement-date">${new Date().toLocaleDateString()}</div>
+                        </div>
+                    `;
+                });
+                html += '</div>';
+                modalContent.html(html);
+                return;
+            }
+        }
+
+        const marqueeHtml = $('#marqueeContent').html();
+        if (marqueeHtml && !marqueeHtml.includes('Loading announcements')) {
+            let items = [];
+            const seenTexts = new Set();
+
+            $('.marquee-item', $('#marqueeContent')).each(function () {
+                const text = $(this).text().trim();
+                if (!seenTexts.has(text) && text.length > 0 && !text.includes('No upcoming events')) {
+                    seenTexts.add(text);
+                    const icon = $(this).find('i').clone();
+                    let title = 'Announcement';
+                    if (text.includes('Birthday') || text.includes('birthday')) title = '🎂 Birthday';
+                    else if (text.includes('anniversary') || text.includes('Anniversary')) title = '🏆 Anniversary';
+                    else if (text.includes('holiday') || text.includes('Holiday')) title = '📅 Holiday';
+                    else title = '📢 Announcement';
+
+                    items.push({ title: title, desc: text, icon: icon });
+                }
+            });
+
+            if (items.length > 0) {
+                let html = '<div class="modal-announcements-list">';
+                items.forEach(function (item) {
+                    html += `
+                        <div class="modal-announcement-item">
+                            <div class="modal-announcement-title">
+                                ${item.icon ? item.icon.prop('outerHTML') : '📢'} ${item.title}
+                            </div>
+                            <div class="modal-announcement-desc">${escapeHtml(item.desc)}</div>
+                            <div class="modal-announcement-date">${new Date().toLocaleDateString()}</div>
+                        </div>
+                    `;
+                });
+                html += '</div>';
+                modalContent.html(html);
+                return;
+            }
+        }
+
+        modalContent.html(`
+            <div class="modal-empty">
+                <i class="bi bi-megaphone"></i>
+                <p>No announcements available</p>
+                <small>Check back later for updates</small>
+            </div>
+        `);
+    }
+
+    // Team attendance functions
+    function loadTeamAttendance() {
+        $.ajax({
+            url: '@Url.Action("GetTeamsData", "Masters")',
+            type: 'GET',
+            dataType: 'json',
+            success: function (response) {
+                if (response.success && response.data) {
+                    teamAttendanceData = response.data;
+                    processTeamAttendanceData(response.data);
+                } else {
+                    console.error('Error loading team attendance:', response.message);
+                    showEmptyTeamMessage(response.message || 'No data available');
+                }
+            },
+            error: function(xhr, status, error) {
+                console.error('AJAX Error:', error);
+                showEmptyTeamMessage('Unable to load team attendance data');
+            }
+        });
+    }
+
+    function processTeamAttendanceData(data) {
+        if (!data || data.length === 0) {
+            showEmptyTeamMessage('No team members found');
+            return;
+        }
+
+        const teamLeadName = data[0]?.TeamLeadName || 'Team Lead';
+        const targetDate = new Date().toLocaleDateString('en-US', {
+            weekday: 'long',
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric'
+        });
+
+        const totalMembers = data.length;
+        const presentCount = data.filter(m => m.AttendanceStatus === 'Present').length;
+        const absentCount = totalMembers - presentCount;
+        const workingCount = data.filter(m => m.CurrentStatus === 'Working').length;
+        const completedCount = data.filter(m => m.CurrentStatus === 'Completed').length;
+        const attendancePercentage = totalMembers > 0 ? (presentCount * 100.0 / totalMembers) : 0;
+
+        $('#teamLeadName').text(teamLeadName);
+        $('#teamAttendanceDate').text(targetDate);
+        $('#totalTeamMembers').text(totalMembers);
+        $('#presentTeamMembers').text(presentCount);
+        $('#absentTeamMembers').text(absentCount);
+        $('#workingTeamMembers').text(workingCount);
+        $('#teamAttendancePercentage').text(attendancePercentage.toFixed(1) + '%');
+
+        const badge = $('#teamStatsBadgeText');
+        if (presentCount === totalMembers) {
+            badge.text('🎉 Full Team Present!').css('background', 'linear-gradient(135deg, #10B981 0%, #059669 100%)');
+        } else if (presentCount === 0) {
+            badge.text('⚠️ No one present').css('background', 'linear-gradient(135deg, #EF4444 0%, #DC2626 100%)');
+        } else if (workingCount > 0) {
+            badge.text(`🟢 ${workingCount} member${workingCount > 1 ? 's' : ''} working now`);
+        } else {
+            badge.text(`📊 ${presentCount}/${totalMembers} Present`);
+        }
+
+        const graphData = {
+            labels: data.map(m => m.EmployeeName),
+            present: data.map(m => m.AttendanceStatus === 'Present' ? 1 : 0),
+            working: data.map(m => m.CurrentStatus === 'Working' ? 1 : 0),
+            completed: data.map(m => m.CurrentStatus === 'Completed' ? 1 : 0),
+            workHours: data.map(m => m.WorkHours ? parseFloat(m.WorkHours).toFixed(1) : 0)
+        };
+
+        createAttendanceGraph(graphData);
+        updateTeamMembersList(data);
+    }
+
+    function createAttendanceGraph(graphData) {
+        const ctx = document.getElementById('teamAttendanceGraph');
+        if (!ctx) return;
+
+        const context = ctx.getContext('2d');
+
+        if (attendanceChart) {
+            attendanceChart.destroy();
+        }
+
+        const datasets = [
+            {
+                label: 'Working (Currently In)',
+                data: graphData.working,
+                backgroundColor: '#F59E0B',
+                borderRadius: 4,
+                barPercentage: 0.7,
+                categoryPercentage: 0.8
+            },
+            {
+                label: 'Completed (Checked Out)',
+                data: graphData.completed,
+                backgroundColor: '#3B82F6',
+                borderRadius: 4,
+                barPercentage: 0.7,
+                categoryPercentage: 0.8
+            },
+            {
+                label: 'Present (Regular)',
+                data: graphData.present.map((p, i) => {
+                    if (graphData.working[i] === 1 || graphData.completed[i] === 1) return 0;
+                    return p;
+                }),
+                backgroundColor: '#10B981',
+                borderRadius: 4,
+                barPercentage: 0.7,
+                categoryPercentage: 0.8
+            },
+            {
+                label: 'Absent',
+                data: graphData.present.map(p => p === 1 ? 0 : 1),
+                backgroundColor: '#EF4444',
+                borderRadius: 4,
+                barPercentage: 0.7,
+                categoryPercentage: 0.8
+            }
+        ];
+
+        attendanceChart = new Chart(context, {
+            type: 'bar',
+            data: {
+                labels: graphData.labels,
+                datasets: datasets
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                plugins: {
+                    legend: {
+                        position: 'top',
+                        labels: {
+                            usePointStyle: true,
+                            boxWidth: 10,
+                            font: { size: 11 },
+                            generateLabels: function(chart) {
+                                const labels = Chart.defaults.plugins.legend.labels.generateLabels(chart);
+                                return labels.filter(label => {
+                                    const dataset = chart.data.datasets[label.datasetIndex];
+                                    return dataset.data.some(value => value > 0);
+                                });
+                            }
+                        }
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                let label = context.dataset.label || '';
+                                let value = context.raw;
+                                if (value === 1) {
+                                    return label;
+                                } else if (value === 0) {
+                                    return null;
+                                }
+                                return `${label}: ${value}`;
+                            },
+                            footer: function(tooltipItems) {
+                                const index = tooltipItems[0].dataIndex;
+                                const hours = graphData.workHours[index];
+                                if (hours > 0) {
+                                    return `Work Hours: ${hours} hrs`;
+                                }
+                                return '';
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 1,
+                        ticks: {
+                            stepSize: 1,
+                            callback: function(value) {
+                                return value === 1 ? 'Present' : 'Absent';
+                            }
+                        },
+                        title: {
+                            display: true,
+                            text: 'Attendance Status',
+                            font: { size: 12, weight: 'bold' }
+                        },
+                        grid: { display: true, drawBorder: true, drawOnChartArea: true }
+                    },
+                    x: {
+                        ticks: {
+                            maxRotation: 45,
+                            minRotation: 45,
+                            font: { size: 10 },
+                            autoSkip: false
+                        },
+                        title: {
+                            display: true,
+                            text: 'Team Members',
+                            font: { size: 12, weight: 'bold' }
+                        }
+                    }
+                },
+                interaction: { intersect: false, mode: 'index' },
+                layout: { padding: { top: 10, bottom: 10, left: 10, right: 10 } }
+            }
+        });
+    }
+
+    function updateTeamMembersList(teamMembers) {
+        const membersList = $('#teamMembersList');
+        membersList.empty();
+
+        if (teamMembers && teamMembers.length > 0) {
+            teamMembers.forEach(function(member) {
+                const inTime = member.InTime ? new Date(member.InTime).toLocaleTimeString('en-US', {
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    hour12: true
+                }) : null;
+
+                const outTime = member.OutTime ? new Date(member.OutTime).toLocaleTimeString('en-US', {
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    hour12: true
+                }) : null;
+
+                const lastPunchTime = member.LastPunchTime ? new Date(member.LastPunchTime).toLocaleTimeString('en-US', {
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    hour12: true
+                }) : null;
+
+                const workHours = member.WorkHours ? parseFloat(member.WorkHours).toFixed(1) : 0;
+                const status = member.CurrentStatus || member.AttendanceStatus;
+                const statusLower = status.toLowerCase();
+
+                const memberCard = `
+                    <div class="member-item" data-userid="${member.UserID}">
+                        <div class="member-avatar">
+                            <span>${getInitials(member.EmployeeName)}</span>
+                            <div class="status-dot ${statusLower}"></div>
+                        </div>
+                        <div class="member-info">
+                            <div class="member-name">
+                                ${escapeHtml(member.EmployeeName)}
+                                <span class="member-code">(ID: ${member.UserID})</span>
+                            </div>
+                            <div class="member-status">
+                                <span class="status-badge ${statusLower}">
+                                    <i class="bi ${getStatusIcon(status)}"></i>
+                                    ${status}
+                                </span>
+                                ${inTime ? `<span class="member-time"><i class="bi bi-clock"></i> In: ${inTime}</span>` : ''}
+                                ${outTime ? `<span class="member-time"><i class="bi bi-clock-history"></i> Out: ${outTime}</span>` : ''}
+                                ${lastPunchTime && status === 'Working' ? `<span class="member-time"><i class="bi bi-lightning-charge"></i> Last: ${lastPunchTime}</span>` : ''}
+                            </div>
+                        </div>
+                        ${workHours > 0 ? `<div class="member-work-hours"><i class="bi bi-hourglass-split"></i> ${workHours}h</div>` : ''}
+                    </div>
+                `;
+                membersList.append(memberCard);
+            });
+
+            addTeamInsights(teamMembers);
+        } else {
+            membersList.html(`
+                <div class="empty-team-message">
+                    <i class="bi bi-people"></i>
+                    <p>No team members found</p>
+                    <small>You don't have any team members assigned yet.</small>
+                </div>
+            `);
+        }
+
+        applyMembersView();
+    }
+
+    function addTeamInsights(teamMembers) {
+        const totalWorkHours = teamMembers.reduce((sum, m) => sum + (parseFloat(m.WorkHours) || 0), 0);
+        const avgWorkHours = (totalWorkHours / teamMembers.length).toFixed(1);
+        const lateComers = teamMembers.filter(m => {
+            if (!m.InTime) return false;
+            const inHour = new Date(m.InTime).getHours();
+            const inMinute = new Date(m.InTime).getMinutes();
+            return (inHour > 9) || (inHour === 9 && inMinute > 30);
+        }).length;
+
+        const insightsHtml = `
+            <div class="team-insights">
+                <div class="insight-item">
+                    <i class="bi bi-hourglass-split"></i>
+                    <div>
+                        <strong>${avgWorkHours}</strong>
+                        <span>Avg Work Hours</span>
+                    </div>
+                </div>
+                <div class="insight-item">
+                    <i class="bi bi-alarm"></i>
+                    <div>
+                        <strong>${lateComers}</strong>
+                        <span>Late Arrivals</span>
+                    </div>
+                </div>
+                <div class="insight-item">
+                    <i class="bi bi-trophy"></i>
+                    <div>
+                        <strong>${teamMembers.filter(m => m.WorkHours >= 8).length}</strong>
+                        <span>Full Day (8+ hrs)</span>
+                    </div>
+                </div>
+            </div>
+        `;
+
+        if ($('.team-insights').length === 0) {
+            $('.team-members-section').append(insightsHtml);
+        } else {
+            $('.team-insights').replaceWith(insightsHtml);
+        }
+    }
+
+    function toggleMembersView() {
+        if (currentView === 'list') {
+            currentView = 'grid';
+            $('#toggleMembersView').html('<i class="bi bi-list-ul"></i> List View');
+        } else {
+            currentView = 'list';
+            $('#toggleMembersView').html('<i class="bi bi-grid-3x3-gap-fill"></i> Grid View');
+        }
+        applyMembersView();
+    }
+
+    function applyMembersView() {
+        const membersList = $('#teamMembersList');
+        membersList.removeClass('list-view grid-view');
+        membersList.addClass(currentView === 'list' ? 'list-view' : 'grid-view');
+    }
+
+    function getStatusIcon(status) {
+        const s = status.toLowerCase();
+        switch(s) {
+            case 'present': return 'bi-check-circle-fill';
+            case 'working': return 'bi-play-circle-fill';
+            case 'completed': return 'bi-check2-circle';
+            case 'absent': return 'bi-x-circle-fill';
+            default: return 'bi-question-circle-fill';
+        }
+    }
+
+    function getInitials(fullName) {
+        if (!fullName) return '??';
+        return fullName.split(' ').map(n => n[0]).join('').toUpperCase().substring(0, 2);
+    }
+
+    function escapeHtml(text) {
+        if (!text) return '';
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+    }
+
+    function showEmptyTeamMessage(message) {
+        $('#teamMembersList').html(`
+            <div class="empty-team-message">
+                <i class="bi bi-people"></i>
+                <p>${escapeHtml(message || 'No team data available')}</p>
+                <small>Contact your administrator for access.</small>
+            </div>
+        `);
+
+        $('#totalTeamMembers').text('0');
+        $('#presentTeamMembers').text('0');
+        $('#absentTeamMembers').text('0');
+        $('#workingTeamMembers').text('0');
+        $('#teamAttendancePercentage').text('0%');
+    }
+
+    function exportTeamData() {
+        if (!teamAttendanceData || teamAttendanceData.length === 0) {
+            alert('No data to export');
+            return;
+        }
+
+        const teamLeadName = $('#teamLeadName').text();
+        const date = $('#teamAttendanceDate').text();
+        const total = $('#totalTeamMembers').text();
+        const present = $('#presentTeamMembers').text();
+        const absent = $('#absentTeamMembers').text();
+        const percentage = $('#teamAttendancePercentage').text();
+
+        let csv = `"Team Attendance Report"\n`;
+        csv += `"Team Lead","${teamLeadName}"\n`;
+        csv += `"Date","${date}"\n`;
+        csv += `"Total Members","${total}","Present","${present}","Absent","${absent}","Attendance Rate","${percentage}"\n\n`;
+        csv += `"Employee Name","Employee ID","Status","In Time","Out Time","Work Hours","Last Punch"\n`;
+
+        teamAttendanceData.forEach(function(member) {
+            const inTime = member.InTime ? new Date(member.InTime).toLocaleTimeString() : '';
+            const outTime = member.OutTime ? new Date(member.OutTime).toLocaleTimeString() : '';
+            const lastPunch = member.LastPunchTime ? new Date(member.LastPunchTime).toLocaleTimeString() : '';
+            const workHours = member.WorkHours ? parseFloat(member.WorkHours).toFixed(1) : '0';
+            const status = member.CurrentStatus || member.AttendanceStatus || 'Unknown';
+
+            csv += `"${escapeCsv(member.EmployeeName)}","${member.UserID}","${status}","${inTime}","${outTime}","${workHours}","${lastPunch}"\n`;
+        });
+
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `Team_Attendance_${teamLeadName.replace(/[^a-z0-9]/gi, '_')}_${new Date().toISOString().split('T')[0]}.csv`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+    }
+
+    function escapeCsv(text) {
+        if (!text) return '';
+        return text.replace(/"/g, '""');
+    }
+
+    function updateMarqueeContent(data) {
+        let items = [];
+
+        // Add Summary Message at the beginning
+        if (data.SummaryMessage) {
+            items.push(`
+                <span class="marquee-item summary-item">
+                    <i class="bi bi-info-circle-fill"></i>
+                    📊 ${data.SummaryMessage}
+                </span>
+            `);
+        }
+
+        // Add Birthdays
+        if (data.Birthdays && data.Birthdays.length > 0) {
+            data.Birthdays.forEach(function (employee) {
+                const greetingMessage = employee.GreetingMessage || `🎉 Happy Birthday ${employee.FullName}! 🎂`;
+                items.push(`
+                    <span class="marquee-item birthday-item">
+                        <i class="bi bi-gift-fill"></i>
+                        🎂 ${greetingMessage} 🎉
+                    </span>
+                `);
+            });
+        }
+
+        // Add Work Anniversaries
+        if (data.Anniversaries && data.Anniversaries.length > 0) {
+            data.Anniversaries.forEach(function (anniversary) {
+                const yearsCompleted = anniversary.YearsCompleted || 0;
+                const greetingMessage = anniversary.GreetingMessage ||
+                    `🏆 Congratulations ${anniversary.FullName} on completing ${yearsCompleted} years! 🎉`;
+                items.push(`
+                    <span class="marquee-item anniversary-item">
+                        <i class="bi bi-trophy-fill"></i>
+                        ${greetingMessage}
+                    </span>
+                `);
+            });
+        }
+
+        // Add Holidays
+        if (data.Holidays && data.Holidays.length > 0) {
+            data.Holidays.forEach(function (holiday) {
+                const greetingMessage = holiday.GreetingMessage ||
+                    `📅 ${holiday.HolidayName} - ${formatDateForDisplay(holiday.HolidayDate)}`;
+                items.push(`
+                    <span class="marquee-item holiday-item">
+                        <i class="bi bi-calendar-heart"></i>
+                        ${greetingMessage}
+                    </span>
+                `);
+            });
+        }
+
+        // Build the final HTML with separators
+        let contentHtml = '';
+        if (items.length > 0) {
+            // Join items with separators
+            contentHtml = items.join('<span class="marquee-separator">✦</span>');
+            // Duplicate content for seamless looping (ensures no gaps)
+            contentHtml = contentHtml + '<span class="marquee-separator">✦</span>' + contentHtml;
+        } else {
+            // Default message when no data
+            contentHtml = `
+                <span class="marquee-item default-item">
+                    <i class="bi bi-info-circle-fill"></i>
+                    No upcoming events or celebrations at the moment. Check back soon!
+                </span>
+                <span class="marquee-separator">✦</span>
+                <span class="marquee-item default-item">
+                    <i class="bi bi-envelope-paper"></i>
+                    Have an event to share? Contact HR department.
+                </span>
+            `;
+            // Also duplicate for seamless scrolling
+            contentHtml = contentHtml + '<span class="marquee-separator">✦</span>' + contentHtml;
+        }
+
+        // Update the marquee content
+        $('#marqueeContent').html(contentHtml);
+
+        // Ensure all content is visible - adjust container height if needed
+        setTimeout(function () {
+            const container = document.querySelector('.marquee-container');
+            const content = document.querySelector('.marquee-scroll-container');
+
+            if (container && content) {
+                // Calculate and set appropriate speed based on content length
+                const contentWidth = content.scrollWidth / 2;
+                const containerWidth = container.offsetWidth;
+
+                // Adjust speed - slower for longer content to ensure readability
+                let duration = Math.max(25, Math.min(45, (contentWidth / containerWidth) * 10));
+                content.style.animationDuration = duration + 's';
+            }
+        }, 100);
+    }
+
+    function loadAnnouncements() {
+        $.ajax({
+            url: '@Url.Action("GET_Anniversaries", "Masters")',
+            type: 'GET',
+            dataType: 'json',
+            success: function (response) {
+                try {
+                    let parsedData = null;
+
+                    if (response && response.length > 0 && response[0]["JSON_F52E2B61-18A1-11d1-B105-00805F49916B"]) {
+                        const jsonString = response[0]["JSON_F52E2B61-18A1-11d1-B105-00805F49916B"];
+                        parsedData = JSON.parse(jsonString);
+                    }
+                    else if (response && (response.Birthdays || response.Holidays || response.Anniversaries)) {
+                        parsedData = response;
+                    }
+                    else if (Array.isArray(response) && response.length > 0) {
+                        parsedData = response[0];
+                    }
+
+                    if (parsedData && (parsedData.Birthdays || parsedData.Holidays || parsedData.Anniversaries || parsedData.SummaryMessage)) {
+                        currentAnnouncementsData = parsedData;
+                        updateMarqueeContent(parsedData);
+                    } else {
+                        console.log('No valid data found, showing default');
+                        showDefaultAnnouncements();
+                    }
+                } catch (e) {
+                    console.error('JSON Parse Error:', e);
+                    showDefaultAnnouncements();
+                }
+            },
+            error: function(xhr, status, error) {
+                console.error('Error loading announcements:', error);
+                showDefaultAnnouncements();
+            }
+        });
+    }
+
+    function showDefaultAnnouncements() {
+        const defaultHtml = `
+            <span class="marquee-item default-item">
+                <i class="bi bi-gift-fill" style="color: #E34D6F;"></i>
+                🎉 Celebrating our amazing team members! 🎉
+            </span>
+            <span class="marquee-separator">✦</span>
+            <span class="marquee-item default-item">
+                <i class="bi bi-calendar-heart" style="color: #10B981;"></i>
+                📅 Stay tuned for upcoming holidays and celebrations!
+            </span>
+            <span class="marquee-separator">✦</span>
+            <span class="marquee-item default-item">
+                <i class="bi bi-trophy-fill" style="color: #FF8C42;"></i>
+                🏆 Celebrating work anniversaries and achievements this month!
+            </span>
+        `;
+        $('#marqueeContent').html(defaultHtml);
+    }
+
+    // Dashboard data functions
+    function loadDashboardData() {
+        return new Promise((resolve, reject) => {
+            // Set loading state immediately
+            $('#quickPresentDays').text('Loading...');
+            $('#quickAvgHours').text('...');
+            $('#latemark').text('...');
+            $('#quickScore').text('...');
+
+            const selectedPeriod = $('#periodSelect').val();
+            $.ajax({
+                url: '@Url.Action("GetDashboardData", "ManualAttendance")',
+                type: 'GET',
+                data: { period: selectedPeriod },
+                success: function(response) {
+                    if (response.success) {
+                        updateDashboardUI(response.data);
+                    } else {
+                        console.error('Error loading dashboard data:', response.message);
+                        showDefaultValues();
+                    }
+                    isDashboardDataLoaded = true;
+                    resolve();
+                },
+                error: function(xhr, status, error) {
+                    console.error('AJAX Error:', error);
+                    showDefaultValues();
+                    isDashboardDataLoaded = true;
+                    resolve();
+                }
+            });
+        });
+    }
+
+       function updateDashboardUI(data) {
+        // Update Quick Stats - this is the authoritative source
+        $('#quickPresentDays').text(data.PresentDays || 0);
+        $('#quickAvgHours').text(data.FullDayHours?.toFixed(1) || '0.0');
+        $('#latemark').text(data.TotalLateMarkCount || 0);
+        $('#quickScore').text((data.PunctualityScore?.toFixed(0) || '0') + '%');
+
+        updateUserStatus(data);
+
+        const hoursWorked = data.HoursWorkedToday || 0;
+        const workingMinutes = data.WorkingMinutes || 0;
+        const lateMinutes = data.LateMinutes || 0;
+        const todayStatus = data.TodayAttendanceStatus || '';
+
+        let targetHours = data.FullDayHours || 8;
+
+        if (targetHours === 0 || targetHours === 8) {
+            const existingTarget = $('.target-value').text();
+            const existingTargetNum = parseFloat(existingTarget);
+            if (existingTargetNum && existingTargetNum !== 8) {
+                targetHours = existingTargetNum;
+            } else {
+                targetHours = 8;
+            }
+        }
+
+        const progressPercent = Math.min((hoursWorked / targetHours) * 100, 100);
+        const remainingHours = Math.max(targetHours - hoursWorked, 0);
+
+        const currentTargetText = $('.target-value').text();
+        const currentTarget = parseFloat(currentTargetText);
+        if (currentTarget !== targetHours && targetHours !== 0) {
+            $('.target-value').text(targetHours);
+        }
+
+        let formattedHoursWorked = '';
+        if (workingMinutes > 0) {
+            const hrs = Math.floor(workingMinutes / 60);
+            const mins = workingMinutes % 60;
+            formattedHoursWorked = `${hrs}h ${mins}m`;
+        } else {
+            const hrs = Math.floor(hoursWorked);
+            const mins = Math.round((hoursWorked % 1) * 60);
+            formattedHoursWorked = `${hrs}h ${mins}m`;
+        }
+
+        $('#todayHoursMain').text(formattedHoursWorked);
+        $('#hoursProgressModern').css('width', progressPercent + '%');
+        $('#hoursProgressPercent').text(progressPercent.toFixed(0) + '%');
+
+        if (todayStatus === 'Holiday') {
+            $('#hoursRemaining').text('🎉 Holiday - No work today').css('color', '#10B981');
+        } else if (todayStatus === 'Absent' && !data.IsCheckedIn) {
+            $('#hoursRemaining').text(`⚠️ Absent • Late by ${lateMinutes} minutes`).css('color', '#EF4444');
+        } else if (remainingHours > 0) {
+            const hours = Math.floor(remainingHours);
+            const minutes = Math.round((remainingHours % 1) * 60);
+            $('#hoursRemaining').text(`${hours}h ${minutes}m remaining`).css('color', 'var(--text-light)');
+        } else if (hoursWorked >= targetHours) {
+            $('#hoursRemaining').text('Target achieved! 🎉').css('color', 'var(--primary)');
+        } else {
+            $('#hoursRemaining').text(`${targetHours}h 0m target`).css('color', 'var(--text-light)');
+        }
+
+        // Update Monthly Attendance (but don't override quick stats again)
+        $('#presentDaysModern').text(data.PresentDays || 0);
+        $('#totalDaysModern').text(data.TotalDays || data.TotalWorkingDays || 0);
+        const attendancePercent = data.AttendancePercentage || 0;
+        $('#attendancePercentCircle').text(attendancePercent.toFixed(0) + '%');
+
+        const donutCircle = $('.donut-ring-progress');
+        const circumference = 2 * Math.PI * 40;
+        const offset = circumference - (attendancePercent / 100 * circumference);
+        donutCircle.css('stroke-dashoffset', offset);
+
+        const trend = data.AttendanceTrend || 0;
+        const trendElement = $('#attendanceTrendModern');
+        if (trend > 0) {
+            trendElement.find('i').removeClass('bi-dash-circle bi-arrow-down-circle').addClass('bi-arrow-up-circle').css('color', 'var(--primary)');
+            trendElement.find('.trend-text-modern').text('+' + trend.toFixed(1) + '% from last month');
+        } else if (trend < 0) {
+            trendElement.find('i').removeClass('bi-dash-circle bi-arrow-up-circle').addClass('bi-arrow-down-circle').css('color', '#ff6b6b');
+            trendElement.find('.trend-text-modern').text(trend.toFixed(1) + '% from last month');
+        } else {
+            trendElement.find('i').removeClass('bi-arrow-up-circle bi-arrow-down-circle').addClass('bi-dash-circle').css('color', 'var(--text-light)');
+            trendElement.find('.trend-text-modern').text('No change from last month');
+        }
+
+        const score = data.PunctualityScore || 0;
+        $('#punctualityScoreModern').text(score.toFixed(1) + '%');
+
+        const gaugeCircle = $('.gauge-ring-progress');
+        const gaugeOffset = circumference - (score / 100 * circumference);
+        gaugeCircle.css('stroke-dashoffset', gaugeOffset);
+
+        updateStarRating(score);
+    }
+
+    function updateUserStatus(data) {
+        const statusIcon = $('#statusIcon');
+        const statusVisualIcon = $('#statusVisualIcon');
+        const statusLabel = $('#statusLabel');
+        const statusTimeLarge = $('#statusTimeLarge');
+        const statusDuration = $('#statusDuration');
+        const statusTimeCompact = $('#statusTimeCompact');
+        const currentStatusText = $('#currentStatusText');
+        const statusSince = $('#statusSince');
+        const statusCircle = $('.circle-progress');
+
+        if (data.IsCheckedIn) {
+            statusIcon.removeClass('bi-person-x bi-person-dash').addClass('bi-person-check');
+            statusVisualIcon.removeClass('bi-person-x bi-person-dash').addClass('bi-person-check');
+            statusLabel.text('ONLINE').css('color', 'var(--primary)');
+            statusTimeLarge.text(formatTime(data.CheckInTime));
+            statusDuration.text(calculateDuration(data.CheckInTime) + ' today');
+            statusTimeCompact.text('Checked In');
+            currentStatusText.text('Working');
+            statusSince.text('Since ' + formatTime(data.CheckInTime));
+            statusCircle.css('background', 'conic-gradient(var(--primary) 100%, var(--primary-light) 0%)');
+        } else if (data.IsCheckedOut) {
+            statusIcon.removeClass('bi-person-check bi-person-dash').addClass('bi-person-x');
+            statusVisualIcon.removeClass('bi-person-check bi-person-dash').addClass('bi-person-x');
+            statusLabel.text('OFFLINE').css('color', '#ff6b6b');
+            statusTimeLarge.text(formatTime(data.CheckOutTime));
+            statusDuration.text('Work completed');
+            statusTimeCompact.text('Checked Out');
+            currentStatusText.text('Off Duty');
+            statusSince.text('At ' + formatTime(data.CheckOutTime));
+            statusCircle.css('background', 'conic-gradient(#ff6b6b 75%, var(--primary-light) 0%)');
+        } else {
+            statusIcon.removeClass('bi-person-check bi-person-x').addClass('bi-person-dash');
+            statusVisualIcon.removeClass('bi-person-check bi-person-x').addClass('bi-person-dash');
+            statusLabel.text('OFFLINE').css('color', 'var(--text-light)');
+            statusTimeLarge.text('--:--');
+            statusDuration.text('0h 0m today');
+            statusTimeCompact.text('Not Checked In');
+            currentStatusText.text('Ready to Start');
+            statusSince.text('--:--');
+            statusCircle.css('background', 'conic-gradient(var(--primary) 0%, var(--primary-light) 0%)');
+        }
+
+        // Update late minutes display if present
+        if (data.LateMinutes > 0) {
+            $('#lateMinutesDisplay').text(`Late by ${data.LateMinutes} min`).show();
+        } else {
+            $('#lateMinutesDisplay').hide();
+        }
+    }
+
+    function updateStarRating(score) {
+        const starsContainer = $('#scoreStarsModern');
+        starsContainer.empty();
+
+        let fullStars = 0;
+        let ratingText = '';
+
+        if (score >= 95) {
+            fullStars = 5;
+            ratingText = 'Excellent';
+        } else if (score >= 90) {
+            fullStars = 4.5;
+            ratingText = 'Very Good';
+        } else if (score >= 85) {
+            fullStars = 4;
+            ratingText = 'Good';
+        } else if (score >= 80) {
+            fullStars = 3.5;
+            ratingText = 'Above Average';
+        } else if (score >= 75) {
+            fullStars = 3;
+            ratingText = 'Average';
+        } else if (score >= 60) {
+            fullStars = 2.5;
+            ratingText = 'Needs Improvement';
+        } else {
+            fullStars = 2;
+            ratingText = 'Poor';
+        }
+
+        for (let i = 0; i < Math.floor(fullStars); i++) {
+            starsContainer.append('<i class="bi bi-star-fill"></i>');
+        }
+        if (fullStars % 1 !== 0) {
+            starsContainer.append('<i class="bi bi-star-half"></i>');
+        }
+        const emptyStars = 5 - Math.ceil(fullStars);
+        for (let i = 0; i < emptyStars; i++) {
+            starsContainer.append('<i class="bi bi-star"></i>');
+        }
+
+        $('#ratingTextModern').text(ratingText);
+        let tip = '';
+        if (score >= 90) tip = 'Keep up the great work!';
+        else if (score >= 80) tip = 'Try to arrive 5 minutes earlier';
+        else if (score >= 70) tip = 'Set reminders for start times';
+        else tip = 'Consider discussing flexible hours';
+        $('#improvementTip').text(tip);
+    }
+
+    function calculateDuration(checkInTime) {
+        if (!checkInTime) return '0h 0m';
+        const now = new Date();
+        const [hours, minutes] = checkInTime.split(':').map(Number);
+        const checkIn = new Date();
+        checkIn.setHours(hours, minutes, 0, 0);
+        const diffMs = now - checkIn;
+        const diffHours = Math.floor(diffMs / (1000 * 60 * 60));
+        const diffMinutes = Math.floor((diffMs % (1000 * 60 * 60)) / (1000 * 60));
+        return `${diffHours}h ${diffMinutes}m`;
+    }
+
+    function formatTime(timeString) {
+        if (!timeString) return '--:--';
+        const [hours, minutes] = timeString.split(':').map(Number);
+        const period = hours >= 12 ? 'PM' : 'AM';
+        const displayHours = hours % 12 || 12;
+        const displayMinutes = minutes.toString().padStart(2, '0');
+        return `${displayHours}:${displayMinutes} ${period}`;
+    }
+
+    function showDefaultValues() {
+        $('#quickPresentDays').text('0');
+        $('#quickAvgHours').text('0.0');
+        $('#latemark').text('0');
+        $('#quickScore').text('0%');
+        $('#todayHoursMain').text('0h 0m');
+        $('#hoursProgressModern').css('width', '0%');
+        $('#hoursProgressPercent').text('0%');
+        $('#hoursRemaining').text('8h 0m remaining').css('color', '');
+        $('#presentDaysModern').text('0');
+        $('#totalDaysModern').text('0');
+        $('#attendancePercentCircle').text('0%');
+        $('.donut-ring-progress').css('stroke-dashoffset', '251.2');
+        $('#punctualityScoreModern').text('0%');
+        $('.gauge-ring-progress').css('stroke-dashoffset', '251.2');
+        updateStarRating(0);
+        updateUserStatus({});
+    }
+
+    // Event listeners
+    $(document).on('change', '#periodSelect', function() {
+        loadDashboardData();
+    });
+
+    // Team section event handlers
+    $('#refreshTeamAttendance').click(function() {
+        const $btn = $(this);
+        $btn.find('i').css('transform', 'rotate(180deg)');
+        loadTeamAttendance();
+        setTimeout(() => {
+            $btn.find('i').css('transform', 'rotate(0deg)');
+        }, 500);
+    });
+
+    $('#toggleMembersView').click(toggleMembersView);
+    $('#exportTeamData').click(exportTeamData);
+
+    // Live clock functions
+    function updateLiveClock() {
+        const now = new Date();
+        const timeString = now.toLocaleTimeString('en-US', {
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit',
+            hour12: true
+        });
+        $('#liveTime').text(timeString);
+    }
+
+    // Initialize all with Promise.all to ensure proper ordering
+    Promise.all([
+        loadTodayHoursFromAPI(),
+        loadMonthlyAttendanceStats(),
+        loadTodayHoursCard(),
+        loadDashboardData(),
+        loadTeamAttendance(),
+        loadAnnouncements()
+    ]).then(() => {
+        updateGreeting();
+        updateLiveClock();
+
+        // Set intervals after initial load
+        setInterval(updateLiveClock, 1000);
+        setInterval(loadDashboardData, 30000);
+        setInterval(loadTeamAttendance, 60000);
+        setInterval(loadAnnouncements, 300000);
+    }).catch(error => {
+        console.error('Error loading dashboard data:', error);
+        // Fallback - still start intervals even if some loads fail
+        updateGreeting();
+        updateLiveClock();
+        setInterval(updateLiveClock, 1000);
+        setInterval(loadDashboardData, 30000);
+        setInterval(loadTeamAttendance, 60000);
+        setInterval(loadAnnouncements, 300000);
+    });
+
+    // Card hover effects
+    $('.stat-card').on('mouseenter touchstart', function() {
+        $(this).addClass('hover');
+    }).on('mouseleave touchend', function() {
+        $(this).removeClass('hover');
+    });
+});
+</script>

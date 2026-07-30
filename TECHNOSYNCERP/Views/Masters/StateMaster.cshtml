@@ -1,0 +1,1399 @@
+﻿<!-- SECTION -->
+<section id="MasterSection">
+    <div class="container-fluid py-2 py-md-2">
+        <div class="card border-0 rounded-4 overflow-hidden">
+            <!-- Updated header without shadows -->
+            <div class="card-header bg-gradient-primary text-white py-2" style="background: linear-gradient(135deg, #f15e8c 0%,#fdac64 100%);">
+                <div class="row g-2 align-items-center">
+                    <div class="col-12">
+                        <div class="d-flex align-items-center">
+                            <div class="icon-container bg-white bg-opacity-25 rounded-circle p-2 me-2">
+                                <i class="bi bi-geo-alt fs-5"></i>
+                            </div>
+                            <div class="d-flex flex-column">
+                                <h2 class="h5 mb-0 fw-bold text-truncate">State</h2>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- List View (Default) -->
+            <div id="listView" class="card-body p-2 p-md-3">
+                <!-- Search Bar and Add Button - SEPARATE -->
+                <div class="row g-2 mb-3 align-items-center">
+                    <div class="col-12 col-md-6">
+                        <div class="input-group input-group-sm">
+                            <span class="input-group-text bg-light border-end-0">
+                                <i class="bi bi-search text-muted"></i>
+                            </span>
+                            <input type="text" id="searchState" class="form-control form-control-sm border-start-0"
+                                   placeholder="Search states by code, name, country, or GST code...">
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6 d-flex justify-content-md-end">
+                        <button id="btnAddNew" class="btn btn-orange btn-sm">
+                            <i class="bi bi-plus-circle me-1"></i> <span class="d-none d-sm-inline">Add</span>
+                            <span class="d-inline d-sm-none">Add New</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- States Grid with custom scroll styling -->
+                <div class="table-responsive">
+                    <table class="table table-hover table-sm align-middle mb-0" id="statesTable">
+                        <thead class="table-light sticky-top" style="top: -1px;">
+                            <tr>
+                                <th class="text-center">Sr No</th>
+                                <th class="text-center">Actions</th>
+                                <th>Code</th>
+                                <th>Name</th>
+                                <th>Country</th>
+                                <th>GST Code</th>
+                                <th class="text-center">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="statesTableBody">
+                            <!-- Data will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- No Data Message -->
+                <div id="noDataMessage" class="text-center py-5 d-none">
+                    <i class="bi bi-geo-alt text-muted" style="font-size: 3rem;"></i>
+                    <h5 class="text-muted mt-3">No states found</h5>
+                    <p class="text-muted">Click "Add State" to create your first state</p>
+                </div>
+            </div>
+
+            <!-- Form View (Hidden by default) -->
+            <div id="formView" class="card-body p-2 p-md-3 d-none">
+                <form id="StateMasterForm">
+                    <input type="hidden" name="Stat_Id" id="Stat_Id">
+
+                    <!-- Basic Information -->
+                    <div class="row g-2 mb-3">
+                        <div class="col-12 col-md-4">
+                            <label for="Code" class="form-label small fw-semibold mb-1">
+                                <span class="text-orange">*</span> Code
+                            </label>
+                            <input type="text" class="form-control form-control-sm"
+                                   id="Code" name="Code"
+                                   placeholder="e.g., MH, TN, UP" required>
+                            <div class="invalid-feedback">Please enter state code.</div>
+                        </div>
+
+                        <div class="col-12 col-md-8">
+                            <label for="Name" class="form-label small fw-semibold mb-1">
+                                <span class="text-orange">*</span> Name
+                            </label>
+                            <input type="text" class="form-control form-control-sm"
+                                   id="Name" name="Name"
+                                   placeholder="e.g., Maharashtra, Tamil Nadu, Uttar Pradesh" required>
+                            <div class="invalid-feedback">Please enter state name.</div>
+                        </div>
+                    </div>
+
+                    <!-- Country and GST Code -->
+                    <div class="row g-2 mb-3">
+                        <div class="col-12 col-md-6">
+                            <label for="Coun_Id" class="form-label small fw-semibold mb-1">
+                                <span class="text-orange">*</span> Country
+                            </label>
+                            <select class="form-select form-select-sm" id="Coun_Id" required>
+                                <option value="">Select Country</option>
+                            </select>
+                            <div class="invalid-feedback">Please select a country.</div>
+                        </div>
+
+                        <div class="col-12 col-md-6">
+                            <label for="GstCode" class="form-label small fw-semibold mb-1">
+                                GST Code
+                            </label>
+                            <input type="text" class="form-control form-control-sm"
+                                   id="GstCode" name="GstCode"
+                                   placeholder="e.g., 27, 33, 09">
+                        </div>
+                    </div>
+
+                    <!-- Status -->
+                    <div class="row g-2 mb-3">
+                        <div class="col-12 col-md-4">
+                            <label for="IsActive" class="form-label small fw-semibold mb-1">Status</label>
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" role="switch"
+                                       id="IsActive" name="IsActive" checked>
+                                <label class="form-check-label small ms-2" for="IsActive">
+                                   
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="row g-2">
+                        <div class="col-12">
+                            <div class="d-flex justify-content-end gap-2 border-top pt-3">
+
+                                <button type="button" id="btnCancel" class="btn btn-outline-orange btn-sm px-3">
+                                    <i class="bi bi-x-circle me-1"></i> Cancel
+                                </button>
+                                <button type="button" id="btnClear" class="btn btn-secondary btn-sm px-3">
+                                    <i class="bi bi-arrow-counterclockwise me-1"></i> Reset
+                                </button>
+                                <button type="submit" id="btnSave" class="btn btn-orange btn-sm px-3">
+                                    <i class="bi bi-save me-1"></i> Save
+                                </button>
+                               
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+<style>
+    /* ===== RESET & BASE STYLES ===== */
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    :root {
+        --primary: #f15e8c;
+        --secondary: #fdac64;
+        --brand: var(--primary);
+        --brand-hover: #e44b78;
+        --background: #FEFEFE;
+        --text-primary: #3f4752;
+        --text-secondary: #6c757d;
+        --border: #e2e8f0;
+        --gradient-primary: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+    }
+
+    body {
+        overflow: hidden;
+        background-color: var(--background);
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    }
+
+    /* ===== CARD & CONTAINER STYLES ===== */
+    .card {
+        border: 1px solid var(--border) !important;
+        background: white;
+    }
+
+    .bg-gradient-primary {
+        background: var(--gradient-primary) !important;
+    }
+
+    .text-orange {
+        color: var(--brand) !important;
+    }
+
+    /* ===== BUTTON STYLES ===== */
+    .btn-orange {
+        background: var(--primary) !important;
+        color: white !important;
+        padding: 0.375rem 1.5rem;
+        border: none !important;
+        transition: background-color 0.2s ease;
+    }
+
+        .btn-orange:hover {
+            background: var(--brand-hover) !important;
+        }
+
+        .btn-orange:active {
+            transform: translateY(1px);
+        }
+
+    .btn-outline-orange {
+        color: var(--primary);
+        border: 1px solid var(--primary) !important;
+        padding: 0.375rem 1.5rem;
+        font-weight: bold;
+        background: transparent;
+        transition: all 0.2s ease;
+    }
+
+        .btn-outline-orange:hover {
+            background: var(--primary) !important;
+            color: white !important;
+            border-color: var(--primary) !important;
+        }
+
+    .btn-secondary {
+        background: #6c757d !important;
+        color: white !important;
+        border: none !important;
+    }
+
+    .btn-danger {
+        background: #dc3545 !important;
+        color: white !important;
+        border: none !important;
+    }
+
+    /* ===== TABLE STYLES ===== */
+    .table {
+        margin-bottom: 0;
+        border-collapse: separate;
+        border-spacing: 0;
+    }
+
+        .table thead th {
+            background-color: #f8f9fa;
+            border-bottom: 2px solid var(--border);
+            color: var(--text-primary);
+            font-weight: 600;
+            font-size: 0.9rem;
+            padding: 1rem !important;
+        }
+
+        .table tbody td {
+            padding: 0.85rem 1rem !important;
+            font-size: 0.9rem;
+            border-bottom: 1px solid var(--border);
+            color: var(--text-primary);
+            vertical-align: middle;
+        }
+
+    .table-hover tbody tr:hover {
+        background-color: rgba(241, 94, 140, 0.05);
+    }
+
+    /* ===== STATUS BADGES ===== */
+    .status-badge {
+        display: inline-block !important;
+        padding: 4px 10px;
+        font-size: 12px;
+        font-weight: 700;
+        border-radius: 20px;
+        min-width: 70px;
+        text-align: center;
+        letter-spacing: 0.5px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .status-active {
+        background: linear-gradient(135deg, #4ade80, #22c55e);
+        color: #064e3b;
+    }
+
+    .status-inactive {
+        background-color: #f8d7da;
+        color: #721c24;
+        border-color: #f5c6cb;
+    }
+
+    /* ===== ACTION BUTTONS ===== */
+    .action-btn {
+        width: 32px;
+        height: 32px;
+        padding: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 3px;
+        border-radius: 4px;
+        border: 1px solid var(--border);
+        background: white;
+        color: var(--text-secondary);
+        transition: all 0.2s ease;
+        cursor: pointer;
+    }
+
+        .action-btn:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .action-btn:active {
+            transform: translateY(1px);
+        }
+
+    /* ===== FORM STYLES ===== */
+    .form-control, .form-select {
+        border: 1px solid var(--border);
+        border-radius: 4px;
+        font-size: 0.9rem;
+    }
+
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary);
+            outline: 0;
+            box-shadow: 0 0 0 0.2rem rgba(241, 94, 140, 0.25);
+        }
+
+    .form-control-sm, .form-select-sm {
+        height: calc(1.8rem + 2px);
+        padding: 0.25rem 0.5rem;
+        font-size: 0.8rem;
+        line-height: 1.3;
+    }
+
+    .form-label {
+        margin-bottom: 0.25rem;
+        font-size: 0.85rem;
+        color: var(--text-primary);
+    }
+
+    /* ===== SWITCH STYLES ===== */
+    .form-switch .form-check-input {
+        height: 1.3rem;
+        width: 2.6rem;
+        margin-top: 0.1rem;
+        cursor: pointer;
+        background-color: #adb5bd;
+        border-color: #adb5bd;
+    }
+
+        .form-switch .form-check-input:checked {
+            background-color: var(--primary);
+            border-color: var(--primary);
+        }
+
+    .switch-label-off, .switch-label-on {
+        font-weight: 500;
+        transition: all 0.2s ease;
+    }
+
+    .switch-label-off {
+        color: #495057;
+    }
+
+    .switch-label-on {
+        color: var(--primary);
+        display: none;
+    }
+
+    .form-check-input:checked ~ .form-check-label .switch-label-off {
+        display: none;
+    }
+
+    .form-check-input:checked ~ .form-check-label .switch-label-on {
+        display: inline;
+    }
+
+    /* ===== SEARCH HIGHLIGHT ===== */
+    .highlight {
+        background-color: #fff3cd;
+        color: #856404;
+        font-weight: bold;
+        border-radius: 2px;
+        padding: 0 2px;
+    }
+
+    .search-match-row {
+        background-color: #fff8e1;
+        border-left: 3px solid #ffc107;
+    }
+
+    /* ===== VALIDATION STYLES ===== */
+    .is-invalid {
+        border-color: #dc3545 !important;
+    }
+
+    .invalid-feedback {
+        font-size: 0.75rem;
+        color: #dc3545;
+        display: none;
+    }
+
+    .is-invalid ~ .invalid-feedback {
+        display: block;
+    }
+
+    /* ===== SCROLLBAR STYLES ===== */
+    .table-responsive::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+    }
+
+    .table-responsive::-webkit-scrollbar-track {
+        background: #f1f1f1;
+        border-radius: 10px;
+    }
+
+    .table-responsive::-webkit-scrollbar-thumb {
+        background: var(--primary);
+        border-radius: 10px;
+    }
+
+        .table-responsive::-webkit-scrollbar-thumb:hover {
+            background: var(--brand-hover);
+        }
+
+    /* ===== LOADING ANIMATION ===== */
+    .btn-loading {
+        position: relative;
+        color: transparent !important;
+    }
+
+        .btn-loading::after {
+            content: '';
+            position: absolute;
+            width: 14px;
+            height: 14px;
+            top: 50%;
+            left: 50%;
+            margin-left: -7px;
+            margin-top: -7px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+    @@keyframes spin {
+        to {
+            transform: rotate(360deg);
+        }
+    }
+        #MasterSection .container-fluid,
+        #MasterSection .card {
+            height: 100%;
+        }
+
+        #MasterSection .card {
+            display: flex;
+            flex-direction: column;
+        }
+
+        #MasterSection .card-body {
+            flex: 1;
+            overflow: hidden;
+        }
+
+    #listView {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+    }
+
+        #listView .table-responsive {
+            flex: 1;
+            overflow-y: auto;
+            overflow-x: auto;
+            min-height: 0;
+            max-height: 100%;
+        }
+
+    /* ===== RESPONSIVE STYLES ===== */
+
+    /* Large Desktop (1200px and above) */
+    @@media (min-width: 1200px) {
+        .table thead th,
+        .table tbody td {
+            padding: 1rem 1.5rem !important;
+            font-size: 1rem;
+        }
+    }
+
+    /* Desktop (992px to 1199px) */
+    @@media (min-width: 992px) and (max-width: 1199px) {
+        .table thead th,
+        .table tbody td {
+            padding: 0.9rem 1.2rem !important;
+            font-size: 0.95rem;
+        }
+    }
+
+    /* Tablet (768px to 991px) */
+    @@media (min-width: 768px) and (max-width: 991px) {
+        .table thead th,
+        .table tbody td {
+            padding: 0.8rem 1rem !important;
+            font-size: 0.9rem;
+        }
+
+        .table th:nth-child(5),
+        .table td:nth-child(5) {
+            display: none;
+        }
+
+        .status-badge {
+            font-size: 10px;
+            padding: 3px 8px;
+            min-width: 60px;
+        }
+    }
+
+    /* Mobile Landscape (576px to 767px) */
+    @@media (min-width: 576px) and (max-width: 767px) {
+
+            #MasterSection .card {
+                border-radius: 0.5rem !important;
+            }
+
+        .table thead th,
+        .table tbody td {
+            padding: 0.6rem 0.5rem !important;
+            font-size: 0.85rem;
+            white-space: nowrap;
+        }
+
+        .table th:nth-child(5),
+        .table td:nth-child(5) {
+            display: none;
+        }
+
+        .action-btn {
+            width: 28px;
+            height: 28px;
+        }
+
+        .btn-sm {
+            padding: 0.25rem 0.75rem !important;
+            font-size: 0.8rem !important;
+        }
+
+        .form-control-sm, .form-select-sm {
+            height: calc(1.8rem + 2px);
+            font-size: 0.9rem;
+        }
+
+        #listView .table-responsive {
+            max-height: 350px;
+        }
+    }
+
+    /* Mobile Portrait (up to 575px) */
+ 
+@@media (max-width: 575px) {
+    #MasterSection .card {
+        width: 100% !important;
+        border-radius: 0.5rem !important;
+        min-height: auto;
+        margin: 0 !important;
+    }
+
+    /* Override card-header styles */
+    #MasterSection .card-header {
+        padding: 0.5rem !important;
+        width: 100% !important;
+    }
+
+    /* Ensure the header content doesn't cause overflow */
+    #MasterSection .card-header .row {
+        margin: 0 !important;
+        width: 100%;
+    }
+
+    #MasterSection .card-header .col-12 {
+        padding: 0 !important;
+        width: 100%;
+    }
+
+    /* Fix for any hover effects that might be showing */
+    #MasterSection .card-header:hover,
+    #MasterSection .card-header:focus {
+        background: linear-gradient(135deg, #f15e8c 0%, #fdac64 100%) !important;
+    }
+
+    /* Ensure the container-fluid doesn't add extra padding */
+    #MasterSection .container-fluid {
+        padding: 0 !important;
+        width: 100% !important;
+    }
+
+    /* Fix for the icon container */
+    #MasterSection .icon-container {
+        flex-shrink: 0;
+    }
+
+    /* Ensure text doesn't overflow */
+    #MasterSection .card-header h2,
+    #MasterSection .card-header .h5 {
+        font-size: 1rem !important;
+        white-space: normal;
+        word-break: break-word;
+    }
+
+    /* ===== IMPROVED TABLE RESPONSIVENESS ===== */
+
+    /* Make table container scrollable horizontally */
+    #MasterSection .table-responsive {
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    /* Table styles for mobile */
+    #MasterSection .table {
+        min-width: 500px !important; /* Minimum width to prevent squishing */
+        width: 100%;
+        margin-bottom: 0;
+    }
+
+    /* Table header styles */
+    #MasterSection .table thead th {
+        font-size: 0.75rem !important;
+        padding: 0.6rem 0.4rem !important;
+        white-space: nowrap;
+        background-color: #f8f9fa;
+        font-weight: 600;
+    }
+
+    /* Table cell styles - NOWRAP */
+    #MasterSection .table tbody td {
+        padding: 0.6rem 0.4rem !important;
+        font-size: 0.75rem !important;
+        vertical-align: middle;
+        white-space: nowrap !important; /* Force no wrap */
+    }
+
+    /* Action buttons container */
+    #MasterSection .table td .action-btn {
+        display: inline-flex !important;
+        width: 28px !important;
+        height: 28px !important;
+        margin: 0 2px !important;
+        padding: 0 !important;
+        align-items: center;
+        justify-content: center;
+        white-space: nowrap;
+    }
+
+    #MasterSection .table td .action-btn i {
+        font-size: 0.75rem !important;
+    }
+
+    /* Status badge styles */
+    #MasterSection .status-badge {
+        min-width: 60px !important;
+        padding: 3px 8px !important;
+        font-size: 0.65rem !important;
+        white-space: nowrap;
+        display: inline-block;
+    }
+
+    /* Sr No column width */
+    #MasterSection .table th:first-child,
+    #MasterSection .table td:first-child {
+        min-width: 45px;
+        text-align: center;
+        white-space: nowrap !important;
+    }
+
+    /* Actions column width */
+    #MasterSection .table th:nth-child(2),
+    #MasterSection .table td:nth-child(2) {
+        min-width: 70px;
+        text-align: center;
+        white-space: nowrap !important;
+    }
+
+    /* Code column */
+    #MasterSection .table th:nth-child(3),
+    #MasterSection .table td:nth-child(3) {
+        min-width: 60px;
+        white-space: nowrap !important;
+    }
+
+    /* Name column */
+    #MasterSection .table th:nth-child(4),
+    #MasterSection .table td:nth-child(4) {
+        min-width: 100px;
+        white-space: nowrap !important;
+    }
+
+    /* Country column */
+    #MasterSection .table th:nth-child(5),
+    #MasterSection .table td:nth-child(5) {
+        min-width: 80px;
+        white-space: nowrap !important;
+    }
+
+    /* GST Code column */
+    #MasterSection .table th:nth-child(6),
+    #MasterSection .table td:nth-child(6) {
+        min-width: 70px;
+        white-space: nowrap !important;
+    }
+
+    /* Status column */
+    #MasterSection .table th:nth-child(7),
+    #MasterSection .table td:nth-child(7) {
+        min-width: 75px;
+        text-align: center;
+        white-space: nowrap !important;
+    }
+
+    /* Search bar adjustments - keep original size */
+    #MasterSection .input-group-sm {
+        width: 100%;
+    }
+
+    #MasterSection .input-group-sm .form-control {
+        font-size: 0.85rem !important;
+        padding: 0.375rem 0.75rem !important;
+    }
+
+    /* Add button - keep original size, don't make it full width */
+    #MasterSection #btnAddNew {
+        width: auto !important;
+        margin-top: 0 !important;
+        padding: 0.375rem 1.5rem !important;
+        font-size: 0.875rem !important;
+        white-space: nowrap !important;
+    }
+
+    /* Row hover effect */
+    #MasterSection .table tbody tr:hover {
+        background-color: rgba(241, 94, 140, 0.05);
+    }
+
+    /* Ensure all table cells don't wrap */
+    #MasterSection .table td {
+        white-space: nowrap !important;
+    }
+
+    /* Extra small devices (480px and below) */
+    @@media (max-width: 480px) {
+        /* Further reduce padding but keep nowrap */
+        #MasterSection .table thead th,
+        #MasterSection .table tbody td {
+            padding: 0.5rem 0.3rem !important;
+        }
+
+        /* Make action buttons slightly smaller */
+        #MasterSection .table td .action-btn {
+            width: 26px !important;
+            height: 26px !important;
+        }
+
+        #MasterSection .table td .action-btn i {
+            font-size: 0.7rem !important;
+        }
+
+        /* Status badge slightly smaller */
+        #MasterSection .status-badge {
+            min-width: 55px !important;
+            padding: 2px 6px !important;
+            font-size: 0.6rem !important;
+        }
+
+        /* Keep add button normal size */
+        #MasterSection #btnAddNew {
+            padding: 0.375rem 1rem !important;
+            font-size: 0.8rem !important;
+        }
+    }
+
+    /* Extra small devices (380px and below) */
+    @@media (max-width: 380px) {
+        #MasterSection .table {
+            min-width: 450px !important;
+        }
+
+        #MasterSection .table thead th,
+        #MasterSection .table tbody td {
+            padding: 0.4rem 0.25rem !important;
+            font-size: 0.7rem !important;
+        }
+
+        #MasterSection .table td .action-btn {
+            width: 24px !important;
+            height: 24px !important;
+        }
+
+        #MasterSection .table td .action-btn i {
+            font-size: 0.65rem !important;
+        }
+
+        #MasterSection .status-badge {
+            min-width: 50px !important;
+            padding: 2px 4px !important;
+            font-size: 0.55rem !important;
+        }
+
+        /* Keep add button normal size */
+        #MasterSection #btnAddNew {
+            padding: 0.3rem 0.8rem !important;
+            font-size: 0.75rem !important;
+        }
+    }
+
+}
+
+/* Tablet devices - keep nowrap */
+@@media (min-width: 576px) and (max-width: 768px) {
+    #MasterSection .table thead th,
+    #MasterSection .table tbody td {
+        padding: 0.7rem 0.5rem !important;
+        font-size: 0.8rem !important;
+        white-space: nowrap !important;
+    }
+
+    #MasterSection .table td .action-btn {
+        width: 30px !important;
+        height: 30px !important;
+    }
+
+    #MasterSection .status-badge {
+        min-width: 70px !important;
+        padding: 4px 10px !important;
+        font-size: 0.7rem !important;
+    }
+}
+    /* Extra Small Mobile (up to 320px) */
+    @@media (max-width: 320px) {
+        .table th:nth-child(6), .table td:nth-child(6) {
+            display: none;
+        }
+
+        .action-btn {
+            width: 22px;
+            height: 22px;
+        }
+
+        .btn-sm {
+            padding: 0.1rem 0.3rem !important;
+            font-size: 0.65rem !important;
+        }
+
+        .d-flex.gap-2 .btn {
+            min-width: 50px;
+        }
+    }
+
+    /* ===== UTILITY CLASSES ===== */
+    .bg-light {
+        background-color: #f8f9fa !important;
+    }
+
+    .border-end-0 {
+        border-right: 0 !important;
+    }
+
+    .border-start-0 {
+        border-left: 0 !important;
+    }
+
+    .text-muted {
+        color: var(--text-secondary) !important;
+    }
+
+    .sticky-top {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+    }
+</style>
+<script>
+    $(document).ready(function () {
+        // Initialize variables
+        let countriesData = [];
+        let statesData = [];
+        let isEditMode = false;
+        let currentStateId = null;
+        let lastSearchTermState = '';
+        // Initialize the module
+        initStateMaster();
+        function initStateMaster() {
+            loadCountries();
+            loadStatesFromServer();
+            bindEvents();
+        }
+        // Load countries for dropdown
+        function loadCountries() {
+            $.ajax({
+                type: "GET",
+                url: '@Url.Action("GETCOUNTRY", "Masters")',
+                contentType: "application/json; charset=utf-8",
+                success: function (data) {
+                    countriesData = data || [];
+                    populateCountryDropdown();
+                },
+                error: function () {
+                    console.error("Error loading countries");
+                }
+            });
+        }
+        function populateCountryDropdown() {
+            const $select = $('#Coun_Id');
+            $select.empty();
+            $select.append('<option value="">Select Country</option>');
+            countriesData.forEach(c => $select.append(`<option value="${c.Coun_Id}">${c.Name}</option>`));
+        }
+        // Replace your existing showSuccessToast function with this improved version
+        function showSuccessToast(message) {
+            // Ensure toast container exists
+            let $toastContainer = $('.toast-container');
+            if ($toastContainer.length === 0) {
+                $('body').append(`
+            <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index:9999">
+                <div id="successToast" class="toast align-items-center text-bg-success border-0 shadow-lg" role="alert">
+                    <div class="d-flex">
+                        <div class="toast-body fw-semibold" id="successToastMsg"></div>
+                        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+                    </div>
+                </div>
+            </div>
+        `);
+                $toastContainer = $('.toast-container');
+            }
+
+            // Set the message
+            $('#successToastMsg').text('✅ ' + message);
+
+            // Initialize and show the toast
+            const toastElement = document.getElementById('successToast');
+            if (toastElement) {
+                // Destroy existing toast instance if it exists
+                const existingToast = bootstrap.Toast.getInstance(toastElement);
+                if (existingToast) {
+                    existingToast.dispose();
+                }
+
+                // Create new toast and show
+                const toast = new bootstrap.Toast(toastElement, { delay: 2500 });
+                toast.show();
+            }
+        }
+        // Load states from server
+        function loadStatesFromServer() {
+            $.ajax({
+                type: "GET",
+                url: '@Url.Action("GETSTATES", "Masters")',
+                contentType: "application/json; charset=utf-8",
+                success: function (data) {
+                    statesData = data || [];
+                    renderStatesTable(statesData, lastSearchTermState);
+                },
+                error: function (xhr) {
+                    console.error("Error fetching states:", xhr.responseText);
+                    renderStatesTable([], '');
+                }
+            });
+        }
+        // ===== SEARCH FUNCTIONALITY =====
+        // Function to check if state row contains search term
+        function stateRowContainsSearchTerm(state, searchTerm) {
+            if (!searchTerm) return false;
+
+            const country = countriesData.find(c => c.Coun_Id == state.Coun_Id);
+            const countryName = country ? country.Name : '';
+
+            const fieldsToSearch = [
+                state.Code || '',
+                state.Name || '',
+                countryName || '',
+                state.GstCode || ''
+            ];
+
+            return fieldsToSearch.some(field =>
+                field.toLowerCase().includes(searchTerm.toLowerCase())
+            );
+        }
+        // Function to highlight text in a string
+        function highlightText(text, searchTerm) {
+            if (!text || !searchTerm) return text;
+
+            const regex = new RegExp(`(${searchTerm.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
+            return text.toString().replace(regex, '<span class="highlight">$1</span>');
+        }
+        // Render states table with highlighting
+        function renderStatesTable(statesData, searchTerm = '') {
+            const $tbody = $('#statesTableBody');
+            const $noData = $('#noDataMessage');
+
+            $tbody.empty();
+
+            if (!statesData || statesData.length === 0) {
+                $noData.removeClass('d-none');
+                return;
+            }
+
+            $noData.addClass('d-none');
+
+            statesData.forEach((state, index) => {
+                const country = countriesData.find(c => c.Coun_Id == state.Coun_Id);
+                const isActive = state.IsActive === 'Y';
+
+                // Check if this row matches search
+                const isSearchMatch = searchTerm ? stateRowContainsSearchTerm(state, searchTerm) : false;
+                const rowClass = isSearchMatch ? 'search-match-row' : '';
+
+                // Create row with highlighting
+                const row = `
+                    <tr data-id="${state.Stat_Id}" class="${rowClass}">
+                        <td class="text-center">${index + 1}</td>
+                        <td class="text-center">
+                            <button class="action-btn btn-edit"><i class="bi bi-pencil"></i></button>
+                            <button class="action-btn btn-delete"><i class="bi bi-trash"></i></button>
+                        </td>
+                        <td>${searchTerm ? highlightText(state.Code, searchTerm) : (state.Code || '')}</td>
+                        <td>${searchTerm ? highlightText(state.Name, searchTerm) : (state.Name || '')}</td>
+                        <td>${searchTerm ? highlightText(state.CountryName, searchTerm) : (state.CountryName || '')}</td>
+                        <td>${searchTerm ? highlightText(state.GstCode, searchTerm) : (state.GstCode || '')}</td>
+                        <td class="text-center">
+                            <span class="status-badge ${isActive ? 'status-active' : 'status-inactive'}">
+                                ${isActive ? 'ACTIVE' : 'INACTIVE'}
+                            </span>
+                        </td>
+                    </tr>
+                `;
+
+                $tbody.append(row);
+            });
+
+            // Scroll to first highlighted row
+            if (searchTerm) {
+                setTimeout(() => {
+                    const firstMatch = $('.search-match-row').first();
+                    if (firstMatch.length) {
+                        const tableContainer = $('.table-responsive')[0];
+                        const rowPosition = firstMatch.position().top + tableContainer.scrollTop;
+                        tableContainer.scrollTo({
+                            top: rowPosition - 50,
+                            behavior: 'smooth'
+                        });
+                    }
+                }, 100);
+            }
+
+            // Adjust table height based on content
+            adjustStateTableHeight();
+        }
+        // Function to filter states based on search
+        function filterStates() {
+            const searchTerm = $('#searchState').val().toLowerCase().trim();
+            lastSearchTermState = searchTerm;
+
+            const filteredData = statesData.filter(state => {
+                // Search term filter
+                if (searchTerm && !stateRowContainsSearchTerm(state, searchTerm)) {
+                    return false;
+                }
+                return true;
+            });
+
+            // Render filtered data with highlighting
+            renderStatesTable(filteredData, searchTerm);
+        }
+        // ===== FORM VIEW FUNCTIONS =====
+        // Show form view
+        function showFormView() {
+            $('#listView').addClass('d-none');
+            $('#formView').removeClass('d-none');
+        }
+        // Show list view
+        function showListView() {
+            $('#formView').addClass('d-none');
+            $('#listView').removeClass('d-none');
+            resetForm();
+        }
+        // Reset form to add mode
+        function resetForm() {
+            isEditMode = false;
+            currentStateId = null;
+
+            $('#StateMasterForm')[0].reset();
+            $('#Stat_Id').val('');
+            $('#btnDelete').addClass('d-none');
+            $('#btnSave').html('<i class="bi bi-save me-1"></i> Save');
+            $('#IsActive').prop('checked', true);
+
+            clearValidation();
+        }
+        // Clear button
+        $('#btnClear').click(function() {
+            clearForm();
+        });
+        // Function to clear form
+        function clearForm() {
+            // Reset all form fields
+            $('#StateMasterForm')[0].reset();
+
+            // Clear any validation errors
+            clearValidation();
+
+            // Reset status to Active
+            $('#IsActive').prop('checked', true);
+
+            // If in edit mode, switch to add mode
+            if (isEditMode) {
+                isEditMode = false;
+                currentStateId = null;
+                $('#Stat_Id').val('');
+                $('#btnDelete').addClass('d-none');
+                $('#btnSave').html('<i class="bi bi-save me-1"></i> Save');
+            }
+
+            // Focus on first field
+            $('#Code').focus();
+
+            showNotification('Form cleared', 'info');
+        }
+        // Clear all validation errors
+        function clearValidation() {
+            $('.is-invalid').removeClass('is-invalid');
+            $('.invalid-feedback').hide();
+            $('.form-control').removeClass('is-invalid');
+            $('.form-select').removeClass('is-invalid');
+        }
+        // Load state data into form for editing
+        function loadStateForEdit(stateId) {
+            const state = statesData.find(s => s.Stat_Id == stateId);
+            if (!state) {
+                showNotification('State not found', 'error');
+                return;
+            }
+
+            isEditMode = true;
+            currentStateId = stateId;
+            // Populate form fields
+            $('#Stat_Id').val(state.Stat_Id);
+            $('#Code').val(state.Code || '');
+            $('#Name').val(state.Name || '');
+            $('#Coun_Id').val(state.Coun_Id || '');
+            $('#GstCode').val(state.GstCode || '');
+            $('#IsActive').prop('checked', state.IsActive === 'Y');
+
+            // Update buttons
+            $('#btnDelete').removeClass('d-none');
+            $('#btnSave').html('<i class="bi bi-save me-1"></i> Update');
+
+            clearValidation();
+            showFormView();
+        }
+        // Validate form with real-time feedback
+        function validateForm() {
+            let isValid = true;
+            clearValidation();
+            const requiredFields = ['Code', 'Name', 'Coun_Id'];
+
+            requiredFields.forEach(field => {
+                const $field = $(`#${field}`);
+                if (!$field.val() || $field.val().trim() === '') {
+                    $field.addClass('is-invalid');
+                    isValid = false;
+                }
+            });
+
+            return isValid;
+        }
+        // Save state with Swal
+        function saveState() {
+            if (!validateForm()) {
+                return false;
+            }
+
+            const stateData = {
+                Stat_Id: $('#Stat_Id').val()?.trim() || "0",
+                Code: $('#Code').val()?.trim() || "",
+                Name: $('#Name').val()?.trim() || "",
+                Coun_Id: $('#Coun_Id').val()?.trim() || "",
+                GstCode: $('#GstCode').val()?.trim() || "",
+                IsActive: $('#IsActive').is(':checked') ? "Y" : "N"
+            };
+
+            // Show loading
+            const $btn = $('#btnSave');
+            const originalText = $btn.html();
+            $btn.addClass('btn-loading').prop('disabled', true);
+
+            console.log("Saving state data:", stateData);
+
+            $.ajax({
+                type: "POST",
+                url: '@Url.Action("SAVESTATE", "Masters")',
+                contentType: "application/json; charset=utf-8",
+                data: JSON.stringify(stateData),
+                success: function(response) {
+                    $btn.removeClass('btn-loading').prop('disabled', false).html(originalText);
+
+                    if (response && response.success) {
+                        // Show Swal success message
+                        const country = countriesData.find(c => c.Coun_Id == stateData.Coun_Id);
+                        const countryName = country ? country.Name : '';
+
+                        showSuccessToast(`${isEditMode ? 'Updated' : 'Saved'} successfully`);
+
+                        loadStatesFromServer();
+                        showListView();
+                    } else {
+                        // Show Swal error message
+                        showSuccessToast('❌ ' + (response?.message || `Error ${isEditMode ? 'updating' : 'saving'} state`));
+                    }
+                },
+                error: function (xhr) {
+                    $btn.removeClass('btn-loading').prop('disabled', false).html(originalText);
+
+                    let errorMessage = 'Error saving state';
+                    if (xhr.status === 409) {
+                        errorMessage = xhr.responseText;
+                    }
+
+                    // Show error in the same toast
+                    showSuccessToast('❌ ' + errorMessage);
+                }
+            });
+        }
+        // Function to adjust table container height
+        function adjustStateTableHeight() {
+            const $tableResponsive = $('.table-responsive');
+            const rowCount = $('#statesTableBody tr').length;
+
+            if (rowCount === 0) {
+                $tableResponsive.css('max-height', '200px');
+            } else if (rowCount <= 5) {
+                $tableResponsive.css('max-height', '300px');
+            } else {
+                $tableResponsive.css('max-height', '400px');
+            }
+        }
+        // Bind event handlers
+        function bindEvents() {
+            // Add new button
+            $('#btnAddNew').click(function() {
+                resetForm();
+                showFormView();
+            });
+
+            // Cancel button
+            $('#btnCancel').click(function() {
+                showListView();
+            });
+
+            // Form submission
+            $('#StateMasterForm').submit(function(e) {
+                e.preventDefault();
+                saveState();
+            });
+
+            // Delete button in form
+            $('#btnDelete').click(function() {
+                if (currentStateId) {
+                    deleteState(currentStateId);
+                }
+            });
+
+            // Edit button in table
+            $(document).on('click', '.btn-edit', function() {
+                const stateId = $(this).closest('tr').data('id');
+                loadStateForEdit(stateId);
+            });
+
+            // Delete button in table with Swal
+           $(document).on('click', '.btn-delete', function() {
+                    const stateId = $(this).closest('tr').data('id');
+                    const state = statesData.find(s => s.Stat_Id == stateId);
+                    if (state) {
+                        const $btn = $(this);
+                        const $row = $btn.closest('tr');
+                        // UI feedback
+                        $row.addClass('table-danger');
+                        $btn.prop('disabled', true)
+                            .html('<span class="spinner-border spinner-border-sm"></span>');
+                        $.ajax({
+                            url: '@Url.Action("DELETESTATE", "Masters")',
+                            type: 'POST',
+                            traditional: true,
+                            data: { id: stateId },
+                            success: function(response) {
+                                if (response.success) {
+                                    loadStatesFromServer();
+
+                                    Swal.fire({
+                                        icon: 'success',
+                                        title: 'Deleted!',
+                                        text: response.message,
+                                        timer: 2000,
+                                        showConfirmButton: false
+                                    });
+                                } else {
+                                    Swal.fire('Error!', response.message || 'Delete failed', 'error');
+                                    $btn.prop('disabled', false).html('<i class="bi bi-trash"></i>');
+                                    $row.removeClass('table-danger');
+                                }
+                            },
+                            error: function(xhr) {
+                                $btn.prop('disabled', false).html('<i class="bi bi-trash"></i>');
+                                $row.removeClass('table-danger');
+
+                                Swal.fire({
+                                    icon: 'error',
+                                    title: 'Delete Failed',
+                                    text: xhr.responseText || 'Server error'
+                                });
+                            }
+                        });
+                    }
+                });
+
+            // Real-time validation on input
+            $('input[required], select[required]').on('input change', function() {
+                const $field = $(this);
+                if ($field.val() && $field.val().trim() !== '') {
+                    $field.removeClass('is-invalid');
+                }
+            });
+
+            // ===== SEARCH FUNCTIONALITY =====
+            let searchTimeout;
+            $('#searchState').on('input', function() {
+                clearTimeout(searchTimeout);
+                searchTimeout = setTimeout(() => {
+                    filterStates();
+                }, 300);
+            });
+
+            // Enter key in search triggers search
+            $('#searchState').keypress(function(e) {
+                if (e.which === 13) {
+                    e.preventDefault();
+                    filterStates();
+                }
+            });
+
+            // Clear search on escape
+            $('#searchState').keydown(function(e) {
+                if (e.keyCode === 27) {
+                    $(this).val('');
+                    lastSearchTermState = '';
+                    filterStates();
+                }
+            });
+
+            // Handle window resize for responsive adjustments
+            $(window).resize(function() {
+                adjustStateTableHeight();
+            });
+        }
+        // Show notification
+        function showNotification(message, type = 'info') {
+            // Remove existing toasts
+            $('.toast').remove();
+
+            let toastClass = 'bg-orange';
+            if (type === 'success') toastClass = 'bg-success';
+            else if (type === 'error') toastClass = 'bg-danger';
+
+            let toast = $(`
+                <div class="toast align-items-center text-white ${toastClass} border-0 position-fixed bottom-0 end-0 m-3" role="alert">
+                    <div class="d-flex">
+                        <div class="toast-body">
+                            ${message}
+                        </div>
+                        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+                    </div>
+                </div>
+            `);
+
+            $('body').append(toast);
+            toast.toast({ autohide: true, delay: 3000 }).toast('show');
+
+            toast.on('hidden.bs.toast', function() {
+                $(this).remove();
+            });
+        }
+    });
+</script>

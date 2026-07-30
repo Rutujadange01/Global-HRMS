@@ -1,0 +1,1091 @@
+﻿<section id="MasterSection">
+    <div class="container-fluid py-2">
+        <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+            <!-- HEADER -->
+            <div class="card-header bg-gradient-primary text-white py-2">
+                <div class="row g-2 align-items-center">
+                    <div class="col-12">
+                        <div class="d-flex align-items-center">
+                            <div class="icon-container bg-white bg-opacity-25 rounded-circle p-2 me-2">
+                                <i class="bi bi-bank fs-5"></i>
+                            </div>
+                            <div class="d-flex flex-column">
+                                <h2 class="h5 mb-0 fw-bold">Loan & Advances</h2>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========== LIST VIEW ========== -->
+            <div id="listView" class="card-body p-2 p-md-3">
+                <!-- Search and Add row -->
+                <div class="row g-2 mb-3 align-items-center">
+                    <div class="col-12 col-md-6">
+                        <div class="input-group input-group-sm">
+                            <span class="input-group-text bg-light border-end-0">
+                                <i class="bi bi-search text-muted"></i>
+                            </span>
+                            <input type="text"
+                                   id="loanSearch"
+                                   class="form-control form-control-sm border-start-0"
+                                   placeholder="Search by employee, loan type, status...">
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6 d-flex justify-content-md-end">
+                        <button id="btnAddLoan" class="btn btn-orange btn-sm">
+                            <i class="bi bi-plus-circle me-1"></i> <span class="d-none d-sm-inline">New Loan Request</span>
+                            <span class="d-inline d-sm-none">Add</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- LOANS TABLE -->
+                <div class="table-responsive loan-table-scroll">
+                    <table class="table table-hover table-sm align-middle mb-0" id="loanTable">
+                        <thead class="table-light sticky-top text-center">
+                            <tr>
+                                <th class="text-center">Sr No</th>
+                                <th class="text-center">ACTIONS</th>
+                                <th>Company</th>
+                                <th>Employee</th>
+                                <th>Loan Type</th>
+                                <th>Deduction Type</th>
+                                <th>Request Date</th>
+                                <th class="text-end">Amount</th>
+                                <th class="text-center">Installments</th>
+                                <th class="text-end">Installment Amt</th>
+                                <th class="text-end">Balance</th>
+                                <th>Status</th>
+                                <th>Approved By</th>
+                                <th>Approved Date</th>
+                                <th class="text-end">Approved Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody id="loanTableBody" class="text-center">
+                            <!-- Rows will be populated dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- No data message -->
+                <div id="noLoanData" class="text-center py-5 d-none">
+                    <i class="bi bi-bank text-muted" style="font-size: 3rem;"></i>
+                    <h5 class="text-muted mt-3">No loan requests found</h5>
+                    <p class="text-muted">Click "New Loan Request" to create your first loan entry</p>
+                </div>
+            </div>
+
+            <!-- ========== FORM VIEW ========== -->
+            <div id="formView" class="card-body p-2 p-md-3 d-none">
+                <form id="loanForm">
+                    <input type="hidden" id="LoanId" name="LoanId" value="0">
+
+                    <!-- Row 1: Basic Information -->
+                    <div class="row g-3 mb-3">
+                        <div class="col-12 col-md-3">
+                            <label class="form-label small fw-semibold mb-1"> <span class="text-orange">*</span> Select Company</label>
+                            <select class="form-select form-select-sm companydropdown" id="CompanyID" name="CompanyID">
+                                <option value="">Select Company</option>
+                            </select>
+                        </div>
+                        <div class="col-12 col-md-3">
+                            <label class="form-label small fw-semibold mb-1">
+                                <span class="text-orange">*</span> Employee
+                            </label>
+                            <select id="UserID" name="UserID" class="form-select form-select-sm" required>
+                                <option value="">-- Select Employee --</option>
+                            </select>
+                        </div>
+                        <div class="col-12 col-md-3">
+                            <label class="form-label small fw-semibold mb-1">
+                                <span class="text-orange">*</span> Loan Type
+                            </label>
+                            <select id="LoanType" name="LoanType" class="form-select form-select-sm" required>
+                                <option value="">-- Select Type --</option>
+                                <option value="Loan">Loan</option>
+                                <option value="Advance">Salary Advance</option>
+                                <option value="Emergency">Emergency Loan</option>
+                                <option value="Personal">Personal Loan</option>
+                                <option value="Travel">Travel Advance</option>
+                                <option value="Medical">Medical Loan</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="col-12 col-md-3">
+                            <label class="form-label small fw-semibold mb-1">
+                                <span class="text-orange">*</span> Deduction Type
+                            </label>
+                            <select id="DeductionType" name="DeductionType" class="form-select form-select-sm" required>
+                                <option value="">Select Deduction Type</option>
+                                <option value="Monthly">Monthly</option>
+                                <option value="One-Time">One-Time</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Row 2: Amount & Dates -->
+                    <div class="row g-3 mb-3">
+                        <div class="col-12 col-md-3">
+                            <label class="form-label small fw-semibold mb-1">Request Date</label>
+                            <input type="date" class="form-control form-control-sm bg-light" id="RequestDate" name="RequestDate" readonly>
+                        </div>
+                        <div class="col-12 col-md-3">
+                            <label class="form-label small fw-semibold mb-1">
+                                <span class="text-orange">*</span> Amount (₹)
+                            </label>
+                            <input type="number" step="0.01" class="form-control form-control-sm" id="Amount" name="Amount" required>
+                        </div>
+                        <div class="col-12 col-md-3">
+                            <label class="form-label small fw-semibold mb-1">No. of Installments</label>
+                            <input type="number" class="form-control form-control-sm" id="NoOfInstallments" name="NoOfInstallments" min="1">
+                        </div>
+                        <div class="col-12 col-md-3">
+                            <label class="form-label small fw-semibold mb-1">Installment Amount (₹)</label>
+                            <input type="text" class="form-control form-control-sm bg-light" id="InstallmentAmount" name="InstallmentAmount" readonly>
+                        </div>
+                    </div>
+
+                    <!-- Row 3: Installment Details -->
+                    <div class="row g-3 mb-3">
+                        <div class="col-12 col-md-3">
+                            <label class="form-label small fw-semibold mb-1">Approved Amount (₹)</label>
+                            <input type="number" step="0.01" class="form-control form-control-sm" id="HRApprovedAmount" name="HRApprovedAmount">
+                        </div>
+                        <div class="col-12 col-md-3">
+                            <label class="form-label small fw-semibold mb-1">Balance Amount (₹)</label>
+                            <input type="text" class="form-control form-control-sm bg-light" id="BalanceAmount" name="BalanceAmount" readonly>
+                        </div>
+                        <div class="col-12 col-md-3">
+                            <label class="form-label small fw-semibold mb-1">Start Month</label>
+                            <select id="StartMonth" name="StartMonth" class="form-select form-select-sm">
+                                <option value="1">January</option>
+                                <option value="2">February</option>
+                                <option value="3">March</option>
+                                <option value="4">April</option>
+                                <option value="5">May</option>
+                                <option value="6">June</option>
+                                <option value="7">July</option>
+                                <option value="8">August</option>
+                                <option value="9">September</option>
+                                <option value="10">October</option>
+                                <option value="11">November</option>
+                                <option value="12">December</option>
+                            </select>
+                        </div>
+                        <div class="col-12 col-md-3">
+                            <label class="form-label small fw-semibold mb-1">Start Year</label>
+                            <select id="StartYear" name="StartYear" class="form-select form-select-sm">
+                                @for (int y = DateTime.Now.Year; y <= DateTime.Now.Year + 5; y++)
+                                {
+                                    <option value="@y">@y</option>
+                                }
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Row 4: Approval Details -->
+                    <div class="row g-3 mb-3">
+                        <div class="col-12 col-md-3">
+                            <label class="form-label small fw-semibold mb-1">
+                                <span class="text-orange">*</span> Status
+                            </label>
+                            <select id="Status" name="Status" class="form-select form-select-sm" required>
+                                <option value="Pending">Pending</option>
+                                <option value="Approved">Approved</option>
+                                <option value="Rejected">Rejected</option>
+                                <option value="Verified">Verified</option>
+                                <option value="Closed">Closed</option>
+                                <option value="Cancelled">Cancelled</option>
+                            </select>
+                        </div>
+                        <div class="col-12 col-md-3" hidden>
+                            <label class="form-label small fw-semibold mb-1">Approved By</label>
+                            <select id="ApprovedBy" name="ApprovedBy" class="form-select form-select-sm">
+                                <option value="">-- Select Approver --</option>
+                            </select>
+                        </div>
+                        <div class="col-12 col-md-4">
+                            <label class="form-label small fw-semibold mb-1">Purpose</label>
+                            <input type="text" class="form-control form-control-sm" id="Purpose" name="Purpose" maxlength="500">
+                        </div>
+                    </div>
+
+                    <!-- Row 5: Remarks -->
+                    <div class="row g-3 mb-3">
+                        <div class="col-6">
+                            <label class="form-label small fw-semibold mb-1">Remarks</label>
+                            <textarea class="form-control form-control-sm" id="Remarks" name="Remarks" rows="2"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Row 6: Record Status & Actions -->
+                    <div class="row g-3 mb-3">
+                        <div class="col-12">
+                            <div class="d-flex justify-content-end gap-2">
+                                <button type="button" id="btnCancel" class="btn btn-outline-orange btn-sm px-3">
+                                    <i class="bi bi-x-circle me-1"></i> Cancel
+                                </button>
+                                <button type="button" id="btnReset" class="btn btn-outline-secondary btn-sm px-3">
+                                    <i class="bi bi-arrow-clockwise me-1"></i> Reset
+                                </button>
+                                <button type="submit" id="btnSave" class="btn btn-orange btn-sm px-4">
+                                    <i class="bi bi-save me-1"></i> Submit Request
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index:9999">
+        <div id="loanSuccessToast" class="toast align-items-center text-bg-success border-0 shadow-lg" role="alert">
+            <div class="d-flex">
+                <div class="toast-body fw-semibold" id="loanToastMsg"></div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    /* ===== LOAN MASTER STYLES ===== */
+    :root {
+        --primary: #f15e8c;
+        --secondary: #fdac64;
+        --accent: #f15e8c;
+        --background: #FEFEFE;
+        --card-bg: #FFFFFF;
+        --text-primary: #3f4752;
+        --text-secondary: #6c757d;
+        --border: #e2e8f0;
+        --hover: #f15e8c;
+    }
+    .card {
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+        border-radius: 0.75rem;
+    }
+
+    .card-header.bg-gradient-primary {
+        background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%) !important;
+    }
+
+    .btn-orange {
+        background: var(--primary) !important;
+        border: 1px solid var(--primary) !important;
+        color: white !important;
+        font-weight: 600;
+    }
+
+        .btn-orange:hover {
+            background: var(--hover) !important;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(241,94,140,0.3);
+        }
+
+    .btn-outline-orange {
+        color: var(--primary) !important;
+        border: 2px solid var(--primary) !important;
+        background: transparent;
+        font-weight: 600;
+    }
+
+        .btn-outline-orange:hover {
+            background: var(--primary) !important;
+            color: white !important;
+        }
+
+    /* Table Styles */
+    #loanTable {
+        width: 100%;
+    }
+
+        #loanTable th {
+            background: linear-gradient(to bottom, #f8fafc, #f1f5f9) !important;
+            color: var(--text-primary);
+            font-weight: 700;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            padding: 0.75rem 0.5rem !important;
+            white-space: nowrap;
+        }
+
+        #loanTable td {
+            padding: 0.75rem 0.5rem !important;
+            white-space: nowrap;
+            font-size: 0.85rem;
+        }
+
+    .loan-table-scroll {
+        overflow-x: auto;
+        overflow-y: auto;
+        max-height: calc(100vh - 280px);
+    }
+
+    /* Badge Styles */
+    .badge-active {
+        background: linear-gradient(135deg, #86efac, #4ade80) !important;
+        color: #000 !important;
+        padding: 0.25rem 0.75rem;
+        border-radius: 2rem;
+        font-size: 0.7rem;
+        font-weight: 700;
+        min-width: 70px;
+        display: inline-block;
+        text-align: center;
+    }
+
+    .badge-inactive {
+        background: linear-gradient(135deg, #fca5a5, #f87171) !important;
+        color: #000 !important;
+        padding: 0.25rem 0.75rem;
+        border-radius: 2rem;
+        font-size: 0.7rem;
+        font-weight: 700;
+        min-width: 70px;
+        display: inline-block;
+        text-align: center;
+    }
+
+    .badge-pending {
+        background: #fff3cd !important;
+        color: #856404 !important;
+        padding: 0.25rem 0.75rem;
+        border-radius: 2rem;
+        font-size: 0.7rem;
+        font-weight: 600;
+        display: inline-block;
+    }
+    .badge-closed {
+        background: #fdac64 !important;
+        color: #495057 !important;
+        padding: 0.25rem 0.75rem;
+        border-radius: 2rem;
+        font-size: 0.7rem;
+        font-weight: 600;
+        display: inline-block;
+        border: 1px solid #ced4da !important;
+    }
+    .badge-verified {
+        background: #0783ff8a !important;
+        color: #495057 !important;
+        padding: 0.25rem 0.75rem;
+        border-radius: 2rem;
+        font-size: 0.7rem;
+        font-weight: 600;
+        display: inline-block;
+        border: 1px solid #ced4da !important;
+    }
+
+    .badge-approved {
+        background: #d4edda !important;
+        color: #155724 !important;
+        padding: 0.25rem 0.75rem;
+        border-radius: 2rem;
+        font-size: 0.7rem;
+        font-weight: 600;
+        display: inline-block;
+    }
+
+    .badge-rejected {
+        background: #f8d7da !important;
+        color: #721c24 !important;
+        padding: 0.25rem 0.75rem;
+        border-radius: 2rem;
+        font-size: 0.7rem;
+        font-weight: 600;
+        display: inline-block;
+    }
+
+    .badge-cancelled {
+        background: #e2e3e5 !important;
+        color: #383d41 !important;
+        padding: 0.25rem 0.75rem;
+        border-radius: 2rem;
+        font-size: 0.7rem;
+        font-weight: 600;
+        display: inline-block;
+    }
+
+    /* Form Styles */
+    .form-control, .form-select {
+        border: 2px solid var(--border);
+        border-radius: 0.5rem;
+        font-size: 0.875rem;
+    }
+
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(241,94,140,0.1);
+        }
+
+    .text-orange {
+        color: var(--primary) !important;
+    }
+
+    /* Switch Styles */
+    .form-switch .form-check-input {
+        height: 1.5rem;
+        width: 3rem;
+        cursor: pointer;
+    }
+
+        .form-switch .form-check-input:checked {
+            background-color: var(--primary);
+            border-color: var(--primary);
+        }
+
+    .switch-label-off {
+        color: #6c757d;
+        font-weight: 500;
+    }
+
+    .switch-label-on {
+        color: var(--primary);
+        font-weight: 600;
+        display: none;
+    }
+
+    .form-check-input:checked ~ .form-check-label .switch-label-off {
+        display: none;
+    }
+
+    .form-check-input:checked ~ .form-check-label .switch-label-on {
+        display: inline;
+    }
+
+    /* Action Buttons */
+    .action-btn {
+        width: 32px;
+        height: 32px;
+        padding: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 2px;
+        border-radius: 0.5rem;
+        border: 1px solid var(--border);
+        background: var(--background);
+        color: var(--text-secondary);
+        transition: all 0.2s;
+    }
+
+        .action-btn:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+    /* Search Highlight */
+    .highlight {
+        background-color: #fff3cd !important;
+        color: #856404 !important;
+        padding: 0 2px;
+        border-radius: 2px;
+        font-weight: 500;
+    }
+
+    .search-match-row {
+        border-left: 3px solid var(--primary) !important;
+    }
+
+    /* Responsive */
+    @@media (max-width: 768px) {
+        .loan-table-scroll {
+            max-height: 400px !important;
+        }
+
+        #loanTable td {
+            font-size: 0.75rem;
+            padding: 0.5rem 0.25rem !important;
+        }
+    }
+    /* Ensure all form controls have consistent height */
+    #loanForm .form-control,
+    #loanForm .form-select {
+        height: 38px;
+        line-height: 1.5;
+    }
+
+    /* For textarea, keep auto height but ensure consistent styling */
+    #loanForm textarea.form-control {
+        height: auto;
+        min-height: 38px;
+    }
+
+    /* Make readonly inputs look consistent */
+    #loanForm .form-control[readonly],
+    #loanForm .bg-light {
+        background-color: #e9ecef !important;
+        opacity: 1;
+    }
+
+    /* Ensure all select dropdowns have same height */
+    #loanForm select.form-select-sm,
+    #loanForm input.form-control-sm {
+        height: 38px;
+        padding: 0.5rem 0.75rem;
+        font-size: 0.875rem;
+        line-height: 1.5;
+    }
+
+    /* Consistent focus state */
+    #loanForm .form-control:focus,
+    #loanForm .form-select:focus {
+        border-color: #f15e8c;
+        box-shadow: 0 0 0 0.2rem rgba(241, 94, 140, 0.25);
+    }
+
+    /* Labels styling */
+    #loanForm .form-label {
+        font-weight: 600;
+        margin-bottom: 0.25rem;
+        font-size: 0.8rem;
+        color: #3f4752;
+    }
+
+    /* Required field indicator */
+    .text-orange {
+        color: #f15e8c !important;
+    }
+</style>
+
+<script>
+    $(document).ready(function () {
+        // ================= GLOBAL VARIABLES =================
+        let loanData = [];
+        let currentLoanId = 0;
+        let currentStatus = 'All';
+
+        // ================= INITIALIZATION =================
+        loadLoans();
+        bindEvents();
+        setDefaultRequestDate();
+
+        function setDefaultRequestDate() {
+            $('#RequestDate').val(UniversalDate.getToday());
+        }
+
+        // ================= LOAD LOANS =================
+        function loadLoans() {
+            $.ajax({
+                url: '@Url.Action("GETLOAN", "Loan")',
+                type: 'GET',
+                beforeSend: function () {
+                    $('#loanTableBody').html('<tr><td colspan="14" class="text-center py-4"><div class="spinner-border text-orange" role="status"><span class="visually-hidden">Loading...</span></div></td></tr>');
+                },
+                success: function (response) {
+                    if (Array.isArray(response)) {
+                        loanData = response;
+                        filterTable();
+                        $('#noLoanData').addClass('d-none');
+                        $('#loanTable').removeClass('d-none');
+                    } else if (response.Success && Array.isArray(response.Data)) {
+                        loanData = response.Data;
+                        filterTable();
+                        $('#noLoanData').addClass('d-none');
+                        $('#loanTable').removeClass('d-none');
+                    } else if (response.data && Array.isArray(response.data)) {
+                        loanData = response.data;
+                        filterTable();
+                        $('#noLoanData').addClass('d-none');
+                        $('#loanTable').removeClass('d-none');
+                    } else {
+                        loanData = [];
+                        filterTable();
+                        $('#noLoanData').removeClass('d-none');
+                        $('#loanTable').addClass('d-none');
+                        showToast('Error loading loans: Invalid data format', 'error');
+                    }
+                },
+                error: function (xhr, status, error) {
+                    console.error('AJAX Error:', error);
+                    loanData = [];
+                    filterTable();
+                    $('#noLoanData').removeClass('d-none');
+                    $('#loanTable').addClass('d-none');
+                    showToast('Error loading loans', 'error');
+                }
+            });
+        }
+
+        // ================= BIND EVENTS =================
+        function bindEvents() {
+            $('#btnAddLoan').on('click', function () {
+                resetForm();
+                showFormView();
+            });
+
+            $('#loanForm').on('submit', function (e) {
+                e.preventDefault();
+                if (validateForm()) {
+                    saveLoan();
+                }
+            });
+
+            $('#btnCancel').on('click', function () {
+                showListView();
+                resetForm();
+            });
+
+            $('#btnReset').on('click', function () {
+                resetForm();
+            });
+
+            $('#loanSearch').on('keyup', function () {
+                filterTable();
+            });
+
+            $('#statusFilter').on('change', function () {
+                currentStatus = $(this).val();
+                filterTable();
+            });
+
+            $('#Amount, #NoOfInstallments, #HRApprovedAmount').on('input', function () {
+                calculateInstallmentWithApprovedAmount();
+            });
+
+            $(document).on('change', '.companydropdown', function () {
+                const companyId = $(this).val();
+                if (companyId && companyId !== '0' && companyId !== '') {
+                    loadEmployees(companyId);
+                    loadApprovers(companyId);
+                } else {
+                    $('#UserID').empty().append('<option value="">-- Select Employee --</option>');
+                    $('#ApprovedBy').empty().append('<option value="">-- Select Approver --</option>');
+                }
+            });
+        }
+
+        // ================= LOAD EMPLOYEES =================
+        function loadEmployees(companyId) {
+            if (!companyId) return;
+
+            $.ajax({
+                url: '@Url.Action("GETUSERBYCOMPANYY", "Masters")',
+                type: 'GET',
+                data: { companyId: companyId },
+                success: function (response) {
+                    const select = $('#UserID');
+                    select.empty().append('<option value="">-- Select Employee --</option>');
+
+                    if (Array.isArray(response)) {
+                        response.forEach(emp => {
+                            const displayName = emp.FullName || emp.DisplayName || emp.Username || `User ${emp.UserID}`;
+                            select.append(`<option value="${emp.UserID}">${displayName}</option>`);
+                        });
+                    }
+                },
+                error: function(xhr, status, error) {
+                    console.error('Error loading employees:', error);
+                    showToast('Error loading employees', 'error');
+                }
+            });
+        }
+
+        // ================= LOAD APPROVERS =================
+        function loadApprovers(companyId) {
+            if (!companyId) return;
+
+            $.ajax({
+                url: '@Url.Action("GETUSERBYCOMPANYY", "Masters")',
+                type: 'GET',
+                data: { companyId: companyId },
+                success: function (response) {
+                    const select = $('#ApprovedBy');
+                    select.empty().append('<option value="">-- Select Approver --</option>');
+
+                    if (Array.isArray(response)) {
+                        response.forEach(approver => {
+                            const displayName = approver.FullName || approver.DisplayName || approver.Username || `User ${approver.UserID}`;
+                            select.append(`<option value="${approver.UserID}">${displayName}</option>`);
+                        });
+                    }
+                },
+                error: function(xhr, status, error) {
+                    console.error('Error loading approvers:', error);
+                }
+            });
+        }
+
+        // ================= VALIDATE FORM =================
+        function validateForm() {
+            let isValid = true;
+            $('.is-invalid').removeClass('is-invalid');
+
+            if (!$('#UserID').val()) {
+                $('#UserID').addClass('is-invalid');
+                isValid = false;
+                showToast('Please select an employee', 'error');
+            }
+
+            if (!$('#LoanType').val()) {
+                $('#LoanType').addClass('is-invalid');
+                isValid = false;
+                showToast('Please select loan type', 'error');
+            }
+
+            if (!$('#DeductionType').val()) {
+                $('#DeductionType').addClass('is-invalid');
+                isValid = false;
+                showToast('Please select deduction type', 'error');
+            }
+
+            const amount = parseFloat($('#Amount').val()) || 0;
+            if (amount <= 0) {
+                $('#Amount').addClass('is-invalid');
+                isValid = false;
+                showToast('Please enter valid amount', 'error');
+            }
+
+            return isValid;
+        }
+
+        // ================= SAVE LOAN =================
+        function saveLoan() {
+            const approvedAmount = $('#HRApprovedAmount').val() ? parseFloat($('#HRApprovedAmount').val()) : null;
+            const requestedAmount = parseFloat($('#Amount').val()) || 0;
+            const amountForCalculation = (approvedAmount && approvedAmount > 0) ? approvedAmount : requestedAmount;
+            const noOfInstallments = parseInt($('#NoOfInstallments').val()) || 1;
+            const installmentAmount = amountForCalculation / noOfInstallments;
+            const balanceAmount = amountForCalculation;
+
+            const data = {
+                LoanId: parseInt($('#LoanId').val()) || 0,
+                UserID: parseInt($('#UserID').val()),
+                CompanyID: parseInt($('.companydropdown').val()) || 0,
+                LoanType: $('#LoanType').val(),
+                DeductionType: $('#DeductionType').val(),
+                RequestDate: UniversalDate.formatForServer($('#RequestDate').val()),
+                Amount: requestedAmount,
+                ApprovedAmount: 0,
+                Purpose: $('#Purpose').val(),
+                NoOfInstallments: noOfInstallments.toString(),
+                InstallmentAmount: installmentAmount.toString(),
+                StartMonth: $('#StartMonth').val().toString(),
+                StartYear: $('#StartYear').val().toString(),
+                ApprovedBy:0,
+                HRApprovedAmount: approvedAmount ? approvedAmount.toString() : null,
+                BalanceAmount: balanceAmount.toString(),
+                Status: $('#Status').val(),
+                Remarks: $('#Remarks').val()
+            };
+
+            $('#btnSave').prop('disabled', true).html('<span class="spinner-border spinner-border-sm me-1"></span>Saving...');
+
+            $.ajax({
+                url: '@Url.Action("INSERTLoan", "Loan")',
+                type: 'POST',
+                contentType: 'application/json',
+                data: JSON.stringify(data),
+                success: function (response) {
+                    $('#btnSave').prop('disabled', false).html('<i class="bi bi-save me-1"></i> Submit Request');
+
+                    if (response.success) {
+                        showToast(response.message || 'Loan request saved successfully', 'success');
+                        setTimeout(() => {
+                            showListView();
+                            loadLoans();
+                            resetForm();
+                        }, 1000);
+                    } else {
+                        showToast(response.message || 'Error saving loan request', 'error');
+                    }
+                },
+                error: function (xhr, status, error) {
+                    $('#btnSave').prop('disabled', false).html('<i class="bi bi-save me-1"></i> Submit Request');
+                    showToast('Error saving loan request: ' + error, 'error');
+                    console.error('Save error:', xhr.responseText);
+                }
+            });
+        }
+
+        // ================= EDIT LOAN =================
+        function editLoan(id) {
+            const loan = loanData.find(l => l.LoanId === id);
+            if (loan) {
+                currentLoanId = id;
+                populateFormForEdit(loan);
+                showFormView();
+            }
+        }
+
+        // ================= DELETE LOAN =================
+        function deleteLoan(id) {
+            Swal.fire({
+                title: 'Delete Loan Request?',
+                html: `<p style="color: #dc3545; margin-top: 15px;">⚠️ This action cannot be undone!</p>`,
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'Yes, delete it!',
+                cancelButtonText: 'Cancel',
+                confirmButtonColor: '#f15e8c',
+                cancelButtonColor: '#6c757d',
+                width: '450px',
+                reverseButtons: true
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    $.ajax({
+                        url: '@Url.Action("DELETELOAN", "Loan")',
+                        type: 'POST',
+                        data: { id: id },
+                        success: function (response) {
+                            if (response.success) {
+                                showToast('Loan request deleted successfully', 'success');
+                                loadLoans();
+                                if (currentLoanId === id) {
+                                    showListView();
+                                    resetForm();
+                                }
+                            } else {
+                                showToast(response.message || 'Error deleting loan request', 'error');
+                            }
+                        },
+                        error: function () {
+                            showToast('Error deleting loan request', 'error');
+                        }
+                    });
+                }
+            });
+        }
+
+        // ================= POPULATE FORM FOR EDIT =================
+        function populateFormForEdit(loan) {
+            $('#LoanId').val(loan.LoanId);
+            $('.companydropdown').val(loan.CompanyID || '');
+
+            if (loan.CompanyID) {
+                loadEmployees(loan.CompanyID);
+                loadApprovers(loan.CompanyID);
+                setTimeout(() => {
+                    $('#UserID').val(loan.UserID);
+                    $('#ApprovedBy').val(loan.ApprovedBy || '');
+                }, 500);
+            }
+
+            $('#LoanType').val(loan.LoanType);
+            $('#DeductionType').val(loan.DeductionType || 'Monthly');
+            $('#RequestDate').val(loan.RequestDate ? UniversalDate.formatForInput(loan.RequestDate) : UniversalDate.getToday());
+            $('#Amount').val(loan.Amount);
+            $('#NoOfInstallments').val(loan.NoOfInstallments || 1);
+            $('#StartMonth').val(loan.StartMonth || new Date().getMonth() + 1);
+            $('#StartYear').val(loan.StartYear || new Date().getFullYear());
+            $('#Status').val(loan.Status);
+            $('#Purpose').val(loan.Purpose || '');
+            $('#Remarks').val(loan.Remarks || '');
+            $('#HRApprovedAmount').val(loan.HRApprovedAmount || loan.Amount|| '');
+
+            calculateInstallmentWithApprovedAmount();
+        }
+
+        // ================= CALCULATIONS =================
+        function calculateInstallment() {
+            const amount = parseFloat($('#Amount').val()) || 0;
+            const installments = parseInt($('#NoOfInstallments').val()) || 1;
+
+            if (amount > 0 && installments > 0) {
+                const installmentAmt = amount / installments;
+                $('#InstallmentAmount').val(formatNumber(installmentAmt));
+                $('#BalanceAmount').val(formatNumber(amount));
+            } else {
+                $('#InstallmentAmount').val('');
+                $('#BalanceAmount').val('');
+            }
+        }
+
+        function calculateInstallmentWithApprovedAmount() {
+            const approvedAmount = parseFloat($('#HRApprovedAmount').val()) || 0;
+            const requestedAmount = parseFloat($('#Amount').val()) || 0;
+            const amountToUse = (approvedAmount > 0) ? approvedAmount : requestedAmount;
+            const installments = parseInt($('#NoOfInstallments').val()) || 1;
+
+            if (amountToUse > 0 && installments > 0) {
+                const installmentAmt = amountToUse / installments;
+                $('#InstallmentAmount').val(formatNumber(installmentAmt));
+                $('#BalanceAmount').val(formatNumber(amountToUse));
+
+                // Also update the hidden fields or display values if needed
+                $('#InstallmentAmount').trigger('change');
+            } else {
+                $('#InstallmentAmount').val('');
+                $('#BalanceAmount').val('');
+            }
+        }
+
+        // ================= FILTER TABLE =================
+        function filterTable() {
+            const searchTerm = $('#loanSearch').val().toLowerCase();
+            let filtered = [...loanData];
+
+            if (searchTerm) {
+                filtered = filtered.filter(l =>
+                    (l.FullName && l.FullName.toLowerCase().includes(searchTerm)) ||
+                    (l.EmployeeName && l.EmployeeName.toLowerCase().includes(searchTerm)) ||
+                    (l.LoanType && l.LoanType.toLowerCase().includes(searchTerm)) ||
+                    (l.Status && l.Status.toLowerCase().includes(searchTerm))
+                );
+            }
+
+            if (currentStatus !== 'All') {
+                filtered = filtered.filter(l => l.Status === currentStatus);
+            }
+
+            renderTable(filtered, searchTerm);
+        }
+
+        // ================= RENDER TABLE =================
+        function renderTable(data, searchTerm = '') {
+            const tbody = $('#loanTableBody');
+            tbody.empty();
+
+            if (!data || data.length === 0) {
+                $('#noLoanData').removeClass('d-none');
+                $('#loanTable').addClass('d-none');
+                return;
+            }
+
+            $('#noLoanData').addClass('d-none');
+            $('#loanTable').removeClass('d-none');
+
+            const highlightText = (text) => {
+                if (!text || text === '-' || !searchTerm) return escapeHtml(text);
+                text = text.toString();
+                const escapedText = escapeHtml(text);
+                const escapedSearchTerm = escapeHtml(searchTerm);
+                if (escapedText.toLowerCase().includes(escapedSearchTerm.toLowerCase())) {
+                    const regex = new RegExp(`(${escapedSearchTerm.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
+                    return escapedText.replace(regex, '<span class="highlight">$1</span>');
+                }
+                return escapedText;
+            };
+
+            data.forEach((item, index) => {
+                let statusClass = 'badge-pending';
+                let displayStatus = '';
+
+                switch(item.Status) {
+                    case 'Pending':
+                        statusClass = 'badge-pending';
+                        displayStatus = 'Pending';
+                        break;
+                    case 'Approved':
+                        statusClass = 'badge-approved';
+                        displayStatus = 'Approved';
+                        break;
+                    case 'Rejected':
+                        statusClass = 'badge-rejected';
+                        displayStatus = 'Rejected';
+                        break;
+                    case 'Closed':
+                        statusClass = 'badge-closed';
+                        displayStatus = 'Closed';
+                        break;
+                    case 'Verified':
+                        statusClass = 'badge-verified';
+                        displayStatus = 'Verified';
+                        break;
+                    case 'Cancelled':
+                        statusClass = 'badge-cancelled';
+                        displayStatus = 'Cancelled';
+                        break;
+                    default:
+                        displayStatus = item.Status || 'Pending';
+                }
+                const row = `
+                    <tr data-loanid="${item.LoanId}">
+                        <td class="text-center">${index + 1}</td>
+                        <td class="text-center">
+                            <button class="action-btn edit-loan" title="Edit" data-id="${item.LoanId}">
+                                <i class="bi bi-pencil"></i>
+                            </button>
+                            <button class="action-btn delete-loan" title="Delete" data-id="${item.LoanId}">
+                                <i class="bi bi-trash"></i>
+                            </button>
+                        </td>
+                        <td>${highlightText(item.CompanyName ||'-')}</td>
+                        <td>${highlightText(item.FullName || item.EmployeeName || '-')}</td>
+                        <td>${highlightText(item.LoanType || '-')}</td>
+                        <td>${highlightText(item.DeductionType || '-')}</td>
+                       <td>${item.RequestDate ? UniversalDate.formatDisplay(item.RequestDate) : '-'}</td>
+                        <td class="text-end">₹${formatNumber(item.Amount)}</td>
+                        <td class="text-center">${item.NoOfInstallments || '-'}</td>
+                        <td class="text-end">₹${formatNumber(item.InstallmentAmount)}</td>
+                        <td class="text-end">₹${formatNumber(item.BalanceAmount)}</td>
+                        <td><span class="${statusClass}">${displayStatus}</span></td>
+                        <td>${escapeHtml(item.ApprovedByName) || '-'}</td>
+                       <td>${item.ApprovedDate ? UniversalDate.formatDisplay(item.ApprovedDate) : '-'}</td>
+                        <td class="text-end">${item.HRApprovedAmount ? '₹' + formatNumber(item.HRApprovedAmount) : '-'}</td>
+                    </tr>
+                `;
+                tbody.append(row);
+            });
+
+            $('.edit-loan').on('click', function () {
+                const id = $(this).data('id');
+                editLoan(id);
+            });
+
+            $('.delete-loan').on('click', function () {
+                const id = $(this).data('id');
+                deleteLoan(id);
+            });
+        }
+
+        // ================= VIEW MANAGEMENT =================
+        function showFormView() {
+            $('#listView').addClass('d-none');
+            $('#formView').removeClass('d-none');
+        }
+
+        function showListView() {
+            $('#formView').addClass('d-none');
+            $('#listView').removeClass('d-none');
+            currentLoanId = 0;
+        }
+
+        // ================= FORM RESET =================
+        function resetForm() {
+            currentLoanId = 0;
+            $('#loanForm')[0].reset();
+            $('#LoanId').val('0');
+            $('.companydropdown').val('');
+            $('#UserID').empty().append('<option value="">-- Select Employee --</option>');
+            $('#ApprovedBy').empty().append('<option value="">-- Select Approver --</option>');
+            setDefaultRequestDate();
+            $('#StartMonth').val(new Date().getMonth() + 1);
+            $('#StartYear').val(new Date().getFullYear());
+            $('#Status').val('P');
+            $('.is-invalid').removeClass('is-invalid');
+            calculateInstallment();
+        }
+
+        // ================= UTILITY FUNCTIONS =================
+        function formatNumber(num) {
+            if (!num && num !== 0) return '0.00';
+            return parseFloat(num).toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,');
+        }
+
+        function showToast(message, type = 'success') {
+            const toast = $('#loanSuccessToast');
+            const toastBody = $('#loanToastMsg');
+            toast.removeClass('text-bg-success text-bg-danger text-bg-warning')
+                .addClass(type === 'success' ? 'text-bg-success' :
+                    type === 'error' ? 'text-bg-danger' : 'text-bg-warning');
+            toastBody.text(message);
+            const bsToast = new bootstrap.Toast(toast[0], { autohide: true, delay: 3000 });
+            bsToast.show();
+        }
+
+        function escapeHtml(text) {
+            if (!text) return text;
+            const map = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' };
+            return text.toString().replace(/[&<>"']/g, m => map[m]);
+        }
+    });
+</script>

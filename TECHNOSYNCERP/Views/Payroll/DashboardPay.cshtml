@@ -1,0 +1,487 @@
+﻿<!-- Views/Payroll/Dashboard.cshtml -->
+@{
+    ViewBag.Title = "Payroll Dashboard";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<section id="MasterSection">
+    <div class="container-fluid py-2">
+        <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+            <!-- HEADER -->
+            <div class="card-header bg-gradient-primary text-white py-2">
+                <div class="row g-2 align-items-center">
+                    <div class="col-12">
+                        <div class="d-flex align-items-center">
+                            <div class="icon-container bg-white bg-opacity-25 rounded-circle p-2 me-2">
+                                <i class="bi bi-calculator fs-5"></i>
+                            </div>
+                            <div class="d-flex flex-column">
+                                <h2 class="h5 mb-0 fw-bold">Payroll Dashboard</h2>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-body p-2 p-md-3">
+                <!-- Statistics Cards -->
+                <div class="row g-3 mb-4">
+                    <div class="col-12 col-md-3">
+                        <div class="card stat-card border-0 bg-gradient-primary-light">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <h6 class="text-muted mb-2">Total Employees</h6>
+                                        <h3 class="mb-0 fw-bold" id="totalEmployees">0</h3>
+                                    </div>
+                                    <div class="stat-icon bg-primary bg-opacity-10 rounded-circle p-3">
+                                        <i class="bi bi-people fs-4 text-primary"></i>
+                                    </div>
+                                </div>
+                                <div class="mt-3">
+                                    <span class="badge bg-success" id="activeEmployees">0</span> Active
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-md-3">
+                        <div class="card stat-card border-0 bg-gradient-success-light">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <h6 class="text-muted mb-2">Monthly Gross</h6>
+                                        <h3 class="mb-0 fw-bold" id="monthlyGross">₹0</h3>
+                                    </div>
+                                    <div class="stat-icon bg-success bg-opacity-10 rounded-circle p-3">
+                                        <i class="bi bi-cash-stack fs-4 text-success"></i>
+                                    </div>
+                                </div>
+                                <div class="mt-3">
+                                    <span class="badge bg-info" id="monthlyNet">₹0</span> Net Pay
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-md-3">
+                        <div class="card stat-card border-0 bg-gradient-warning-light">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <h6 class="text-muted mb-2">Pending Loans</h6>
+                                        <h3 class="mb-0 fw-bold" id="pendingLoans">0</h3>
+                                    </div>
+                                    <div class="stat-icon bg-warning bg-opacity-10 rounded-circle p-3">
+                                        <i class="bi bi-bank fs-4 text-warning"></i>
+                                    </div>
+                                </div>
+                                <div class="mt-3">
+                                    <span class="badge bg-warning">Awaiting Approval</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-md-3">
+                        <div class="card stat-card border-0 bg-gradient-info-light">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <h6 class="text-muted mb-2">Processed Payrolls</h6>
+                                        <h3 class="mb-0 fw-bold" id="processedPayrolls">0</h3>
+                                    </div>
+                                    <div class="stat-icon bg-info bg-opacity-10 rounded-circle p-3">
+                                        <i class="bi bi-file-check fs-4 text-info"></i>
+                                    </div>
+                                </div>
+                                <div class="mt-3">
+                                    <span class="badge bg-info">This Year</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Row -->
+                <div class="row g-3 mb-4">
+                    <div class="col-12 col-md-8">
+                        <div class="card border-0 shadow-sm">
+                            <div class="card-header bg-light py-2">
+                                <h6 class="mb-0 fw-semibold">Monthly Payroll Trend</h6>
+                            </div>
+                            <div class="card-body">
+                                <canvas id="payrollChart" style="height: 300px;"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <div class="card border-0 shadow-sm">
+                            <div class="card-header bg-light py-2">
+                                <h6 class="mb-0 fw-semibold">Quick Actions</h6>
+                            </div>
+                            <div class="card-body">
+                                <div class="d-grid gap-2">
+                                    <button class="btn btn-orange btn-sm" onclick="location.href='@Url.Action("ProcessPayroll", "Payroll")'">
+                                        <i class="bi bi-play-circle me-2"></i>Process Payroll
+                                    </button>
+                                    <button class="btn btn-outline-orange btn-sm" onclick="location.href='@Url.Action("EmployeeSalary", "Payroll")'">
+                                        <i class="bi bi-person-badge me-2"></i>Manage Salary
+                                    </button>
+                                    <button class="btn btn-outline-orange btn-sm" onclick="location.href='@Url.Action("LoanAdvances", "Payroll")'">
+                                        <i class="bi bi-bank me-2"></i>Loan Advances
+                                    </button>
+                                    <button class="btn btn-outline-orange btn-sm" onclick="location.href='@Url.Action("Reports", "Payroll")'">
+                                        <i class="bi bi-file-earmark-text me-2"></i>Reports
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Payrolls -->
+                <div class="row g-3 mb-4">
+                    <div class="col-12">
+                        <div class="card border-0 shadow-sm">
+                            <div class="card-header bg-light py-2 d-flex justify-content-between align-items-center">
+                                <h6 class="mb-0 fw-semibold">Recent Payrolls</h6>
+                                <a href="@Url.Action("ProcessPayroll", "Payroll")" class="text-orange text-decoration-none">View All</a>
+                            </div>
+                            <div class="card-body p-0">
+                                <div class="table-responsive">
+                                    <table class="table table-hover table-sm mb-0" id="recentPayrollsTable">
+                                        <thead class="table-light">
+                                            <tr>
+                                                <th>Payroll #</th>
+                                                <th>Month</th>
+                                                <th>Year</th>
+                                                <th>Employees</th>
+                                                <th>Total Net</th>
+                                                <th>Status</th>
+                                                <th>Processed By</th>
+                                                <th>Processed Date</th>
+                                                <th>Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="recentPayrollsBody">
+                                            <tr>
+                                                <td colspan="9" class="text-center py-3">Loading...</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Loans -->
+                <div class="row g-3">
+                    <div class="col-12">
+                        <div class="card border-0 shadow-sm">
+                            <div class="card-header bg-light py-2 d-flex justify-content-between align-items-center">
+                                <h6 class="mb-0 fw-semibold">Recent Loan Requests</h6>
+                                <a href="@Url.Action("LoanAdvances", "Payroll")" class="text-orange text-decoration-none">View All</a>
+                            </div>
+                            <div class="card-body p-0">
+                                <div class="table-responsive">
+                                    <table class="table table-hover table-sm mb-0" id="recentLoansTable">
+                                        <thead class="table-light">
+                                            <tr>
+                                                <th>Employee</th>
+                                                <th>Loan Type</th>
+                                                <th>Amount</th>
+                                                <th>Request Date</th>
+                                                <th>Status</th>
+                                                <th>Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="recentLoansBody">
+                                            <tr>
+                                                <td colspan="6" class="text-center py-3">Loading...</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    :root {
+        --primary: #f15e8c;
+        --secondary: #fdac64;
+    }
+
+    .bg-gradient-primary {
+        background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%) !important;
+    }
+
+    .bg-gradient-primary-light {
+        background: linear-gradient(135deg, rgba(241,94,140,0.1) 0%, rgba(253,172,100,0.1) 100%);
+        border-left: 4px solid var(--primary);
+    }
+
+    .bg-gradient-success-light {
+        background: linear-gradient(135deg, rgba(40,167,69,0.1) 0%, rgba(40,167,69,0.05) 100%);
+        border-left: 4px solid #28a745;
+    }
+
+    .bg-gradient-warning-light {
+        background: linear-gradient(135deg, rgba(255,193,7,0.1) 0%, rgba(255,193,7,0.05) 100%);
+        border-left: 4px solid #ffc107;
+    }
+
+    .bg-gradient-info-light {
+        background: linear-gradient(135deg, rgba(23,162,184,0.1) 0%, rgba(23,162,184,0.05) 100%);
+        border-left: 4px solid #17a2b8;
+    }
+
+    .stat-card {
+        transition: transform 0.3s;
+    }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1) !important;
+        }
+
+    .stat-icon {
+        width: 50px;
+        height: 50px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .btn-orange {
+        background: var(--primary) !important;
+        border: 1px solid var(--primary) !important;
+        color: white !important;
+    }
+
+        .btn-orange:hover {
+            background: #e04d7a !important;
+        }
+
+    .btn-outline-orange {
+        color: var(--primary) !important;
+        border: 1px solid var(--primary) !important;
+    }
+
+        .btn-outline-orange:hover {
+            background: var(--primary) !important;
+            color: white !important;
+        }
+
+    .text-orange {
+        color: var(--primary) !important;
+    }
+
+    .badge-status-approved {
+        background: #d4edda;
+        color: #155724;
+        padding: 0.25rem 0.75rem;
+        border-radius: 2rem;
+        font-size: 0.7rem;
+        font-weight: 600;
+    }
+
+    .badge-status-pending {
+        background: #fff3cd;
+        color: #856404;
+        padding: 0.25rem 0.75rem;
+        border-radius: 2rem;
+        font-size: 0.7rem;
+        font-weight: 600;
+    }
+
+    .badge-status-completed {
+        background: #d1ecf1;
+        color: #0c5460;
+        padding: 0.25rem 0.75rem;
+        border-radius: 2rem;
+        font-size: 0.7rem;
+        font-weight: 600;
+    }
+</style>
+
+
+<script>
+    $(document).ready(function () {
+        loadDashboardData();
+    });
+
+    function loadDashboardData() {
+        $.ajax({
+            url: '@Url.Action("GetDashboardData", "Payroll")',
+            type: 'GET',
+            dataType: 'json',
+            success: function (response) {
+                if (response.Success) {
+                    updateDashboard(response.Data);
+                } else {
+                    showError(response.Message);
+                }
+            },
+            error: function () {
+                showError('Error loading dashboard data');
+            }
+        });
+    }
+
+    function updateDashboard(data) {
+        // Update stats
+        $('#totalEmployees').text(data.TotalEmployees);
+        $('#activeEmployees').text(data.ActiveEmployees);
+        $('#monthlyGross').text('₹' + formatNumber(data.MonthlyGross));
+        $('#monthlyNet').text('₹' + formatNumber(data.MonthlyNet));
+        $('#pendingLoans').text(data.PendingLoans);
+        $('#processedPayrolls').text(data.ProcessedPayrolls);
+
+        // Update recent payrolls table
+        updateRecentPayrolls(data.RecentPayrolls);
+
+        // Update recent loans table
+        updateRecentLoans(data.RecentLoans);
+
+        // Initialize chart with sample data (you can replace with actual data)
+        initPayrollChart();
+    }
+
+    function updateRecentPayrolls(payrolls) {
+        const tbody = $('#recentPayrollsBody');
+        tbody.empty();
+
+        if (!payrolls || payrolls.length === 0) {
+            tbody.html('<tr><td colspan="9" class="text-center py-3">No recent payrolls found</td></tr>');
+            return;
+        }
+
+        payrolls.forEach(p => {
+            const statusClass = p.Status === 'Completed' ? 'badge-status-completed' :
+                              p.Status === 'Processing' ? 'badge-status-pending' : 'badge-status-approved';
+
+            const row = `
+                <tr>
+                    <td>${p.PayrollNumber || '-'}</td>
+                    <td>${p.MonthName || ''}</td>
+                    <td>${p.Year || ''}</td>
+                    <td>${p.TotalEmployees || 0}</td>
+                    <td>₹${formatNumber(p.TotalNetPay || 0)}</td>
+                    <td><span class="${statusClass}">${p.Status || ''}</span></td>
+                    <td>${p.ProcessedByName || '-'}</td>
+                    <td>${p.ProcessedDate ? new Date(p.ProcessedDate).toLocaleDateString() : '-'}</td>
+                    <td>
+                        <button class="btn btn-sm btn-link text-orange" onclick="viewPayroll(${p.PayrollId})">
+                            <i class="bi bi-eye"></i>
+                        </button>
+                    </td>
+                </tr>
+            `;
+            tbody.append(row);
+        });
+    }
+
+    function updateRecentLoans(loans) {
+        const tbody = $('#recentLoansBody');
+        tbody.empty();
+
+        if (!loans || loans.length === 0) {
+            tbody.html('<tr><td colspan="6" class="text-center py-3">No recent loan requests found</td></tr>');
+            return;
+        }
+
+        loans.forEach(l => {
+            const statusClass = l.Status === 'Approved' ? 'badge-status-approved' :
+                              l.Status === 'Pending' ? 'badge-status-pending' : 'badge-status-completed';
+
+            const row = `
+                <tr>
+                    <td>${l.EmployeeName || ''} (${l.EmployeeCode || ''})</td>
+                    <td>${l.LoanType || ''}</td>
+                    <td>₹${formatNumber(l.Amount || 0)}</td>
+                    <td>${l.RequestDate ? new Date(l.RequestDate).toLocaleDateString() : '-'}</td>
+                    <td><span class="${statusClass}">${l.Status || ''}</span></td>
+                    <td>
+                        <button class="btn btn-sm btn-link text-orange" onclick="viewLoan(${l.LoanId})">
+                            <i class="bi bi-eye"></i>
+                        </button>
+                    </td>
+                </tr>
+            `;
+            tbody.append(row);
+        });
+    }
+
+    function initPayrollChart() {
+        const ctx = document.getElementById('payrollChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+                datasets: [{
+                    label: 'Gross Pay',
+                    data: [120000, 125000, 128000, 130000, 132000, 135000, 138000, 140000, 142000, 145000, 148000, 150000],
+                    borderColor: '#f15e8c',
+                    backgroundColor: 'rgba(241,94,140,0.1)',
+                    tension: 0.4,
+                    fill: true
+                }, {
+                    label: 'Net Pay',
+                    data: [110000, 114000, 117000, 119000, 121000, 124000, 126000, 128000, 130000, 133000, 135000, 137000],
+                    borderColor: '#fdac64',
+                    backgroundColor: 'rgba(253,172,100,0.1)',
+                    tension: 0.4,
+                    fill: true
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom'
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            callback: function(value) {
+                                return '₹' + value.toLocaleString();
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    }
+
+    function viewPayroll(id) {
+        window.location.href = '@Url.Action("ProcessPayroll", "Payroll")?id=' + id;
+    }
+
+    function viewLoan(id) {
+        window.location.href = '@Url.Action("LoanAdvances", "Payroll")?id=' + id;
+    }
+
+    function formatNumber(num) {
+        return num.toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,');
+    }
+
+    function showError(message) {
+        Swal.fire({
+            icon: 'error',
+            title: 'Error',
+            text: message,
+            confirmButtonColor: '#f15e8c'
+        });
+    }
+</script>

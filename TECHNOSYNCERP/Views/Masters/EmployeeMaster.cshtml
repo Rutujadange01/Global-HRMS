@@ -1,0 +1,3356 @@
+﻿     <section id="MasterSection" >
+
+    <div class="container-fluid py-2">
+        <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+
+            <!-- Header with Toggle Button -->
+            <div class="card-header bg-gradient-primary text-white py-2">
+                <div class="d-flex align-items-center justify-content-between">
+                    <div class="d-flex align-items-center">
+                        <div class="icon-container rounded-circle p-2 me-2">
+                            <i class="bi bi-person-badge fs-5"></i>
+                        </div>
+                        <div>
+                            <h2 class="h5 mb-0 fw-bold">Employee</h2>
+                          </div>
+                    </div>
+                   
+                </div>
+            </div>
+
+            <!-- Form Container (Initially Visible) -->
+            <div id="formContainer" class="card-body p-3 d-none">
+                <form id="employeeForm">
+                   
+                    <!-- Hidden -->
+                    <input type="hidden" id="EmpID" name="EmpID">
+                    <input type="hidden" id="AttachmentID" name="AttachmentID">
+
+                    <!-- Row 1 -->
+                    <div class="row g-3">
+                        <div class="col-12 col-md-3">
+                            <label class="form-label">Company</label>
+                            <select id="CompanyID" class="form-select">
+                                <option value="">Select Company</option>
+                            </select>
+                        </div>
+
+                        <div class="col-12 col-md-3">
+                            <label class="form-label">Department</label>
+                            <select id="DepartmentID" class="form-select">
+                                <option value="">Select Department</option>
+                            </select>
+                        </div>
+                        <div class="col-12 col-md-3">
+                            <label class="form-label">Employment Type</label>
+                            <select id="EmploymentType" class="form-select">
+                                <option value="">Select</option>
+                                <option>Permanent</option>
+                                <option>Contract</option>
+                                <option>Intern</option>
+                            </select>
+                        </div>
+
+                        <div class="col-12 col-md-3">
+                            <label class="form-label">Shift Group</label>
+                            <select id="ShiftGroupID" class="form-select">
+                                <option value="">Select Shift</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Row 2 -->
+                    <div class="row g-3 mt-1">
+                        <div class="col-12 col-md-3">
+                            <label class="form-label">Employee Code</label>
+                            <input type="text" id="EmpCode" class="form-control" placeholder="Enter employee code">
+                         </div>
+
+                        <div class="col-12 col-md-3">
+                            <label class="form-label">First Name</label>
+                            <input type="text" id="FristName" class="form-control">
+                        </div>
+
+                        <div class="col-12 col-md-3">
+                            <label class="form-label">Middle Name</label>
+                            <input type="text" id="MiddleName" class="form-control">
+                        </div>
+
+                        <div class="col-12 col-md-3">
+                            <label class="form-label">Last Name</label>
+                            <input type="text" id="LastName" class="form-control">
+                        </div>
+                    </div>
+
+                    <!-- Row 3 -->
+                    <div class="row g-3 mt-1">
+                        <div class="col-12 col-md-3">
+                            <label class="form-label">Gender</label>
+                            <select id="Gender" class="form-select">
+                                <option value="">Select</option>
+                                <option value="M">Male</option>
+                                <option value="F">Female</option>
+
+                            </select>
+                        </div>
+
+                        <div class="col-12 col-md-3">
+                            <label class="form-label">Holiday Group</label>
+                            <select id="HolidayID" class="form-select">
+                                <option value="">Select Holiday</option>
+                            </select>
+                        </div>
+                        <div class="col-12 col-md-3">
+                            <label class="form-label">Date of Joining</label>
+                            <input type="date" id="Date_of_Joining" class="form-control">
+                        </div>
+
+                        <div class="col-12 col-md-3">
+                            <label class="form-label">Date of Confirmation</label>
+                            <input type="date" id="Date_of_Confirmation" class="form-control">
+                        </div>
+                    </div>
+
+                    <!-- Row 4 -->
+                    <div class="row g-3 mt-1">
+                        <div class="col-12 col-md-3">
+                            <label class="form-label">Status</label>
+                            <select id="Status" class="form-select">
+                                <option value="W">Working</option>
+                                <option value="R">Resign</option>
+                            </select>
+                        </div>
+
+                        <div class="col-12 col-md-3">
+                            <label class="form-label">Date of Resigning</label>
+                            <input type="date" id="Date_of_Resigning" class="form-control" disabled>
+                            <small class="text-muted" id="resignDateHint">Enabled only when status is "R"</small>
+                        </div>
+
+                        <div class="col-12 col-md-3">
+                            <label class="form-label">Address</label>
+                            <input type="text" id="Location" class="form-control">
+                        </div>
+                        <div class="col-12 col-md-3">
+                            <label class="form-label">Is Active</label>
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" id="IsActive" checked>
+                                <label class="form-check-label ms-2">
+                                    Active
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Row 5 -->
+                    <div class="row g-3 mt-1 align-items-center">
+                        <!-- UserImage Field -->
+                        <div class="col-12 col-md-4">
+                            <label class="form-label">UserImage</label>
+                            <div class="UserImage-upload-container">
+                                <!-- Hidden inputs to store image data -->
+                                <input type="hidden" id="UserImage" name="UserImage">
+                                <input type="hidden" id="UserImageFileName" name="UserImageFileName">
+
+                                <!-- Camera preview -->
+                                <div id="cameraPreview" class="mb-2 d-none">
+                                    <video id="cameraStream" class="rounded" width="100%" height="180" autoplay playsinline></video>
+                                    <canvas id="UserImageCanvas" class="d-none"></canvas>
+                                </div>
+
+                                <!-- Action buttons -->
+                                <div class="btn-group w-100" role="group">
+                                    <button type="button" id="captureUserImageBtn" class="btn btn-outline-primary btn-sm">
+                                        <i class="bi bi-camera"></i> Capture Image
+                                    </button>
+                                    <button type="button" id="saveImageBtn" class="btn btn-success btn-sm" style="display: none;">
+                                        <i class="bi bi-check-circle"></i> Save Image
+                                    </button>
+                                    <button type="button" id="clearUserImageBtn" class="btn btn-outline-danger btn-sm" style="display: none;">
+                                        <i class="bi bi-x-circle"></i> Clear
+                                    </button>
+                                </div>
+
+                                <!-- Camera controls -->
+                                <div id="cameraControls" class="mt-2 d-none">
+                                    <div class="btn-group w-100 mb-2" role="group">
+                                        <button type="button" id="switchCameraBtn" class="btn btn-outline-secondary btn-sm">
+                                            <i class="bi bi-arrow-left-right"></i> Switch Camera
+                                        </button>
+                                        <button type="button" id="takeUserImageBtn" class="btn btn-orange btn-sm">
+                                            <i class="bi bi-camera-fill"></i> Take UserImage
+                                        </button>
+                                        <button type="button" id="cancelCaptureBtn" class="btn btn-outline-orange btn-sm px-3">
+                                            <i class="bi bi-x-circle"></i> Cancel
+                                        </button>
+                                    </div>
+                                    <small class="text-muted d-block text-center">
+                                        <i class="bi bi-info-circle"></i> Front/Back camera available
+                                    </small>
+                                </div>
+
+                                <!-- Status indicator --><div id="userImagePreview" class="mt-2 d-none">
+                                    <img id="userPreviewImage"class="img-fluid rounded"style="max-height:80px;" />
+                                </div>
+
+                                <div id="UserImageStatus" class="mt-2 small text-center">
+                                    <span class="badge bg-success" id="UserImageSavedIndicator" style="display: none;">
+                                        <i class="bi bi-check-circle me-1"></i> Image Saved
+                                    </span>
+                                    <span id="noUserImageMessage" class="text-muted small">
+                                        <i class="bi bi-camera me-1"></i> No UserImage captured
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Aadhar Section -->
+                        <div class="col-12 col-md-4">
+                            <label class="form-label">Aadhar No & Image</label>
+                            <div class="d-flex align-items-start gap-2">
+                                <!-- Aadhar number input -->
+                                <div class="flex-grow-1">
+                                    <input type="text" id="Aadhar_No" class="form-control" placeholder="Enter Aadhar Number">
+                                </div>
+                                <!-- Aadhar image upload button -->
+                                <div>
+                                    <input type="file"id="Aadhar_Image" class="d-none"accept="image/*">
+                                    <button class="btn btn-outline-secondary"type="button" title="Upload Aadhar Image">
+                                        <i class="bi bi-upload"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Hidden inputs for Aadhar image -->
+                            <input type="hidden" id="Aadhar_Image_Base64" name="Aadhar_Image_Base64">
+                            <input type="hidden" id="Aadhar_Image_FileName" name="Aadhar_Image_FileName">
+
+                            <!-- Aadhar Image Preview -->
+                            <div id="aadharImagePreviewContainer" class="mt-2">
+                                <div id="aadharImagePreview" class="d-none">
+                                    <div class="d-flex align-items-center justify-content-between bg-light rounded p-2 border">
+                                        <div class="d-flex align-items-center">
+                                            <!-- Image preview -->
+                                            <div class="position-relative me-2">
+                                                <img id="aadharPreviewImage"class="rounded border"style="width: 70px; height: 50px; object-fit: cover;">
+                                                <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-success">
+                                                    <i class="bi bi-check"></i>
+                                                </span>
+                                            </div>
+
+                                            <!-- File info -->
+                                            <div>
+                                                <small id="aadharFileName" class="text-success fw-semibold d-block"></small>
+                                                <small id="aadharFileSize" class="text-muted"></small>
+                                            </div>
+                                        </div>
+
+                                        <!-- Clear button -->
+                                        <button type="button"class="btn btn-sm btn-outline-danger" title="Remove image">
+                                            <i class="bi bi-x"></i>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Status message -->
+                                <div id="aadharImageStatus" class="mt-1">
+                                    <span class="badge bg-secondary" id="noAadharImageMessage">
+                                        <i class="bi bi-image me-1"></i> No image uploaded
+                                    </span>
+                                </div>
+                            </div>
+                            <small class="text-muted d-block mt-1">Upload Aadhar card image (jpg, png, max 5MB)</small>
+                        </div>
+                    </div>
+                    <!-- Buttons Section - Update this part -->
+                    <div class="d-flex justify-content-end gap-2 border-top pt-3 mt-3">
+                        <button type="button" id="cancelBtn" class="btn btn-outline-secondary btn-sm">
+                            <i class="bi bi-x-circle me-1"></i> Cancel
+                        </button>
+                        <button type="button" id="clearFormBtn" class="btn btn-secondary btn-sm px-3">
+                            <i class="bi bi-arrow-counterclockwise me-1"></i> Reset
+                        </button>
+                        <button type="submit" id="submitButton" class="btn btn-orange btn-sm">
+                            <i class="bi bi-save me-1"></i> Save
+                        </button>
+                    </div>
+                </form>
+            </div>
+             <!-- Table Container -->
+            <div id="tableContainer" class="card-body p-3">
+                <!-- ========== TABLE CONTROLS (SEARCH + ADD) ========== -->
+                <div class="row align-items-center mb-3">
+                    <!-- SEARCH BAR -->
+                    <div class="col-12 col-md-6">
+                        <div class="input-group input-group-sm">
+                            <span class="input-group-text bg-light">
+                                <i class="bi bi-search text-muted"></i>
+                            </span>
+                            <input type="text"id="searchEmployee"class="form-control form-control-sm"placeholder="Search employees by code, name, department, etc...">
+                        </div>
+                    </div>
+
+                    <!-- ADD BUTTON -->
+                    <div class="col-12 col-md-6 d-flex justify-content-md-end mt-2 mt-md-0">
+                        <button id="addNewEmployeeBtn" class="btn btn-orange btn-sm">
+                            <i class="bi bi-plus-circle me-1"></i>
+                            <span class="d-none d-sm-inline">Add</span>
+                            <span class="d-inline d-sm-none">Add New</span>
+                        </button>
+                    </div>
+
+                </div>
+                <!-- ========== END CONTROLS ========== -->
+                <!-- ========== TABLE ========== -->
+                <div class="table-responsive">
+                    <table class="table table-hover table-sm align-middle mb-0" id="employeeTable">
+                        <thead class="table-light sticky-top" style="top: 0;">
+                            <tr>
+                                <th class="text-center" style="width:50px;">Sr No</th>
+                                <th class="text-center" style="width:100px;">Actions</th>
+                                <th class="text-center company-col" style="width:150px;">Company</th>
+                                <th class="text-center" style="width:120px;">Department</th>
+                                <th class="text-center" style="width:100px;">Emp Code</th>
+                                <th class="text-center" style="width:100px;">First Name</th>
+                                <th class="text-center" style="width:100px;">Middle Name</th>
+                                <th class="text-center" style="width:100px;">Last Name</th>
+                                <th class="text-center" style="width:80px;">User Image</th>
+                                <th class="text-center" style="width:80px;">Gender</th>
+                                <th class="text-center" style="width:120px;">Employment Type</th>
+                                <th class="text-center" style="width:100px;">Joining Date</th>
+                                <th class="text-center" style="width:80px;">Is Active</th>
+                                <th class="text-center" style="width:120px;">Aadhar No</th>
+                                <th class="text-center" style="width:80px;">Aadhar Image</th>
+                                <th class="text-center" style="width:100px;">Shift Group</th>
+                                <th class="text-center" style="width:100px;">Holiday Group</th>
+                                <th class="text-center" style="width:120px;">Confirmation Date</th>
+                                <th class="text-center" style="width:120px;">Resignation Date</th>
+                                <th class="text-center" style="width:120px;">Location</th>
+                                <th class="text-center" style="width:80px;">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    /* ===== COUNTRY MASTER STYLING ===== */
+    :root {
+        --primary: #f15e8c;
+        --secondary: #fdac64;
+        --accent: #f15e8c;
+        --brand: var(--primary);
+        --brand-hover: #e44b78;
+        --background: #FEFEFE;
+        --card-bg: #FFFFFF;
+        --text-primary: #3f4752;
+        --text-secondary: #6c757d;
+        --border: #e2e8f0;
+        --shadow: rgba(63, 71, 82, 0.08);
+        --gradient-primary: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+        --gradient-light: linear-gradient(135deg, rgba(241,94,140,0.1) 0%, rgba(253,172,100,0.1) 100%);
+    }
+
+    .bg-gradient-primary {
+        background: var(--gradient-primary) !important;
+    }
+
+    /* Optional: Better card header styling with your colors */
+    .card-header {
+        background: var(--gradient-primary) !important;
+        color: white !important;
+        border-bottom: none !important;
+    }
+
+    /* If you want to use the variables directly */
+    .bg-gradient-primary-custom {
+        background: linear-gradient(135deg, #f15e8c 0%, #fdac64 100%) !important;
+    }
+        #MasterSection .card {
+            background: var(--white);
+            border-radius: 18px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+    /* ===== CARD HEADER - FIXED ===== */
+    .card-header.bg-gradient-primary {
+        background: linear-gradient(135deg, var(--crimson), var(--pastel-orange));
+        border-bottom: none;
+        display: flex !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        position: relative;
+        z-index: 1000;
+    }
+
+    .icon-container {
+        background: rgba(255,255,255,0.25);
+        color: var(--white);
+    }
+
+    /* ===== TABLE CONTAINER ===== */
+    #tableContainer {
+        overflow: hidden;
+        height: auto;
+        display: flex;
+        flex-direction: column;
+        height: auto;
+        flex: 1;
+    }
+
+
+        #tableContainer .table-responsive {
+            flex: 1;
+        }
+
+    /* ===== TABLE RESPONSIVE CONTAINER ===== */
+    .table-responsive {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        border: 1px solid var(--border);
+    }
+
+
+        /* Custom scrollbar for table */
+        .table-responsive::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        .table-responsive::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+
+        .table-responsive::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 10px;
+        }
+
+            .table-responsive::-webkit-scrollbar-thumb:hover {
+                background: var(--brand-hover);
+            }
+
+    /* Make the table container actually scroll */
+    #employeeTable_wrapper {
+        display: block;
+        overflow: auto;
+        height: 100%;
+    }
+
+    /* ===== TABLE STYLING - UPDATED FOR RESPONSIVE DESIGN ===== */
+    #employeeTable {
+        table-layout: fixed; /* Changed from auto to fixed */
+        margin-bottom: 0;
+        font-size: 0.875rem;
+        border-collapse: collapse; /* Changed from separate to collapse */
+        width: 100%;
+        min-width: auto !important; /* Remove fixed min-width */
+    }
+
+
+        #employeeTable th {
+            background-color: #f8f9fa !important;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.875rem;
+            padding: 12px 8px !important;
+            white-space: nowrap !important; /* Force single line */
+            border-bottom: 2px solid var(--border);
+            text-align: center;
+            vertical-align: middle;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            overflow: hidden;
+            /* text-overflow: ellipsis; */
+        }
+
+        #employeeTable td {
+            padding: 10px 8px !important;
+            vertical-align: middle;
+            white-space: nowrap !important; /* Force single line */
+            text-align: center;
+            font-size: 0.875rem;
+            overflow: hidden;
+            /* text-overflow: ellipsis; */
+        }
+
+        #employeeTable tr:hover {
+            background-color: rgba(241, 94, 140, 0.05) !important;
+        }
+
+    .table-light.sticky-top {
+        background-color: #f8f9fa !important;
+    }
+
+    .align-middle td,
+    .align-middle th {
+        vertical-align: middle !important;
+    }
+
+    /* Specific column widths for better layout */
+    #employeeTable th:nth-child(1), /* SN */
+    #employeeTable td:nth-child(1) {
+        width: 50px;
+        min-width: 50px;
+        max-width: 50px;
+    }
+
+    #employeeTable th:nth-child(2), /* Actions */
+    #employeeTable td:nth-child(2) {
+        width: 100px;
+        min-width: 100px;
+        max-width: 100px;
+    }
+
+    #employeeTable th:nth-child(3), /* Company */
+    #employeeTable td:nth-child(3) {
+        width: 400px;
+        min-width: 400px;
+        max-width: 400px;
+    }
+
+    #employeeTable th:nth-child(4), /* Department */
+    #employeeTable td:nth-child(4) {
+        width: 100px;
+        min-width: 100px;
+        max-width: 100px;
+    }
+
+    #employeeTable th:nth-child(5), /* Emp Code */
+    #employeeTable td:nth-child(5) {
+        width: 90px;
+        min-width: 90px;
+        max-width: 90px;
+    }
+
+    #employeeTable th:nth-child(6), /* First Name */
+    #employeeTable td:nth-child(6) {
+        width: 100px;
+        min-width: 100px;
+        max-width: 100px;
+    }
+
+    #employeeTable th:nth-child(7), /* Middle Name */
+    #employeeTable td:nth-child(7) {
+        width: 100px;
+        min-width: 100px;
+        max-width: 100px;
+    }
+
+    #employeeTable th:nth-child(8), /* Last Name */
+    #employeeTable td:nth-child(8) {
+        width: 100px;
+        min-width: 100px;
+        max-width: 100px;
+    }
+
+    /* Image columns */
+    #employeeTable th:nth-child(9), /* User Image */
+    #employeeTable td:nth-child(9),
+    #employeeTable th:nth-child(15), /* Aadhar Image */
+    #employeeTable td:nth-child(15) {
+        width: 80px;
+        min-width: 80px;
+        max-width: 80px;
+    }
+
+    /* Smaller columns for status/type */
+    #employeeTable th:nth-child(10), /* Gender */
+    #employeeTable td:nth-child(10),
+    #employeeTable th:nth-child(13), /* Is Active */
+    #employeeTable td:nth-child(13),
+    #employeeTable th:nth-child(16), /* Shift Group */
+    #employeeTable td:nth-child(16),
+    #employeeTable th:nth-child(17), /* Holiday Group */
+    #employeeTable td:nth-child(17),
+    #employeeTable th:nth-child(22), /* Status */
+    #employeeTable td:nth-child(22) {
+        width: 100px;
+        min-width: 100px;
+        max-width: 100px;
+    }
+
+    /* Date columns */
+    #employeeTable th:nth-child(12), /* Joining Date */
+    #employeeTable td:nth-child(12),
+    #employeeTable th:nth-child(18), /* Confirmation Date */
+    #employeeTable td:nth-child(18),
+    #employeeTable th:nth-child(19), /* Resignation Date */
+    #employeeTable td:nth-child(19) {
+        width: 110px;
+        min-width: 110px;
+        max-width: 110px;
+    }
+
+    /* Aadhar No */
+    #employeeTable th:nth-child(14),
+    #employeeTable td:nth-child(14) {
+        width: 130px;
+        min-width: 130px;
+        max-width: 130px;
+    }
+
+    /* Location */
+    #employeeTable th:nth-child(20),
+    #employeeTable td:nth-child(20) {
+        width: 120px;
+        min-width: 120px;
+        max-width: 120px;
+    }
+
+    /* Employment Type */
+    #employeeTable th:nth-child(11),
+    #employeeTable td:nth-child(11) {
+        width: 150px;
+        min-width: 150px;
+        max-width: 150px;
+    }
+
+    /* ===== BUTTON STYLES ===== */
+    .bg-orange {
+        background: var(--gradient-primary) !important;
+    }
+
+    .text-orange {
+        color: var(--brand) !important;
+    }
+
+    .btn-orange {
+        background: var(--primary) !important;
+        border: 1px solid var(--primary) !important;
+        color: black !important;
+        font-weight: 600;
+        padding: 0.375rem 1rem;
+        border-radius: 5px;
+        transition: var(--transition-fast);
+        box-shadow: var(--shadow-sm);
+    }
+
+    .btn-outline-orange {
+        color: var(--primary) !important;
+        border: 2px solid var(--primary) !important;
+        background: transparent;
+        font-weight: 600;
+        padding: 0.375rem 1rem;
+        border-radius: var(--radius-md);
+        transition: var(--transition-fast);
+    }
+
+        .btn-outline-orange:hover {
+            background: var(--primary) !important;
+            color: var(--text-primary) !important;
+            border-color: var(--primary) !important;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-sm);
+        }
+
+    .btn-pink-gradient {
+        background: grey;
+        color: #fff;
+        border: 1px solid grey;
+        padding: 6px 14px;
+        font-weight: 500;
+        border-radius: 5px;
+    }
+
+        .btn-pink-gradient:hover {
+            background: linear-gradient(gray);
+            color: #fff;
+        }
+
+    /* ===== STATUS BADGES ===== */
+    .badge-active {
+        background: linear-gradient(135deg, #4ade80, #22c55e);
+        color: #064e3b;
+        box-shadow: 0 2px 6px rgba(34, 197, 94, 0.35);
+    }
+
+    .badge-inactive {
+        background-color: #dc3545 !important;
+        color: white !important;
+        padding: 4px 10px;
+        border-radius: 12px;
+        font-size: 0.875rem;
+        font-weight: 500;
+    }
+
+    .status-badge {
+        padding: 4px 10px !important;
+        border-radius: 12px !important;
+        font-size: 0.875rem !important;
+        font-weight: 500 !important;
+        display: inline-block;
+        min-width: 50px;
+    }
+
+    .status-active {
+        background: linear-gradient(135deg, #4ade80, #22c55e);
+        color: #064e3b;
+        box-shadow: 0 2px 6px rgba(34, 197, 94, 0.35);
+    }
+
+    .status-resigned {
+        background: linear-gradient(135deg, #fca5a5, #f87171);
+        color: #7f1d1d;
+        box-shadow: 0 2px 6px rgba(248, 113, 113, 0.35);
+    }
+
+    .active-badge {
+        width: 10px !important;
+        height: 10px !important;
+        border-radius: 50% !important;
+        display: inline-block !important;
+        margin-right: 6px !important;
+    }
+
+    .active-badge-y {
+        background-color: #28a745 !important;
+    }
+
+    .active-badge-n {
+        background-color: #dc3545 !important;
+    }
+
+    /* ===== ACTION BUTTONS ===== */
+    .action-btn {
+        width: 32px;
+        height: 32px;
+        padding: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 3px;
+        border-radius: var(--radius-md);
+        border: 1px solid var(--border);
+        background: var(--background);
+        color: var(--text-secondary);
+        transition: var(--transition-fast);
+    }
+
+        .action-btn:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-sm);
+        }
+
+
+    .table-responsive {
+        overflow-x: auto;
+        overflow-y: visible;
+    }
+
+
+    /* ===== IMAGE STYLING ===== */
+    .image-cell {
+        width: 50px;
+        text-align: center;
+    }
+
+    .image-thumbnail {
+        width: 50px !important;
+        height: 50px !important;
+        object-fit: cover !important;
+        border-radius: 6px !important;
+        border: 2px solid var(--border) !important;
+    }
+
+    .image-placeholder {
+        width: 50px !important;
+        height: 50px !important;
+        background: #f8f9fa !important;
+        border-radius: 6px !important;
+        border: 2px dashed var(--border) !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        color: #6c757d !important;
+    }
+
+    /* ===== SEARCH HIGHLIGHTING ===== */
+    .highlight {
+        background-color: #fff3cd !important;
+        color: #856404 !important;
+        font-weight: bold !important;
+        border-radius: 2px;
+        padding: 0 2px;
+    }
+
+    .search-match-row {
+        background-color: #fff8e1 !important;
+        border-left: 3px solid #ffc107 !important;
+        animation: highlightPulse 1.5s ease-in-out;
+    }
+
+    @@keyframes highlightPulse {
+        0% {
+            background-color: #fff8e1;
+        }
+
+        50% {
+            background-color: #fff3cd;
+        }
+
+        100% {
+            background-color: #fff8e1;
+        }
+    }
+
+    /* ===== FORM STYLING ===== */
+    .form-label {
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: var(--text-greyblue);
+        margin-bottom: 5px;
+    }
+
+    .form-control,
+    .form-select {
+        height: 40px;
+        font-size: 0.875rem;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        background-color: var(--white);
+        transition: all 0.3s ease;
+    }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: var(--primary) !important;
+            box-shadow: 0 0 0 0.15rem rgba(241, 94, 140, 0.15) !important;
+        }
+
+    .form-switch .form-check-input {
+        height: 1.3rem;
+        width: 2.6rem;
+        margin-top: 0.1rem;
+        cursor: pointer;
+        background-color: #adb5bd;
+        border-color: #adb5bd;
+    }
+
+        .form-switch .form-check-input:checked {
+            background-color: var(--primary) !important;
+            border-color: var(--primary) !important;
+        }
+
+        .form-switch .form-check-input:focus {
+            border-color: var(--primary) !important;
+            box-shadow: 0 0 0 0.2rem rgba(241, 94, 140, 0.25) !important;
+        }
+
+    .form-check-input:checked {
+        background-color: var(--crimson);
+        border-color: var(--crimson);
+    }
+
+    .is-invalid {
+        border-color: #dc3545 !important;
+    }
+
+    input[type="file"].form-control {
+        padding: 6px 10px;
+    }
+
+    .form-control:disabled {
+        background-color: #f8f9fa;
+        cursor: not-allowed;
+        opacity: 0.7;
+    }
+
+        .form-control:disabled + small.text-muted {
+            color: #6c757d;
+            font-style: italic;
+        }
+
+    #Date_of_Resigning.resign-required {
+        border-color: #0d6efd;
+        background-color: #f0f8ff;
+        color: #0d6efd;
+    }
+
+        #Date_of_Resigning.resign-required:focus {
+            border-color: #0d6efd;
+            box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+        }
+
+    #Date_of_Resigning:enabled:not(.resign-required) {
+        border-color: #dee2e6;
+        background-color: #fff;
+        color: #212529;
+    }
+
+    select:disabled,
+    input:disabled {
+        background-color: #f1f1f1;
+        cursor: not-allowed;
+    }
+
+    /* ===== CARD BODY STYLING ===== */
+    .card-body {
+        background: linear-gradient(180deg, var(--white), var(--gradient-light));
+    }
+
+    .row.g-3 {
+        margin-bottom: 4px;
+    }
+
+    .border-top {
+        border-color: var(--border) !important;
+    }
+
+    /* ===== AADHAR IMAGE PREVIEW ===== */
+    #aadharImagePreviewContainer {
+        min-height: 70px;
+    }
+
+    #aadharImagePreview .badge.bg-success {
+        font-size: 0.6rem;
+        padding: 2px 4px;
+    }
+
+    #aadharPreviewImage {
+        border: 2px solid #28a745;
+        transition: transform 0.2s ease;
+    }
+
+        #aadharPreviewImage:hover {
+            transform: scale(1.05);
+        }
+
+    #aadharImagePreview .btn-outline-danger:hover {
+        background-color: #dc3545;
+        color: white;
+    }
+
+    #aadharImageStatus .badge {
+        padding: 5px 10px;
+        font-size: 0.8rem;
+        border-radius: 20px;
+    }
+
+    .badge.bg-success {
+        background: linear-gradient(135deg, #28a745, #20c997) !important;
+    }
+
+    .badge.bg-warning {
+        background: linear-gradient(135deg, #ffc107, #fd7e14) !important;
+        color: #212529;
+    }
+
+    .btn-outline-secondary {
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 40px;
+    }
+
+    .d-flex.align-items-start.gap-2 {
+        gap: 8px !important;
+    }
+
+    .flex-grow-1 {
+        flex: 1;
+    }
+
+    #aadharImagePreview {
+        background-color: #f8f9fa;
+        border-radius: 8px;
+        padding: 10px;
+        border: 1px solid #dee2e6;
+    }
+
+    .input-group .btn-outline-secondary {
+        transition: all 0.2s ease;
+    }
+
+        .input-group .btn-outline-secondary:hover {
+            background-color: var(--crimson);
+            color: white;
+            border-color: var(--crimson);
+        }
+
+    #aadharFileSize {
+        font-size: 0.75rem;
+    }
+
+    #aadharImageStatus .badge {
+        padding: 4px 8px;
+        font-size: 0.75rem;
+    }
+
+    .badge.bg-success {
+        background-color: #28a745 !important;
+    }
+
+    .badge.bg-warning {
+        background-color: #ffc107 !important;
+        color: #212529;
+    }
+
+    /* ===== CAMERA STYLING ===== */
+    #cameraPreview video {
+        background: #000;
+        border: 2px solid var(--border);
+        border-radius: 8px;
+        transform: scaleX(1);
+    }
+
+        #cameraPreview video.back-camera {
+            transform: scaleX(-1);
+        }
+
+    .btn-group .btn {
+        padding: 6px 10px;
+        font-size: 11px;
+        min-width: 75px;
+    }
+
+    #cameraControls .btn-group {
+        margin-bottom: 6px;
+    }
+
+    #UserImageStatus .badge {
+        padding: 4px 10px;
+        font-size: 11px;
+        border-radius: 12px;
+    }
+
+    #noUserImageMessage {
+        display: inline-block;
+    }
+
+    @@keyframes pulse {
+        0% {
+            transform: scale(1);
+        }
+
+        50% {
+            transform: scale(1.05);
+        }
+
+        100% {
+            transform: scale(1);
+        }
+    }
+
+    #saveImageBtn.saving {
+        animation: pulse 1s infinite;
+    }
+
+    @@keyframes flash {
+        0% {
+            opacity: 0;
+        }
+
+        50% {
+            opacity: 1;
+        }
+
+        100% {
+            opacity: 0;
+        }
+    }
+
+    .flash-effect {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: white;
+        animation: flash 0.3s;
+        pointer-events: none;
+        border-radius: 8px;
+    }
+
+    #switchCameraBtn.active {
+        background-color: var(--primary);
+        color: white;
+        border-color: var(--primary);
+    }
+
+    #cameraControls {
+        transition: all 0.3s ease;
+    }
+
+    #imagePreview {
+        min-height: 100px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    #previewImage.loading {
+        opacity: 0.5;
+    }
+
+    #previewImage.saved {
+        border: 2px solid #28a745;
+    }
+
+    #previewImage.unsaved {
+        border: 2px solid #ffc107;
+    }
+
+    #noUserImageMessage {
+        padding: 20px;
+        border: 2px dashed var(--border);
+        border-radius: 8px;
+        background: var(--gradient-light);
+    }
+
+    /* ===== RESPONSIVE STYLES ===== */
+
+    /* Mobile (up to 576px) */
+    @@media (max-width: 576px) {
+    .container-fluid {
+        padding-left: 5px !important;
+        padding-right: 5px !important;
+        overflow-x: auto !important;
+    }
+
+    #employeeTable {
+        min-width: 100% !important; /* Changed from 1200px */
+        font-size: 10px;
+        margin-bottom: 0;
+    }
+
+        #employeeTable th,
+        #employeeTable td {
+            padding: 6px 3px !important;
+            font-size: 0.875rem !important;
+            white-space: normal !important; /* Allow wrapping */
+            min-width: auto;
+        }
+
+    .image-thumbnail,
+    .image-placeholder {
+        width: 40px !important;
+        height: 40px !important;
+    }
+
+    .action-buttons .btn {
+        padding: 2px 6px !important;
+        font-size: 10px !important;
+        min-width: 28px;
+        height: 24px;
+    }
+
+    .badge {
+        font-size: 10px !important;
+        padding: 2px 6px !important;
+    }
+
+    /* Reduce column widths on mobile */
+    #employeeTable th:nth-child(1),
+    #employeeTable td:nth-child(1) {
+        width: 40px;
+        min-width: 40px;
+        max-width: 40px;
+    }
+
+    #employeeTable th:nth-child(2),
+    #employeeTable td:nth-child(2) {
+        width: 80px;
+        min-width: 80px;
+        max-width: 80px;
+    }
+
+    /* Optional: Better visual feedback for scrolling */
+    .table-responsive::-webkit-scrollbar {
+        height: 6px;
+    }
+
+    .table-responsive::-webkit-scrollbar-thumb {
+        background: var(--primary);
+        border-radius: 3px;
+    }
+
+    }
+
+    /* Tablet (577px to 768px) */
+    @@media (min-width: 577px) and (max-width: 768px) {
+    .container-fluid {
+        padding-left: 5px !important;
+        padding-right: 5px !important;
+    }
+
+    #employeeTable {
+        min-width: 100% !important; /* Changed from 1500px */
+        font-size: 11px;
+    }
+
+        #employeeTable th,
+        #employeeTable td {
+            padding: 8px 6px !important;
+            font-size: 12px !important;
+            white-space: normal !important; /* Allow wrapping */
+        }
+
+    .image-thumbnail,
+    .image-placeholder {
+        width: 40px !important;
+        height: 40px !important;
+    }
+
+    .action-buttons .btn {
+        padding: 2px 6px !important;
+        font-size: 10px !important;
+        min-width: 28px;
+        height: 24px;
+    }
+
+    .badge {
+        font-size: 11px !important;
+        padding: 3px 8px !important;
+    }
+
+    }
+
+    /* Laptop/Desktop (769px and above) */
+    @@media (min-width: 769px) {
+        #MasterSection .card
+
+    {
+        min-height: 600px;
+        max-height: 85vh;
+    }
+
+    #MasterSection .card-body {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+    }
+
+    #tableContainer {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        min-height: 400px;
+    }
+
+    #employeeTable {
+        min-width: 100% !important; /* Changed from 1800px */
+    }
+
+    #employeeTable_wrapper {
+        display: block;
+        width: 100%;
+        height: 100%;
+        overflow: auto;
+    }
+
+    .table-responsive thead th {
+        position: sticky;
+        top: 0;
+        background-color: #f8f9fa;
+        z-index: 10;
+        box-shadow: 0 2px 2px -1px rgba(0, 0, 0, 0.1);
+    }
+
+    }
+
+    /* Ensure table cells don't overflow */
+    .table td {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 150px;
+    }
+
+    /* Table container wrapper */
+    .table-container-wrapper {
+        position: relative;
+        max-height: 500px;
+        overflow: auto;
+    }
+
+        .table-container-wrapper thead th {
+            position: sticky;
+            top: 0;
+            background-color: #f8f9fa;
+            z-index: 10;
+        }
+
+        .table-container-wrapper::-webkit-scrollbar {
+            height: 10px;
+            width: 10px;
+        }
+
+        .table-container-wrapper::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 4px;
+        }
+
+        .table-container-wrapper::-webkit-scrollbar-thumb {
+            background: var(--crimson);
+            border-radius: 4px;
+        }
+
+            .table-container-wrapper::-webkit-scrollbar-thumb:hover {
+                background: #d04a7a;
+            }
+</style>
+<script>
+    $(document).ready(function () {
+        // Global variables
+        let companyData = [];
+        let departmentData = [];
+        let holidayData = [];
+        let shiftgroupData = [];
+        let employeeData = []; // Store employee data
+            // ===================== INITIAL SETUP =====================
+    // On page load, ensure table is visible and form is hidden
+    $(function() {
+        // Make sure table is visible
+        $('#tableContainer').removeClass('d-none');
+        $('#formContainer').addClass('d-none');
+        $('#toggleDataViewBtn').html('<i class="bi bi-person-plus me-1"></i> Show Form');
+
+        // Load table data initially
+        loadEmployeeData();
+    });
+
+        // Camera functionality variables
+        let cameraStream = null;
+        let capturedPhotoBase64 = null; // Changed from UserImageBinaryData
+        let UserImageFileName = null;
+        let isUserImageSaved = false;
+        let currentFacingMode = 'user';
+        let availableCameras = [];
+        let currentCameraIndex = 0;
+
+        // Aadhar functionality variables
+        let aadharImageBase64 = null;
+        let aadharImageFileName = null;
+        let aadharImageSaved = false;
+
+        // Edit mode variables
+        let isEditMode = false;
+        let currentEditingEmpID = null;
+            // ===================== CLEAR BUTTON FUNCTIONALITY =====================
+    $('#clearFormBtn').click(function() {
+        clearFormOnly();
+    });
+
+    function clearFormOnly() {
+        console.log("Clearing form fields only...");
+
+        // Reset all form fields
+        $('#employeeForm')[0].reset();
+
+        // Clear Employee ID if present
+        $('#EmpID').val('');
+
+        // Reset specific fields
+        $('#CompanyID').val('').trigger('change');
+        $('#DepartmentID').val('');
+        $('#EmpCode').val('');
+        $('#FristName').val('');
+        $('#MiddleName').val('');
+        $('#LastName').val('');
+        $('#Gender').val('');
+        $('#EmploymentType').val('');
+        $('#Date_of_Joining').val('');
+        $('#Date_of_Confirmation').val('');
+        $('#Date_of_Resigning').val('');
+        $('#Status').val('W');
+        $('#Aadhar_No').val('');
+        $('#ShiftGroupID').val('');
+        $('#HolidayID').val('');
+        $('#Location').val('');
+        $('#IsActive').prop('checked', true);
+
+        // Reset status handling
+        handleStatusChange('W');
+
+        // Reset edit mode
+        isEditMode = false;
+        currentEditingEmpID = null;
+
+        // Reset form header and button
+        $('#formHeader').text('Add New Employee');
+        $('#submitButton').html('<i class="bi bi-plus-circle me-1"></i> Add ');
+
+        console.log("✅ Form fields cleared (images preserved)");
+
+        // Focus on first field for convenience
+        setTimeout(() => {
+            $('#CompanyID').focus();
+        }, 100);
+    }
+        // ===================== SEARCH FUNCTIONALITY =====================
+  
+    let lastSearchTerm = ''; // Store last search term
+
+    // Initialize search when page loads
+    $(document).ready(function() {
+        // Add search input event listener with debounce
+        $('#searchEmployee').on('input', function() {
+            const searchTerm = $(this).val().trim();
+            lastSearchTerm = searchTerm;
+
+            // Add debounce for better performance
+            clearTimeout(window.searchDebounce);
+            window.searchDebounce = setTimeout(() => {
+                applySearchFilter(searchTerm);
+            }, 300);
+        });
+
+        // Optional: Add keyboard shortcut (Ctrl+F to focus search)
+        $(document).on('keydown', function(e) {
+            if ((e.ctrlKey || e.metaKey) && e.key === 'f') {
+                e.preventDefault();
+                $('#searchEmployee').focus().select();
+            }
+            // ESC to clear search
+            if (e.key === 'Escape' && $('#searchEmployee').val()) {
+                $('#searchEmployee').val('').focus();
+                applySearchFilter('');
+            }
+        });
+    });
+
+    // Function to check if employee row contains search term
+    function employeeRowContainsSearchTerm(employee, searchTerm) {
+        if (!searchTerm) return false;
+
+        // Get all searchable fields from employee data
+        const fieldsToSearch = [
+            employee.EmpCode || '',
+            employee.FristName || '',
+            employee.MiddleName || '',
+            employee.LastName || '',
+            employee.Aadhar_No || '',
+            getCompanyName(employee.CompanyID) || '',
+            getDepartmentName(employee.DeptID) || '',
+            employee.Gender || '',
+            employee.EmploymentType || '',
+            employee.Location || '',
+            getShiftGroupName(employee.ShiftGroup) || '',
+            getHolidayName(employee.HolidayID) || ''
+        ];
+
+        return fieldsToSearch.some(field =>
+            field.toLowerCase().includes(searchTerm.toLowerCase())
+        );
+    }
+
+    // Function to highlight text in a string
+    function highlightText(text, searchTerm) {
+        if (!text || !searchTerm) return text;
+
+        const regex = new RegExp(`(${searchTerm.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
+        return text.toString().replace(regex, '<span class="highlight">$1</span>');
+    }
+
+    // Apply search filter and highlight results
+    function applySearchFilter(searchTerm) {
+        const searchLower = searchTerm.toLowerCase();
+        const tableRows = $('#employeeTable tbody tr');
+        let matchCount = 0;
+
+        if (!searchTerm) {
+            // Clear search - remove all highlighting
+            tableRows.each(function() {
+                $(this).removeClass('search-match-row');
+                $(this).find('td').each(function() {
+                    // Remove highlighting from text
+                    const text = $(this).text();
+                    $(this).html(text);
+                });
+            });
+            return;
+        }
+
+        // Search through each row
+        tableRows.each(function() {
+            const $row = $(this);
+            let rowHasMatch = false;
+
+            // Get the employee data from this row
+            const rowIndex = $row.index();
+            const employee = employeeData[rowIndex];
+
+            // Check if this employee matches the search
+            if (employee && employeeRowContainsSearchTerm(employee, searchTerm)) {
+                rowHasMatch = true;
+                matchCount++;
+            }
+
+            // Apply highlighting to each cell
+            $row.find('td').each(function(index) {
+                const cellText = $(this).text();
+
+                // Only highlight if this cell contains the search term
+                if (cellText.toLowerCase().includes(searchLower)) {
+                    $(this).html(highlightText(cellText, searchTerm));
+                } else {
+                    $(this).html(cellText); // Reset to plain text
+                }
+            });
+
+            // Add/remove row highlight class
+            if (rowHasMatch) {
+                $row.addClass('search-match-row');
+            } else {
+                $row.removeClass('search-match-row');
+            }
+        });
+
+        // Scroll to first match if any
+        if (matchCount > 0) {
+            setTimeout(() => {
+                const firstMatch = $('.search-match-row').first();
+                if (firstMatch.length) {
+                    const tableContainer = $('.table-container-wrapper')[0];
+                    const rowPosition = firstMatch.position().top + tableContainer.scrollTop;
+                    tableContainer.scrollTo({
+                        top: rowPosition - 100,
+                        behavior: 'smooth'
+                    });
+                }
+            }, 100);
+        }
+    }
+
+    // Update the populateEmployeeTable function
+    function populateEmployeeTable() {
+        const tbody = $('#employeeTable tbody');
+        tbody.empty();
+
+        if (employeeData.length === 0) {
+            tbody.html(`
+                <tr>
+                    <td colspan="22" class="text-center py-4 text-muted">
+                        <i class="bi bi-inbox me-2"></i>
+                        No employee records found.
+                    </td>
+                </tr>
+            `);
+            $('#rowCount').text('0');
+            return;
+        }
+
+        employeeData.forEach((employee, index) => {
+            // Get formatted data
+            const companyName = getCompanyName(employee.CompanyID);
+            const departmentName = getDepartmentName(employee.DeptID);
+            const shiftGroupName = getShiftGroupName(employee.ShiftGroup);
+            const holidayName = getHolidayName(employee.HolidayID);
+            const statusClass = employee.Status === 'R' ? 'status-resigned' : 'status-active';
+            const statusText = employee.Status === 'R' ? 'Resigned' : 'Working';
+            const isActiveClass = employee.IsActive === 'Y' ? 'active-badge-y' : 'active-badge-n';
+
+            // Check if this row matches the current search
+            const isSearchMatch = lastSearchTerm ? employeeRowContainsSearchTerm(employee, lastSearchTerm) : false;
+            const rowClass = isSearchMatch ? 'search-match-row' : '';
+
+            // Format dates
+            const joiningDate = formatDate(employee.Date_of_Joining);
+            const confirmationDate = formatDate(employee.Date_of_Confirmation);
+            const resigningDate = formatDate(employee.Date_of_Resigning);
+
+            // User Image display
+            let userImageDisplay = '';
+            if (employee.UserImage || (employee.Attachments && employee.Attachments.some(a => a.OBJType === 'Emp'))) {
+                const attachment = employee.Attachments ? employee.Attachments.find(a => a.OBJType === 'Emp') : null;
+                const imageData = employee.UserImage || (attachment ? attachment.UserImage : null);
+
+                if (imageData) {
+                    userImageDisplay = `
+                        <div class="position-relative mx-auto" style="width: 50px;">
+                            <img src="data:image/jpeg;base64,${imageData}"
+                                 class="image-thumbnail rounded-circle"
+                                 alt="User Image">
+                            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-success" style="font-size: 8px;">
+                                <i class="bi bi-check"></i>
+                            </span>
+                        </div>
+                    `;
+                } else {
+                    userImageDisplay = `<div class="image-placeholder"><i class="bi bi-person"></i></div>`;
+                }
+            } else {
+                userImageDisplay = `<div class="image-placeholder"><i class="bi bi-person"></i></div>`;
+            }
+
+            // Aadhar Image display
+            let aadharImageDisplay = '';
+            if (employee.Image || (employee.Attachments && employee.Attachments.some(a => a.OBJType === 'Emp'))) {
+                const attachment = employee.Attachments ? employee.Attachments.find(a => a.OBJType === 'Emp') : null;
+                const imageData = employee.Image || (attachment ? attachment.Image : null);
+
+                if (imageData) {
+                    aadharImageDisplay = `
+                        <div class="position-relative mx-auto" style="width: 50px;">
+                            <img src="data:image/jpeg;base64,${imageData}"
+                                 class="image-thumbnail"
+                                 alt="Aadhar Image">
+                            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-success" style="font-size: 8px;">
+                                <i class="bi bi-check"></i>
+                            </span>
+                        </div>
+                    `;
+                } else {
+                    aadharImageDisplay = `<div class="image-placeholder"><i class="bi bi-card-image"></i></div>`;
+                }
+            } else {
+                aadharImageDisplay = `<div class="image-placeholder"><i class="bi bi-card-image"></i></div>`;
+            }
+
+            // Get unique OBJTypes
+            let objTypes = 'No Attachments';
+            if (employee.Attachments && employee.Attachments.length > 0) {
+                const types = [...new Set(employee.Attachments.map(a => a.OBJType))];
+                objTypes = types.join(', ');
+            }
+
+            // Apply highlighting to text fields if searching
+            const highlightIfNeeded = (text) => {
+                if (lastSearchTerm && text && text.toLowerCase().includes(lastSearchTerm.toLowerCase())) {
+                    return highlightText(text, lastSearchTerm);
+                }
+                return text || '';
+            };
+
+            const row = `
+                <tr class="${rowClass}">
+                    <td>${index + 1}</td>
+                        <td class="text-center">
+                            <div class="action-buttons">
+                                        <button type="button" class="action-btn btn-edit" onclick="editEmployee(${employee.EmpID})" title="Edit">
+                                    <i class="bi bi-pencil"></i>
+                                </button>
+                                <button type="button" class="action-btn btn-delete" onclick="deleteEmployee(${employee.EmpID})" title="Delete">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </div>
+                        </td>
+                    <td class="companyname" title="${companyName}">${highlightIfNeeded(truncateText(companyName, 15))}</td>
+                    <td title="${departmentName}">${highlightIfNeeded(truncateText(departmentName, 15))}</td>
+                    <td>${highlightIfNeeded(employee.EmpCode || '')}</td>
+                    <td>${highlightIfNeeded(employee.FristName || '')}</td>
+                    <td>${highlightIfNeeded(employee.MiddleName || '')}</td>
+                    <td>${highlightIfNeeded(employee.LastName || '')}</td>
+                    <td class="text-center">${userImageDisplay}</td>
+                    <td title="${objTypes}">${highlightIfNeeded(truncateText(objTypes, 15))}</td>
+                    <td>${employee.Gender === 'M' ? 'Male' : employee.Gender === 'F' ? 'Female' : ''}</td>
+                    <td>${highlightIfNeeded(employee.EmploymentType || '')}</td>
+                    <td>${joiningDate}</td>
+                    <td><span class="status-badge ${statusClass}">${statusText}</span></td>
+                    <td><span class="active-badge ${isActiveClass}"></span>${employee.IsActive === 'Y' ? 'Yes' : 'No'}</td>
+                    <td>${highlightIfNeeded(employee.Aadhar_No || '')}</td>
+                    <td class="text-center">${aadharImageDisplay}</td>
+                    <td title="${shiftGroupName}">${highlightIfNeeded(truncateText(shiftGroupName, 15))}</td>
+                    <td title="${holidayName}">${highlightIfNeeded(truncateText(holidayName, 15))}</td>
+                    <td>${confirmationDate}</td>
+                    <td>${resigningDate}</td>
+                    <td title="${employee.Location || ''}">${highlightIfNeeded(truncateText(employee.Location, 20))}</td>
+                    
+                </tr>
+            `;
+            tbody.append(row);
+        });
+
+        $('#rowCount').text(employeeData.length);
+
+        // Scroll to top when table reloads
+        $('.table-container-wrapper').scrollTop(0);
+    }
+
+    // Helper function to truncate text
+    function truncateText(text, maxLength) {
+        if (!text) return '';
+        return text.length > maxLength ? text.substring(0, maxLength) + '...' : text;
+    }
+
+    // Helper function to format date
+    function formatDate(dateString) {
+        return dateString || '';
+    }
+        // ===================== CANCEL BUTTON FUNCTIONALITY =====================
+    $('#cancelBtn').click(function() {
+        cancelForm();
+    });
+
+    function cancelForm() {
+        console.log("Cancelling form and returning to table...");
+
+        // Clear form first
+        resetForm();
+
+        // Go to table view
+        $('#formContainer').addClass('d-none');
+        $('#tableContainer').removeClass('d-none');
+        $('#toggleDataViewBtn').html('<i class="bi bi-person-plus me-1"></i> Show Form');
+
+        // Refresh table data
+        loadEmployeeData();
+
+        console.log("✅ Returned to table view");
+    }
+
+        // ===================== VIEW TOGGLE FUNCTIONALITY =====================
+        $('#toggleDataViewBtn').click(function() {
+            toggleDataView();
+        });
+
+        $('#backToFormBtn').click(function() {
+            resetForm();
+            toggleDataView();
+        });
+    $('#addNewEmployeeBtn').click(function() {
+        resetForm();
+        // Show form, hide table
+        $('#formContainer').removeClass('d-none');
+        $('#tableContainer').addClass('d-none');
+        $('#toggleDataViewBtn').html('<i class="bi bi-table me-1"></i> Show Data');
+    });
+
+            function toggleDataView() {
+        const formContainer = $('#formContainer');
+        const tableContainer = $('#tableContainer');
+        const toggleBtn = $('#toggleDataViewBtn');
+
+        if (formContainer.hasClass('d-none')) {
+            // Currently showing table, so show form
+            formContainer.removeClass('d-none');
+            tableContainer.addClass('d-none');
+            toggleBtn.html('<i class="bi bi-table me-1"></i> Show Data');
+
+            // Reset form when switching to form view
+            resetForm();
+        } else {
+            // Currently showing form, so show table
+            formContainer.addClass('d-none');
+            tableContainer.removeClass('d-none');
+            toggleBtn.html('<i class="bi bi-person-plus me-1"></i> Show Form');
+
+            // Load employee data when showing table
+            loadEmployeeData();
+        }
+    }
+
+        // ===================== FORM RESET FUNCTION =====================
+            function resetForm() {
+
+        // 1️⃣ Reset form inputs
+        $('#employeeForm')[0].reset();
+
+        $('#EmpID').val('');
+
+        // 2️⃣ Clear User Image properly
+        clearUserImage();              // ✅ THIS removes preview + state
+
+        // 3️⃣ Clear Aadhaar Image properly
+        clearAadharImageSilent();      // ✅ Silent reset
+
+        // 4️⃣ Stop camera if running
+        if (cameraStream) {
+            cameraStream.getTracks().forEach(track => track.stop());
+            cameraStream = null;
+        }
+
+        $('#cameraPreview').hide();
+        $('#cameraControls').hide();
+
+        // 5️⃣ Reset header & button
+        $('#formHeader').text('Add');
+        $('#submitButton').html('<i class="bi bi-plus-circle me-1"></i> Add ');
+
+        // 6️⃣ Reset edit mode
+        isEditMode = false;
+        currentEditingEmpID = null;
+
+        // 7️⃣ Reset status
+        handleStatusChange('A');
+
+        console.log("✅ Form reset including images");
+    }
+
+
+        // ===================== EMPLOYEE DATA TABLE FUNCTIONS =====================
+        function loadEmployeeData() {
+            console.log("Loading employee data...");
+
+            // Show loading state
+            $('#employeeTable tbody').html(`
+                <tr>
+                    <td colspan="22" class="text-center py-4">
+                        <div class="spinner-border spinner-border-sm text-primary me-2" role="status"></div>
+                        Loading employee data...
+                    </td>
+                </tr>
+            `);
+
+            $.ajax({
+                type: "GET",
+                url: '@Url.Action("GETEMPLOYEE", "Masters")',
+                contentType: "application/json; charset=utf-8",
+                success: function(data) {
+                    console.log("Employee data loaded:", data);
+                    employeeData = data || [];
+                    populateEmployeeTable();
+                },
+                error: function(xhr, status, error) {
+                    console.error("Error loading employee data:", error);
+                    $('#employeeTable tbody').html(`
+                        <tr>
+                            <td colspan="22" class="text-center py-4 text-danger">
+                                <i class="bi bi-exclamation-triangle me-2"></i>
+                                Failed to load employee data. Please try again.
+                            </td>
+                        </tr>
+                    `);
+                }
+            });
+        }
+
+        function populateEmployeeTable() {
+            const tbody = $('#employeeTable tbody');
+            tbody.empty();
+
+            if (employeeData.length === 0) {
+                tbody.html(`
+                    <tr>
+                        <td colspan="22" class="text-center py-4 text-muted">
+                            <i class="bi bi-inbox me-2"></i>
+                            No employee records found.
+                        </td>
+                    </tr>
+                `);
+                $('#rowCount').text('0');
+                return;
+            }
+
+            employeeData.forEach((employee, index) => {
+                const companyName = getCompanyName(employee.CompanyID);
+                const departmentName = getDepartmentName(employee.DeptID);
+                const shiftGroupName = getShiftGroupName(employee.ShiftGroup);
+                const holidayName = getHolidayName(employee.HolidayID);
+
+                const statusClass = employee.Status === 'R' ? 'status-resigned' : 'status-active';
+                const statusText = employee.Status === 'R' ? 'Resigned' : 'Working';
+                const isActiveClass = employee.IsActive === 'Y' ? 'active-badge-y' : 'active-badge-n';
+
+                // Handle UserImage display
+                let userImageDisplay = '';
+                if (employee.UserImage || (employee.Attachments && employee.Attachments.some(a => a.OBJType === 'Emp'))) {
+                    const attachment = employee.Attachments ? employee.Attachments.find(a => a.OBJType === 'Emp') : null;
+                    const imageData = employee.UserImage || (attachment ? attachment.UserImage : null);
+
+                    if (imageData) {
+                        userImageDisplay = `
+                            <div class="position-relative mx-auto" style="width: 50px;">
+                                <img src="data:image/jpeg;base64,${imageData}"
+                                     class="image-thumbnail rounded-circle"
+                                     alt="User Image">
+                                <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-success" style="font-size: 8px;">
+                                    <i class="bi bi-check"></i>
+                                </span>
+                            </div>
+                        `;
+                    } else {
+                        userImageDisplay = `<div class="image-placeholder"><i class="bi bi-person"></i></div>`;
+                    }
+                } else {
+                    userImageDisplay = `<div class="image-placeholder"><i class="bi bi-person"></i></div>`;
+                }
+
+                // Handle Aadhar Image display
+                let aadharImageDisplay = '';
+                if (employee.Image || (employee.Attachments && employee.Attachments.some(a => a.OBJType === 'Emp'))) {
+                    const attachment = employee.Attachments ? employee.Attachments.find(a => a.OBJType === 'Emp') : null;
+                    const imageData = employee.Image || (attachment ? attachment.Image : null);
+
+                    if (imageData) {
+                        aadharImageDisplay = `
+                            <div class="position-relative mx-auto" style="width: 50px;">
+                                <img src="data:image/jpeg;base64,${imageData}"
+                                     class="image-thumbnail"
+                                     alt="Aadhar Image">
+                                <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-success" style="font-size: 8px;">
+                                    <i class="bi bi-check"></i>
+                                </span>
+                            </div>
+                        `;
+                    } else {
+                        aadharImageDisplay = `<div class="image-placeholder"><i class="bi bi-card-image"></i></div>`;
+                    }
+                } else {
+                    aadharImageDisplay = `<div class="image-placeholder"><i class="bi bi-card-image"></i></div>`;
+                }
+
+                // Get unique OBJTypes
+                let objTypes = 'No Attachments';
+                if (employee.Attachments && employee.Attachments.length > 0) {
+                    const types = [...new Set(employee.Attachments.map(a => a.OBJType))];
+                    objTypes = types.join(', ');
+                }
+
+                const row = `
+                    <tr>
+                        <td>${index + 1}</td>
+                             <td class="text-center">
+                                <div class="action-buttons">
+                                        <button type="button" class="action-btn btn-edit" onclick="editEmployee(${employee.EmpID})" title="Edit">
+                                        <i class="bi bi-pencil"></i>
+                                    </button>
+                                        <button type="button" class="action-btn btn-edit" onclick="deleteEmployee(${employee.EmpID})" title="Delete">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        <td title="${companyName}">${truncateText(companyName, 15)}</td>
+                        <td title="${departmentName}">${truncateText(departmentName, 15)}</td>
+                        <td>${employee.EmpCode || ''}</td>
+                        <td>${employee.FristName || ''}</td>
+                        <td>${employee.MiddleName || ''}</td>
+                        <td>${employee.LastName || ''}</td>
+                        <td class="text-center">${userImageDisplay}</td>
+                       
+                        <td>${employee.Gender === 'M' ? 'Male' : employee.Gender === 'F' ? 'Female' : ''}</td>
+                        <td>${employee.EmploymentType || ''}</td>
+                        <td>${formatDate(employee.Date_of_Joining)}</td>
+                         <td><span class="active-badge ${isActiveClass}"></span>${employee.IsActive === 'Y' ? 'Yes' : 'No'}</td>
+                        <td>${employee.Aadhar_No || ''}</td>
+                        <td class="text-center">${aadharImageDisplay}</td>
+                        <td title="${shiftGroupName}">${truncateText(shiftGroupName, 15)}</td>
+                        <td title="${holidayName}">${truncateText(holidayName, 15)}</td>
+                        <td>${formatDate(employee.Date_of_Confirmation)}</td>
+                        <td>${formatDate(employee.Date_of_Resigning)}</td>
+                        <td title="${employee.Location || ''}">${truncateText(employee.Location, 20)}</td>
+                        <td><span class="status-badge ${statusClass}">${statusText}</span></td>
+
+                       
+                    </tr>
+                `;
+                tbody.append(row);
+            });
+
+            $('#rowCount').text(employeeData.length);
+        }
+
+        // Helper functions for table
+        function getCompanyName(companyId) {
+            const company = companyData.find(c => c.CompanyID == companyId);
+            return company ? company.CompanyName : '';
+        }
+
+        function getDepartmentName(deptId) {
+            const dept = departmentData.find(d => d.DepartmentID == deptId);
+            return dept ? dept.DepartmentName : '';
+        }
+
+        function getShiftGroupName(shiftGroupId) {
+            const shift = shiftgroupData.find(s => s.ShiftGroupID == shiftGroupId);
+            return shift ? shift.ShiftGroupName : '';
+        }
+
+        function getHolidayName(holidayId) {
+            const holiday = holidayData.find(h => h.HolidayID == holidayId);
+            return holiday ? holiday.HolidayName : '';
+        }
+
+        function truncateText(text, maxLength) {
+            if (!text) return '';
+            return text.length > maxLength ? text.substring(0, maxLength) + '...' : text;
+        }
+
+        function formatDate(dateString) {
+            return dateString || '';
+        }
+
+        // ===================== EDIT EMPLOYEE FUNCTIONALITY =====================
+           window.editEmployee = function(EmpID) {
+        console.log("Edit employee:", EmpID);
+        currentEditingEmpID = EmpID;
+        isEditMode = true;
+
+        // Find the employee in the data
+        const employee = employeeData.find(emp => emp.EmpID === EmpID);
+
+        if (employee) {
+            // Load employee data into form
+            loadEmployeeIntoForm(employee);
+
+            // Switch to form view (show form, hide table)
+            $('#formContainer').removeClass('d-none');
+            $('#tableContainer').addClass('d-none');
+            $('#toggleDataViewBtn').html('<i class="bi bi-table me-1"></i> Show Data');
+
+            // Update form header
+            $('#formHeader').text('Edit ');
+            $('#submitButton').html('<i class="bi bi-check-circle me-1"></i> Update ');
+        } else {
+            Swal.fire({
+                icon: 'error',
+                title: 'Error',
+                text: 'Employee not found!'
+            });
+        }
+    };
+        function loadEmployeeIntoForm(employee) {
+            // Debug: Check what dates we're getting
+            console.log("=== DATE DEBUG ===",employee);
+            console.log("Raw Date_of_Joining:", employee.Date_of_Joining, "Type:", typeof employee.Date_of_Joining);
+            console.log("Raw Date_of_Confirmation:", employee.Date_of_Confirmation, "Type:", typeof employee.Date_of_Confirmation);
+            console.log("Raw Date_of_Resigning:", employee.Date_of_Resigning, "Type:", typeof employee.Date_of_Resigning);
+
+            // Basic employee data
+            $('#EmpID').val(employee.EmpID || '');
+            $('#AttachmentID').val(employee.AttachmentId || '');
+            $('#CompanyID').val(employee.CompanyID || '').trigger('change');
+            $('#DepartmentID').val(employee.DeptID || '');
+            $('#EmpCode').val(employee.EmpCode || '');
+            $('#FristName').val(employee.FristName || '');
+            $('#MiddleName').val(employee.MiddleName || '');
+            $('#LastName').val(employee.LastName || '');
+            $('#Gender').val(employee.Gender || '');
+            $('#EmploymentType').val(employee.EmploymentType || '');
+
+            // Load dates using the improved function
+            $('#Date_of_Joining').val(formatDateForInput(employee.Date_of_Joining) || '');
+            $('#Date_of_Confirmation').val(formatDateForInput(employee.Date_of_Confirmation) || '');
+            $('#Date_of_Resigning').val(formatDateForInput(employee.Date_of_Resigning) || '');
+
+            $('#Status').val(employee.Status || 'A');
+            $('#IsActive').prop('checked', employee.IsActive === 'Y');
+            $('#Aadhar_No').val(employee.Aadhar_No || '');
+            $('#ShiftGroupID').val(employee.ShiftGroup || '');
+            $('#HolidayID').val(employee.HolidayID || '');
+            $('#Location').val(employee.Location || '');
+
+            // Handle status change
+            handleStatusChange(employee.Status || 'A');
+
+            // Don't generate employee code in edit mode
+            console.log("Edit mode - skipping code generation");
+
+            // Store original user image info for comparison
+            if (employee.UserImage) {
+                $('#UserImageStatus').html(`
+                    <span class="badge bg-success">Image Loaded</span>
+                    <small class="text-muted">Existing image will be replaced if you upload a new one</small>
+                `);
+
+                // Display existing user image
+                $('#previewImage').html(`
+                    <img src="data:image/jpeg;base64,${employee.UserImage}"
+                         class="img-fluid rounded"
+                         id="previewImage"
+                         style="max-height: 150px;">
+                `);
+
+                // Set the hidden field
+                $('#UserImage').val(employee.UserImage);
+                capturedPhotoBase64 = employee.UserImage;
+                isUserImageSaved = true;
+            }
+                if (employee.UserImage) {
+        $('#UserImageStatus').html(`
+            <span class="badge bg-success">Image Loaded</span>
+        `);
+
+        showUserImagePreview(employee.UserImage);
+
+        capturedPhotoBase64 = employee.UserImage;
+        isUserImageSaved = true;
+    } else {
+        clearUserImage();
+    }
+
+            // Store original aadhar image info
+            if (employee.Image) {
+                $('#aadharImageStatus').html(`
+                    <span class="badge bg-success">Image Loaded</span>
+                    <small class="text-muted">Existing Aadhar image will be replaced if you upload a new one</small>
+                `);
+
+                // Display existing aadhar image
+                $('#aadharImagePreview').removeClass('d-none');
+                $('#aadharPreviewImage').attr('src', `data:image/jpeg;base64,${employee.Image}`);
+
+                // Set the hidden field
+                $('#Aadhar_Image_Base64').val(employee.Image);
+                aadharImageBase64 = employee.Image;
+                aadharImageSaved = true;
+            }
+
+            console.log("Employee data loaded into form for editing");
+        }
+
+            function formatDateForInput(dateValue) {
+        if (!dateValue) return '';
+
+        try {
+            // Case 1: DD-MM-YYYY (IMPORTANT FIX)
+            if (typeof dateValue === 'string' && /^\d{2}-\d{2}-\d{4}$/.test(dateValue)) {
+                const [dd, mm, yyyy] = dateValue.split('-');
+                return `${yyyy}-${mm}-${dd}`;
+            }
+
+            // Case 2: Already YYYY-MM-DD
+            if (typeof dateValue === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(dateValue)) {
+                return dateValue;
+            }
+
+            // Case 3: ISO string (2026-01-08T00:00:00)
+            if (typeof dateValue === 'string' && dateValue.includes('T')) {
+                return dateValue.split('T')[0];
+            }
+
+            // Case 4: SQL Server format (2026-01-08 00:00:00)
+            if (typeof dateValue === 'string' && dateValue.includes(' ')) {
+                return dateValue.split(' ')[0];
+            }
+
+            // Case 5: JS Date or timestamp
+            const date = new Date(dateValue);
+            if (!isNaN(date.getTime())) {
+                const year = date.getFullYear();
+                const month = String(date.getMonth() + 1).padStart(2, '0');
+                const day = String(date.getDate()).padStart(2, '0');
+                return `${year}-${month}-${day}`;
+            }
+
+            return '';
+        } catch (e) {
+            console.error("Date parse error:", dateValue, e);
+            return '';
+        }
+    }
+
+
+
+        window.deleteEmployee = function(EmpID) {
+            console.log("Delete employee:", EmpID);
+            Swal.fire({
+                title: 'Are you sure?',
+                    text: "This action cannot be undone!",
+                icon: 'warning',
+                showCancelButton: true,
+                    confirmButtonColor: '#f15e8c',
+                    cancelButtonColor: '#6c757d',
+                confirmButtonText: 'Yes, delete it!'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    deleteEmployeeRecord(EmpID);
+                }
+            });
+        };
+
+        function deleteEmployeeRecord(EmpID) {
+            $.ajax({
+                type: "POST",
+                    url: '@Url.Action("DeleteEmployeeWithAttachments", "Masters")',
+                data: { EmpID: EmpID },
+                success: function(response) {
+                    if (response.success) {
+                        Swal.fire({
+                            title: 'Deleted!',
+                            text: 'Employee record has been deleted.',
+                            icon: 'success',
+                            timer: 2000,
+                            showConfirmButton: false
+                        });
+                        loadEmployeeData(); // Refresh table
+                    } else {
+                        Swal.fire('Error', response.message || 'Failed to delete employee', 'error');
+                    }
+                },
+                error: function() {
+                    Swal.fire('Error', 'Failed to delete employee', 'error');
+                }
+            });
+        }
+
+        // Refresh table button
+        $('#refreshTableBtn').click(function() {
+            loadEmployeeData();
+        });
+
+        // ===================== INITIAL LOAD FUNCTIONS =====================
+        loadCompany();
+        loadDepartment();
+        loadHoliday();
+        loadShiftGroup();
+
+        // ===================== COMPANY DROPDOWN =====================
+        function loadCompany() {
+            $.ajax({
+                type: "GET",
+                url: '@Url.Action("GETCOMPANY", "Masters")',
+                contentType: "application/json; charset=utf-8",
+                beforeSend: function () {
+                    $('#CompanyID').html('<option value="">Loading companies...</option>');
+                },
+                success: function (data) {
+                    if (data.error) {
+                        $('#CompanyID').html('<option value="">Error: ' + data.error + '</option>');
+                        return;
+                    }
+                    companyData = data || [];
+                    populateCompanyDropdown();
+                },
+                error: function () {
+                    $('#CompanyID').html('<option value="">Error loading companies</option>');
+                }
+            });
+        }
+
+        function populateCompanyDropdown() {
+            const $select = $('#CompanyID');
+            $select.empty();
+            $select.append('<option value="">Select Company</option>');
+            companyData.forEach(c => $select.append(`<option value="${c.CompanyID}">${c.CompanyName}</option>`));
+        }
+
+        // ===================== AUTO-GENERATE EMPLOYEE CODE =====================
+        $('#CompanyID').change(function() {
+            generateEmployeeCode();
+        });
+
+        function generateEmployeeCode() {
+            const companyId = $('#CompanyID').val();
+            const empId = $('#EmpID').val();
+
+            console.log("🔍 generateEmployeeCode called:", {
+                companyId: companyId,
+                empId: empId,
+                isEditMode: isEditMode,
+                currentEmpCode: $('#EmpCode').val()
+            });
+
+            // Don't regenerate if we're in edit mode
+            if (isEditMode) {
+                console.log("✅ Edit mode - skipping code regeneration");
+                return;
+            }
+
+            // Don't regenerate if we already have an employee code
+            if ($('#EmpCode').val() && $('#EmpCode').val() !== 'Generating...') {
+                console.log("✅ Already has employee code:", $('#EmpCode').val());
+                return;
+            }
+
+            if (!companyId) {
+                console.log("❌ No company selected");
+                return;
+            }
+
+            console.log("Generating employee code for company:", companyId);
+
+            $('#EmpCode').val('Generating...');
+            $('#EmpCode').prop('disabled', true);
+
+            $.ajax({
+                type: "GET",
+                url: '@Url.Action("GenerateEmployeeCode", "Masters")',
+                data: { companyId: companyId },
+                success: function(response) {
+                    console.log("Generated employee code response:", response);
+
+                    if (response.success) {
+                        $('#EmpCode').val(response.employeeCode);
+                        $('#EmpCode').prop('disabled', false);
+
+                        const successBadge = $('<span class="badge bg-success ms-2"></span>');
+                        $('#EmpCode').after(successBadge);
+                        setTimeout(() => successBadge.remove(), 2000);
+
+                        console.log("✅ Employee code generated:", response.employeeCode);
+                    } else {
+                        $('#EmpCode').val('');
+                        $('#EmpCode').prop('disabled', false);
+                        Swal.fire('Error', response.message || 'Failed to generate employee code', 'error');
+                    }
+                },
+                error: function() {
+                    $('#EmpCode').val('');
+                    $('#EmpCode').prop('disabled', false);
+                    Swal.fire('Error', 'Failed to generate employee code. Please enter manually.', 'error');
+                }
+            });
+        }
+
+        // ===================== DEPARTMENT DROPDOWN =====================
+        function loadDepartment() {
+            $.ajax({
+                type: "GET",
+                url: '@Url.Action("GETDEPARTMENT", "Masters")',
+                contentType: "application/json; charset=utf-8",
+                beforeSend: function () {
+                    $('#DepartmentID').html('<option value="">Loading departments...</option>');
+                },
+                success: function (data) {
+                    console.log("Department data:", data);
+                    if (data.error) {
+                        $('#DepartmentID').html('<option value="">Error: ' + data.error + '</option>');
+                        return;
+                    }
+                    departmentData = data || [];
+                    populateDepartmentDropdown();
+                },
+                error: function () {
+                    $('#DepartmentID').html('<option value="">Error loading departments</option>');
+                }
+            });
+        }
+
+        function populateDepartmentDropdown() {
+            const $select = $('#DepartmentID');
+            $select.empty();
+            $select.append('<option value="">Select Department</option>');
+            departmentData.forEach(c => $select.append(`<option value="${c.DepartmentID}">${c.DepartmentName}</option>`));
+        }
+
+        // ===================== HOLIDAY DROPDOWN =====================
+        function loadHoliday() {
+            $.ajax({
+                type: "GET",
+                url: '@Url.Action("GETHOLIDAY", "Masters")',
+                contentType: "application/json; charset=utf-8",
+                beforeSend: function () {
+                    $('#HolidayID').html('<option value="">Loading holidays...</option>');
+                },
+                success: function (data) {
+                    console.log("Holiday data:", data);
+                    if (data.error) {
+                        $('#HolidayID').html('<option value="">Error: ' + data.error + '</option>');
+                        return;
+                    }
+                    holidayData = data || [];
+                    populateHolidayDropdown();
+                },
+                error: function () {
+                    $('#HolidayID').html('<option value="">Error loading holidays</option>');
+                }
+            });
+        }
+
+        function populateHolidayDropdown() {
+            const $select = $('#HolidayID');
+            $select.empty();
+            $select.append('<option value="">Select Holiday</option>');
+            holidayData.forEach(c => $select.append(`<option value="${c.HolidayID}">${c.HolidayName}</option>`));
+        }
+
+        // ===================== SHIFT GROUP DROPDOWN =====================
+        function loadShiftGroup() {
+            $.ajax({
+                type: "GET",
+                url: '@Url.Action("GetShiftGroupList", "Masters")',
+                contentType: "application/json; charset=utf-8",
+                beforeSend: function () {
+                    $('#ShiftGroupID').html('<option value="">Loading shift groups...</option>');
+                },
+                success: function (data) {
+                    console.log("Shift group data:", data);
+                    if (data.error) {
+                        $('#ShiftGroupID').html('<option value="">Error: ' + data.error + '</option>');
+                        return;
+                    }
+                    shiftgroupData = data || [];
+                    populateShiftgroupDropdown();
+                },
+                error: function () {
+                    $('#ShiftGroupID').html('<option value="">Error loading shift groups</option>');
+                }
+            });
+        }
+
+        function populateShiftgroupDropdown() {
+            const $select = $('#ShiftGroupID');
+            $select.empty();
+            $select.append('<option value="">Select Shift Group</option>');
+            shiftgroupData.forEach(c => $select.append(`<option value="${c.ShiftGroupID}">${c.ShiftGroupName}</option>`));
+        }
+
+       // ===================== CAMERA FUNCTIONALITY =====================
+$('#captureUserImageBtn').click(function() {
+    startCamera();
+});
+
+$('#takeUserImageBtn').click(function() {
+    captureUserImage();
+});
+
+$('#switchCameraBtn').click(function() {
+    switchCamera();
+});
+
+$(document).on('click', '#cancelCaptureBtn', function() {
+    console.log("Cancel button clicked!");
+    cancelCameraCapture();
+});
+
+$('#clearUserImageBtn').click(function() {
+    clearUserImage();
+});
+
+// ---------- START CAMERA ----------
+function startCamera() {
+    console.log("Starting camera...");
+
+    $('#cameraPreview').removeClass('d-none').show();
+    $('#cameraControls').removeClass('d-none').show();
+    $('#captureUserImageBtn, #clearUserImageBtn').hide();
+    $('#UserImageStatus').hide();
+
+    getAvailableCameras().then(cameras => {
+        availableCameras = cameras;
+        console.log("Available cameras:", availableCameras);
+
+        if (availableCameras.length > 1) {
+            $('#switchCameraBtn').show();
+        } else {
+            $('#switchCameraBtn').hide();
+        }
+
+        if (availableCameras.length > 0) {
+            startCameraStream(availableCameras[currentCameraIndex].deviceId);
+        } else {
+            startCameraStream(null);
+        }
+    }).catch(err => {
+        console.error("Error getting cameras:", err);
+        startCameraStream(null);
+    });
+}
+
+// ---------- GET AVAILABLE CAMERAS ----------
+function getAvailableCameras() {
+    return new Promise((resolve, reject) => {
+        if (!navigator.mediaDevices || !navigator.mediaDevices.enumerateDevices) {
+            console.log("enumerateDevices not supported");
+            resolve([]);
+            return;
+        }
+
+        navigator.mediaDevices.enumerateDevices()
+            .then(devices => {
+                const cameras = devices.filter(device => device.kind === 'videoinput');
+                console.log("Found cameras:", cameras);
+                resolve(cameras);
+            })
+            .catch(err => {
+                console.error("Error enumerating devices:", err);
+                resolve([]);
+            });
+    });
+}
+
+// ---------- START CAMERA STREAM ----------
+function startCameraStream(deviceId) {
+    if (cameraStream) {
+        cameraStream.getTracks().forEach(track => track.stop());
+    }
+
+    const constraints = {
+        video: { width: { ideal: 640 }, height: { ideal: 480 } },
+        audio: false
+    };
+
+    if (deviceId) constraints.video.deviceId = { exact: deviceId };
+    else constraints.video.facingMode = currentFacingMode;
+
+    navigator.mediaDevices.getUserMedia(constraints)
+        .then(stream => {
+            cameraStream = stream;
+            const video = $('#cameraStream')[0];
+            video.srcObject = stream;
+
+            if (availableCameras.length > 1) {
+                const cameraLabel = availableCameras[currentCameraIndex].label ||
+                                   (currentFacingMode === 'user' ? 'Front Camera' : 'Back Camera');
+                $('#switchCameraBtn').html(`<i class="bi bi-arrow-left-right"></i> ${cameraLabel.substring(0, 15)}`);
+            }
+
+            console.log("Camera started successfully");
+        })
+        .catch(err => {
+            console.error("Camera error: ", err);
+            Swal.fire({
+                title: 'Camera Error',
+                text: 'Unable to access camera. Please check permissions.',
+                icon: 'error'
+            });
+            cancelCameraCapture();
+        });
+}
+
+// ---------- SWITCH CAMERA ----------
+function switchCamera() {
+    if (availableCameras.length <= 1) {
+        currentFacingMode = currentFacingMode === 'user' ? 'environment' : 'user';
+        startCameraStream(null);
+    } else {
+        currentCameraIndex = (currentCameraIndex + 1) % availableCameras.length;
+        startCameraStream(availableCameras[currentCameraIndex].deviceId);
+    }
+}
+
+// ---------- CANCEL CAMERA ----------
+function cancelCameraCapture() {
+    if (cameraStream) {
+        cameraStream.getTracks().forEach(track => track.stop());
+        cameraStream = null;
+    }
+
+    $('#cameraPreview').addClass('d-none');
+    $('#cameraControls').addClass('d-none');
+
+    const video = $('#cameraStream')[0];
+    if (video && video.srcObject) video.srcObject = null;
+
+    resetCameraUI();
+
+    capturedPhotoBase64 = null;
+    UserImageFileName = null;
+    isUserImageSaved = false;
+}
+
+// ---------- RESET UI ----------
+function resetCameraUI() {
+    $('#captureUserImageBtn').show();
+    $('#clearUserImageBtn').hide();
+    $('#switchCameraBtn').hide();
+    $('#UserImageStatus').show();
+    $('#noUserImageMessage').text('No UserImage captured').removeClass('text-warning text-success').addClass('text-muted');
+    $('#UserImageSavedIndicator').hide();
+}
+
+// ---------- STOP CAMERA ----------
+function stopCamera() {
+    if (cameraStream) {
+        cameraStream.getTracks().forEach(track => track.stop());
+        cameraStream = null;
+    }
+
+    const video = $('#cameraStream')[0];
+    if (video) video.srcObject = null;
+}
+
+// ---------- CAPTURE IMAGE (AUTO SAVE) ----------
+function captureUserImage() {
+    const video = $('#cameraStream')[0];
+    const canvas = $('#UserImageCanvas')[0];
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
+    const context = canvas.getContext('2d');
+
+    const isFrontCamera = currentFacingMode === 'user' ||
+        (availableCameras.length > 0 &&
+         availableCameras[currentCameraIndex].label &&
+         availableCameras[currentCameraIndex].label.toLowerCase().includes('front'));
+
+    if (isFrontCamera) {
+        context.translate(canvas.width, 0);
+        context.scale(-1, 1);
+    }
+
+    context.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+    if (isFrontCamera) context.setTransform(1, 0, 0, 1, 0, 0);
+
+    capturedPhotoBase64 = canvas.toDataURL('image/jpeg', 0.8);
+    UserImageFileName = `employee_${Date.now()}.jpg`;
+
+    $('#cameraPreview').append('<div class="flash-effect"></div>');
+    setTimeout(() => {
+        $('.flash-effect').remove();
+        stopCamera();
+        $('#cameraPreview').addClass('d-none');
+        $('#cameraControls').addClass('d-none');
+
+        // Show preview
+        $('#previewImage').html(`
+            <img src="${capturedPhotoBase64}"
+                 class="img-fluid rounded"
+                 style="max-height: 150px; border: 2px solid #28a745;"
+                 alt="Captured Image">
+        `);
+
+        $('#clearUserImageBtn').show();
+        $('#captureUserImageBtn').show();
+        $('#switchCameraBtn').hide();
+        $('#UserImageStatus').show();
+
+        // Auto-save to payload
+        saveImageToPayload();
+    }, 300);
+}
+
+// ---------- SAVE IMAGE TO FORM/PAYLOAD ----------
+function saveImageToPayload() {
+    if (!capturedPhotoBase64) return;
+
+    let base64Data = capturedPhotoBase64.split('base64,')[1];
+
+    $('#UserImage').val(base64Data);
+    $('#UserImageFileName').val(UserImageFileName);
+
+    $('#UserImageSavedIndicator').show();
+    $('#noUserImageMessage').text('Image saved to form data').removeClass('text-warning').addClass('text-success');
+    isUserImageSaved = true;
+            showUserImagePreview(base64Data);
+    console.log("✅ Image saved automatically:", UserImageFileName);
+}
+
+// ---------- CLEAR IMAGE ----------
+    function clearUserImage() {
+        capturedPhotoBase64 = null;
+        isUserImageSaved = false;
+
+        $('#userImagePreview').addClass('d-none');
+        $('#userPreviewImage').attr('src', '');
+        $('#UserImage').val('');
+
+        $('#UserImageStatus').html('');
+    }
+
+
+        function clearAllImages() {
+        // User Image
+        capturedPhotoBase64 = null;
+        UserImageFileName = null;
+        isUserImageSaved = false;
+
+        $('#UserImage').val('');
+        $('#UserImageFileName').val('');
+        $('#previewImage').html(`
+            <div class="text-center text-muted">
+                <i class="bi bi-person fs-1"></i>
+                <div>No Image</div>
+            </div>
+        `);
+        $('#UserImageStatus').text('');
+
+        // Aadhaar Image
+        aadharImageBase64 = null;
+        aadharImageFileName = null;
+        aadharImageSaved = false;
+
+        $('#Aadhar_Image_Base64').val('');
+        $('#Aadhar_Image_FileName').val('');
+        $('#aadharImagePreview').addClass('d-none');
+        $('#aadharPreviewImage').attr('src', '');
+        $('#aadharImageStatus').text('');
+
+        $('#noAadharImageMessage')
+            .removeClass('bg-success bg-warning')
+            .addClass('bg-secondary')
+            .html('<i class="bi bi-image me-1"></i> No image uploaded');
+
+        console.log("✅ All images cleared");
+    }
+
+
+        // ===================== AADHAR FUNCTIONALITY =====================
+        $('.btn-outline-secondary[title="Upload Aadhar Image"]').click(function() {
+            $('#Aadhar_Image').click();
+        });
+
+        $('#Aadhar_Image').change(function(e) {
+            const file = e.target.files[0];
+
+            if (!file) return;
+
+            const validTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/gif', 'image/webp'];
+            if (!validTypes.includes(file.type)) {
+                Swal.fire({
+                    title: 'Invalid File Type',
+                    text: 'Please upload only image files (JPG, PNG, GIF, WebP)',
+                    icon: 'error',
+                    toast: true,
+                    position: 'top-end',
+                    timer: 3000
+                });
+                $(this).val('');
+                return;
+            }
+
+            const maxSize = 5 * 1024 * 1024;
+            if (file.size > maxSize) {
+                Swal.fire({
+                    title: 'File Too Large',
+                    text: 'Maximum file size is 5MB. Please choose a smaller file.',
+                    icon: 'error',
+                    toast: true,
+                    position: 'top-end',
+                    timer: 3000
+                });
+                $(this).val('');
+                return;
+            }
+
+            previewAadharImage(file);
+            convertFileToBase64(file);
+
+            setTimeout(() => {
+                saveAadharImageToPayload();
+            }, 500);
+        });
+
+        function previewAadharImage(file) {
+            const reader = new FileReader();
+
+            reader.onload = function(e) {
+                $('#aadharImagePreview').removeClass('d-none');
+                $('#aadharPreviewImage').attr('src', e.target.result);
+                $('#aadharFileName').text(truncateFileName(file.name, 20));
+                $('#aadharFileSize').text(formatFileSize(file.size));
+                $('#noAadharImageMessage').removeClass('bg-secondary').addClass('bg-success').html('<i class="bi bi-check-circle me-1"></i> Image uploaded');
+                $('#aadharPreviewImage').addClass('border-success');
+
+                const badge = $('#aadharImagePreview .badge');
+                badge.addClass('animate__animated animate__pulse');
+                setTimeout(() => {
+                    badge.removeClass('animate__animated animate__pulse');
+                }, 1000);
+            };
+
+            reader.readAsDataURL(file);
+        }
+            function showUserImagePreview(base64) {
+        $('#userImagePreview').removeClass('d-none');
+        $('#userPreviewImage')
+            .attr('src', `data:image/jpeg;base64,${base64}`);
+    }
+
+
+          function convertFileToBase64(file) {
+        const reader = new FileReader();
+
+        reader.onload = function(e) {
+            const base64String = e.target.result;
+
+            // Store the full data URL for preview
+            const fullDataUrl = base64String;
+
+            // Extract just the base64 part for form submission
+            if (base64String.includes('base64,')) {
+                aadharImageBase64 = base64String.split('base64,')[1];
+            } else {
+                aadharImageBase64 = base64String;
+            }
+
+            aadharImageFileName = file.name;
+
+            console.log("✅ Aadhar image converted to base64");
+            console.log("📁 File:", file.name);
+            console.log("Full data URL length:", fullDataUrl.length);
+            console.log("Base64 part length:", aadharImageBase64.length);
+
+            // Auto-save to form
+            setTimeout(() => {
+                saveAadharImageToPayload(fullDataUrl);
+            }, 100);
+        };
+
+        reader.onerror = function(error) {
+            console.error("Error converting file to base64:", error);
+            Swal.fire({
+                title: 'Upload Error',
+                text: 'Failed to process the image file.',
+                icon: 'error',
+                toast: true,
+                position: 'top-end',
+                timer: 3000
+            });
+        };
+
+        reader.readAsDataURL(file);
+    }
+
+    function saveAadharImageToPayload(previewDataUrl = null) {
+        console.log("=== SAVE AADHAR IMAGE DEBUG ===");
+        console.log("aadharImageBase64 exists:", !!aadharImageBase64);
+        console.log("aadharImageBase64 length:", aadharImageBase64 ? aadharImageBase64.length : 0);
+
+        if (!aadharImageBase64) {
+            console.warn("No Aadhar image to save");
+            Swal.fire({
+                title: 'No Image',
+                text: 'Please upload an Aadhar image first.',
+                icon: 'warning',
+                toast: true,
+                position: 'top-end',
+                timer: 3000
+            });
+            return false;
+        }
+
+        try {
+            // Ensure we have clean base64 data (without data URL prefix)
+            let cleanBase64 = aadharImageBase64;
+            if (cleanBase64.includes('data:')) {
+                cleanBase64 = cleanBase64.split('base64,')[1] || cleanBase64;
+            }
+
+            // Set the hidden fields
+            $('#Aadhar_Image_Base64').val(cleanBase64);
+            $('#Aadhar_Image_FileName').val(aadharImageFileName || `aadhar_${Date.now()}.jpg`);
+
+            // Update UI
+            $('#noAadharImageMessage')
+                .removeClass('bg-secondary bg-warning')
+                .addClass('bg-success')
+                .html('<i class="bi bi-check-circle me-1"></i> Image saved to form');
+
+            // Update preview border to indicate saved
+            $('#aadharPreviewImage').removeClass('border-warning').addClass('border-success');
+
+            aadharImageSaved = true;
+
+            console.log("✅✅✅ AADHAR IMAGE SAVED SUCCESSFULLY!");
+            console.log("📁 File name:", aadharImageFileName);
+            console.log("Base64 length:", cleanBase64.length);
+
+            // Show success toast
+            Swal.fire({
+                title: 'Success!',
+                html: 'Aadhar image saved to form data.<br><br>' +
+                      '<img src="' + (previewDataUrl || $('#aadharPreviewImage').attr('src')) + '" style="max-width: 100px; border-radius: 5px; margin: 10px 0;">',
+                icon: 'success',
+                toast: true,
+                position: 'top-end',
+                timer: 3000
+            });
+
+            return true;
+        } catch (error) {
+            console.error("❌ Error saving Aadhar image:", error);
+            console.error("Error stack:", error.stack);
+
+            Swal.fire({
+                title: 'Save Error',
+                text: 'Failed to save Aadhar image: ' + error.message,
+                icon: 'error',
+                toast: true,
+                position: 'top-end',
+                timer: 3000
+            });
+            return false;
+        }
+    }
+
+        function saveAadharImageToPayload() {
+            if (!aadharImageBase64) {
+                console.warn("No Aadhar image to save");
+                return false;
+            }
+
+            try {
+                let cleanBase64 = aadharImageBase64;
+                if (cleanBase64.includes('base64,')) {
+                    cleanBase64 = cleanBase64.split('base64,')[1];
+                }
+
+                $('#Aadhar_Image_Base64').val(cleanBase64);
+                $('#Aadhar_Image_FileName').val(aadharImageFileName || `aadhar_${Date.now()}.jpg`);
+
+                $('#noAadharImageMessage').removeClass('bg-warning').addClass('bg-success').html('<i class="bi bi-check-circle me-1"></i> Image saved to form');
+                aadharImageSaved = true;
+
+                console.log("✅ Aadhar image saved to form data");
+                console.log("📁 File name:", aadharImageFileName);
+
+                return true;
+            } catch (error) {
+                console.error("Error saving Aadhar image:", error);
+                return false;
+            }
+        }
+
+        $('.btn-outline-danger[title="Remove image"]').click(function() {
+            clearAadharImage();
+        });
+
+        function clearAadharImageSilent() {
+            aadharImageBase64 = null;
+            aadharImageFileName = null;
+            aadharImageSaved = false;
+
+            $('#Aadhar_Image').val('');
+            $('#Aadhar_Image_Base64').val('');
+            $('#Aadhar_Image_FileName').val('');
+
+            $('#aadharImagePreview').addClass('d-none');
+            $('#aadharPreviewImage').attr('src', '');
+            $('#aadharFileName').text('');
+            $('#aadharFileSize').text('');
+
+            $('#noAadharImageMessage')
+                .removeClass('bg-success bg-warning')
+                .addClass('bg-secondary')
+                .html('<i class="bi bi-image me-1"></i> No image uploaded');
+
+            console.log("✅ Aadhar image cleared silently");
+        }
+
+        function clearAadharImage() {
+            Swal.fire({
+                title: 'Remove Aadhar Image?',
+                text: 'Are you sure you want to remove the uploaded Aadhar image?',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'Yes, remove it',
+                cancelButtonText: 'No, keep it',
+                confirmButtonColor: '#dc3545'
+            }).then((result) => {
+                if (result.isConfirmed) {
+
+                    aadharImageBase64 = null;
+                    aadharImageFileName = null;
+                    aadharImageSaved = false;
+
+                    $('#Aadhar_Image').val('');
+                    $('#Aadhar_Image_Base64').val('');
+                    $('#Aadhar_Image_FileName').val('');
+
+                    $('#aadharImagePreview').addClass('d-none');
+                    $('#aadharPreviewImage').attr('src', '');
+                    $('#aadharFileName').text('');
+                    $('#aadharFileSize').text('');
+
+                    $('#noAadharImageMessage')
+                        .removeClass('bg-success bg-warning')
+                        .addClass('bg-secondary')
+                        .html('<i class="bi bi-image me-1"></i> No image uploaded');
+
+                    Swal.fire({
+                        title: 'Removed!',
+                        text: 'Aadhar image has been removed.',
+                        icon: 'success',
+                        toast: true,
+                        position: 'top-end',
+                        timer: 2000
+                    });
+
+                    console.log("✅ Aadhar image removed by user");
+                }
+            });
+        }
+
+        function formatFileSize(bytes) {
+            if (bytes === 0) return '0 Bytes';
+
+            const k = 1024;
+            const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+        }
+
+        function truncateFileName(name, maxLength) {
+            if (name.length <= maxLength) return name;
+
+            const extension = name.split('.').pop();
+            const nameWithoutExt = name.substring(0, name.lastIndexOf('.'));
+            const truncatedName = nameWithoutExt.substring(0, maxLength - extension.length - 3) + '...';
+
+            return truncatedName + '.' + extension;
+        }
+
+        // ===================== STATUS & RESIGN DATE LOGIC =====================
+        function handleStatusChange() {
+            const status = $('#Status').val();
+            const resignDateField = $('#Date_of_Resigning');
+            const hintText = $('#resignDateHint');
+
+            if (status === 'R') {
+                resignDateField.prop('disabled', false);
+
+                if (!resignDateField.val()) {
+                    resignDateField.addClass('border-primary');
+                    resignDateField.css('border-left', '4px solid #0d6efd');
+                    hintText.html('Please select resignation date').addClass('text-primary');
+                } else {
+                    resignDateField.removeClass('border-primary');
+                    resignDateField.css('border-left', '');
+                    hintText.html('Resignation date selected').removeClass('text-primary').addClass('text-success');
+                }
+
+                resignDateField.attr('required', true);
+
+            } else {
+                resignDateField.prop('disabled', true);
+                resignDateField.removeClass('border-primary');
+                resignDateField.css('border-left', '');
+                 resignDateField.val('');
+                resignDateField.removeAttr('required');
+            }
+        }
+
+        $('#Date_of_Resigning').change(function() {
+            if ($('#Status').val() === 'R') {
+                if ($(this).val()) {
+                    $(this).removeClass('border-primary').css('border-left', '');
+                    $('#resignDateHint').html('Resignation date selected').removeClass('text-primary').addClass('text-success');
+                } else {
+                    $(this).addClass('border-primary').css('border-left', '4px solid #0d6efd');
+                    $('#resignDateHint').html('Please select resignation date').removeClass('text-success').addClass('text-primary');
+                }
+            }
+        });
+
+        // Initialize on page load
+        handleStatusChange();
+
+        // Handle status change event
+        $('#Status').change(handleStatusChange);
+
+        // Auto-toggle IsActive checkbox based on status
+        $('#Status').change(function() {
+            const status = $(this).val();
+            const isActiveCheckbox = $('#IsActive');
+
+            if (status === 'R') {
+                isActiveCheckbox.prop('checked', false);
+                isActiveCheckbox.prop('disabled', false);
+            } else {
+                isActiveCheckbox.prop('checked', true);
+                isActiveCheckbox.prop('disabled', false);
+            }
+        });
+
+        // ===================== FORM VALIDATION =====================
+        function validateEmployeeForm() {
+            // Validate Employee Code
+            const empCode = $('#EmpCode').val();
+            if (!empCode || empCode.trim() === '') {
+                Swal.fire({
+                    title: 'Employee Code Required',
+                    text: 'Please enter an employee code',
+                    icon: 'warning',
+                    confirmButtonText: 'OK'
+                });
+                $('#EmpCode').addClass('is-invalid');
+                $('#EmpCode').focus();
+                return false;
+            }
+
+            // Validate First Name
+            const firstName = $('#FristName').val();
+            if (!firstName || firstName.trim() === '') {
+                Swal.fire({
+                    title: 'First Name Required',
+                    text: 'Please enter first name',
+                    icon: 'warning',
+                    confirmButtonText: 'OK'
+                });
+                $('#FristName').addClass('is-invalid');
+                $('#FristName').focus();
+                return false;
+            }
+
+            // Validate Company
+            const companyId = $('#CompanyID').val();
+            if (!companyId) {
+                Swal.fire({
+                    title: 'Company Required',
+                    text: 'Please select a company',
+                    icon: 'warning',
+                    confirmButtonText: 'OK'
+                });
+                $('#CompanyID').addClass('is-invalid');
+                $('#CompanyID').focus();
+                return false;
+            }
+
+            // Validate Department
+            const departmentId = $('#DepartmentID').val();
+            if (!departmentId) {
+                Swal.fire({
+                    title: 'Department Required',
+                    text: 'Please select a department',
+                    icon: 'warning',
+                    confirmButtonText: 'OK'
+                });
+                $('#DepartmentID').addClass('is-invalid');
+                $('#DepartmentID').focus();
+                return false;
+            }
+
+            const status = $('#Status').val();
+            const resignDate = $('#Date_of_Resigning').val();
+            const joinDate = $('#Date_of_Joining').val();
+
+            // Check if resign date is before join date
+            if (status === 'R' && resignDate && joinDate) {
+                const resign = new Date(resignDate);
+                const join = new Date(joinDate);
+
+                if (resign < join) {
+                    Swal.fire({
+                        title: 'Invalid Date',
+                        text: 'Resignation date cannot be before joining date',
+                        icon: 'error',
+                        confirmButtonText: 'OK'
+                    });
+                    $('#Date_of_Resigning').addClass('is-invalid');
+                    return false;
+                }
+            }
+
+            // Check if resign date is in future (optional warning)
+            if (status === 'R' && resignDate) {
+                const today = new Date();
+                const resign = new Date(resignDate);
+                today.setHours(0, 0, 0, 0);
+
+                if (resign > today) {
+                    return Swal.fire({
+                        title: 'Future Resignation Date',
+                        text: 'Resignation date is in the future. Is this correct?',
+                        icon: 'warning',
+                        showCancelButton: true,
+                        confirmButtonText: 'Yes, it\'s correct',
+                        cancelButtonText: 'No, change it'
+                    }).then((result) => {
+                        if (result.isConfirmed) {
+                            return true;
+                        } else {
+                            $('#Date_of_Resigning').focus();
+                            return false;
+                        }
+                    });
+                }
+            }
+
+            return true;
+        }
+
+        // Remove validation classes when user starts typing
+        $('#EmpCode, #FristName, #CompanyID, #DepartmentID').on('input change', function() {
+            $(this).removeClass('is-invalid');
+        });
+
+        // ===================== FORM SUBMISSION =====================
+        $("#employeeForm").on("submit", function (e) {
+            e.preventDefault();
+            submitEmployeeForm();
+        });
+
+        function submitEmployeeForm() {
+            // Check if UserImage exists but not saved
+            if (capturedPhotoBase64 && !isUserImageSaved) {
+                Swal.fire({
+                    title: 'UserImage Not Saved',
+                    text: 'Save UserImage before submitting?',
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonText: 'Yes, save and submit',
+                    cancelButtonText: 'No, submit without UserImage'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        saveImageToPayload();
+                        setTimeout(() => submitFormData(), 1500);
+                    } else {
+                        clearUserImage();
+                        submitFormData();
+                    }
+                });
+                return;
+            }
+
+            // Check if Aadhar image exists but not saved
+            if (aadharImageBase64 && !aadharImageSaved) {
+                Swal.fire({
+                    title: 'Aadhar Image Not Saved',
+                    text: 'Save Aadhar image before submitting?',
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonText: 'Yes, save and submit',
+                    cancelButtonText: 'No, submit without image'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        saveAadharImageToPayload();
+                        setTimeout(() => submitFormData(), 1500);
+                    } else {
+                        clearAadharImage();
+                        submitFormData();
+                    }
+                });
+                return;
+            }
+
+            // Validate form before submission
+            if (!validateEmployeeForm()) {
+                return;
+            }
+
+            const status = $('#Status').val();
+            const resignDate = $('#Date_of_Resigning').val();
+
+            // Final validation
+            if (status === 'R' && !resignDate) {
+                Swal.fire({
+                    title: 'Resignation Date Required',
+                    text: 'Please select a resignation date for resigned employees',
+                    icon: 'warning',
+                    confirmButtonText: 'OK'
+                });
+                $('#Date_of_Resigning').addClass('is-invalid');
+                $('#Date_of_Resigning').focus();
+                return;
+            }
+
+            // Clear resign date if not Resign
+            if (status !== 'R') {
+                $('#Date_of_Resigning').val('');
+            }
+
+            submitFormData();
+        }
+
+        function submitFormData() {
+            console.log("🚀 Creating structured payload...");
+            console.log("Edit mode:", isEditMode, "EmpID:", $("#EmpID").val());
+
+            // 1. Create the main form data object
+            const formData = {
+                EmpID: $("#EmpID").val() || 0,
+                EmpCode: $("#EmpCode").val(),
+                FristName: $("#FristName").val(),
+                MiddleName: $("#MiddleName").val(),
+                LastName: $("#LastName").val(),
+                CompanyID: $("#CompanyID").val(),
+                DeptID: $("#DepartmentID").val(),
+                Gender: $("#Gender").val(),
+                EmploymentType: $("#EmploymentType").val(),
+                Status: $("#Status").val(),
+                IsActive: $("#IsActive").is(":checked") ? "Y" : "N",
+                ShiftGroup: $("#ShiftGroupID").val(),
+                HolidayID: $("#HolidayID").val(),
+                Date_of_Joining: $("#Date_of_Joining").val(),
+                Date_of_Confirmation: $("#Date_of_Confirmation").val(),
+                Date_of_Resigning: $("#Date_of_Resigning").val(),
+                Aadhar_No: $("#Aadhar_No").val(),
+                Location: $("#Location").val()
+            };
+
+            console.log("📅 Form Data Dates:", {
+                joining: formData.Date_of_Joining,
+                confirmation: formData.Date_of_Confirmation,
+                resigning: formData.Date_of_Resigning
+            });
+
+            // 2. Create the attachments array - array of attachment objects
+            const attachments = [];
+
+            // Add UserImage (Profile Photo) to attachments if exists
+            if (isUserImageSaved && $('#UserImage').val()) {
+                attachments.push({
+                    AttachmentID: $("#AttachmentID").val() || 0,
+                    EmpID: formData.EmpID || 0,
+                    CompanyID: parseInt(formData.CompanyID) || 0,
+                    OBJType: "Emp",
+                    Image: $('#Aadhar_Image_Base64').val(),
+                    UserImage: $('#UserImage').val()
+                });
+                console.log("✅ Added UserImage to attachments");
+            }
+
+            // 3. Create the final payload structure as OBJECT (not array)
+            const payload = {
+                FormData: formData,
+                Attachments: attachments
+            };
+
+            console.log("Attachments Count:", payload)
+
+            const submitBtn = $('#employeeForm button[type="submit"]');
+            const originalText = submitBtn.html();
+            submitBtn.prop('disabled', true).html('<i class="bi bi-hourglass-split me-1"></i> Saving...');
+
+            // 4. Send the payload to server
+            $.ajax({
+                type: "POST",
+                url: '@Url.Action("InsertEmployeeWithAttachments", "Masters")',
+                data: JSON.stringify(payload),
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                success: function (response) {
+                    console.log("✅ Server response:", response);
+
+                    if (response.success) {
+                        Swal.fire({
+                            title: isEditMode ? "Updated!" : "Success!",
+                            text: isEditMode ? "Employee updated successfully" : "Employee saved successfully",
+                            icon: "success",
+                            timer: 3000,
+                            showConfirmButton: false
+                        });
+
+                        // Reset form and switch to table view
+                        resetForm();
+                               clearAllImages();
+
+                            // Auto-switch to table view after successful save
+                        setTimeout(() => {
+                           
+                        }, 1000);
+                    } else {
+                        // Show detailed error message
+                        let errorMessage = response.message || "Failed to save employee";
+                        if (response.error) {
+                            errorMessage += `<br><small class="text-muted">${response.error}</small>`;
+                        }
+
+                        Swal.fire({
+                            title: "Error",
+                            html: errorMessage,
+                            icon: "error",
+                            confirmButtonText: "OK"
+                        });
+                    }
+                },
+                error: function (xhr, status, error) {
+                    console.error("❌ Form submission error:", error);
+                    console.error("Server response:", xhr.responseText);
+
+                    let errorMessage = "Failed to save employee";
+                    if (xhr.responseText) {
+                        try {
+                            const errorObj = JSON.parse(xhr.responseText);
+                            errorMessage = errorObj.message || errorMessage;
+                            if (errorObj.error) {
+                                errorMessage += `<br><small class="text-muted">${errorObj.error}</small>`;
+                            }
+                        } catch (e) {
+                            errorMessage = xhr.responseText.substring(0, 100) + "...";
+                        }
+                    }
+
+                    Swal.fire({
+                        title: "Error",
+                        html: errorMessage,
+                        icon: "error",
+                        confirmButtonText: "OK"
+                    });
+                },
+                complete: function() {
+                    submitBtn.prop('disabled', false).html(originalText);
+                }
+            });
+        }
+    });
+</script>

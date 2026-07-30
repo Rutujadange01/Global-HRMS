@@ -1,0 +1,1461 @@
+﻿<section id="MasterSection" >
+    <div class="container-fluid py-2 py-md-2">
+        <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+            <!-- Header with same gradient as department -->
+            <div class="card-header bg-gradient-primary text-white py-2" style="background: linear-gradient(135deg, #f15e8c 0%, #fdac64 100%) !important;">
+                <div class="row g-2 align-items-center">
+                    <div class="col-12">
+                        <div class="d-flex align-items-center">
+                            <div class="icon-container bg-white bg-opacity-25 rounded-circle p-2 me-2">
+                                <i class="bi bi-calendar-range fs-5"></i>
+                            </div>
+                            <div class="d-flex flex-column">
+                                <h2 class="h5 mb-0 fw-bold text-truncate">Financial Quarters Masters</h2>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- List View (Default) -->
+            <div id="listView" class="card-body p-2 p-md-3">
+                <!-- Search Bar and Add Button -->
+                <div class="row g-2 mb-3 align-items-center">
+                    <div class="col-12 col-md-6">
+                        <div class="input-group input-group-sm">
+                            <span class="input-group-text bg-light border-end-0">
+                                <i class="bi bi-search text-muted"></i>
+                            </span>
+                            <input type="text" id="Search" class="form-control form-control-sm border-start-0"
+                                   placeholder="Search by quarter name, year, or status...">
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6 d-flex justify-content-md-end">
+                        <button id="btnAddNew" class="btn" style="background: #f15e8c; border-color: #f15e8c; color: white; font-weight: 600; padding: 0.375rem 1rem; border-radius: 0.5rem; transition: all 0.2s ease; box-shadow: 0 2px 8px rgba(241, 94, 140, 0.2);">
+                            <i class="bi bi-plus-circle me-1"></i> <span class="d-none d-sm-inline">Add</span>
+                            <span class="d-inline d-sm-none">Add</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Quarters Grid -->
+                <div class="table-responsive quarter-table-scroll">
+                    <table class="table table-hover table-sm align-middle mb-0" id="quarterMasterTable">
+                        <thead class="table-light sticky-top">
+                            <tr>
+                                <th class="text-center">SR NO</th>
+                                <th class="text-center">ACTIONS</th>
+                                <th>Company</th>
+                                <th>Branch</th>
+                                <th>Quarter Name</th>
+                                <th>Start Year</th>
+                                <th>Period Type</th>
+                                <th>Status</th>
+                                <th>Start Date</th>
+                                <th>End Date</th>
+                            </tr>
+                        </thead>
+                        <tbody id="TableBody">
+                            <!-- Data will be loaded dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- No Data Message -->
+                <div id="noDataMessage" class="text-center py-5 d-none">
+                    <i class="bi bi-calendar-range text-muted" style="font-size: 3rem;"></i>
+                    <h5 class="text-muted mt-3">No financial quarters found</h5>
+                    <p class="text-muted">Click "Add New Quarter" to create your first quarter</p>
+                </div>
+            </div>
+
+            <!-- Form View (Hidden by default) -->
+            <div id="formView" class="card-body p-2 p-md-3 d-none">
+                <form id="quarterMasterForm">
+                    <!-- ===== HIDDEN FIELDS ===== -->
+                    <input type="hidden" id="FYID" name="FYID">
+                    <!-- ===== VISIBLE FIELDS ===== -->
+                    <div class="row g-3 mb-3">
+                        <div class="col-12 col-md-4">
+                            <label class="form-label small fw-semibold mb-1"> <span class="text-orange">*</span> Select Company</label>
+                            <select  class="form-select companydropdown" id="CompanyID" name="CompanyID">
+                                <option value="">Select Company</option>
+                            </select>
+                        </div>
+                        <div class="col-12 col-md-4">
+                            <label class="form-label small fw-semibold mb-1"> <span class="text-orange">*</span> Select Branch</label>
+                            <select  class="form-select" id="BranchID" name="BranchID">
+                                <option value="">Select Branch</option>
+                            </select>
+                        </div>
+                        <!-- Financial Quarter Name -->
+                        <div class="col-12 col-md-4">
+                            <label class="form-label small fw-semibold mb-1">
+                                <span style="color: #f15e8c;">*</span> Financial Quarter Name
+                            </label>
+                            <input type="text" class="form-control form-control-sm" id="FYCode" name="FYCode" maxlength="50" required style="border: 2px solid #e2e8f0; border-radius: 0.5rem; padding: 0.5rem 0.75rem; font-size: 0.875rem;">
+                        </div>
+
+                        <!-- Start Year -->
+                        <div class="col-12 col-md-4">
+                            <label class="form-label small fw-semibold mb-1">
+                                <span style="color: #f15e8c;">*</span> Start Year
+                            </label>
+                            <input type="number" class="form-control form-control-sm" id="Year" name="Year" min="1900" max="2099" step="1" placeholder="YYYY" required style="border: 2px solid #e2e8f0; border-radius: 0.5rem; padding: 0.5rem 0.75rem; font-size: 0.875rem;">
+                        </div>
+
+                        <!-- Period Type -->
+                        <div class="col-12 col-md-4">
+                            <label class="form-label small fw-semibold mb-1">
+                                <span style="color: #f15e8c;">*</span> Period Type
+                            </label>
+                            <div class="d-flex gap-2">
+                                <select class="form-select form-select-sm flex-grow-1" id="PeriodType" name="PeriodType" required style="border: 2px solid #e2e8f0; border-radius: 0.5rem; padding: 0.5rem 0.75rem; font-size: 0.875rem;">
+                                    <option value="" selected disabled>-- Select Period --</option>
+                                    <option value="Y">Yearly</option>
+                                    <option value="Q">Quarterly</option>
+                                    <option value="M">Monthly</option>
+                                </select>
+                                <button type="button" class="btn btn-sm" id="btnOpenPeriodModal" title="Generate Periods" style="background: #f15e8c; border-color: #f15e8c; color: white; font-weight: 600; padding: 0.375rem 0.75rem; border-radius: 0.5rem;">
+                                    <i class="bi bi-plus-lg"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Start Date -->
+                        <div class="col-12 col-md-4">
+                            <label class="form-label small fw-semibold mb-1">
+                                <span style="color: #f15e8c;">*</span> Start Date
+                            </label>
+                            <input type="date" class="form-control form-control-sm" id="StartDate" name="StartDate" required style="border: 2px solid #e2e8f0; border-radius: 0.5rem; padding: 0.5rem 0.75rem; font-size: 0.875rem;">
+                        </div>
+
+                        <!-- End Date -->
+                        <div class="col-12 col-md-4">
+                            <label class="form-label small fw-semibold mb-1">
+                                <span style="color: #f15e8c;">*</span> End Date
+                            </label>
+                            <input type="date" class="form-control form-control-sm" id="EndDate" name="EndDate" required style="border: 2px solid #e2e8f0; border-radius: 0.5rem; padding: 0.5rem 0.75rem; font-size: 0.875rem;">
+                        </div>
+
+                        <!-- Status -->
+                        <div class="col-12 col-md-4">
+                            <label class="form-label small fw-semibold mb-1">
+                                Status
+                            </label>
+                            <select class="form-select form-select-sm" id="Status" name="Status"
+                                    style="border: 2px solid #e2e8f0; border-radius: 0.5rem; padding: 0.5rem 0.75rem; font-size: 0.875rem;">
+                                <option value="O">Open</option>
+                                <option value="C">Close</option>
+                                <option value="N">Cancel</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- ===== ACTION BUTTONS ===== -->
+                    <div class="row g-2">
+                        <div class="col-12">
+                            <div class="d-flex justify-content-end gap-2 border-top pt-3">
+                                <button type="button" id="btnCancel" class="btn btn-outline-orange btn-sm px-3"
+                                        style="color: #f15e8c; border: 2px solid #f15e8c; background: transparent; font-weight: 600; border-radius: 0.5rem;">
+                                    <i class="bi bi-x-circle me-1"></i> Cancel
+                                </button>
+                                <button type="button" id="btnReset" class="btn btn-secondary btn-sm px-3"
+                                        style="background: #6c757d; border: none; color: white; font-weight: 600; border-radius: 0.5rem;">
+                                    <i class="bi bi-arrow-clockwise me-1"></i> Reset
+                                </button>
+                                <button type="button" id="btnSave" class="btn btn-sm px-3" data-action="create"
+                                        style="background: #f15e8c; border: 1px solid #f15e8c; color: white; font-weight: 600; border-radius: 0.5rem; box-shadow: 0 2px 8px rgba(241, 94, 140, 0.2);">
+                                    <i class="bi bi-save me-1"></i> Save
+                                </button>
+                                <button type="button" id="btnDelete" class="btn btn-danger btn-sm px-3 d-none"
+                                        style="background: linear-gradient(135deg, #ff6b6b 0%, #ff5252 100%); border: none; color: white; font-weight: 600; border-radius: 0.5rem;">
+                                    <i class="bi bi-trash me-1"></i> Delete
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Period Modal -->
+<div class="modal fade" id="periodModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header py-2" style="background: linear-gradient(135deg, #f15e8c 0%, #fdac64 100%); color: white;">
+                <h5 class="modal-title"><i class="bi bi-calendar-range me-2"></i>Define Period Dates</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-3">
+                <div class="table-responsive" style="max-height: 400px; overflow-y: auto;">
+                    <table class="table table-bordered table-hover mb-0" id="periodTable">
+                        <thead class="table-light sticky-top">
+                            <tr>
+                                <th>Financial Quarter Name</th>
+                                <th>Start Year</th>
+                                <th>Start Date</th>
+                                <th>End Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- jQuery will insert rows dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-orange btn-sm" data-bs-dismiss="modal"
+                        style="color: #f15e8c; border: 2px solid #f15e8c; background: transparent; font-weight: 600; border-radius: 0.5rem;">
+                    Cancel
+                </button>
+                <button type="button" class="btn btn-sm" id="OKBtn"
+                        style="background: #f15e8c; border: 1px solid #f15e8c; color: white; font-weight: 600; border-radius: 0.5rem;">
+                    OK
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* ===== CSS VARIABLES - Same as Asset Deployment ===== */
+    :root {
+        /* Color Theme */
+        --primary: #f15e8c;
+        --secondary: #fdac64;
+        --accent: #f15e8c;
+        --background: #FEFEFE;
+        --card-bg: #FFFFFF;
+        --text-primary: #3f4752;
+        --text-secondary: #6c757d;
+        --border: #e2e8f0;
+        --shadow: rgba(63, 71, 82, 0.08);
+        --hover: #f15e8c;
+        /* Gradients */
+        --gradient-primary: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+        --gradient-accent: linear-gradient(135deg, var(--accent) 0%, var(--secondary) 100%);
+        --gradient-light: linear-gradient(135deg, rgba(253, 172, 100, 0.1) 0%, rgba(252, 144, 110, 0.1) 100%);
+        /* Shadows */
+        --shadow-sm: 0 2px 8px var(--shadow);
+        --shadow-md: 0 4px 12px var(--shadow);
+        --shadow-lg: 0 8px 24px var(--shadow);
+        --shadow-inner: inset 0 2px 4px rgba(0, 0, 0, 0.06);
+        /* Transitions */
+        --transition-fast: all 0.2s ease;
+        --transition-normal: all 0.3s ease;
+        --transition-slow: all 0.4s ease;
+        /* Border Radius */
+        --radius-sm: 0.375rem;
+        --radius-md: 0.5rem;
+        --radius-lg: 0.75rem;
+        --radius-xl: 1rem;
+    }
+        /* ===== CARD - Exact same ===== */
+        #MasterSection .card {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-lg);
+            transition: var(--transition-normal);
+        }
+
+        #MasterSection .container-fluid {
+            height: 100%;
+        }
+
+        #MasterSection .card:hover {
+            box-shadow: var(--shadow-lg), 0 12px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        #MasterSection .card-body {
+            flex: 1;
+            background: var(--background);
+        }
+
+    /* ===== HEADER STYLES - Exact same ===== */
+    .card-header.bg-gradient-primary {
+        background: var(--gradient-primary) !important;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        box-shadow: 0 4px 12px rgba(253, 172, 100, 0.2);
+        transition: var(--transition-normal);
+    }
+
+    .card-header:hover {
+        background: var(--gradient-accent) !important;
+    }
+
+    .icon-container {
+        background: rgba(255, 255, 255, 0.2) !important;
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        transition: var(--transition-fast);
+    }
+
+        .icon-container:hover {
+            background: rgba(255, 255, 255, 0.3) !important;
+            transform: translateY(-1px);
+        }
+
+    /* ===== BUTTON STYLES - Exact same as Asset Deployment ===== */
+    .btn-orange {
+        background: var(--primary) !important;
+        border: 1px solid var(--primary) !important;
+        color: white !important;
+        font-weight: 600;
+        padding: 0.375rem 1rem;
+        border-radius: var(--radius-md);
+        transition: var(--transition-fast);
+        box-shadow: var(--shadow-sm);
+    }
+
+        .btn-orange:hover {
+            background: var(--hover) !important;
+            border-color: var(--hover) !important;
+            color: white !important;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+    .btn-outline-orange {
+        color: var(--primary) !important;
+        border: 2px solid var(--primary) !important;
+        background: transparent;
+        font-weight: 600;
+        padding: 0.375rem 1rem;
+        border-radius: var(--radius-md);
+        transition: var(--transition-fast);
+    }
+
+        .btn-outline-orange:hover {
+            background: var(--primary) !important;
+            color: white !important;
+            border-color: var(--primary) !important;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-sm);
+        }
+
+    /* ===== TABLE STYLES - Exact same as Asset Deployment ===== */
+    .table-responsive {
+        overflow-x: auto !important;
+        overflow-y: auto !important;
+        -webkit-overflow-scrolling: touch;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        margin-top: 10px;
+        max-height: 700px;
+    }
+
+    #quarterMasterTable {
+        width: 100%;
+        table-layout: auto;
+        min-width: 1200px;
+        border-collapse: separate;
+        border-spacing: 0;
+    }
+
+        /* Table headers */
+        #quarterMasterTable th {
+            background: linear-gradient(to bottom, #f8fafc, #f1f5f9) !important;
+            color: var(--text-primary);
+            font-weight: 700;
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border-bottom: 2px solid var(--border);
+            padding: 0.6rem 0.4rem !important;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            backdrop-filter: blur(10px);
+            white-space: nowrap !important;
+            text-align: center;
+        }
+
+        /* Table cells */
+        #quarterMasterTable td {
+            padding: 1.2rem 0.9rem !important;
+            border-bottom: 1px solid var(--border);
+            vertical-align: middle;
+            transition: var(--transition-fast);
+            white-space: nowrap !important;
+            text-align: center;
+            font-size: 1.0rem;
+        }
+
+            /* Column specific widths */
+            #quarterMasterTable th:nth-child(1),
+            #quarterMasterTable td:nth-child(1) {
+                width: 80px;
+                min-width: 80px;
+                max-width: 80px;
+            }
+
+            /* ACTION column */
+            #quarterMasterTable th:nth-child(2),
+            #quarterMasterTable td:nth-child(2) {
+                width: 100px;
+                min-width: 100px;
+                max-width: 100px;
+            }
+
+            /* Quarter Name */
+            #quarterMasterTable th:nth-child(3),
+            #quarterMasterTable td:nth-child(3) {
+                width: 200px;
+                min-width: 200px;
+                max-width: 200px;
+            }
+
+            /* Start Year */
+            #quarterMasterTable th:nth-child(4),
+            #quarterMasterTable td:nth-child(4) {
+                width: 120px;
+                min-width: 140px;
+                max-width: 140px;
+            }
+
+            /* Period Type */
+            #quarterMasterTable th:nth-child(5),
+            #quarterMasterTable td:nth-child(5) {
+                width: 120px;
+                min-width: 120px;
+                max-width: 120px;
+            }
+
+            /* Status */
+            #quarterMasterTable th:nth-child(6),
+            #quarterMasterTable td:nth-child(6) {
+                width: 100px;
+                min-width: 120px;
+                max-width: 120px;
+            }
+
+            /* Start Date */
+            #quarterMasterTable th:nth-child(7),
+            #quarterMasterTable td:nth-child(7) {
+                width: 130px;
+                min-width: 130px;
+                max-width: 130px;
+            }
+
+            /* End Date */
+            #quarterMasterTable th:nth-child(8),
+            #quarterMasterTable td:nth-child(8) {
+                width: 130px;
+                min-width: 130px;
+                max-width: 130px;
+            }
+            #quarterMasterTable th:nth-child(9),
+            #quarterMasterTable td:nth-child(9) {
+                width: 130px;
+                min-width: 130px;
+                max-width: 130px;
+            }
+
+    /* Hover effects - Same */
+    .table-hover tbody tr {
+        transition: var(--transition-fast);
+    }
+
+        .table-hover tbody tr:hover {
+            background: var(--gradient-light) !important;
+            transform: translateX(2px);
+            box-shadow: inset 4px 0 0 var(--primary);
+        }
+
+    /* Action buttons container - Same */
+    .action-btn-container {
+        display: flex;
+        gap: 5px;
+        justify-content: center;
+        white-space: nowrap;
+    }
+
+    /* Action buttons - Same */
+    .action-btn {
+        width: 28px;
+        height: 28px;
+        padding: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 2px;
+        border-radius: var(--radius-md);
+        border: 1px solid var(--border);
+        background: var(--background);
+        color: var(--text-secondary);
+        transition: var(--transition-fast);
+        flex-shrink: 0;
+    }
+
+        .action-btn:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-sm);
+        }
+
+    /* Status badges - Updated for quarters */
+    .status-badge {
+        display: inline-block !important;
+        padding: 4px 10px;
+        font-size: 12px;
+        font-weight: 700;
+        border-radius: 20px;
+        min-width: 80px;
+        text-align: center;
+        letter-spacing: 0.5px;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        white-space: nowrap !important;
+    }
+
+    .status-open {
+        background: linear-gradient(135deg, #86efac, #4ade80);
+        color: #064e3b;
+    }
+
+    .status-closed {
+        background: linear-gradient(135deg, #fca5a5, #f87171);
+        color: #7f1d1d;
+    }
+
+    .status-cancel {
+        background: linear-gradient(135deg, #9ca3af, #6b7280);
+        color: #1f2937;
+    }
+
+    /* Period Type badges */
+    .period-badge {
+        display: inline-block !important;
+        padding: 4px 12px;
+        font-size: 12px;
+        font-weight: 700;
+        border-radius: 20px;
+        min-width: 80px;
+        text-align: center;
+        background: linear-gradient(135deg, #e0e7ff, #c7d2fe);
+        color: #3730a3;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    /* ===== FORM STYLES - Same ===== */
+    .form-control, .form-select {
+        border: 2px solid var(--border);
+        border-radius: var(--radius-md);
+        padding: 0.5rem 0.75rem;
+        font-size: 0.875rem;
+        transition: var(--transition-fast);
+        background: var(--card-bg);
+        color: var(--text-primary);
+    }
+
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(253, 172, 100, 0.2);
+            outline: none;
+            transform: translateY(-1px);
+        }
+
+    .form-label {
+        color: var(--text-primary);
+        font-weight: 600;
+        font-size: 0.875rem;
+    }
+
+    /* ===== CUSTOM SCROLLBAR - Same ===== */
+    .table-responsive::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+    }
+
+    .table-responsive::-webkit-scrollbar-track {
+        background: var(--background);
+        border-radius: 10px;
+    }
+
+    .table-responsive::-webkit-scrollbar-thumb {
+        background: linear-gradient(to bottom, var(--primary), var(--secondary));
+        border-radius: 10px;
+        border: 2px solid var(--background);
+    }
+
+        .table-responsive::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(to bottom, var(--secondary), var(--accent));
+        }
+
+    /* ===== NO DATA MESSAGE - Same ===== */
+    #noDataMessageQuarter i {
+        color: var(--border);
+        font-size: 4rem;
+        opacity: 0.7;
+    }
+
+    #noDataMessageQuarter h5 {
+        color: var(--text-secondary);
+        font-weight: 600;
+    }
+
+    #noDataMessageQuarter p {
+        color: var(--text-secondary);
+        font-size: 0.875rem;
+    }
+
+    /* ===== SEARCH INPUT - Same ===== */
+    .input-group {
+        border-radius: var(--radius-md);
+        overflow: hidden;
+        box-shadow: var(--shadow-sm);
+        transition: var(--transition-fast);
+    }
+
+        .input-group:focus-within {
+            box-shadow: var(--shadow-md);
+            transform: translateY(-1px);
+        }
+
+    .input-group-text {
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        color: var(--text-secondary);
+        padding: 0.375rem 0.75rem;
+    }
+
+    /* ===== MODAL STYLES ===== */
+    .modal-content {
+        border: none;
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+    }
+
+    .modal-header {
+        border-bottom: 1px solid var(--border);
+    }
+
+    .modal-footer {
+        border-top: 1px solid var(--border);
+        padding: 1rem;
+    }
+
+    /* ===== RESPONSIVE DESIGN - Same as Asset Deployment ===== */
+    @@media (max-width: 768px) {
+            #MasterSection .card-body {
+                max-height: none;
+            }
+
+        .container-fluid {
+            padding-left: 5px !important;
+            padding-right: 5px !important;
+        }
+
+        .table-responsive {
+            overflow-x: auto !important;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        #quarterMasterTable {
+            min-width: 1200px;
+        }
+
+            #quarterMasterTable th,
+            #quarterMasterTable td {
+                padding: 0.5rem 0.3rem !important;
+                font-size: 0.7rem;
+            }
+
+        .card-header {
+            padding: 0.75rem !important;
+        }
+
+            .card-header h2 {
+                font-size: 1rem !important;
+            }
+
+        .action-btn {
+            width: 26px;
+            height: 26px;
+        }
+
+        .status-badge,
+        .period-badge {
+            font-size: 10px;
+            padding: 3px 8px;
+            min-width: 60px;
+        }
+    }
+    /* Mouse hover tooltip */
+    .table td[title] {
+        cursor: help;
+    }
+
+    /* Search highlight */
+    .search-highlight {
+        background-color: rgba(253, 172, 100, 0.3);
+        color: var(--text-primary);
+        font-weight: 700;
+        border-radius: 2px;
+        padding: 0 2px;
+    }
+
+    /* Loading animation */
+    .btn-loading {
+        position: relative;
+        color: transparent !important;
+    }
+
+        .btn-loading::after {
+            content: '';
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            top: 50%;
+            left: 50%;
+            margin-left: -8px;
+            margin-top: -8px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s linear infinite;
+        }
+
+    @@keyframes spin {
+        to {
+            transform: rotate(360deg);
+        }
+    }
+
+    /* Highlight animation for search matches */
+    @@keyframes highlightPulse {
+        0% {
+            background-color: rgba(253, 172, 100, 0.1);
+        }
+
+        50% {
+            background-color: rgba(253, 172, 100, 0.2);
+        }
+
+        100% {
+            background-color: rgba(253, 172, 100, 0.1);
+        }
+    }
+
+    .search-match-row {
+        background-color: rgba(253, 172, 100, 0.1);
+        border-left: 4px solid var(--primary) !important;
+        animation: highlightPulse 1.5s ease-in-out;
+    }
+
+    @@media (max-width: 768px) {
+        .d-flex.justify-content-end.gap-2 {
+            gap: 0.3rem !important;
+            justify-content: flex-end !important;
+        }
+
+            .d-flex.justify-content-end.gap-2 .btn {
+                padding: 0.25rem 0.5rem !important;
+                font-size: 0.7rem !important;
+            }
+
+                .d-flex.justify-content-end.gap-2 .btn i {
+                    font-size: 0.65rem !important;
+                    margin-right: 0.2rem !important;
+                }
+    }
+
+    #quarterMasterTable th {
+        background: linear-gradient(to bottom, #f8fafc, #f1f5f9) !important;
+        color: var(--text-primary);
+        font-weight: 700;
+        font-size: 0.875rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        border-bottom: 2px solid var(--border);
+        padding: 0.6rem 0.4rem !important;
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        backdrop-filter: blur(10px);
+        white-space: nowrap !important;
+        text-align: center;
+    }
+    /* Extra small devices - buttons wrap but stay inline */
+    @@media (max-width: 480px) {
+        #quarterMasterTable th,
+        #quarterMasterTable td {
+            white-space: nowrap !important;
+        }
+
+        .d-flex.justify-content-end.gap-2 {
+            justify-content: center !important;
+            flex-wrap: wrap !important;
+        }
+
+            .d-flex.justify-content-end.gap-2 .btn {
+                padding: 0.5rem 1.4rem !important;
+                font-size: 0.65rem !important;
+            }
+    }
+</style>
+
+
+<script>
+    $(document).ready(function () {
+        /* ================= STATE MANAGEMENT ================= */
+        const state = {
+            quartersData: [],
+            branchData: [],
+            currentFYID: null,
+            periodMap: { "Y": "Yearly", "M": "Monthly", "Q": "Quarterly" },
+            statusMap: { "O": "Open", "C": "Close", "N": "Cancel" }
+        };
+
+        /* ================= UTILITIES ================= */
+        const utils = {
+            escapeHtml: (text) => {
+                if (!text) return text;
+                const map = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' };
+                return text.toString().replace(/[&<>"']/g, m => map[m]);
+            },
+
+            showNotification: (type, title, message) => {
+                Swal.fire({ icon: type, title: title, text: message, timer: 3000, showConfirmButton: false });
+            }
+        };
+
+        /* ================= API SERVICES ================= */
+        const ApiService = {
+            getQuarters() {
+                $.ajax({
+                    url: '@Url.Action("GetFinancialQuarters", "Masters")',
+                    type: 'GET',
+                    beforeSend: () => $('#quarterMasterTable tbody').html('<tr><td colspan="8" class="text-center py-4"><div class="spinner-border text-primary" role="status"></div></td></tr>'),
+                    success: (response) => {
+                        state.quartersData = response || [];
+                        renderQuartersTable();
+                    },
+                    error: (xhr) => {
+                        console.error("Error loading quarters:", xhr);
+                        utils.showNotification('error', 'Error', 'Failed to load quarters');
+                        $('#quarterMasterTable tbody').empty();
+                        showNoDataMessage();
+                    }
+                });
+            },
+
+            getQuarterById(id) {
+                return $.get('/Masters/GetFinancialId', { id: id });
+            },
+
+            saveQuarters(data) {
+                return $.ajax({
+                    url: '@Url.Action("CREATEQUARTER", "Masters")',
+                    type: "POST",
+                    contentType: "application/json",
+                    data: JSON.stringify(data)
+                });
+            },
+
+            deleteQuarter(id) {
+                return $.post('@Url.Action("DELETEFQUARTER", "Masters")', { id: id });
+            },
+
+            deleteAllQuarters(ids) {
+                return $.post('@Url.Action("DELETEALLQUARTER", "Masters")', { id: ids });
+            }
+        };
+
+        /* ================= RENDERING ================= */
+        function loadBranchByCompany(companyId, callback) {
+            if (!companyId) {
+                branchData = [];
+                populateBranchDropdown();
+                if (callback) callback();
+                return;
+            }
+
+            $.get('@Url.Action("GETBRANCHFORCOMPANY", "Masters")', { companyId: companyId })
+                .done(function (branch) {
+                    branchData = branch || [];
+
+                    // Populate the user dropdown
+                    populateBranchDropdown();
+
+                    if (callback) callback();
+                })
+                .fail(function(xhr) {
+                    console.error('Failed to load users:', xhr.responseText);
+                    branchData = [];
+                    populateBranchDropdown();
+                    if (callback) callback();
+                });
+        }
+        function populateBranchDropdown() {
+            const $ddl = $('#BranchID');
+            $ddl.empty().append('<option value="">-- Select Branch --</option>');
+
+            if (!branchData || branchData.length === 0) {
+                $ddl.append('<option value="" disabled>-- No branches available --</option>');
+                return;
+            }
+
+            const sortedBranches = [...branchData].sort((a, b) => {
+                const nameA = (a.BranchName || a.Name || '').toLowerCase();
+                const nameB = (b.BranchName || b.Name || '').toLowerCase();
+                return nameA.localeCompare(nameB);
+            });
+
+            sortedBranches.forEach(b => {
+                const branchName = b.BranchName || b.Name || `Branch ${b.BranchID}`;
+                $ddl.append(`<option value="${b.BranchID}">${escapeHtml(branchName)}</option>`);
+            });
+        }
+        function renderQuartersTable() {
+            renderQuartersTableWithHighlight(state.quartersData, '');
+            const $tbody = $('#quarterMasterTable tbody');
+            $tbody.empty();
+
+            if (!state.quartersData || state.quartersData.length === 0) {
+                showNoDataMessage();
+                return;
+            }
+
+            hideNoDataMessage();
+
+            state.quartersData.forEach((quarter, index) => {
+                const startDate = UniversalDate.formatDisplay(quarter.StartDate);
+                const endDate = UniversalDate.formatDisplay(quarter.EndDate);
+                const periodType = state.periodMap[quarter.PeriodType] || quarter.PeriodType || '';
+                const status = state.statusMap[quarter.Status] || quarter.Status || '';
+
+                const row = `
+                    <tr data-id="${quarter.FYID}">
+                        <td class="text-center">${index + 1}</td>
+                        <td class="text-center">
+                            <button class="action-btn btn-edit" title="Edit" data-id="${quarter.FYID}">
+                                <i class="bi bi-pencil"></i>
+                            </button>
+                            <button class="action-btn btn-delete ms-1" title="Delete" data-id="${quarter.FYID}">
+                                <i class="bi bi-trash"></i>
+                            </button>
+                        </td>
+                        <td>${quarter.CompanyName || '-'}</td>
+                        <td>${quarter.BranchName || '-'}</td>
+                        <td>${utils.escapeHtml(quarter.FYCode || '')}</td>
+                        <td>${quarter.Year || ''}</td>
+                        <td><span class="period-badge">${periodType}</span></td>
+                        <td><span class="status-badge ${getStatusClass(quarter.Status)}">${status}</span></td>
+                        <td>${startDate}</td>
+                        <td>${endDate}</td>
+                    </tr>
+                `;
+                $tbody.append(row);
+            });
+        }
+
+        function getStatusClass(status) {
+            switch(status) {
+                case 'O': return 'status-open';
+                case 'C': return 'status-closed';
+                case 'N': return 'status-cancel';
+                default: return '';
+            }
+        }
+
+        function showNoDataMessage() {
+            $('#noDataMessage').removeClass('d-none');
+            $('#quarterMasterTable').addClass('d-none');
+        }
+
+        function hideNoDataMessage() {
+            $('#noDataMessage').addClass('d-none');
+            $('#quarterMasterTable').removeClass('d-none');
+        }
+
+        /* ================= FORM HANDLING ================= */
+        function resetForm() {
+            $('#quarterMasterForm')[0].reset();
+            $('#FYID').val('');
+            $('#btnDelete').addClass('d-none');
+            $('.is-invalid, .is-valid').removeClass('is-invalid is-valid');
+            state.currentFYID = null;
+        }
+
+        function showFormView() {
+            $('#listView').addClass('d-none');
+            $('#formView').removeClass('d-none');
+            $('html, body').animate({ scrollTop: 0 }, 'slow');
+        }
+
+        function showListView() {
+            $('#formView').addClass('d-none');
+            $('#listView').removeClass('d-none');
+            resetForm();
+        }
+
+        function validateForm() {
+            let isValid = true;
+            const fyCode = $('#FYCode').val().trim();
+            const startDate = $('#StartDate').val();
+            const endDate = $('#EndDate').val();
+
+            if (fyCode.length < 2 || fyCode.length > 50) {
+                $('#FYCode').addClass('is-invalid');
+                isValid = false;
+            }
+
+            if (!startDate) {
+                $('#StartDate').addClass('is-invalid');
+                isValid = false;
+            }
+
+            if (!endDate) {
+                $('#EndDate').addClass('is-invalid');
+                isValid = false;
+            }
+
+            if (startDate && endDate && new Date(startDate) > new Date(endDate)) {
+                $('#EndDate').addClass('is-invalid');
+                utils.showNotification('warning', 'Validation Error', 'End Date must be after Start Date');
+                isValid = false;
+            }
+
+            return isValid;
+        }
+
+        /* ================= PERIOD GENERATION ================= */
+        function getLastDayOfMonth(year, month) {
+            return new Date(year, month, 0).getDate();
+        }
+
+        function generatePeriodData(type, year, userPeriodName) {
+            let tbody = $("#periodTable tbody");
+            tbody.empty();
+
+            let fyStart = year;
+            let fyEnd = year + 1;
+            let monthNames = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+
+            if (type === "Y") {
+                tbody.append(`
+                    <tr>
+                        <td>${userPeriodName}</td>
+                        <td>${year}</td>
+                        <td><input type="date" class="form-control" value="${fyStart}-04-01"></td>
+                        <td><input type="date" class="form-control" value="${fyEnd}-03-31"></td>
+                    </tr>
+                `);
+            }
+            else if (type === "Q") {
+                const quarters = [
+                    {name: "Q1", from: [fyStart,4], to: [fyStart,6]},
+                    {name: "Q2", from: [fyStart,7], to: [fyStart,9]},
+                    {name: "Q3", from: [fyStart,10], to: [fyStart,12]},
+                    {name: "Q4", from: [fyEnd,1], to: [fyEnd,3]}
+                ];
+
+                quarters.forEach(q => {
+                    let startDate = `${q.from[0]}-${String(q.from[1]).padStart(2,"0")}-01`;
+                    let lastDay = getLastDayOfMonth(q.to[0], q.to[1]);
+                    let endDate = `${q.to[0]}-${String(q.to[1]).padStart(2,"0")}-${lastDay}`;
+                    tbody.append(`
+                        <tr>
+                            <td>${userPeriodName} - ${q.name}</td>
+                            <td>${year}</td>
+                            <td><input type="date" class="form-control" value="${startDate}"></td>
+                            <td><input type="date" class="form-control" value="${endDate}"></td>
+                        </tr>
+                    `);
+                });
+            }
+            else if (type === "M") {
+                const months = [
+                    {m:4, y:fyStart}, {m:5, y:fyStart}, {m:6, y:fyStart},
+                    {m:7, y:fyStart}, {m:8, y:fyStart}, {m:9, y:fyStart},
+                    {m:10,y:fyStart}, {m:11,y:fyStart}, {m:12,y:fyStart},
+                    {m:1, y:fyEnd},   {m:2, y:fyEnd},   {m:3, y:fyEnd}
+                ];
+
+                months.forEach(obj => {
+                    let firstDay = `${obj.y}-${String(obj.m).padStart(2,"0")}-01`;
+                    let lastDay = getLastDayOfMonth(obj.y, obj.m);
+                    let endDate = `${obj.y}-${String(obj.m).padStart(2,"0")}-${lastDay}`;
+                    tbody.append(`
+                        <tr>
+                            <td>${userPeriodName} - ${monthNames[obj.m-1]}</td>
+                            <td>${year}</td>
+                            <td><input type="date" class="form-control" value="${firstDay}"></td>
+                            <td><input type="date" class="form-control" value="${endDate}"></td>
+                        </tr>
+                    `);
+                });
+            }
+        }
+
+        /* ================= EVENT HANDLERS ================= */
+        function bindEvents() {
+            // Add New Button
+            $('#btnAddNew').click(() => {
+                resetForm();
+                showFormView();
+            });
+
+            $('.companydropdown').on('change', function () {
+                const companyId = $(this).val();
+                if (companyId) {
+                    loadBranchByCompany(companyId, function () {
+                        $('#BranchID').val('');
+                    });
+                } else {
+                    branchData = [];
+                    populateBranchDropdown();
+                    $('#BranchID').val('');
+                }
+            });
+
+            // Cancel Button
+            $('#btnCancel').click(showListView);
+
+            // Reset Button
+            $('#btnReset').click(() => {
+                resetForm();
+                $('#PeriodType').removeClass('is-valid is-invalid');
+            });
+
+            // Year input - auto fill dates
+            $('#Year').on('input', function () {
+                let year = parseInt($(this).val());
+                if (!isNaN(year)) {
+                    $('#StartDate').val(`${year}-04-01`);
+                    $('#EndDate').val(`${year + 1}-03-31`);
+                }
+            });
+
+            // Open Period Modal
+            $("#btnOpenPeriodModal").on("click change", function () {
+                let type = $("#PeriodType").val();
+                let year = parseInt($("#Year").val());
+                let userPeriodName = $("#FYCode").val() || "Financial Period";
+
+                if (!type || !year) {
+                    utils.showNotification('warning', 'Missing Information', 'Please select Year and Period Type');
+                    return;
+                }
+
+                generatePeriodData(type, year, userPeriodName);
+                $("#periodModal").modal("show");
+            });
+
+            // OK Button in Modal
+            $("#OKBtn").click(() => $("#periodModal").modal("hide"));
+
+            // Save Button
+            $('#btnSave').click(saveQuarters);
+
+            // Edit Button (delegated)
+            $(document).on('click', '.btn-edit', editQuarter);
+
+            // Delete Button (delegated)
+            $(document).on('click', '.btn-delete', deleteQuarter);
+
+            // Delete All
+            $(document).on('click', '.delete-all', deleteAllQuarters);
+
+            // Select All
+            $(document).on("change", ".select-all", function () {
+                $(".selectall").prop("checked", $(this).is(":checked"));
+            });
+
+            // Real-time validation
+            $(document).on("input change", "#quarterMasterForm input, #quarterMasterForm select", function () {
+                if (this.checkValidity() && $(this).val().trim() !== "") {
+                    $(this).removeClass("is-invalid").addClass("is-valid");
+                } else {
+                    $(this).removeClass("is-valid").addClass("is-invalid");
+                }
+            });
+
+            // ===== ADD SEARCH FUNCTIONALITY HERE =====
+            let searchTimeout;
+            $('#Search').on('keyup', function () {
+                clearTimeout(searchTimeout);
+                searchTimeout = setTimeout(() => filterQuarters(), 300);
+            });
+        }
+
+        function saveQuarters() {
+            if (!validateForm()) return;
+
+            let fyid = $('#FYID').val() || null;
+            let periods = [];
+
+            if (fyid) {
+                // Single quarter update
+                periods.push({
+                    FYID: fyid,
+                    CompanyID: $('.companydropdown').val()||0,
+                    BranchID: $('#BranchID').val()||0,
+                    FYCode: $('#FYCode').val().trim(),
+                    Year: $('#Year').val(),
+                    PeriodType: $('#PeriodType').val(),
+                    Status: $('#Status').val(),
+                    StartDate: UniversalDate.formatForServer($('#StartDate').val()),
+                    EndDate: UniversalDate.formatForServer($('#EndDate').val())
+                });
+            } else {
+                // Multiple quarters from modal
+                let periodType = $('#PeriodType').val();
+                let status = $('#Status').val();
+                let year = $('#Year').val();
+                let CompanyID = $('.companydropdown').val();
+
+                $("#periodTable tbody tr").each(function() {
+                    periods.push({
+                        FYID: null,
+                        PeriodType: periodType,
+                        Year: year,
+                        Status: status,
+                        CompanyID: $('.companydropdown').val() || 0,
+                        BranchID: $('#BranchID').val() || 0,
+                        FYCode: $(this).find("td:eq(0)").text().trim(),
+                        StartDate: UniversalDate.formatForServer($(this).find("td:eq(2) input").val()),
+                        EndDate: UniversalDate.formatForServer($(this).find("td:eq(3) input").val())
+                    });
+                });
+            }
+            console.log(periods)
+            ApiService.saveQuarters(periods)
+                .done(response => {
+                    if (response?.success) {
+                        utils.showNotification('success', 'Success', response.message || 'Saved successfully!');
+                        ApiService.getQuarters();
+                        showListView();
+                        $('#periodModal').modal('hide');
+                    } else {
+                        utils.showNotification('warning', 'Warning', response?.message || 'Operation completed with warnings');
+                    }
+                })
+                .fail(xhr => {
+                    utils.showNotification('error', 'Error', xhr.responseJSON?.message || 'Error saving periods');
+                });
+        }
+
+        function editQuarter() {
+            let id = $(this).closest('tr').data('id');
+            if (!id) return;
+
+            ApiService.getQuarterById(id)
+                .done(data => {
+                    showFormView();
+                    $('#FYID').val(data.FYID);
+                    $('.companydropdown').val(data.CompanyID);
+                    $('#BranchID').val(data.BranchID);
+                    $('#FYCode').val(data.FYCode);
+                    $('#Year').val(data.Year);
+                    $('#PeriodType').val(data.PeriodType);
+                    $('#Status').val(data.Status);
+                    $('#StartDate').val(UniversalDate.formatForInput(data.StartDate));
+                    $('#EndDate').val(UniversalDate.formatForInput(data.EndDate));
+                    $('#btnDelete').removeClass('d-none');
+                })
+                .fail(() => utils.showNotification('error', 'Error', 'Failed to load quarter data'));
+        }
+
+        function deleteQuarter() {
+            let row = $(this).closest('tr');
+            let id = row.data('id');
+
+            Swal.fire({
+                title: 'Delete Record?',
+                text: "This action cannot be undone!",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#f15e8c',
+                confirmButtonText: 'Delete'
+            }).then(result => {
+                if (!result.isConfirmed) return;
+
+                ApiService.deleteQuarter(id)
+                    .done(response => {
+                        if (response?.success) {
+                            utils.showNotification('success', 'Deleted!', 'Record has been deleted');
+                            row.remove();
+                            if ($('#quarterMasterTable tbody tr').length === 0) {
+                                showNoDataMessage();
+                            }
+                        } else {
+                            utils.showNotification('warning', 'Warning', response?.message || 'Delete failed');
+                        }
+                    })
+                    .fail(() => utils.showNotification('error', 'Error', 'Failed to delete record'));
+            });
+        }
+
+        function deleteAllQuarters() {
+            let ids = [];
+            $("#quarterMasterTable tbody tr").each(function() {
+                if ($(this).find(".selectall").is(":checked")) {
+                    ids.push($(this).data("id"));
+                }
+            });
+
+            if (ids.length === 0) {
+                utils.showNotification('warning', 'No Selection', 'Please select records to delete');
+                return;
+            }
+
+            Swal.fire({
+                title: 'Delete Selected?',
+                text: "This action cannot be undone!",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#f15e8c',
+                confirmButtonText: 'Delete'
+            }).then(result => {
+                if (!result.isConfirmed) return;
+
+                ApiService.deleteAllQuarters(ids.join(','))
+                    .done(response => {
+                        if (response?.success) {
+                            utils.showNotification('success', 'Deleted!', 'Records deleted successfully');
+                            ApiService.getQuarters();
+                        } else {
+                            utils.showNotification('warning', 'Warning', response?.message || 'Delete failed');
+                        }
+                    })
+                    .fail(() => utils.showNotification('error', 'Error', 'Failed to delete records'));
+            });
+        }
+        function escapeHtml(str) {
+            if (!str) return '';
+            return str
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        /* ================= INITIALIZATION ================= */
+        function init() {
+            bindEvents();
+            loadBranchByCompany();
+            ApiService.getQuarters(); // Load data on page load
+        }
+        /* ================= SEARCH / FILTER FUNCTIONALITY ================= */
+        function filterQuarters() {
+            const searchTerm = $('#Search').val().toLowerCase().trim();
+
+            if (!searchTerm) {
+                // If search is empty, show all data
+                renderQuartersTable();
+                return;
+            }
+
+            // Filter the data based on search term
+            const filteredData = state.quartersData.filter(quarter => {
+                return (
+                    (quarter.FYCode && quarter.FYCode.toLowerCase().includes(searchTerm)) ||
+                    (quarter.CompanyName && quarter.CompanyName.toLowerCase().includes(searchTerm)) ||
+                    (quarter.BranchName && quarter.BranchName.toLowerCase().includes(searchTerm)) ||
+                    (quarter.Year && quarter.Year.toString().includes(searchTerm)) ||
+                    (quarter.PeriodType && getPeriodTypeDisplay(quarter.PeriodType).toLowerCase().includes(searchTerm)) ||
+                    (quarter.Status && getStatusDisplay(quarter.Status).toLowerCase().includes(searchTerm)) ||
+                    (quarter.StartDate && UniversalDate.formatDisplay(quarter.StartDate).toLowerCase().includes(searchTerm)) ||
+                    (quarter.EndDate && UniversalDate.formatDisplay(quarter.EndDate).toLowerCase().includes(searchTerm))
+                );
+            });
+
+            // Render filtered data with highlighting
+            renderQuartersTableWithHighlight(filteredData, searchTerm);
+        }
+
+        // Helper function to get period type display text
+        function getPeriodTypeDisplay(periodType) {
+            const periodMap = { "Y": "Yearly", "M": "Monthly", "Q": "Quarterly" };
+            return periodMap[periodType] || periodType || '';
+        }
+
+        // Helper function to get status display text
+        function getStatusDisplay(status) {
+            const statusMap = { "O": "Open", "C": "Close", "N": "Cancel" };
+            return statusMap[status] || status || '';
+        }
+        /* ================= RENDER WITH HIGHLIGHT ================= */
+        function renderQuartersTableWithHighlight(filteredData, searchTerm) {
+            const $tbody = $('#quarterMasterTable tbody');
+            $tbody.empty();
+
+            if (!filteredData || filteredData.length === 0) {
+                showNoDataMessage();
+                return;
+            }
+
+            hideNoDataMessage();
+
+            const highlightText = (text) => {
+                if (!searchTerm || !text) return text || '-';
+                const escapedText = utils.escapeHtml(text.toString());
+                const regex = new RegExp(`(${searchTerm.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
+                return escapedText.replace(regex, '<span class="search-highlight">$1</span>');
+            };
+
+            filteredData.forEach((quarter, index) => {
+                const startDate = UniversalDate.formatDisplay(quarter.StartDate);
+                const endDate = UniversalDate.formatDisplay(quarter.EndDate);
+                const periodType = getPeriodTypeDisplay(quarter.PeriodType);
+                const status = getStatusDisplay(quarter.Status);
+
+                // Check if this row matches search for row highlighting
+                const isMatch = searchTerm && (
+                    (quarter.FYCode && quarter.FYCode.toLowerCase().includes(searchTerm)) ||
+                    (quarter.CompanyName && quarter.CompanyName.toLowerCase().includes(searchTerm)) ||
+                    (quarter.BranchName && quarter.BranchName.toLowerCase().includes(searchTerm)) ||
+                    (quarter.Year && quarter.Year.toString().includes(searchTerm))
+                );
+                const rowClass = isMatch ? 'search-match-row' : '';
+
+                const row = `
+            <tr data-id="${quarter.FYID}" class="${rowClass}">
+                <td class="text-center">${index + 1}</td>
+                <td class="text-center">
+                    <button class="action-btn btn-edit" title="Edit" data-id="${quarter.FYID}">
+                        <i class="bi bi-pencil"></i>
+                    </button>
+                    <button class="action-btn btn-delete ms-1" title="Delete" data-id="${quarter.FYID}">
+                        <i class="bi bi-trash"></i>
+                    </button>
+                </td>
+                <td class="text-center">${highlightText(quarter.CompanyName || '-')}</td>
+                <td class="text-center">${highlightText(quarter.BranchName || '-')}</td>
+                <td class="text-center">${highlightText(quarter.FYCode || '')}</td>
+                <td class="text-center">${highlightText(quarter.Year || '')}</td>
+                <td class="text-center"><span class="period-badge">${highlightText(periodType)}</span></td>
+                <td class="text-center"><span class="status-badge ${getStatusClass(quarter.Status)}">${highlightText(status)}</span></td>
+                <td class="text-center">${highlightText(startDate)}</td>
+                <td class="text-center">${highlightText(endDate)}</td>
+            </tr>
+        `;
+                $tbody.append(row);
+            });
+
+            // Auto-scroll to first match if any
+            if (searchTerm && $('.search-match-row').length > 0) {
+                setTimeout(() => {
+                    const firstMatch = $('.search-match-row').first();
+                    const tableContainer = $('.table-responsive')[0];
+                    if (tableContainer && firstMatch.length) {
+                        const rowPosition = firstMatch.position().top + tableContainer.scrollTop;
+                        tableContainer.scrollTo({ top: rowPosition - 100, behavior: 'smooth' });
+                    }
+                }, 100);
+            }
+        }
+        init();
+    });
+</script>

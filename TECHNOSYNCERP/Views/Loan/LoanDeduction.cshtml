@@ -1,0 +1,1262 @@
+﻿<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    :root {
+        --vivid-crimson: #f15e8c;
+        --crimson-dark: #e24b7a;
+        --peach: #fdac64;
+        --soft-orange: #fc906e;
+        --primary-gradient: linear-gradient(125deg, #f15e8c 0%, #fdac64 100%);
+        --text-primary: #1A2C3E;
+        --text-secondary: #5D6E7F;
+        --shadow-sm: 0 8px 20px -6px rgba(0,0,0,0.08);
+        --shadow-hover: 0 16px 32px -12px rgba(0,0,0,0.12);
+        --radius-xl: 24px;
+    }
+
+    body {
+        font-family: 'Inter', system-ui, sans-serif;
+        background: #FEFAF7;
+        color: var(--text-primary);
+        overflow-x: hidden;
+        width: 100%;
+    }
+
+    .la-dashboard-wrapper {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: hidden;
+    }
+
+    .la-main-card {
+        width: 100%;
+        background: white;
+        border-radius: 0;
+        overflow: hidden;
+    }
+
+    .la-main-header {
+        background: var(--primary-gradient);
+        padding: 18px 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .emi-title {
+        font-size: 1.2rem;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: white;
+    }
+
+        .emi-title i {
+            font-size: 1.3rem;
+        }
+
+    .emi-refresh-btn {
+        background: rgba(255,255,255,0.18);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255,255,255,0.4);
+        padding: 8px 18px;
+        border-radius: 50px;
+        color: white;
+        font-weight: 600;
+        font-size: 0.8rem;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+
+        .emi-refresh-btn:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateY(-1px);
+        }
+
+    .emi-cards-container {
+        padding: 16px;
+        max-height: calc(100vh - 80px);
+        overflow-y: auto;
+        background: #FEFAF7;
+    }
+
+    .emi-cards-grid {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .loan-card {
+        background: white;
+        border-radius: var(--radius-xl);
+        border: 1px solid rgba(241,94,140,0.12);
+        padding: 18px;
+        transition: all 0.3s;
+        box-shadow: var(--shadow-sm);
+        width: 100%;
+    }
+
+        .loan-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+    .loan-card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 16px;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .employee-info {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex: 1;
+        min-width: 0;
+    }
+
+    .employee-avatar {
+        width: 44px;
+        height: 44px;
+        background: var(--primary-gradient);
+        border-radius: 24px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 0.9rem;
+        color: white;
+        flex-shrink: 0;
+    }
+
+    .employee-details {
+        flex: 1;
+        min-width: 0;
+    }
+
+        .employee-details h4 {
+            font-size: 0.95rem;
+            font-weight: 800;
+            white-space: normal;
+            word-wrap: break-word;
+            line-height: 1.3;
+        }
+
+        .employee-details p {
+            font-size: 0.7rem;
+            color: var(--text-secondary);
+            white-space: normal;
+            word-wrap: break-word;
+        }
+
+    .details-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px 14px;
+        margin: 14px 0;
+    }
+
+    .detail-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        padding: 6px 0;
+        border-bottom: 1px dashed #F0E3DC;
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+
+    .detail-label {
+        font-size: 0.65rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        color: var(--text-secondary);
+        letter-spacing: 0.3px;
+    }
+
+    .detail-value {
+        font-weight: 700;
+        font-size: 0.85rem;
+        color: var(--text-primary);
+        text-align: right;
+        word-break: break-word;
+    }
+
+    .amount-highlight {
+        color: var(--vivid-crimson);
+        font-size: 0.9rem;
+    }
+
+    .progress-track {
+        background: #F0E9E4;
+        border-radius: 60px;
+        height: 6px;
+        margin: 10px 0;
+    }
+
+    .progress-fill {
+        background: var(--primary-gradient);
+        width: 0%;
+        height: 100%;
+        border-radius: 60px;
+    }
+
+    .stats-row {
+        display: flex;
+        justify-content: space-around;
+        background: #FEF8F4;
+        border-radius: 40px;
+        padding: 10px;
+        margin: 14px 0;
+    }
+
+    .stat-block {
+        text-align: center;
+        flex: 1;
+    }
+
+    .stat-number {
+        font-size: 1.2rem;
+        font-weight: 800;
+        color: var(--vivid-crimson);
+    }
+
+    .view-schedule-btn {
+        width: 100%;
+        background: var(--primary-gradient);
+        border: none;
+        border-radius: 50px;
+        padding: 11px;
+        font-weight: 700;
+        font-size: 0.85rem;
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        cursor: pointer;
+        transition: 0.2s;
+        margin-top: 8px;
+    }
+
+        .view-schedule-btn:hover {
+            transform: scale(0.98);
+            opacity: 0.95;
+        }
+
+    .schedule-modal {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 10001;
+        display: flex;
+        justify-content: flex-end;
+        visibility: hidden;
+        opacity: 0;
+        transition: visibility 0.2s, opacity 0.2s;
+    }
+
+        .schedule-modal.active {
+            visibility: visible;
+            opacity: 1;
+        }
+
+    .modal-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(15, 25, 35, 0.7);
+        backdrop-filter: blur(6px);
+    }
+
+    .modal-container {
+        position: relative;
+        width: 100%;
+        max-width: 100%;
+        height: 100%;
+        background: white;
+        box-shadow: -10px 0 30px rgba(0, 0, 0, 0.2);
+        display: flex;
+        flex-direction: column;
+        border-radius: 0;
+        overflow: hidden;
+        transform: translateX(100%);
+        transition: transform 0.3s ease-out;
+    }
+
+    .schedule-modal.active .modal-container {
+        transform: translateX(0);
+    }
+
+    .modal-header {
+        background: var(--primary-gradient);
+        padding: 18px 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-shrink: 0;
+    }
+
+        .modal-header h3 {
+            color: white;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+    .modal-close {
+        background: rgba(255, 255, 255, 0.2);
+        border: none;
+        width: 38px;
+        height: 38px;
+        border-radius: 30px;
+        color: white;
+        cursor: pointer;
+        font-size: 1rem;
+    }
+
+    .modal-body {
+        flex: 1;
+        overflow-y: auto;
+        padding: 16px;
+        background: #FCFAF8;
+    }
+
+    .installment-card {
+        background: white;
+        border-radius: 20px;
+        padding: 14px 16px;
+        margin-bottom: 12px;
+        border-left: 4px solid;
+        cursor: pointer;
+        transition: all 0.2s;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+
+        .installment-card.deducted {
+            border-left-color: #2A9D8F;
+            background: linear-gradient(105deg, #FFF, #F6FEFB);
+        }
+
+        .installment-card.pending {
+            border-left-color: #F4A261;
+            background: #FFFBF5;
+        }
+
+        .installment-card:hover {
+            transform: translateX(3px);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+        }
+
+    .installment-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 8px;
+    }
+
+    .inst-no {
+        font-weight: 800;
+        font-size: 0.85rem;
+        background: #F2EFED;
+        padding: 4px 12px;
+        border-radius: 30px;
+    }
+
+    .status-chip {
+        font-size: 0.65rem;
+        font-weight: 700;
+        padding: 4px 10px;
+        border-radius: 30px;
+    }
+
+        .status-chip.deducted {
+            background: #DAF2EC;
+            color: #156B58;
+        }
+
+        .status-chip.pending {
+            background: #FFF0E0;
+            color: #C45C1E;
+        }
+
+    .installment-details {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+        margin-top: 8px;
+    }
+
+    .inst-detail {
+        min-width: 0;
+    }
+
+    .inst-detail-label {
+        font-size: 0.55rem;
+        color: var(--text-secondary);
+        text-transform: uppercase;
+        letter-spacing: 0.3px;
+    }
+
+    .inst-detail-value {
+        font-weight: 700;
+        font-size: 0.8rem;
+        word-break: break-word;
+    }
+
+    .deduction-detail-card {
+        margin-top: 12px;
+        padding: 12px 14px;
+        background: #F0F7FF;
+        border-radius: 16px;
+        border-left: 3px solid var(--vivid-crimson);
+        display: none;
+    }
+
+        .deduction-detail-card.show {
+            display: block;
+            animation: fadeIn 0.2s;
+        }
+
+    @@keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(-5px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .deduction-title {
+        font-weight: 700;
+        font-size: 0.8rem;
+        color: var(--vivid-crimson);
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .deduction-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px 12px;
+        font-size: 0.75rem;
+    }
+
+    .deduction-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        padding: 5px 0;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+
+        .deduction-item span:first-child {
+            color: var(--text-secondary);
+            font-weight: 500;
+            font-size: 0.7rem;
+        }
+
+        .deduction-item span:last-child {
+            font-weight: 700;
+            color: var(--text-primary);
+            text-align: right;
+            word-break: break-word;
+            font-size: 0.75rem;
+        }
+
+    .loading-state {
+        text-align: center;
+        padding: 40px 20px;
+    }
+
+    @@media (min-width: 640px) {
+        .emi-cards-container {
+            padding: 20px 24px;
+        }
+
+        .emi-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(500px, 1fr));
+            gap: 20px;
+        }
+
+        .loan-card {
+            padding: 20px;
+        }
+
+        .modal-container {
+            width: 500px;
+            border-radius: 28px 0 0 28px;
+        }
+
+        .la-main-header {
+            padding: 20px 32px;
+        }
+
+        .emi-title {
+            font-size: 1.4rem;
+        }
+    }
+
+    @@media (min-width: 1024px) {
+        .modal-container {
+            width: 580px;
+        }
+    }
+
+    html, body {
+        overflow-x: hidden;
+        width: 100%;
+        position: relative;
+    }
+
+    .detail-value, .employee-details h4, .employee-details p {
+        word-wrap: break-word;
+        white-space: normal;
+        overflow-wrap: break-word;
+    }
+    /* Responsive Button Styles - Inline Display */
+    .button-group {
+        display: flex;
+        gap: 10px;
+        margin-top: 8px;
+        flex-wrap: wrap; /* Allows wrapping if needed */
+    }
+
+        .button-group button {
+            flex: 1;
+            background: var(--primary-gradient);
+            border: none;
+            border-radius: 50px;
+            padding: 11px 8px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: 0.2s;
+            min-width: 0; /* Allows flex shrinking */
+            white-space: nowrap; /* Prevents text wrapping */
+        }
+
+    .view-schedule-btn {
+        background: var(--primary-gradient) !important;
+    }
+
+    .verify-loan-btn {
+        background: linear-gradient(125deg, #2A9D8F 0%, #1B7A6E 100%) !important;
+    }
+
+    .cancel-loan-btn {
+        background: linear-gradient(125deg, #E76F51 0%, #D4522F 100%) !important;
+    }
+
+    .button-group button:hover {
+        transform: scale(0.98);
+        opacity: 0.95;
+    }
+
+    .button-group button:active {
+        transform: scale(0.96);
+    }
+
+    /* Mobile Responsive Styles - Keep Inline */
+    @@media (max-width: 640px) {
+        .button-group {
+            flex-direction: row; /* Keep horizontal */
+            gap: 8px;
+            flex-wrap: wrap; /* Allow wrapping if absolutely needed */
+        }
+
+            .button-group button {
+                flex: 1; /* Each button takes equal space */
+                padding: 10px 6px;
+                justify-content: center;
+                min-width: 0; /* Allow buttons to shrink */
+                white-space: nowrap; /* Keep text in one line */
+            }
+
+                .button-group button i {
+                    font-size: 0.9rem;
+                }
+
+        .btn-text {
+            font-size: 0.7rem;
+        }
+    }
+
+    /* For very small screens - reduce padding and font size */
+    @@media (max-width: 480px) {
+        .button-group {
+            gap: 6px;
+        }
+
+            .button-group button {
+                padding: 8px 4px;
+            }
+
+        .btn-text {
+            font-size: 0.65rem;
+        }
+
+        .button-group button i {
+            font-size: 0.8rem;
+        }
+    }
+
+    /* For extremely small screens - show only icons but keep inline */
+    @@media (max-width: 380px) {
+        .btn-text {
+            display: none;
+        }
+
+        .button-group button {
+            padding: 8px 4px;
+            flex: 1;
+            min-width: 40px; /* Minimum width for icon only */
+        }
+
+            .button-group button i {
+                font-size: 1rem;
+                margin: 0;
+            }
+    }
+
+    /* Tablet view - keep inline */
+    @@media (min-width: 641px) and (max-width: 768px) {
+        .button-group {
+            gap: 8px;
+        }
+
+            .button-group button {
+                padding: 10px 6px;
+                font-size: 0.75rem;
+            }
+
+        .btn-text {
+            font-size: 0.7rem;
+        }
+
+        .button-group button i {
+            font-size: 0.85rem;
+        }
+    }
+/* ===== STAMP STYLES - Add these to your existing CSS ===== */
+.loan-card {
+    position: relative;
+    overflow: visible;
+}
+
+/* Verified Stamp */
+.la-verified-stamp {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    transform: rotate(15deg);
+    border: 3px solid #2A9D8F;
+    color: #2A9D8F;
+    font-size: 20px;
+    font-weight: 800;
+    padding: 4px 16px;
+    border-radius: 30px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    opacity: 0.35;
+    pointer-events: none;
+    z-index: 10;
+    background: rgba(42, 157, 143, 0.08);
+    box-shadow: 0 2px 10px rgba(42, 157, 143, 0.1);
+}
+
+/* Cancelled Stamp */
+.la-cancelled-stamp {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    transform: rotate(-15deg);
+    border: 3px solid #E76F51;
+    color: #E76F51;
+    font-size: 20px;
+    font-weight: 800;
+    padding: 4px 16px;
+    border-radius: 30px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    opacity: 0.35;
+    pointer-events: none;
+    z-index: 10;
+    background: rgba(231, 111, 81, 0.08);
+    box-shadow: 0 2px 10px rgba(231, 111, 81, 0.1);
+}
+
+/* Mobile responsive stamps */
+@@media (max-width: 640px) {
+    .la-verified-stamp,
+    .la-cancelled-stamp {
+        font-size: 16px;
+        padding: 3px 12px;
+        top: 12px;
+        right: 12px;
+        border-width: 2px;
+    }
+}
+
+@@media (max-width: 480px) {
+    .la-verified-stamp,
+    .la-cancelled-stamp {
+        font-size: 13px;
+        padding: 2px 10px;
+        top: 8px;
+        right: 8px;
+        border-width: 2px;
+    }
+}
+/* Closed Stamp */
+.la-closed-stamp {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    transform: rotate(15deg);
+    border: 3px solid #6c757d;
+    color: #6c757d;
+    font-size: 20px;
+    font-weight: 800;
+    padding: 4px 16px;
+    border-radius: 30px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    opacity: 0.35;
+    pointer-events: none;
+    z-index: 10;
+    background: rgba(108, 117, 125, 0.08);
+    box-shadow: 0 2px 10px rgba(108, 117, 125, 0.1);
+}
+
+/* Completed Stamp */
+.la-completed-stamp {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    transform: rotate(-10deg);
+    border: 3px solid #2A9D8F;
+    color: #2A9D8F;
+    font-size: 20px;
+    font-weight: 800;
+    padding: 4px 16px;
+    border-radius: 30px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    opacity: 0.35;
+    pointer-events: none;
+    z-index: 10;
+    background: rgba(42, 157, 143, 0.08);
+    box-shadow: 0 2px 10px rgba(42, 157, 143, 0.1);
+}
+
+/* Mobile responsive for new stamps */
+@@media (max-width: 640px) {
+    .la-verified-stamp,
+    .la-cancelled-stamp,
+    .la-closed-stamp,
+    .la-completed-stamp {
+        font-size: 16px;
+        padding: 3px 12px;
+        top: 12px;
+        right: 12px;
+        border-width: 2px;
+    }
+}
+
+@@media (max-width: 480px) {
+    .la-verified-stamp,
+    .la-cancelled-stamp,
+    .la-closed-stamp,
+    .la-completed-stamp {
+        font-size: 13px;
+        padding: 2px 10px;
+        top: 8px;
+        right: 8px;
+        border-width: 2px;
+    }
+}
+</style>
+<section class="la-dashboard-wrapper mt-3">
+    <div class="la-main-card">
+        <div class="la-main-header">
+            <div class="emi-title">
+                <i class="fas fa-coins"></i>
+                <span>EMI Dashboard & Loan Details</span>
+            </div>
+            <button id="refreshBtn" class="emi-refresh-btn">
+                <i class="fas fa-sync-alt"></i> Refresh
+            </button>
+        </div>
+        <div class="emi-cards-container">
+            <div id="loanCardsGrid" class="emi-cards-grid">
+                <div class="loading-state">
+                    <i class="fas fa-spinner fa-spin" style="font-size: 2rem; color: #f15e8c;"></i>
+                    <p style="margin-top: 10px;">Loading loan data...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div id="scheduleModal" class="schedule-modal">
+    <div class="modal-overlay"></div>
+    <div class="modal-container">
+        <div class="modal-header">
+            <h3><i class="fas fa-calendar-alt"></i> Installment Schedule</h3>
+            <button class="modal-close" id="closeModalBtn"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="modal-body" id="modalBody"></div>
+    </div>
+</div>
+<!-- Toast Notification -->
+<div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index:9999">
+    <div id="assetSuccessToast" class="toast align-items-center text-bg-success border-0 shadow-lg" role="alert">
+        <div class="d-flex">
+            <div class="toast-body fw-semibold" id="assetToastMsg"></div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+        </div>
+    </div>
+</div>
+<script>
+    $(document).ready(function () {
+        let globalLoanData = null;
+
+        function formatMoney(val) {
+            return (val || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+        }
+
+        function formatDate(dateStr) {
+            if (!dateStr) return '—';
+            try {
+                return UniversalDate.formatDisplay(dateStr);
+            } catch (e) {
+                return dateStr;
+            }
+        }
+
+        function escapeHtml(str) {
+            return String(str || '').replace(/[&<>]/g, m => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;'
+            }[m]));
+        }
+
+        function mergeFragments(responseArray) {
+            if (!responseArray || !Array.isArray(responseArray)) return responseArray;
+            let fragments = [];
+            responseArray.forEach(item => {
+                const key = Object.keys(item).find(k => k.startsWith('JSON_'));
+                if (key && item[key]) fragments.push(item[key]);
+                else if (typeof item === 'string') fragments.push(item);
+                else if (item && typeof item === 'object') fragments.push(JSON.stringify(item));
+            });
+            if (fragments.length === 0) return responseArray;
+            let combined = fragments.join('');
+            let openCurly = (combined.match(/{/g) || []).length;
+            let closeCurly = (combined.match(/}/g) || []).length;
+            if (openCurly > closeCurly) combined += '}'.repeat(openCurly - closeCurly);
+            let openArray = (combined.match(/\[/g) || []).length;
+            let closeArray = (combined.match(/\]/g) || []).length;
+            if (openArray > closeArray) combined += ']'.repeat(openArray - closeArray);
+            try {
+                return JSON.parse(combined);
+            } catch (e) {
+                console.error("JSON parse error", e);
+                return null;
+            }
+        }
+
+        function renderLoanCards(data) {
+            const container = $('#loanCardsGrid');
+            container.empty();
+
+            if (!data || !data.Loans || data.Loans.length === 0) {
+                container.html('<div class="loading-state"><i class="fas fa-folder-open" style="font-size: 2rem;"></i><h3 style="margin-top: 10px;">No Loans Found</h3></div>');
+                return;
+            }
+
+            const userName = data.FullName || 'Employee';
+            const initials = userName.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2);
+
+            data.Loans.forEach(loan => {
+                const schedules = loan.Schedule || [];
+
+                // Use original NoOfInstallments from loan object (not schedule count)
+                const totalInst = loan.NoOfInstallments || 0;
+
+                // Count only paid/deducted from actual schedule
+                const deductedCount = schedules.filter(s =>
+                    s.Status && (s.Status.toLowerCase() === 'deducted' || s.Status.toLowerCase() === 'paid')
+                ).length;
+
+                // Calculate pending based on loan status
+                let pendingCount;
+                if (loan.Status && loan.Status.toLowerCase() === 'completed') {
+                    pendingCount = 0;
+                } else {
+                    pendingCount = Math.max(0, totalInst - deductedCount);
+                }
+
+                // Progress: Based on actual payments vs total installments
+                const progressPercent = totalInst > 0 ? (deductedCount / totalInst) * 100 : 0;
+
+                const emiAmount = loan.InstallmentAmount || (schedules[0]?.EMIAmount || 0);
+                const balanceAmount = loan.BalanceAmount || loan.ApprovedAmount;
+
+                // ====== GET STATUS FROM LOAN OBJECT ======
+                const loanStatus = loan.Status || '';
+                const statusLower = loanStatus.toLowerCase();
+
+                // ====== STAMP CONDITIONS ======
+                const isVerified = statusLower === 'verified';
+                const isCancelled = statusLower === 'cancelled' || statusLower === 'rejected';
+                const isClosed = statusLower === 'closed';
+                const isCompleted = statusLower === 'completed';
+
+                // ====== DISABLE ACTIONS FOR: Verified, Closed, Completed, Cancelled ======
+                const disableActions = isVerified || isCancelled || isClosed || isCompleted;
+
+                // ====== Generate stamp HTML ======
+                let stampHtml = '';
+                if (isVerified) {
+                    stampHtml = '<div class="la-verified-stamp">VERIFIED</div>';
+                } else if (isCancelled) {
+                    stampHtml = '<div class="la-cancelled-stamp">CANCELLED</div>';
+                } else if (isClosed) {
+                    stampHtml = '<div class="la-closed-stamp">CLOSED</div>';
+                } else if (isCompleted) {
+                    stampHtml = '<div class="la-completed-stamp">COMPLETED</div>';
+                }
+
+                const cardHtml = `
+            <div class="loan-card">
+                ${stampHtml}
+                <div class="loan-card-header">
+                    <div class="employee-info">
+                        <div class="employee-avatar">${escapeHtml(initials)}</div>
+                        <div class="employee-details">
+                            <h4>${escapeHtml(userName)}</h4>
+                            ${loanStatus ? `<p style="font-size: 0.7rem; color: ${isVerified ? '#2A9D8F' : isCancelled ? '#E76F51' : isClosed ? '#6c757d' : isCompleted ? '#2A9D8F' : 'var(--text-secondary)'}; font-weight: 600;">
+                                <i class="fas ${isVerified ? 'fa-check-circle' : isCancelled ? 'fa-times-circle' : isClosed ? 'fa-lock' : isCompleted ? 'fa-check-double' : 'fa-info-circle'}"></i> 
+                                Status: ${loanStatus}
+                            </p>` : ''}
+                        </div>
+                    </div>
+                </div>
+                <div class="details-grid">
+                    <div class="detail-item"><span class="detail-label">Loan Type</span><span class="detail-value">${escapeHtml(loan.LoanType)}</span></div>
+                    <div class="detail-item"><span class="detail-label">Total Amount</span><span class="detail-value amount-highlight">₹ ${formatMoney(loan.Amount)}</span></div>
+                    <div class="detail-item"><span class="detail-label">Approved Amount</span><span class="detail-value">₹ ${formatMoney(loan.ApprovedAmount)}</span></div>
+                    <div class="detail-item"><span class="detail-label">EMI per Month</span><span class="detail-value">₹ ${formatMoney(emiAmount)}</span></div>
+                    <div class="detail-item"><span class="detail-label">Installments</span><span class="detail-value">${totalInst}</span></div>
+                    <div class="detail-item"><span class="detail-label">Start Period</span><span class="detail-value">${loan.StartMonth}/${loan.StartYear}</span></div>
+                    <div class="detail-item"><span class="detail-label">Balance Amount</span><span class="detail-value">₹ ${formatMoney(balanceAmount)}</span></div>
+                    <div class="detail-item"><span class="detail-label">Deducted/Paid</span><span class="detail-value">${deductedCount} / ${totalInst}</span></div>
+                </div>
+                <div class="progress-track">
+                    <div class="progress-fill" style="width: ${progressPercent}%"></div>
+                </div>
+                <div class="stats-row">
+                    <div class="stat-block">
+                        <div class="stat-number">${totalInst}</div>
+                        <div class="detail-label">Total EMI</div>
+                    </div>
+                    <div class="stat-block">
+                        <div class="stat-number" style="color:#2A9D8F;">${deductedCount}</div>
+                        <div class="detail-label">Deducted</div>
+                    </div>
+                    <div class="stat-block">
+                        <div class="stat-number" style="color:#F4A261;">${pendingCount}</div>
+                        <div class="detail-label">Pending</div>
+                    </div>
+                </div>
+                <div class="button-group" style="display: flex; gap: 10px; margin-top: 8px;">
+                    <button class="view-schedule-btn view-installments" data-loan-id="${loan.LoanId}" style="flex: 2;">
+                        <i class="fas fa-list-ul"></i> View Schedule
+                    </button>
+                    <button class="verify-loan-btn" data-loan-id="${loan.LoanId}" data-loan-amount="${loan.ApprovedAmount}" 
+                        style="flex: 1; ${disableActions ? 'background: #6c757d; cursor: not-allowed; opacity: 0.6;' : 'background: linear-gradient(125deg, #2A9D8F 0%, #1B7A6E 100%); cursor: pointer;'}" 
+                        ${disableActions ? 'disabled' : ''}>
+                        <i class="fas fa-check-circle"></i> Verify
+                    </button>
+                    <button class="cancel-loan-btn" data-loan-id="${loan.LoanId}" data-loan-type="${loan.LoanType}" 
+                        style="flex: 1; ${disableActions ? 'background: #6c757d; cursor: not-allowed; opacity: 0.6;' : 'background: linear-gradient(125deg, #E76F51 0%, #D4522F 100%); cursor: pointer;'}" 
+                        ${disableActions ? 'disabled' : ''}>
+                        <i class="fas fa-times-circle"></i> Cancel
+                    </button>
+                </div>
+            </div>
+        `;
+                container.append(cardHtml);
+            });
+
+            // Event handlers - Only attach if not disabled
+            $('.view-installments').off('click').on('click', function () {
+                const loanId = parseInt($(this).data('loan-id'));
+                const loan = data.Loans.find(l => l.LoanId === loanId);
+                if (loan) openScheduleModal(loan);
+            });
+
+            $('.verify-loan-btn:not([disabled])').off('click').on('click', function () {
+                const loanId = $(this).data('loan-id');
+                const loanAmount = $(this).data('loan-amount');
+                const loanType = $(this).data('loan-type') || 'Loan';
+
+                Swal.fire({
+                    title: 'Verify Loan?',
+                    html: `
+                <div style="text-align: left; padding: 10px 0;">
+                    <p><strong>Type:</strong> ${loanType}</p>
+                    <p><strong>Amount:</strong> ₹ ${formatMoney(loanAmount)}</p>
+                </div>
+                <p style="color: #2A9D8F; margin-top: 5px;">
+                    <i class="fas fa-check-circle"></i> Are you sure you want to verify this loan?
+                </p>
+            `,
+                    icon: 'question',
+                    showCancelButton: true,
+                    confirmButtonColor: '#2A9D8F',
+                    cancelButtonColor: '#d33',
+                    confirmButtonText: 'Yes, Verify Loan',
+                    cancelButtonText: 'Cancel',
+                    reverseButtons: true
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        handleLoanAction(loanId, loanAmount, loanType, 'verify');
+                    }
+                });
+            });
+
+            $('.cancel-loan-btn:not([disabled])').off('click').on('click', function () {
+                const loanId = $(this).data('loan-id');
+                const loanType = $(this).data('loan-type') || 'Loan';
+
+                Swal.fire({
+                    title: 'Cancel Loan?',
+                    html: `
+                <div style="text-align: left; padding: 10px 0;">
+                    <p><strong>Type:</strong> ${loanType}</p>
+                </div>
+                <p style="color: #E76F51; margin-top: 5px;">
+                    <i class="fas fa-exclamation-triangle"></i> 
+                    <strong>Warning:</strong> This action cannot be undone!
+                </p>
+            `,
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#E76F51',
+                    cancelButtonColor: '#6c757d',
+                    confirmButtonText: 'Yes, Cancel Loan',
+                    cancelButtonText: 'No, Keep It',
+                    reverseButtons: true
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        handleLoanAction(loanId, null, loanType, 'cancel');
+                    }
+                });
+            });
+        }
+        // Single function to handle both Verify and Cancel actions
+        function handleLoanAction(loanId, loanAmount, loanType, action) {
+            // Set action-specific configurations
+            const isVerify = action === 'verify';
+            const actionText = isVerify ? 'Verify' : 'Cancel';
+            const actionTextLower = isVerify ? 'verify' : 'cancel';
+            const successMessage = isVerify ? `Loan #${loanId} verified successfully!` : `Loan #${loanId} has been cancelled.`;
+            const errorMessage = isVerify ? `Failed to verify loan #${loanId}. Please try again.` : `Failed to cancel loan #${loanId}. Please try again.`;
+            const buttonSelector = isVerify ? `.verify-loan-btn[data-loan-id="${loanId}"]` : `.cancel-loan-btn[data-loan-id="${loanId}"]`;
+            const requestData = isVerify ? {
+                LoanId: loanId,
+                Status: 'Verified'
+            } : {
+                LoanId: loanId,
+                Status: 'Cancelled'
+            };
+            // Show loading state on the button
+            const actionBtn = $(buttonSelector);
+            const originalText = actionBtn.html();
+            actionBtn.html(`<i class="fas fa-spinner fa-spin"></i> ${actionText}ing...`).prop('disabled', true);
+
+            // Make API call
+            $.ajax({
+                url: '@Url.Action("EMPLOYEEUPDATION", "Loan")',
+                type: 'POST',
+                data: JSON.stringify(requestData),
+                contentType: 'application/json',
+                // Add this inside the success callback
+                success: function (response) {
+                    showToast(successMessage, 'success');
+
+                    // Add SweetAlert2 success message
+                    Swal.fire({
+                        icon: 'success',
+                        title: isVerify ? 'Verified!' : 'Cancelled!',
+                        text: successMessage,
+                        timer: 2000,
+                        showConfirmButton: false
+                    });
+
+                    // Reload data to reflect changes
+                    setTimeout(() => loadLoanData(), 1500);
+                },
+
+                // Add this inside the error callback
+                error: function (xhr) {
+                    console.error(`${actionText} failed:`, xhr);
+                    showToast(errorMessage, 'error');
+
+                    // Add SweetAlert2 error message
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Error!',
+                        text: errorMessage,
+                        confirmButtonColor: '#d33'
+                    });
+
+                    actionBtn.html(originalText).prop('disabled', false);
+                }
+            });
+        }
+        // ================= SHOW TOAST =================
+        function showToast(message, type = 'success') {
+            const toast = $('#assetSuccessToast');
+            const toastBody = $('#assetToastMsg');
+            toast.removeClass('text-bg-success text-bg-danger text-bg-warning')
+                .addClass(type === 'success' ? 'text-bg-success' :
+                    type === 'error' ? 'text-bg-danger' : 'text-bg-warning');
+            toastBody.text(message);
+            const bsToast = new bootstrap.Toast(toast[0], { autohide: true, delay: 3000 });
+            bsToast.show();
+        }
+        // Open modal - No Loan Summary Box, No Principal, No Interest, No Deduction ID, No Penalty
+        function openScheduleModal(loan) {
+            const schedules = loan.Schedule || [];
+            const sortedSchedules = [...schedules].sort((a, b) => a.InstallmentNo - b.InstallmentNo);
+
+            let scheduleHtml = `<h4 style="margin: 0 0 12px 0; font-size: 0.9rem;"><i class="fas fa-calendar-week"></i> Installment Schedule (Click to view deduction details)</h4>`;
+
+            sortedSchedules.forEach(inst => {
+                const isPaidOrDeducted = inst.Status && (inst.Status.toLowerCase() === 'deducted' || inst.Status.toLowerCase() === 'paid');
+                const cardClass = isPaidOrDeducted ? 'deducted' : 'pending';
+                let statusText = 'Pending';
+                if (isPaidOrDeducted) {
+                    statusText = inst.Status.toLowerCase() === 'paid' ? 'Paid ✓' : 'Deducted ✓';
+                }
+                const dueDateFormatted = formatDate(inst.DueDate);
+                const hasDeductions = inst.Deductions && inst.Deductions.length > 0;
+                const deductionData = hasDeductions ? inst.Deductions[0] : null;
+
+                scheduleHtml += `
+                    <div class="installment-card ${cardClass}" data-inst-idx="${inst.InstallmentNo}">
+                        <div class="installment-header">
+                            <span class="inst-no"><i class="fas fa-hashtag"></i> Installment ${inst.InstallmentNo}</span>
+                            <span class="status-chip ${cardClass}"><i class="${isPaidOrDeducted ? 'fas fa-check-circle' : 'fas fa-clock'}"></i> ${statusText}</span>
+                        </div>
+                        <div class="installment-details">
+                            <div class="inst-detail"><div class="inst-detail-label">Due Date</div><div class="inst-detail-value">${dueDateFormatted}</div></div>
+                            <div class="inst-detail"><div class="inst-detail-label">EMI Amount</div><div class="inst-detail-value">₹ ${formatMoney(inst.EMIAmount)}</div></div>
+                            <div class="inst-detail"><div class="inst-detail-label">Outstanding</div><div class="inst-detail-value">₹ ${formatMoney(inst.OutstandingBalance)}</div></div>
+                        </div>
+                        <div id="deduction-detail-${inst.InstallmentNo}" class="deduction-detail-card">
+                            ${hasDeductions ? `
+                                <div class="deduction-title"><i class="fas fa-receipt"></i> Deduction Details</div>
+                                <div class="deduction-grid">
+                                    <div class="deduction-item"><span>Month/Year:</span><span><strong>${deductionData.DeductionMonth || ''} / ${deductionData.DeductionYear || ''}</strong></span></div>
+                                    <div class="deduction-item"><span>Deduction Date:</span><span>${formatDate(deductionData.DeductionDate)}</span></div>
+                                    <div class="deduction-item"><span>EMI Amount:</span><span>₹ ${formatMoney(deductionData.EMIAmount)}</span></div>
+                                    <div class="deduction-item"><span>Payment Method:</span><span>${deductionData.PaymentMethod || '—'}</span></div>
+                                    <div class="deduction-item"><span>Transaction Ref:</span><span><small>${deductionData.TransactionReference || '—'}</small></span></div>
+                                    <div class="deduction-item"><span>Deduction Status:</span><span><strong>${deductionData.DeductionStatus || '—'}</strong></span></div>
+                                </div>
+                            ` : `<div class="deduction-title"><i class="fas fa-info-circle"></i> No deduction details available (Pending)</div>`}
+                        </div>
+                    </div>
+                `;
+            });
+
+            $('#modalBody').html(scheduleHtml);
+            $('#scheduleModal').addClass('active');
+
+            $('.installment-card').off('click').on('click', function (e) {
+                e.stopPropagation();
+                const instNo = $(this).data('inst-idx');
+                const deductionDiv = $(`#deduction-detail-${instNo}`);
+                $('.deduction-detail-card').not(deductionDiv).removeClass('show');
+                deductionDiv.toggleClass('show');
+            });
+        }
+
+        function loadLoanData() {
+            $('#loanCardsGrid').html('<div class="loading-state"><i class="fas fa-spinner fa-spin" style="font-size: 2rem;"></i><p>Fetching loan data...</p></div>');
+
+            $.ajax({
+                url: '/Loan/EMISCHDULE',
+                type: 'GET',
+                dataType: 'json',
+                success: function (response) {
+                    console.log("res:",response)
+                    let parsedData = null;
+                    if (Array.isArray(response) && response[0]?.hasOwnProperty('JSON_F52E2B61-18A1-11d1-B105-00805F49916B')) {
+                        parsedData = mergeFragments(response);
+                    } else if (response && (response.Loans || response.UserID)) {
+                        parsedData = response;
+                    } else if (Array.isArray(response) && response[0]?.Loans) {
+                        parsedData = response[0];
+                    } else {
+                        parsedData = response;
+                    }
+                    if (parsedData && parsedData.Loans) {
+                        globalLoanData = parsedData;
+                        renderLoanCards(parsedData);
+                    } else {
+                        $('#loanCardsGrid').html('<div class="loading-state"><i class="fas fa-database"></i><h3>No Data Available</h3></div>');
+                    }
+                },
+                error: function (xhr) {
+                    $('#loanCardsGrid').html(`<div class="loading-state"><i class="fas fa-cloud-download-alt"></i><h3>Failed to load data</h3><p>${xhr.statusText || 'Network error'}</p></div>`);
+                }
+            });
+        }
+
+        $('#refreshBtn').on('click', function () { loadLoanData(); });
+        $('#closeModalBtn, .modal-overlay').on('click', function () { $('#scheduleModal').removeClass('active'); });
+        loadLoanData();
+    });
+</script>

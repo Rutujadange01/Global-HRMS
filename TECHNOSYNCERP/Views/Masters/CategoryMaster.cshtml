@@ -1,0 +1,1448 @@
+﻿<!-- Category Master with all table fields + COMPANY WISE FILTER -->
+<section id="MasterSection">
+    <div class="container-fluid py-2 py-md-2">
+        <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+            <!-- Updated header with Add button -->
+            <div class="card-header bg-gradient-primary text-white py-2" style="background: linear-gradient(135deg, #f15e8c 0%,#fdac64 100%);">
+                <div class="row g-2 align-items-center">
+                    <div class="col-12 col-md-6">
+                        <div class="d-flex align-items-center">
+                            <div class="icon-container bg-white bg-opacity-25 rounded-circle p-2 me-2">
+                                <i class="bi bi-tags fs-5"></i>
+                            </div>
+                            <div class="d-flex flex-column">
+                                <h2 class="h5 mb-0 fw-bold text-truncate">Category</h2>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- List View (Default) -->
+            <div id="listView" class="card-body p-2 p-md-3">
+                <!-- Search Bar + Company Filter + Add Button -->
+                <div class="row g-2 mb-3 align-items-center">
+                    <div class="col-12 col-md-4">
+                        <div class="input-group input-group-sm">
+                            <span class="input-group-text bg-light border-end-0">
+                                <i class="bi bi-search text-muted"></i>
+                            </span>
+                            <input type="text" id="searchCategory" class="form-control form-control-sm border-start-0" placeholder="Search in current data...">
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <select id="companyFilterSelect" class="form-select form-select-sm companydropdown">
+                            <option value="">All Companies</option>
+                        </select>
+                    </div>
+                    <div class="col-12 col-md-4 d-flex justify-content-md-end">
+                        <button id="btnAddNewCategoryTop" class="btn btn-orange btn-sm">
+                            <i class="bi bi-plus-circle me-1"></i> <span class="d-none d-sm-inline">Add</span>
+                            <span class="d-inline d-sm-none">Add New</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Categories Grid with all fields -->
+                <div class="table-responsive category-table-scroll">
+                    <table class="table table-hover table-sm align-middle mb-0" id="categoriesTable">
+                        <thead class="table-light sticky-top">
+                            <tr>
+                                <th class="text-center">Sr No</th>
+                                <th class="text-center">Actions</th>
+                                <th>Company</th>
+                                <th>Branch</th>
+                                <th>Employee</th>
+                                <th>Category Name</th>
+                                <th>Short Name</th>
+                                <th>Weekly Off</th>
+                                <th class="text-center">Min OT</th>
+                                <th class="text-center">Max OT</th>
+                                <th class="text-center">Grace Late</th>
+                                <th class="text-center">Grace Early</th>
+                                <th class="text-center">Half Day Min</th>
+                                <th class="text-center">Absent Min</th>
+                                <th class="text-center">PD Half Min</th>
+                                <th class="text-center">PD Absent Min</th>
+                                <th>Mark</th>
+                                <th class="text-center">AB Late Days</th>
+                                <th class="text-center">HD Late By</th>
+                                <th class="text-center">HD Early By</th>
+                                <th class="text-center">Geo Fence Required</th>
+                                <th class="text-center">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="categoriesTableBody">
+                            <!-- Data will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- No Data Message -->
+                <div id="noDataMessageCategory" class="text-center py-5 d-none">
+                    <i class="bi bi-tags text-muted" style="font-size: 12px;"></i>
+                    <h5 class="text-muted mt-3">No categories found</h5>
+                    <p class="text-muted">Click "Add Category" to create your first category</p>
+                </div>
+            </div>
+
+            <!-- Form View (Hidden by default) - Original Form Design Preserved -->
+            <div id="formViewCategory" class="card-body p-2 p-md-3 d-none mb-5">
+                <form id="CategoryMasterForm">
+                    <input type="hidden" name="CategoryID" id="CategoryID">
+
+                    <div class="row g-3">
+                        <div class="col-12 col-md-4">
+                            <label class="form-label small fw-semibold mb-1"> <span class="text-orange">*</span> Select Company</label>
+                            <select class="form-select companydropdown company" id="CompanyID" name="CompanyID">
+                                <option value="">Select Company</option>
+                            </select>
+                        </div>
+                        <div class="col-12 col-md-4">
+                            <label class="form-label small fw-semibold mb-1"> <span class="text-orange">*</span> Select Branch</label>
+                            <select class="form-select" id="BranchID" name="BranchID">
+                                <option value="">Select Branch</option>
+                            </select>
+                        </div>
+                        <!-- Category Name -->
+                        <div class="col-12 col-md-4">
+                            <label class="form-label">Select Employee</label>
+                            <select class="form-select" id="UserID" name="UserID">
+                                <option value="">Select</option>
+                            </select>
+                        </div>
+                        <div class="col-12 col-md-4">
+                            <label class="form-label">Category Name</label>
+                            <input type="text" class="form-control" id="CategoryName" placeholder="Enter Category Name">
+                        </div>
+
+                        <!-- Short Name -->
+                        <div class=" col-12 col-md-4">
+                            <label class="form-label">Short Name</label>
+                            <input type="text" class="form-control" id="ShortName" placeholder="Enter Short Name">
+                        </div>
+                        <div class="col-12 col-md-4">
+                            <label class="form-label">Weekly Off Day</label>
+                            <select class="form-select" id="WeeklyOff">
+                                <option value="">Select</option>
+                                <option value="Monday">Monday</option>
+                                <option value="Tuesday">Tuesday</option>
+                                <option value="Wednesday">Wednesday</option>
+                                <option value="Thursday">Thursday</option>
+                                <option value="Friday">Friday</option>
+                                <option value="Saturday">Saturday</option>
+                                <option value="Sunday">Sunday</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Min OT and Max OT Section -->
+                    <div class="row g-3 mt-3 pt-3 border-top">
+                        <!-- MIN OT -->
+                        <div class="col-12 col-md-3">
+                            <label class="form-label">Min OT</label>
+                            <div class="input-group">
+                                <input type="number" id="MinOT" class="form-control" value="0">
+                                <span class="input-group-text">Mins</span>
+                            </div>
+                        </div>
+
+                        <!-- MAX OT -->
+                        <div class="col-12 col-md-3">
+                            <div class="d-flex align-items-end h-100">
+                                <div class="w-100">
+                                    <div class="form-check mb-2">
+                                        <input type="checkbox" id="UseMaxOT" class="form-check-input me-2">
+                                        <label class="form-check-label" for="UseMaxOT">Max OT</label>
+                                    </div>
+                                    <div class="input-group">
+                                        <input type="number" id="MaxOT" class="form-control" value="0" disabled>
+                                        <span class="input-group-text">Mins</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Grace Time for Late Coming -->
+                        <div class="col-12 col-md-3">
+                            <label class="form-label">Grace Time for Late Coming</label>
+                            <div class="input-group">
+                                <input type="number" class="form-control" id="GraceTime_LateComing" placeholder="0">
+                                <span class="input-group-text">Mins</span>
+                            </div>
+                        </div>
+
+                        <!-- Grace Time for Early Going -->
+                        <div class="col-12 col-md-3">
+                            <label class="form-label">Grace Time for Early Going</label>
+                            <div class="input-group">
+                                <input type="number" class="form-control" id="Gracetime_EarlyGoing" placeholder="0">
+                                <span class="input-group-text">Mins</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Checkbox Fields Section -->
+                    <div class="row g-3 mt-3 pt-3 border-top">
+                        <!-- Calculate Half Day checkbox -->
+                        <div class="col-12 col-md-3">
+                            <div class="d-flex align-items-end h-100">
+                                <div class="w-100">
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input me-2" type="checkbox" id="CalcHalfDayWorkDuration">
+                                        <label class="form-check-label" for="CalcHalfDayWorkDuration" style="white-space: normal;">
+                                            Calculate Half Day if Work Duration less than
+                                        </label>
+                                    </div>
+                                    <div class="input-group">
+                                        <input type="number" class="form-control" id="HalfDay_MinWorkMinutes" placeholder="0" disabled>
+                                        <span class="input-group-text">Mins</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Calculate Absent checkbox -->
+                        <div class="col-12 col-md-3">
+                            <div class="d-flex align-items-end h-100">
+                                <div class="w-100">
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input me-2" type="checkbox" id="CalcAbsentWorkDuration">
+                                        <label class="form-check-label" for="CalcAbsentWorkDuration" style="white-space: normal;">
+                                            Calculate Absent if Work Duration less than
+                                        </label>
+                                    </div>
+                                    <div class="input-group">
+                                        <input type="number" class="form-control" id="Absent_MinWorkMinutes" placeholder="0" disabled>
+                                        <span class="input-group-text">Mins</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- PD Half checkbox -->
+                        <div class="col-12 col-md-3">
+                            <div class="d-flex align-items-end h-100">
+                                <div class="w-100">
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input me-2" type="checkbox" id="UsePDHalf">
+                                        <label class="form-check-label" for="UsePDHalf" style="white-space: normal;">
+                                            PD Half if Work Duration less than
+                                        </label>
+                                    </div>
+                                    <div class="input-group">
+                                        <input type="number" class="form-control" id="PD_Half_Min" placeholder="0" disabled>
+                                        <span class="input-group-text">Mins</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- PD Absent checkbox -->
+                        <div class="col-12 col-md-3">
+                            <div class="d-flex align-items-end h-100">
+                                <div class="w-100">
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input me-2" type="checkbox" id="UsePDAbsent">
+                                        <label class="form-check-label" for="UsePDAbsent" style="white-space: normal;">
+                                            PD Absent if Work Duration less than
+                                        </label>
+                                    </div>
+                                    <div class="input-group">
+                                        <input type="number" class="form-control" id="PD_Absent_Min" placeholder="0" disabled>
+                                        <span class="input-group-text">Mins</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Mark and Other Fields -->
+                    <div class="row g-3 mt-3 pt-3 border-top">
+                        <!-- Mark dropdown -->
+                        <div class="col-12 col-md-3">
+                            <label class="form-label">Mark</label>
+                            <select class="form-select" id="Mark">
+                                <option value="">Select</option>
+                                <option value="F">Full Day</option>
+                                <option value="H">Half Day</option>
+                            </select>
+                        </div>
+
+                        <!-- AB Late Days -->
+                        <div class="col-12 col-md-3">
+                            <label class="form-label">AB Late Days</label>
+                            <div class="input-group">
+                                <input type="number" class="form-control" id="AB_Late_Days" placeholder="0">
+                                <span class="input-group-text">Days</span>
+                            </div>
+                        </div>
+
+                        <!-- HD Late By -->
+                        <div class="col-12 col-md-3">
+                            <label class="form-label">HD Late By</label>
+                            <div class="input-group">
+                                <input type="number" class="form-control" id="HD_LateBy_Min" placeholder="0">
+                                <span class="input-group-text">Mins</span>
+                            </div>
+                        </div>
+
+                        <!-- HD Early By -->
+                        <div class="col-12 col-md-3">
+                            <label class="form-label">HD Early By</label>
+                            <div class="input-group">
+                                <input type="number" class="form-control" id="HD_EarlyBy_Min" placeholder="0">
+                                <span class="input-group-text">Mins</span>
+                            </div>
+                        </div>
+
+                        <!-- Geo Fence Required -->
+                        <div class="col-12 col-md-3 d-flex align-items-center mt-3">
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" id="GeoFenceRequired" name="GeoFenceRequired" checked>
+                                <label class="form-check-label ms-2" for="GeoFenceRequired">
+                                    Geo Fence Required
+                                </label>
+                            </div>
+                        </div>
+                        <!-- Is Active -->
+                        <div class="col-12 col-md-3 d-flex align-items-center mt-3">
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" id="IsActive" name="IsActive" checked>
+                                <label class="form-check-label ms-2" for="IsActive">
+                                    Active
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="d-flex justify-content-end gap-2 mt-4 mb-5 pt-3 border-top ">
+                        <button type="button" id="btnCancelCategory" class="btn btn-outline-orange px-4">
+                            <i class="bi bi-x-circle me-1"></i> Cancel
+                        </button>
+                        <button type="button" id="btnClearCategory" class="btn btn-orange px-4">
+                            <i class="bi bi-arrow-counterclockwise me-1"></i> Reset
+                        </button>
+                        <button type="submit" id="btnSaveCategory" class="btn btn-orange px-4">
+                            <i class="bi bi-save me-1"></i> Save
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    /* Reuse State Master styles with Category Master specific adjustments */
+    :root {
+        --primary: #f15e8c;
+        --secondary: #fdac64;
+        --accent: #f15e8c;
+        --brand: var(--primary);
+        --brand-hover: #e44b78;
+        --background: #FEFEFE;
+        --card-bg: #FFFFFF;
+        --text-primary: #3f4752;
+        --text-secondary: #6c757d;
+        --border: #e2e8f0;
+        --shadow: rgba(63, 71, 82, 0.08);
+        --gradient-primary: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+        --gradient-light: linear-gradient(135deg, rgba(241,94,140,0.1) 0%, rgba(253,172,100,0.1) 100%);
+    }
+
+    #listView {
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+    }
+
+    .table-responsive {
+        width: 100%;
+        min-width: 0;
+    }
+
+    #categoriesTable {
+        min-width: 1900px;
+    }
+
+    #categoriesTable th,
+    #categoriesTable td {
+        white-space: nowrap;
+    }
+
+    .category-table-scroll {
+        overflow-x: auto !important;
+        overflow-y: auto;
+        width: 100%;
+    }
+
+    .table {
+        color: var(--text-primary);
+        border-collapse: separate;
+        border-spacing: 0;
+        margin-bottom: 0;
+    }
+
+    .table th {
+        background: linear-gradient(to bottom, #f8fafc, #f1f5f9) !important;
+        color: var(--text-primary);
+        font-weight: 700;
+        font-size: 0.875rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        border-bottom: 2px solid var(--border);
+        padding: 0.75rem 0.5rem !important;
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        backdrop-filter: blur(10px);
+        text-align: center;
+        white-space: nowrap;
+    }
+
+    .table td {
+        padding: 0.75rem 0.5rem !important;
+        border-bottom: 1px solid var(--border);
+        vertical-align: middle;
+        text-align: center;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    @@media (max-width: 768px) {
+        .input-group {
+            height: auto;
+        }
+    }
+
+    .bg-orange {
+        background: var(--gradient-primary) !important;
+    }
+
+    .text-orange {
+        color: var(--brand) !important;
+    }
+
+    .btn-orange {
+        background: var(--primary) !important;
+        border: 1px solid var(--primary) !important;
+        color: white;
+        font-weight: 600;
+        padding: 0.375rem 1rem;
+        border-radius: 5px;
+        transition: all 0.2s ease;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    }
+
+    .btn-orange:hover {
+        border-color: var(--brand-hover) !important;
+        color: white !important;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    .btn-outline-orange {
+        color: var(--primary) !important;
+        border: 2px solid var(--primary) !important;
+        background: transparent;
+        font-weight: 600;
+        padding: 0.375rem 1rem;
+        border-radius: 5px;
+        transition: all 0.2s ease;
+    }
+
+    .btn-outline-orange:hover {
+        background: var(--primary) !important;
+        color: white !important;
+        transform: translateY(-2px);
+        box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    #MasterSection .container-fluid,
+    #MasterSection .card {
+        height: auto;
+    }
+
+    #MasterSection .card {
+        display: flex;
+        flex-direction: column;
+    }
+
+    #MasterSection .card-body {
+        flex: 1;
+    }
+
+    .table-responsive::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+    }
+
+    .table-responsive::-webkit-scrollbar-track {
+        background: #f1f1f1;
+        border-radius: 10px;
+    }
+
+    .table-responsive::-webkit-scrollbar-thumb {
+        background: #ff6b3d;
+        border-radius: 10px;
+    }
+
+    #listView {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .table-responsive thead th {
+        position: sticky;
+        top: 0;
+        background-color: #f8f9fa !important;
+        z-index: 10;
+        box-shadow: 0 2px 2px -1px rgba(0,0,0,0.1);
+    }
+
+    #listView {
+        min-height: 80vh;
+        min-width: 140px;
+    }
+
+    @@media (max-width: 768px) {
+        #MasterSection .card-body {
+            max-height: none;
+        }
+
+        .container-fluid {
+            padding-left: 5px !important;
+            padding-right: 5px !important;
+        }
+
+        .table-responsive {
+            max-height: auto !important;
+        }
+
+        #listView .table-responsive {
+            max-height: none !important;
+        }
+    }
+
+    .table-sm th,
+    .table-sm td {
+        padding: 1rem !important;
+        font-size: 0.875rem;
+    }
+
+    .table-hover tbody tr:hover {
+        background-color: #f8f9fa;
+    }
+
+    .table-light th {
+        background-color: #f8f9fa;
+        border-bottom: 2px solid #dee2e6;
+    }
+
+    .action-btn {
+        width: 32px;
+        height: 32px;
+        padding: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 3px;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        background: var(--background);
+        color: var(--text-secondary);
+        transition: all 0.2s ease;
+    }
+
+    .action-btn:hover {
+        background: var(--primary);
+        color: white;
+        border-color: var(--primary);
+        transform: translateY(-2px);
+        box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    .status-badge {
+        display: inline-block;
+        min-width: 80px;
+        padding: 4px 14px;
+        border-radius: 20px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-align: center;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .status-active {
+        background: linear-gradient(135deg, #4ade80, #22c55e);
+        color: #064e3b;
+        box-shadow: 0 2px 6px rgba(34, 197, 94, 0.35);
+    }
+
+    .status-inactive {
+        background: linear-gradient(135deg, #fca5a5, #f87171);
+        color: #7f1d1d;
+        box-shadow: 0 2px 6px rgba(248, 113, 113, 0.35);
+    }
+
+    .form-control:focus,
+    .form-select:focus {
+        border-color: #FF3301;
+        box-shadow: 0 0 0 0.15rem rgba(255, 51, 1, 0.15);
+    }
+
+    .is-invalid {
+        border-color: #dc3545 !important;
+    }
+
+    .highlight {
+        background-color: #fff3cd !important;
+        color: #856404 !important;
+        font-weight: bold !important;
+        border-radius: 2px;
+        padding: 0 2px;
+    }
+
+    .search-match-row {
+        background-color: #fff8e1 !important;
+        border-left: 3px solid #ffc107 !important;
+        animation: highlightPulse 1.5s ease-in-out;
+    }
+
+    @@keyframes highlightPulse {
+        0% { background-color: #fff8e1; }
+        50% { background-color: #fff3cd; }
+        100% { background-color: #fff8e1; }
+    }
+
+    .form-check {
+        margin-bottom: 0;
+        display: flex;
+        align-items: flex-start;
+    }
+
+    .form-check-label {
+        line-height: 1.4;
+        cursor: pointer;
+    }
+
+    .badge-yes {
+        background-color: #28a745 !important;
+        color: white !important;
+    }
+
+    .badge-no {
+        background-color: #6c757d !important;
+        color: white !important;
+    }
+
+    .text-center {
+        vertical-align: middle !important;
+    }
+
+    .form-label {
+        font-weight: 600;
+        color: var(--text-primary);
+        margin-bottom: 0.5rem;
+    }
+
+    .form-control,
+    .form-select {
+        border-radius: 0.6rem;
+        border: 1px solid #ddd;
+        color: var(--text-primary);
+    }
+
+    .form-control:focus,
+    .form-select:focus {
+        border-color: var(--orange);
+        box-shadow: 0 0 0 0.15rem rgba(253, 172, 100, 0.35);
+    }
+
+    .input-group {
+        height: 38px;
+    }
+
+    .input-group-text {
+        background-color: #f8f9fa;
+        border-color: #ddd;
+    }
+
+    @@media (max-width: 480px) {
+        .d-flex.justify-content-end.gap-2 {
+            justify-content: center !important;
+            flex-wrap: wrap !important;
+        }
+        .d-flex.justify-content-end.gap-2 .btn {
+            padding: 0.5rem 1.4rem !important;
+            font-size: 0.65rem !important;
+        }
+    }
+    /* ===== CATEGORY MASTER TABLE - MEDIA QUERY ONLY ===== */
+
+@@media (max-width: 768px) {
+    #MasterSection .table-responsive {
+        max-height: 390px !important;
+        overflow-x: auto !important;
+        overflow-y: auto !important;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    #categoriesTable {
+        min-width: 1900px !important;
+        width: auto !important;
+    }
+
+    #categoriesTable th,
+    #categoriesTable td {
+        white-space: nowrap !important;
+        padding: 8px 6px !important;
+        font-size: 11px !important;
+    }
+
+    #categoriesTable thead th {
+        position: sticky !important;
+        top: 0 !important;
+        z-index: 25 !important;
+        background: #f8fafc !important;
+    }
+}
+
+@@media (max-width: 576px) {
+    #MasterSection .table-responsive {
+        max-height: 390px !important;
+    }
+
+    #categoriesTable {
+        min-width: 1900px !important;
+    }
+
+    #categoriesTable th,
+    #categoriesTable td {
+        padding: 6px 4px !important;
+        font-size: 10px !important;
+    }
+}
+</style>
+
+<script>
+    $(document).ready(function () {
+        // Initialize variables
+        let categoriesData = [];
+        let employeesData = [];
+        let companiesData = [];
+        let branchData = [];
+        let isEditModeCategory = false;
+        let currentCategoryId = null;
+        let lastSearchTermCategory = '';
+        let currentCompanyFilter = '';
+
+        // Initialize the module
+        initCategoryMaster();
+
+        function initCategoryMaster() {
+            loadCategoriesFromServer();
+            bindEventsCategory();
+            initializeCheckboxHandlers();
+            loadBranchByCompany();
+        }
+
+        function loadCompanies() {
+            $.ajax({
+                type: "GET",
+                url: '@Url.Action("GETCOMPANYY", "Masters")',
+                contentType: "application/json; charset=utf-8",
+                success: function (data) {
+                    companiesData = data || [];
+                    populateCompanyDropdowns();
+                    populateCompanyFilterSelect();
+                },
+                error: function (xhr) {
+                    console.error("Error fetching companies:", xhr.responseText);
+                }
+            });
+        }
+
+        function populateCompanyDropdowns() {
+            const $companySelect = $('.company');
+            $companySelect.empty();
+            $companySelect.append('<option value="">Select Company</option>');
+            companiesData.forEach(comp => {
+                $companySelect.append(`<option value="${comp.CompanyID}">${comp.CompanyName}</option>`);
+            });
+        }
+
+        function populateCompanyFilterSelect() {
+            const $filterSelect = $('#companyFilterSelect');
+            $filterSelect.empty();
+            $filterSelect.append('<option value="">All Companies</option>');
+            companiesData.forEach(comp => {
+                $filterSelect.append(`<option value="${comp.CompanyID}">${comp.CompanyName}</option>`);
+            });
+        }
+
+        // Load employees for dropdown based on selected company
+        function loadEmployees(companyId) {
+            if (!companyId) {
+                $('#UserID').empty().append('<option value="">Select Employee</option>');
+                return;
+            }
+
+            $.ajax({
+                type: "GET",
+                url: '@Url.Action("GETUSERBYCOMPANYY", "Masters")',
+                data: { companyId: companyId },
+                contentType: "application/json; charset=utf-8",
+                success: function (data) {
+                    employeesData = data || [];
+                    const $select = $('#UserID');
+                    $select.empty();
+                    $select.append('<option value="">Select Employee</option>');
+                    employeesData.forEach(emp => {
+                        const fullName = [emp.FullName || emp.FristName, emp.MiddleName, emp.LastName].filter(Boolean).join(' ');
+                        $select.append(`<option value="${emp.UserID}">${escapeHtml(fullName)}</option>`);
+                    });
+                }
+            });
+        }
+        function loadBranchByCompany(companyId, callback) {
+            if (!companyId) {
+                branchData = [];
+                populateBranchDropdown();
+                if (callback) callback();
+                return;
+            }
+
+            $.get('@Url.Action("GETBRANCHFORCOMPANY", "Masters")', { companyId: companyId })
+                .done(function (branch) {
+                    branchData = branch || [];
+
+                    // Populate the user dropdown
+                    populateBranchDropdown();
+
+                    if (callback) callback();
+                })
+                .fail(function(xhr) {
+                    console.error('Failed to load users:', xhr.responseText);
+                    branchData = [];
+                    populateBranchDropdown();
+                    if (callback) callback();
+                });
+            }
+
+         function populateBranchDropdown() {
+                const $ddl = $('#BranchID');
+                $ddl.empty().append('<option value="">-- Select Branch --</option>');
+
+                if (!branchData || branchData.length === 0) {
+                    $ddl.append('<option value="" disabled>-- No branches available --</option>');
+                    return;
+                }
+
+                const sortedBranches = [...branchData].sort((a, b) => {
+                    const nameA = (a.BranchName || a.Name || '').toLowerCase();
+                    const nameB = (b.BranchName || b.Name || '').toLowerCase();
+                    return nameA.localeCompare(nameB);
+                });
+
+                sortedBranches.forEach(b => {
+                    const branchName = b.BranchName || b.Name || `Branch ${b.BranchID}`;
+                    $ddl.append(`<option value="${b.BranchID}">${escapeHtml(branchName)}</option>`);
+                });
+            }
+        // Company change event to load employees
+        $('.company').change(function () {
+            loadEmployees($(this).val());
+        });
+
+        $('.company').on('change', function () {
+            const companyId = $(this).val();
+
+            if (companyId) {
+                loadBranchByCompany(companyId, function () {
+                    $('#BranchID').val('');
+                });
+            } else {
+                branchData = [];
+                populateBranchDropdown();
+                $('#BranchID').val('');
+            }
+        });
+        // Load categories from server
+        function loadCategoriesFromServer() {
+            $.ajax({
+                type: "GET",
+                url: '@Url.Action("GETECATEGORY", "Masters")',
+                contentType: "application/json; charset=utf-8",
+                success: function (data) {
+                    categoriesData = data || [];
+                    applyFiltersAndRender();
+                },
+                error: function (xhr) {
+                    console.error("Error fetching categories:", xhr.responseText);
+                    renderCategoriesTable([]);
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Error',
+                        text: 'Failed to load categories',
+                        confirmButtonColor: '#f15e8c'
+                    });
+                }
+            });
+        }
+
+        // Function to check if category row contains search term
+        function categoryRowContainsSearchTerm(category, searchTerm) {
+            if (!searchTerm) return false;
+
+            const fieldsToSearch = [
+                category.CompanyName || '',
+                category.BranchName || '',
+                category.EmpName || '',
+                category.CategoryName || '',
+                category.ShortName || '',
+                category.WeeklyOff || '',
+                category.MinOT || '',
+                category.MaxOT || '',
+                category.GraceTime_LateComing || '',
+                category.Gracetime_EarlyGoing || '',
+                category.HalfDay_MinWorkMinutes || '',
+                category.Absent_MinWorkMinutes || '',
+                category.PD_Half_Min || '',
+                category.PD_Absent_Min || '',
+                category.Mark || '',
+                category.AB_Late_Days || '',
+                category.HD_LateBy_Min || '',
+                category.HD_EarlyBy_Min || '',
+                category.GeoFenceRequired || '',
+                category.IsActive || ''
+            ];
+
+            return fieldsToSearch.some(field =>
+                field.toString().toLowerCase().includes(searchTerm.toLowerCase())
+            );
+        }
+
+        // Apply both company filter and search filter
+        function applyFiltersAndRender() {
+            let filteredData = [...categoriesData];
+
+            // Apply company filter
+            if (currentCompanyFilter) {
+                filteredData = filteredData.filter(category => category.CompanyID == currentCompanyFilter);
+            }
+
+            // Apply search filter
+            const searchTerm = lastSearchTermCategory;
+            if (searchTerm) {
+                filteredData = filteredData.filter(category => categoryRowContainsSearchTerm(category, searchTerm));
+                renderCategoriesTable(filteredData, searchTerm);
+            } else {
+                renderCategoriesTable(filteredData);
+            }
+        }
+
+        function highlightText(text, searchTerm) {
+            if (!text || !searchTerm) return text || '-';
+            const regex = new RegExp(`(${searchTerm.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
+            return text.toString().replace(regex, '<span class="highlight">$1</span>');
+        }
+
+        // Render categories table
+        function renderCategoriesTable(categoriesDataToRender, searchTerm = '') {
+            const $tbody = $('#categoriesTableBody');
+            const $noData = $('#noDataMessageCategory');
+
+            $tbody.empty();
+
+            if (!categoriesDataToRender || categoriesDataToRender.length === 0) {
+                $noData.removeClass('d-none');
+                return;
+            }
+
+            $noData.addClass('d-none');
+
+            categoriesDataToRender.forEach((category, index) => {
+                const isActive = category.IsActive === 'Y' || category.IsActive === '1';
+                const GeoFenceRequired = category.GeoFenceRequired === '1' || category.GeoFenceRequired === 1;
+                const isSearchMatch = searchTerm ? categoryRowContainsSearchTerm(category, searchTerm) : false;
+                const rowClass = isSearchMatch ? 'search-match-row' : '';
+
+                const highlightIfNeeded = (text) => {
+                    return searchTerm ? highlightText(text, searchTerm) : (text || '-');
+                };
+                const getMarkDisplay = (markValue) => {
+                    if (markValue === 'F') return 'Full Day';
+                    if (markValue === 'H') return 'Half Day';
+                    return markValue || '-';
+                };
+
+                const row = `
+                    <tr data-id="${category.CategoryID}" class="${rowClass}">
+                        <td class="text-center">${index + 1}</td>
+                        <td class="text-center">
+                            <button class="btn-edit action-btn" title="Edit">
+                                <i class="bi bi-pencil"></i>
+                            </button>
+                            <button class="btn-delete action-btn" title="Delete">
+                                <i class="bi bi-trash"></i>
+                            </button>
+                        </td>
+                        <td>${highlightIfNeeded(category.CompanyName||'-')}</td>
+                        <td>${highlightIfNeeded(category.BranchName||'-')}</td>
+                        <td>${highlightIfNeeded(category.EmpName||'-')}</td>
+                        <td>${highlightIfNeeded(category.CategoryName||'-')}</td>
+                        <td>${highlightIfNeeded(category.ShortName||'-')}</td>
+                        <td>${highlightIfNeeded(category.WeeklyOff||'-')}</td>
+                        <td class="text-center">${highlightIfNeeded(category.MinOT || '0')}</td>
+                        <td class="text-center">${highlightIfNeeded(category.MaxOT || '0')}</td>
+                        <td class="text-center">${highlightIfNeeded(category.GraceTime_LateComing || '0')}</td>
+                        <td class="text-center">${highlightIfNeeded(category.Gracetime_EarlyGoing || '0')}</td>
+                        <td class="text-center">${highlightIfNeeded(category.HalfDay_MinWorkMinutes || '0')}</td>
+                        <td class="text-center">${highlightIfNeeded(category.Absent_MinWorkMinutes || '0')}</td>
+                        <td class="text-center">${highlightIfNeeded(category.PD_Half_Min || '0')}</td>
+                        <td class="text-center">${highlightIfNeeded(category.PD_Absent_Min || '0')}</td>
+                        <td class="text-center">${highlightIfNeeded(getMarkDisplay(category.Mark))}</td>
+                        <td class="text-center">${highlightIfNeeded(category.AB_Late_Days || '0')}</td>
+                        <td class="text-center">${highlightIfNeeded(category.HD_LateBy_Min || '0')}</td>
+                        <td class="text-center">${highlightIfNeeded(category.HD_EarlyBy_Min || '0')}</td>
+                        <td class="text-center">
+                            <span class="status-badge ${GeoFenceRequired ? 'status-active' : 'status-inactive'}">
+                                ${GeoFenceRequired ? 'Required' : 'Not Required'}
+                            </span>
+                        </td>
+                        <td class="text-center">
+                            <span class="status-badge ${isActive ? 'status-active' : 'status-inactive'}">
+                                ${isActive ? 'Active' : 'Inactive'}
+                            </span>
+                        </td>
+                    </tr>
+                `;
+
+                $tbody.append(row);
+            });
+
+            if (searchTerm) {
+                setTimeout(() => {
+                    const firstMatch = $('.search-match-row').first();
+                    if (firstMatch.length) {
+                        const tableContainer = $('.table-responsive')[0];
+                        const rowPosition = firstMatch.position().top + tableContainer.scrollTop;
+                        tableContainer.scrollTo({ top: rowPosition - 50, behavior: 'smooth' });
+                    }
+                }, 100);
+            }
+        }
+
+        function deleteCategorySwal(categoryId, categoryName = '') {
+            Swal.fire({
+                title: 'Delete Category?',
+                text: categoryName ? `Are you sure you want to delete "${categoryName}"?` : 'This action cannot be undone!',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'Delete',
+                cancelButtonText: 'Cancel',
+                confirmButtonColor: '#f15e8c',
+                width: '350px'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    $.ajax({
+                        url: '@Url.Action("DELETECATEGORY", "Masters")',
+                        type: 'POST',
+                        data: { id: categoryId },
+                        success: function (response) {
+                            if (response && response.success) {
+                                Swal.fire({
+                                    title: 'Deleted!',
+                                    text: 'Category deleted successfully.',
+                                    icon: 'success',
+                                    confirmButtonColor: '#f15e8c',
+                                    timer: 1500,
+                                    showConfirmButton: false
+                                });
+                                loadCategoriesFromServer();
+                                showListViewCategory();
+                            } else {
+                                Swal.fire({
+                                    title: 'Error!',
+                                    text: response?.message || 'Delete failed.',
+                                    icon: 'error',
+                                    confirmButtonColor: '#f15e8c'
+                                });
+                            }
+                        },
+                        error: function () {
+                            Swal.fire({
+                                title: 'Error!',
+                                text: 'Something went wrong.',
+                                icon: 'error',
+                                confirmButtonColor: '#f15e8c'
+                            });
+                        }
+                    });
+                }
+            });
+        }
+
+        function filterCategories() {
+            const searchTerm = $('#searchCategory').val().toLowerCase().trim();
+            lastSearchTermCategory = searchTerm;
+            applyFiltersAndRender();
+        }
+
+        function onCompanyFilterChange() {
+            currentCompanyFilter = $('#companyFilterSelect').val();
+            applyFiltersAndRender();
+        }
+
+        function showFormViewCategory() {
+            $('#listView').addClass('d-none');
+            $('#formViewCategory').removeClass('d-none');
+        }
+
+        function showListViewCategory() {
+            $('#formViewCategory').addClass('d-none');
+            $('#listView').removeClass('d-none');
+            resetCategoryForm();
+            $('#searchCategory').val('');
+            lastSearchTermCategory = '';
+            currentCompanyFilter = '';
+            $('#companyFilterSelect').val('');
+            applyFiltersAndRender();
+        }
+
+        function resetCategoryForm() {
+            isEditModeCategory = false;
+            currentCategoryId = null;
+            $('#CategoryMasterForm')[0].reset();
+            $('#CategoryID').val('');
+            $('#btnSaveCategory').html('<i class="bi bi-save me-1"></i> Save');
+            $('#IsActive').prop('checked', true);
+            $('#GeoFenceRequired').prop('checked', true);
+            $('#MaxOT, #HalfDay_MinWorkMinutes, #Absent_MinWorkMinutes, #PD_Half_Min, #PD_Absent_Min').prop('disabled', true);
+            $('#UserID').empty().append('<option value="">Select Employee</option>');
+        }
+
+        $('#btnClearCategory').click(function() {
+            Swal.fire({
+                title: 'Reset Form?',
+                text: 'All entered data will be cleared!',
+                icon: 'question',
+                showCancelButton: true,
+                confirmButtonText: 'Reset',
+                cancelButtonText: 'Cancel',
+                confirmButtonColor: '#f15e8c'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    $('#CategoryMasterForm')[0].reset();
+                    $('#IsActive').prop('checked', true);
+                    $('#GeoFenceRequired').prop('checked', true);
+                    $('#MaxOT, #HalfDay_MinWorkMinutes, #Absent_MinWorkMinutes, #PD_Half_Min, #PD_Absent_Min').prop('disabled', true);
+                    if ($('.company').val()) loadEmployees($('.company').val());
+                    else $('#UserID').empty().append('<option value="">Select Employee</option>');
+
+                    if (isEditModeCategory) {
+                        isEditModeCategory = false;
+                        currentCategoryId = null;
+                        $('#CategoryID').val('');
+                        $('#btnSaveCategory').html('<i class="bi bi-save me-1"></i> Save');
+                    }
+                    $('.company').focus();
+
+                    Swal.fire({
+                        title: 'Reset!',
+                        text: 'Form has been reset.',
+                        icon: 'success',
+                        timer: 1500,
+                        showConfirmButton: false,
+                        confirmButtonColor: '#f15e8c'
+                    });
+                }
+            });
+        });
+
+        function loadCategoryForEdit(categoryId) {
+            const category = categoriesData.find(c => c.CategoryID == categoryId);
+            if (!category) {
+                Swal.fire({
+                    title: 'Error!',
+                    text: 'Category not found',
+                    icon: 'error',
+                    confirmButtonColor: '#f15e8c'
+                });
+                return;
+            }
+
+            isEditModeCategory = true;
+            currentCategoryId = categoryId;
+
+            $('#CategoryID').val(category.CategoryID);
+            $('.company').val(category.CompanyID || '');
+
+                setTimeout(() => {
+                    $('#UserID').val(category.UserID || '');
+                    $('#BranchID').val(category.BranchID || '');
+                }, 300);
+
+            $('#CategoryName').val(category.CategoryName || '');
+            $('#ShortName').val(category.ShortName || '');
+            $('#WeeklyOff').val(category.WeeklyOff || '');
+            $('#MinOT').val(category.MinOT || '0');
+            $('#MaxOT').val(category.MaxOT || '0');
+            $('#UseMaxOT').prop('checked', category.UseMaxOT === 'Y');
+            $('#GraceTime_LateComing').val(category.GraceTime_LateComing || '0');
+            $('#Gracetime_EarlyGoing').val(category.Gracetime_EarlyGoing || '0');
+            $('#CalcHalfDayWorkDuration').prop('checked', category.CalcHalfDayWorkDuration === 'Y');
+            $('#HalfDay_MinWorkMinutes').val(category.HalfDay_MinWorkMinutes || '0');
+            $('#CalcAbsentWorkDuration').prop('checked', category.CalcAbsentWorkDuration === 'Y');
+            $('#Absent_MinWorkMinutes').val(category.Absent_MinWorkMinutes || '0');
+            $('#UsePDHalf').prop('checked', category.UsePDHalf === 'Y');
+            $('#PD_Half_Min').val(category.PD_Half_Min || '0');
+            $('#UsePDAbsent').prop('checked', category.UsePDAbsent === 'Y');
+            $('#PD_Absent_Min').val(category.PD_Absent_Min || '0');
+            $('#Mark').val(category.Mark || '');
+            $('#AB_Late_Days').val(category.AB_Late_Days || '0');
+            $('#HD_LateBy_Min').val(category.HD_LateBy_Min || '0');
+            $('#HD_EarlyBy_Min').val(category.HD_EarlyBy_Min || '0');
+            $('#GeoFenceRequired').prop('checked', category.GeoFenceRequired === '1' || category.GeoFenceRequired === 1);
+            $('#IsActive').prop('checked', category.IsActive === 'Y' || category.IsActive === '1');
+
+            $('#MaxOT').prop('disabled', !$('#UseMaxOT').is(':checked'));
+            $('#HalfDay_MinWorkMinutes').prop('disabled', !$('#CalcHalfDayWorkDuration').is(':checked'));
+            $('#Absent_MinWorkMinutes').prop('disabled', !$('#CalcAbsentWorkDuration').is(':checked'));
+            $('#PD_Half_Min').prop('disabled', !$('#UsePDHalf').is(':checked'));
+            $('#PD_Absent_Min').prop('disabled', !$('#UsePDAbsent').is(':checked'));
+
+            $('#btnSaveCategory').html('<i class="bi bi-save me-1"></i> Update');
+            showFormViewCategory();
+        }
+
+        function initializeCheckboxHandlers() {
+            $('#UseMaxOT').change(function() { $('#MaxOT').prop('disabled', !$(this).is(':checked')); });
+            $('#CalcHalfDayWorkDuration').change(function() { $('#HalfDay_MinWorkMinutes').prop('disabled', !$(this).is(':checked')); });
+            $('#CalcAbsentWorkDuration').change(function() { $('#Absent_MinWorkMinutes').prop('disabled', !$(this).is(':checked')); });
+            $('#UsePDHalf').change(function() { $('#PD_Half_Min').prop('disabled', !$(this).is(':checked')); });
+            $('#UsePDAbsent').change(function() { $('#PD_Absent_Min').prop('disabled', !$(this).is(':checked')); });
+        }
+
+        function validateCategoryForm() {
+            let isValid = true;
+
+            const companyId = $('.company').val();
+            if (!companyId || companyId === '') {
+                isValid = false;
+                $('.company').addClass('is-invalid');
+            } else {
+                $('.company').removeClass('is-invalid');
+            }
+
+            const userId = $('#UserID').val();
+            if (!userId || userId === '') {
+                isValid = false;
+                $('#UserID').addClass('is-invalid');
+            } else {
+                $('#UserID').removeClass('is-invalid');
+            }
+
+            const categoryName = $('#CategoryName').val();
+            if (!categoryName || categoryName.trim() === '') {
+                isValid = false;
+                $('#CategoryName').addClass('is-invalid');
+            } else {
+                $('#CategoryName').removeClass('is-invalid');
+            }
+
+            const shortName = $('#ShortName').val();
+            if (!shortName || shortName.trim() === '') {
+                isValid = false;
+                $('#ShortName').addClass('is-invalid');
+            } else {
+                $('#ShortName').removeClass('is-invalid');
+            }
+
+            if (!isValid) {
+                Swal.fire({
+                    title: 'Validation Error',
+                    text: 'Please fill all required fields (Company, Employee, Category Name, Short Name)',
+                    icon: 'warning',
+                    confirmButtonColor: '#f15e8c',
+                    timer: 2000
+                });
+            }
+
+            return isValid;
+        }
+
+        function saveCategory() {
+        if (!validateCategoryForm()) {
+            return false;
+        }
+
+        const categoryData = {
+            CategoryID: $('#CategoryID').val()?.trim() || "0",
+            CompanyID: $('.company').val() || 0,
+            BranchID: $('#BranchID').val() || 0,
+            UserID: $('#UserID').val()?.trim() || "",
+            CategoryName: $('#CategoryName').val()?.trim() || "",
+            ShortName: $('#ShortName').val()?.trim() || "",
+            WeeklyOff: $('#WeeklyOff').val()?.trim() || "",
+            MinOT: $('#MinOT').val()?.trim() || "0",
+            MaxOT: $('#MaxOT').val()?.trim() || "0",
+            UseMaxOT: $('#UseMaxOT').is(':checked') ? "Y" : "N",
+            GraceTime_LateComing: $('#GraceTime_LateComing').val()?.trim() || "0",
+            Gracetime_EarlyGoing: $('#Gracetime_EarlyGoing').val()?.trim() || "0",
+            CalcHalfDayWorkDuration: $('#CalcHalfDayWorkDuration').is(':checked') ? "Y" : "N",
+            HalfDay_MinWorkMinutes: $('#HalfDay_MinWorkMinutes').val()?.trim() || "0",
+            CalcAbsentWorkDuration: $('#CalcAbsentWorkDuration').is(':checked') ? "Y" : "N",
+            Absent_MinWorkMinutes: $('#Absent_MinWorkMinutes').val()?.trim() || "0",
+            UsePDHalf: $('#UsePDHalf').is(':checked') ? "Y" : "N",
+            PD_Half_Min: $('#PD_Half_Min').val()?.trim() || "0",
+            UsePDAbsent: $('#UsePDAbsent').is(':checked') ? "Y" : "N",
+            PD_Absent_Min: $('#PD_Absent_Min').val()?.trim() || "0",
+            Mark: $('#Mark').val()?.trim() || "",
+            AB_Late_Days: $('#AB_Late_Days').val()?.trim() || "0",
+            HD_LateBy_Min: $('#HD_LateBy_Min').val()?.trim() || "0",
+            HD_EarlyBy_Min: $('#HD_EarlyBy_Min').val()?.trim() || "0",
+            GeoFenceRequired: $('#GeoFenceRequired').is(':checked') ? "1" : "0",
+            IsActive: $('#IsActive').is(':checked') ? "Y" : "N"
+        };
+
+        // Check for duplicate category for the same user (excluding current category in edit mode)
+        const categoryId = parseInt(categoryData.CategoryID) || 0;
+        const duplicateCategory = categoriesData.find(c =>
+            c.CompanyID == categoryData.CompanyID &&
+            c.UserID == categoryData.UserID &&
+            c.CategoryID != categoryId
+        );
+
+        if (duplicateCategory) {
+            const employeeName = duplicateCategory.EmpName || 'Employee';
+            const categoryName = duplicateCategory.CategoryName || 'Category';
+
+            Swal.fire({
+                title: 'Duplicate Category!',
+                html: `
+                    <div style="text-align: left;">
+                        <p><strong>Employee:</strong> ${escapeHtml(employeeName)}</p>
+                        <p><strong>Existing Category:</strong> ${escapeHtml(categoryName)}</p>
+                        <p style="color: #d32f2f; margin-top: 10px;">
+                            <i class="bi bi-exclamation-triangle-fill" style="color: #f15e8c;"></i>
+                            This employee already has a category assigned.
+                            Each employee can only have one category.
+                        </p>
+                    </div>
+                `,
+                icon: 'warning',
+                confirmButtonColor: '#f15e8c',
+                confirmButtonText: 'OK'
+            });
+
+            // Highlight the User dropdown to draw attention
+            $('#UserID').addClass('is-invalid');
+            setTimeout(() => {
+                $('#UserID').removeClass('is-invalid');
+            }, 3000);
+
+            return false;
+        }
+
+        const $btn = $('#btnSaveCategory');
+        const originalText = $btn.html();
+        $btn.prop('disabled', true).html('<span class="spinner-border spinner-border-sm"></span> Saving...');
+
+        $.ajax({
+            type: "POST",
+            url: '@Url.Action("INSERTCATEGORY", "Masters")',
+            contentType: "application/json; charset=utf-8",
+            data: JSON.stringify(categoryData),
+            success: function(response) {
+                $btn.prop('disabled', false).html(originalText);
+                if (response && response.success) {
+                    Swal.fire({
+                        title: 'Success!',
+                        text: isEditModeCategory ? 'Category updated successfully.' : 'Category saved successfully.',
+                        icon: 'success',
+                        confirmButtonColor: '#f15e8c',
+                        timer: 1500,
+                        showConfirmButton: false
+                    });
+                    loadCategoriesFromServer();
+                    showListViewCategory();
+                } else {
+                    Swal.fire({
+                        title: 'Error!',
+                        text: response?.message || 'Error saving category',
+                        icon: 'error',
+                        confirmButtonColor: '#f15e8c'
+                    });
+                }
+            },
+            error: function(xhr, status, error) {
+                $btn.prop('disabled', false).html(originalText);
+                console.error("Save error:", error);
+                Swal.fire({
+                    title: 'Error!',
+                    text: 'Error saving category. Please try again.',
+                    icon: 'error',
+                    confirmButtonColor: '#f15e8c'
+                });
+            }
+        });
+    }
+
+        function bindEventsCategory() {
+            $('#btnAddNewCategoryTop').click(function() {
+                resetCategoryForm();
+                showFormViewCategory();
+            });
+
+            $('#btnCancelCategory').click(function() {
+                showListViewCategory();
+            });
+
+            $('#CategoryMasterForm').submit(function(e) {
+                e.preventDefault();
+                saveCategory();
+            });
+
+            $(document).on('click', '.btn-edit', function() {
+                loadCategoryForEdit($(this).closest('tr').data('id'));
+            });
+
+            $(document).on('click', '.btn-delete', function() {
+                const categoryId = $(this).closest('tr').data('id');
+                const category = categoriesData.find(c => c.CategoryID == categoryId);
+                deleteCategorySwal(categoryId, category?.CategoryName);
+            });
+
+            let searchTimeout;
+            $('#searchCategory').on('input', function() {
+                clearTimeout(searchTimeout);
+                searchTimeout = setTimeout(() => filterCategories(), 300);
+            });
+
+            $('#companyFilterSelect').on('change', function() {
+                onCompanyFilterChange();
+            });
+        }
+
+        // Helper function to escape HTML
+        function escapeHtml(str) {
+            if (!str) return '';
+            return str
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        // Load companies first
+        loadCompanies();
+    });
+</script>

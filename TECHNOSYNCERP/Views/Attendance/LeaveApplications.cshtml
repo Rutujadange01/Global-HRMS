@@ -1,0 +1,1190 @@
+﻿
+<section id="MasterSection" >
+    <div class="container-fluid py-2 py-md-2">
+        <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+            <!-- Header with Add button (Category Master style) -->
+            <div class="card-header bg-gradient-primary text-white py-2" style="background: linear-gradient(135deg, #f15e8c 0%,#fdac64 100%);">
+                <div class="row g-2 align-items-center">
+                    <div class="col-12 col-md-6">
+                        <div class="d-flex align-items-center">
+                            <div class="icon-container bg-white bg-opacity-25 rounded-circle p-2 me-2">
+                                <i class="bi bi-calendar-check fs-5"></i>
+                            </div>
+                            <div class="d-flex flex-column">
+                                <h2 class="h5 mb-0 fw-bold text-truncate">Leave Application</h2>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- List View (Default) - Category Master Style -->
+            <div id="listView" class="card-body p-2 p-md-3">
+                <!-- Search Bar + Company Filter + Add Button -->
+                <div class="row g-2 mb-3 align-items-center">
+                    <div class="col-12 col-md-3">
+                        <div class="input-group input-group-sm">
+                            <span class="input-group-text bg-light border-end-0">
+                                <i class="bi bi-search text-muted"></i>
+                            </span>
+                            <input type="text" id="searchLeaveApplication" class="form-control form-control-sm border-start-0"
+                                   placeholder="Search by company, user, reason or status...">
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-2">
+                        <select id="companyFilterSelect" class="form-select form-select-sm">
+                            <option value="">All Companies</option>
+                        </select>
+                    </div>
+                    <div class="col-6 col-md-2">
+                        <div class="input-group input-group-sm">
+                            <span class="input-group-text bg-light">From</span>
+                            <input type="date" id="createdFromDate" class="form-control form-control-sm" title="Created From Date">
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-2">
+                        <div class="input-group input-group-sm">
+                            <span class="input-group-text bg-light">To</span>
+                            <input type="date" id="createdToDate" class="form-control form-control-sm" title="Created To Date">
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-1">
+                        <button id="btnApplyDateFilter" class="btn btn-outline-orange btn-sm w-100" title="Apply date filter">
+                            <i class="bi bi-funnel"></i> <span class="d-none d-lg-inline">Apply</span>
+                        </button>
+                    </div>
+                    <div class="col-12 col-md-2 d-flex justify-content-md-end">
+                        <button id="btnAddNewLeaveTop" class="btn btn-orange btn-sm">
+                            <i class="bi bi-plus-circle me-1"></i> <span class="d-none d-sm-inline">Add</span>
+                            <span class="d-inline d-sm-none">Add New</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Leave Applications Table with all fields -->
+                <div class="table-responsive leave-table-scroll">
+                    <table class="table table-hover table-sm align-middle mb-0" id="leaveApplicationsTable">
+                        <thead class="table-light sticky-top">
+                            <tr>
+                                <th class="text-center">Sr No</th>
+                                <th class="text-center">Actions</th>
+                                <th>Company</th>
+                                <th>User</th>
+                                <th>Leave</th>
+                                <th>Leave Type</th>
+                                <th class="text-center">From Date</th>
+                                <th class="text-center">To Date</th>
+                                <th class="text-center">Days</th>
+                                <th>Reason</th>
+                                <th>Remark</th>
+                                <th class="text-center">Status</th>
+                                <th style="display:none">Approved By</th>
+                                <th style="display:none">Approved Date</th>
+                                <th style="display:none">Rejected Date</th>
+                            </tr>
+                        </thead>
+                        <tbody id="leaveApplicationsTableBody">
+                            <!-- Data will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- No Data Message -->
+                <div id="noDataMessageLeave" class="text-center py-5 d-none">
+                    <i class="bi bi-calendar-check text-muted" style="font-size: 12px;"></i>
+                    <h5 class="text-muted mt-3">No leave applications found</h5>
+                    <p class="text-muted">Click "Add" to create your first leave application</p>
+                </div>
+            </div>
+
+            <!-- Form View (Hidden by default) - Category Master Style -->
+            <!-- Form View (Hidden by default) - Category Master Style -->
+            <div id="formViewLeave" class="card-body p-2 p-md-3 d-none mb-5">
+                <form id="LeaveApplicationForm">
+                    <!-- Changed: hidden input ID to LeaveApplicationID -->
+                    <input type="hidden" name="ID" id="LeaveApplicationID">
+
+                    <div class="row g-3">
+                        <!-- Company Dropdown -->
+                        <div class="col-12 col-md-3">
+                            <label class="form-label">Select Company</label>
+                            <select class="form-select" id="CompanyID" name="CompanyID">
+                                <option value="">Select Company</option>
+                            </select>
+                        </div>
+
+                        <!-- User Dropdown -->
+                        <div class="col-12 col-md-3">
+                            <label class="form-label">Select User</label>
+                            <select class="form-select" id="UserID" name="UserID">
+                                <option value="">Select User</option>
+                            </select>
+                            <input type="hidden" id="HiddenUserID" name="HiddenUserID">
+                        </div>
+
+                        <!-- Leave Type - Changed: select ID to LeaveSelect -->
+                        <div class="col-12 col-md-3">
+                            <label class="form-label">Leave</label>
+                            <select id="LeaveSelect" class="form-select" name="LeaveID" required>
+                                <option value="">Select Leave</option>
+                            </select>
+                        </div>
+
+                        <!-- Leave Duration Type -->
+                        <div class="col-12 col-md-3">
+                            <label class="form-label">Leave Type</label>
+                            <select class="form-select" id="LeaveType" name="LeaveType">
+                                <option value="">Select Leave Type</option>
+                                <option value="H">First Half</option>
+                                <option value="S">Second Half</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mt-3 pt-3 border-top">
+                        <!-- From Date -->
+                        <div class="col-12 col-md-3">
+                            <label class="form-label">From Date</label>
+                            <input type="date" class="form-control" id="FromDate" name="FromDate">
+                        </div>
+
+                        <!-- To Date -->
+                        <div class="col-12 col-md-3">
+                            <label class="form-label">To Date</label>
+                            <input type="date" class="form-control" id="ToDate" name="ToDate">
+                        </div>
+
+                        <!-- Leave Days - Updated to accept decimal values -->
+                        <div class="col-12 col-md-3">
+                            <label class="form-label">Leave Days</label>
+                            <input type="number" step="0.5" class="form-control" id="LeaveDays" name="LeaveDays" readonly>
+                        </div>
+
+                        <!-- Status -->
+                        <div class="col-12 col-md-3">
+                            <label class="form-label">Status</label>
+                            <select class="form-select" id="Status" name="Status">
+                                <option value="P">Pending</option>
+                                <option value="A">Approved</option>
+                                <option value="R">Rejected</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mt-3 pt-3 border-top">
+                        <!-- Reason -->
+                        <div class="col-12 col-md-6">
+                            <label class="form-label">Reason</label>
+                            <textarea class="form-control" id="Reason" name="Reason" maxlength="250" rows="2"></textarea>
+                        </div>
+
+                        <!-- Remark -->
+                        <div class="col-12 col-md-6">
+                            <label class="form-label">Remark</label>
+                            <textarea class="form-control" id="Remark" name="Remark" maxlength="250" rows="2"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Approval Fields (Hidden by default) -->
+                    <!-- Approval Fields -->
+                    <div class="row g-3 mt-3 pt-3 border-top approval-fields-container" style="display:none;">
+                        <div class="col-12 col-md-4">
+                            <label class="form-label">Approved By</label>
+                            <input type="text" class="form-control" id="ApprovedByName" readonly>
+                            <input type="hidden" id="ApprovedBy" name="ApprovedBy">
+                        </div>
+                        <div class="col-12 col-md-4">
+                            <label class="form-label">Approved Date</label>
+                            <input type="date" class="form-control" id="ApprovedDate" name="ApprovedDate">
+                        </div>
+                        <div class="col-12 col-md-4">
+                            <label class="form-label">Rejected Date</label>
+                            <input type="date" class="form-control" id="RejectedDate" name="RejectedDate">
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons - Category Master Style -->
+                    <div class="d-flex justify-content-end gap-2 mt-4 mb-5 pt-3 border-top">
+                        <button type="button" id="btnCancelLeave" class="btn btn-outline-orange px-4">
+                            <i class="bi bi-x-circle me-1"></i> Cancel
+                        </button>
+                        <button type="button" id="btnClearLeave" class="btn btn-orange px-4">
+                            <i class="bi bi-arrow-counterclockwise me-1"></i> Reset
+                        </button>
+                        <button type="submit" id="btnSaveLeave" class="btn btn-orange px-4">
+                            <i class="bi bi-save me-1"></i> Save
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    /* Category Master styles reused for Leave Application */
+    :root {
+        --primary: #f15e8c;
+        --secondary: #fdac64;
+        --accent: #f15e8c;
+        --brand: var(--primary);
+        --brand-hover: #e44b78;
+        --background: #FEFEFE;
+        --card-bg: #FFFFFF;
+        --text-primary: #3f4752;
+        --text-secondary: #6c757d;
+        --border: #e2e8f0;
+        --shadow: rgba(63, 71, 82, 0.08);
+        --gradient-primary: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+        --gradient-light: linear-gradient(135deg, rgba(241,94,140,0.1) 0%, rgba(253,172,100,0.1) 100%);
+    }
+        #MasterSection .container-fluid,
+        #MasterSection .card {
+            height: auto;
+        }
+
+        #MasterSection .card {
+            display: flex;
+            flex-direction: column;
+        }
+
+        #MasterSection .card-body {
+            flex: 1;
+        }
+
+    #listView {
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+    }
+
+    .table-responsive {
+        width: 100%;
+        min-width: 0;
+    }
+
+    #leaveApplicationsTable {
+        min-width: 1400px;
+    }
+
+        #leaveApplicationsTable th,
+        #leaveApplicationsTable td {
+            white-space: nowrap;
+        }
+
+    .leave-table-scroll {
+        overflow-x: auto !important;
+        overflow-y: auto;
+        width: 100%;
+        max-height: calc(100vh - 250px);
+    }
+
+    .table {
+        color: var(--text-primary);
+        border-collapse: separate;
+        border-spacing: 0;
+        margin-bottom: 0;
+    }
+
+        .table th {
+            background: linear-gradient(to bottom, #f8fafc, #f1f5f9) !important;
+            color: var(--text-primary);
+            font-weight: 700;
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border-bottom: 2px solid var(--border);
+            padding: 0.75rem 0.5rem !important;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            backdrop-filter: blur(10px);
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        .table td {
+            padding: 0.75rem 0.5rem !important;
+            border-bottom: 1px solid var(--border);
+            vertical-align: middle;
+            text-align: center;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+    .btn-orange {
+        background: var(--primary) !important;
+        border: 1px solid var(--primary) !important;
+        color: white;
+        font-weight: 600;
+        padding: 0.375rem 1rem;
+        border-radius: 5px;
+        transition: all 0.2s ease;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    }
+
+        .btn-orange:hover {
+            border-color: var(--brand-hover) !important;
+            color: white !important;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+    .btn-outline-orange {
+        color: var(--primary) !important;
+        border: 2px solid var(--primary) !important;
+        background: transparent;
+        font-weight: 600;
+        padding: 0.375rem 1rem;
+        border-radius: 5px;
+        transition: all 0.2s ease;
+    }
+
+        .btn-outline-orange:hover {
+            background: var(--primary) !important;
+            color: white !important;
+            transform: translateY(-2px);
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+
+    .status-badge {
+        display: inline-block;
+        min-width: 80px;
+        padding: 4px 14px;
+        border-radius: 20px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-align: center;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .status-approved {
+        background: linear-gradient(135deg, #4ade80, #22c55e);
+        color: #064e3b;
+        box-shadow: 0 2px 6px rgba(34, 197, 94, 0.35);
+    }
+
+    .status-rejected {
+        background: linear-gradient(135deg, #fca5a5, #f87171);
+        color: #7f1d1d;
+        box-shadow: 0 2px 6px rgba(248, 113, 113, 0.35);
+    }
+
+    .status-pending {
+        background: linear-gradient(135deg, #fbbf24, #f59e0b);
+        color: #78350f;
+        box-shadow: 0 2px 6px rgba(245, 158, 11, 0.35);
+    }
+
+    .action-btn {
+        width: 32px;
+        height: 32px;
+        padding: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 3px;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        background: var(--background);
+        color: var(--text-secondary);
+        transition: all 0.2s ease;
+    }
+
+        .action-btn:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+
+    .form-control:focus,
+    .form-select:focus {
+        border-color: #f15e8c;
+        box-shadow: 0 0 0 0.15rem rgba(241, 94, 140, 0.15);
+    }
+
+    .is-invalid {
+        border-color: #dc3545 !important;
+    }
+
+    .highlight {
+        background-color: #fff3cd !important;
+        color: #856404 !important;
+        font-weight: bold !important;
+        border-radius: 2px;
+        padding: 0 2px;
+    }
+
+    .search-match-row {
+        background-color: #fff8e1 !important;
+        border-left: 3px solid #ffc107 !important;
+        animation: highlightPulse 1.5s ease-in-out;
+    }
+
+    @@keyframes highlightPulse {
+        0% {
+            background-color: #fff8e1;
+        }
+
+        50% {
+            background-color: #fff3cd;
+        }
+
+        100% {
+            background-color: #fff8e1;
+        }
+    }
+
+    .form-label {
+        font-weight: 600;
+        color: var(--text-primary);
+        margin-bottom: 0.5rem;
+    }
+
+    .form-control,
+    .form-select {
+        border-radius: 0.6rem;
+        border: 1px solid #ddd;
+        color: var(--text-primary);
+    }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: var(--orange);
+            box-shadow: 0 0 0 0.15rem rgba(253, 172, 100, 0.35);
+        }
+
+    textarea.form-control {
+        resize: none;
+    }
+
+    @@media (max-width: 768px) {
+
+        .leave-table-scroll {
+            max-height: 390px !important;
+        }
+
+        #leaveApplicationsTable {
+            min-width: 1000px !important;
+        }
+
+            #leaveApplicationsTable th,
+            #leaveApplicationsTable td {
+                padding: 8px 6px !important;
+                font-size: 11px !important;
+            }
+    }
+
+    @@media (max-width: 576px) {
+        .d-flex.justify-content-end.gap-2 {
+            justify-content: center !important;
+            flex-wrap: wrap !important;
+        }
+
+            .d-flex.justify-content-end.gap-2 .btn {
+                padding: 0.5rem 1.4rem !important;
+                font-size: 0.65rem !important;
+            }
+    }
+
+    .table-responsive::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+    }
+
+    .table-responsive::-webkit-scrollbar-track {
+        background: #f1f1f1;
+        border-radius: 10px;
+    }
+
+    .table-responsive::-webkit-scrollbar-thumb {
+        background: #ff6b3d;
+        border-radius: 10px;
+    }
+</style>
+
+<script>
+    // ================= LEAVE APPLICATION MANAGER =================
+    class LeaveApplicationManager {
+        constructor() {
+            this.data = {
+                companies: [],
+                users: [],
+                leaves: [],
+                applications: [],
+                filteredUsers: []
+            };
+            this.cacheElements();
+            this.setDefaultDateFilters(); 
+            this.setupEventHandlers();
+            this.init();
+        }
+
+        cacheElements() {
+            this.elements = {
+                form: $('#LeaveApplicationForm'),
+                formView: $('#formViewLeave'),
+                listView: $('#listView'),
+                tableBody: $('#leaveApplicationsTableBody'),
+                searchInput: $('#searchLeaveApplication'),
+                companyFilter: $('#companyFilterSelect'),
+                createdFromDate: $('#createdFromDate'),   // NEW
+                createdToDate: $('#createdToDate'),  
+                btnAddNew: $('#btnAddNewLeaveTop'),
+                btnApplyDateFilter: $('#btnApplyDateFilter'),
+                btnCancel: $('#btnCancelLeave'),
+                btnClear: $('#btnClearLeave'),
+                btnSave: $('#btnSaveLeave'),
+                companySelect: $('#CompanyID'),
+                userSelect: $('#UserID'),
+                hiddenUserId: $('#HiddenUserID'),
+                leaveSelect: $('#LeaveSelect'),
+                leaveTypeSelect: $('#LeaveType'),
+                statusSelect: $('#Status'),
+                fromDate: $('#FromDate'),
+                toDate: $('#ToDate'),
+                leaveDays: $('#LeaveDays'),
+                reason: $('#Reason'),
+                remark: $('#Remark'),
+                approvedBy: $('#ApprovedBy'),
+                approvedDate: $('#ApprovedDate'),
+                approvedByName: $('#ApprovedByName'),
+                rejectedDate: $('#RejectedDate'),
+                leaveApplicationId: $('#LeaveApplicationID')
+            };
+        }
+
+        setupEventHandlers() {
+            this.elements.form.on('submit', (e) => this.handleFormSubmit(e));
+            this.elements.btnAddNew.on('click', () => this.showFormView());
+            this.elements.btnCancel.on('click', () => this.showTableView());
+            this.elements.btnClear.on('click', () => this.resetForm());
+            this.elements.statusSelect.on('change', () => this.handleStatusChange());
+            this.elements.fromDate.add(this.elements.toDate).on('change', () => this.calculateLeaveDays());
+            this.elements.leaveTypeSelect.on('change', () => this.calculateLeaveDays());
+            this.elements.companySelect.on('change', () => this.loadUsersByCompany());
+            this.elements.tableBody.on('click', '.btn-edit', (e) => this.handleEdit(e));
+            this.elements.tableBody.on('click', '.btn-delete', (e) => this.handleDelete(e));
+            this.elements.searchInput.on('input', (e) => this.filterTable(e.target.value));
+            this.elements.companyFilter.on('change', () => this.renderTable());
+            this.elements.btnApplyDateFilter.on('click', () => this.loadApplications());   // NEW
+            this.elements.leaveDays.on('input', function () { $(this).data('user-modified', true); });
+        }
+        setDefaultDateFilters() {
+            const today = new Date();
+            const firstDay = new Date(today.getFullYear(), today.getMonth(), 1);
+            const toInputFormat = (d) => {
+                const y = d.getFullYear();
+                const m = String(d.getMonth() + 1).padStart(2, '0');
+                const day = String(d.getDate()).padStart(2, '0');
+                return `${y}-${m}-${day}`;
+            };
+            this.elements.createdFromDate.val(toInputFormat(firstDay));
+            this.elements.createdToDate.val(toInputFormat(today));
+        }
+
+        async init() {
+            try {
+                await this.loadCompanies();
+                await this.loadLeaves();
+                await this.loadUsers();
+
+                if (window.LOGGED_IN_USER_ID && window.LOGGED_IN_USER_ID !== 'null') {
+                    const userId = parseInt(window.LOGGED_IN_USER_ID);
+                    if (!isNaN(userId)) {
+                        this.elements.userSelect.val(userId).prop('disabled', true);
+                        this.elements.hiddenUserId.val(userId);
+                    }
+                }
+
+                await this.loadApplications();
+            } catch (error) {
+                console.error('Initialization error:', error);
+                this.showError('Failed to initialize application');
+            }
+        }
+
+        async fetchData(url, method = 'GET', data = null) {
+            const config = { url, method, dataType: 'json', contentType: 'application/json; charset=utf-8' };
+            if (data && method === 'POST') config.data = JSON.stringify(data);
+            else if (data && method === 'GET') config.data = data;
+            return await $.ajax(config);
+        }
+
+        extractArray(data) {
+            if (!data) return [];
+            if (Array.isArray(data)) return data;
+            if (data?.data && Array.isArray(data.data)) return data.data;
+            if (data?.records && Array.isArray(data.records)) return data.records;
+            return data?.UserID ? [data] : [];
+        }
+
+        async loadCompanies() {
+            try {
+                const data = await this.fetchData('/Masters/GETCOMPANYY');
+                this.data.companies = this.extractArray(data);
+                this.populateSelect(this.elements.companySelect, this.data.companies, 'CompanyID', 'CompanyName');
+                this.populateSelect(this.elements.companyFilter, this.data.companies, 'CompanyID', 'CompanyName', true);
+            } catch (error) {
+                console.error('Error loading companies:', error);
+                this.data.companies = [];
+            }
+        }
+
+        async loadUsers() {
+            try {
+                const data = await this.fetchData('/Masters/GETUSERS');
+                this.data.users = this.extractArray(data);
+                this.populateSelect(this.elements.userSelect, this.data.users, 'UserID', 'FullName');
+            } catch (error) {
+                console.error('Error loading users:', error);
+                this.data.users = [];
+            }
+        }
+
+        async loadUsersByCompany() {
+            const companyId = this.elements.companySelect.val();
+            if (!companyId) {
+                this.populateSelect(this.elements.userSelect, this.data.users, 'UserID', 'FullName');
+                return;
+            }
+
+            try {
+                const data = await this.fetchData(`/Masters/GETUSERBYCOMPANYY?companyId=${companyId}`);
+                let usersArray = this.extractArray(data);
+
+                if (usersArray.length === 0 && this.data.users.length > 0) {
+                    usersArray = this.data.users.filter(u => u.CompanyID == companyId);
+                }
+
+                this.data.filteredUsers = usersArray;
+                this.populateSelect(this.elements.userSelect, usersArray, 'UserID', 'FullName');
+            } catch (error) {
+                console.error('Error loading users by company:', error);
+                const filteredUsers = this.data.users.filter(u => u.CompanyID == companyId);
+                this.populateSelect(this.elements.userSelect, filteredUsers, 'UserID', 'FullName');
+            }
+        }
+
+        async loadLeaves() {
+            try {
+                const data = await this.fetchData('/Masters/GETLEAVEMASTER');
+                this.data.leaves = this.extractArray(data);
+                this.populateSelect(this.elements.leaveSelect, this.data.leaves, 'LeaveID', 'LeaveName');
+            } catch (error) {
+                console.error('Error loading leaves:', error);
+                this.data.leaves = [];
+                this.elements.leaveSelect.html('<option value="">Select Leave</option><option value="4011">Paid Leave</option>');
+            }
+        }
+
+        async loadApplications() {
+            try {
+                const params = {
+                    fromDate: this.elements.createdFromDate.val() || '',
+                    toDate: this.elements.createdToDate.val() || ''
+                };
+                const response = await this.fetchData('/Employee/GETLEAVEAPP', 'GET', params);
+                this.data.applications = this.extractArray(response);
+                this.data.applications.forEach(item => {
+                    item.Status = this.normalizeStatus(item.Status);
+                    item.Todate = item.Todate || item.ToDate || item.toDate || item.todate;
+                });
+                this.renderTable();
+            } catch (error) {
+                console.error('Error loading applications:', error);
+                this.data.applications = [];
+                this.renderTable();
+            }
+        }
+        getFilteredData() {
+            const companyFilter = this.elements.companyFilter.val();
+            if (!companyFilter) return this.data.applications;
+            return this.data.applications.filter(app => app.CompanyID == companyFilter);
+        }
+        renderTable() {
+            const filteredData = this.getFilteredData();
+            this.elements.tableBody.empty();
+
+            if (!filteredData.length) {
+                this.elements.tableBody.html(`<tr><td colspan="12" class="text-center py-4"><i class="bi bi-calendar-check" style="font-size:2rem;"></i><div class="mt-2">No leave records found</div></td></tr>`);
+                $('#noDataMessageLeave').removeClass('d-none');
+                return;
+            }
+
+            filteredData.forEach((item, index) => {
+                this.elements.tableBody.append(this.createTableRow(item, index + 1));
+            });
+            $('#noDataMessageLeave').addClass('d-none');
+        }
+
+        createTableRow(item, srNo) {
+            return `
+            <tr data-id="${item.ID}">
+                <td class="text-center">${srNo}</td>
+                <td class="text-center">
+                    <button class="action-btn btn-edit" data-id="${item.ID}" title="Edit"><i class="bi bi-pencil"></i></button>
+                    <button class="action-btn btn-delete" data-id="${item.ID}" title="Delete"><i class="bi bi-trash"></i></button>
+                </td>
+                <td>${this.getCompanyName(item.CompanyID)}</td>
+                <td>${item.UserFullName || item.UserName || '-'}</td>
+                <td>${this.getLeaveName(item.LeaveID)}</td>
+               <td class="align-middle">${item.LeaveType === 'F' ? 'Full Day' : item.LeaveType === 'H' ? 'First Half' : item.LeaveType === 'S' ? 'Second Half' : '-'}</td>
+                <td class="text-center">${this.formatDate(item.FromDate)}</td>
+                <td class="text-center">${this.formatDate(item.Todate)}</td>
+                <td class="text-center">${item.LeaveDays || 0}</td>
+                <td title="${this.escapeHtml(item.Reason || '')}">${this.truncate(item.Reason, 25)}</td>
+                <td>${item.Remark || '-'}</td>
+                <td class="text-center">${this.getStatusBadge(item.Status)}</td>
+                <td style="display:none">${item.ApprovedByName || '-'}</td>
+                <td style="display:none">${this.formatDate(item.Approveddate)}</td>
+                <td style="display:none">${this.formatDate(item.Rejecteddate)}</td>
+            </tr>
+        `;
+        }
+
+        showFormView(isEdit = false) {
+            if (!isEdit) this.resetForm();
+            this.elements.formView.removeClass('d-none');
+            this.elements.listView.addClass('d-none');
+        }
+
+        showTableView() {
+            this.elements.formView.addClass('d-none');
+            this.elements.listView.removeClass('d-none');
+            this.resetForm();
+            this.loadApplications();
+        }
+
+        resetForm() {
+            this.elements.form[0].reset();
+            this.elements.leaveApplicationId.val('');
+            this.elements.statusSelect.val('P');
+            $('.is-invalid').removeClass('is-invalid');
+            $('.approval-fields-container').hide();
+
+            const fields = [this.elements.companySelect, this.elements.userSelect, this.elements.leaveSelect,
+            this.elements.leaveTypeSelect, this.elements.leaveDays, this.elements.reason,
+            this.elements.fromDate, this.elements.toDate, this.elements.statusSelect,
+            this.elements.remark, this.elements.approvedBy, this.elements.approvedDate,
+            this.elements.rejectedDate];
+
+            fields.forEach(field => field?.prop('disabled', false).prop('readonly', false));
+
+            if (window.LOGGED_IN_USER_ID && window.LOGGED_IN_USER_ID !== 'null') {
+                const userId = parseInt(window.LOGGED_IN_USER_ID);
+                if (!isNaN(userId)) this.elements.userSelect.val(userId).prop('disabled', true);
+            }
+
+            this.elements.leaveDays.removeData('user-modified');
+        }
+
+        async handleEdit(e) {
+            const id = $(e.currentTarget).data('id');
+
+            try {
+                // Fetch the specific leave application by ID from the API
+                const item = await this.loadApplicationById(id);
+                if (!item) {
+                    this.showError('Record not found');
+                    return;
+                }
+
+                await this.populateForm(item);
+                this.showFormView(true);
+            } catch (error) {
+                console.error('Error loading leave application:', error);
+                this.showError(error.message || 'Failed to load leave application');
+            } finally {
+                this.hideLoading();
+            }
+        }
+
+        async loadApplicationById(id) {
+            try {
+                const response = await this.fetchData(`/Employee/GETLEAVEAPPBYID?id=${id}`, 'GET');
+                console.log("res:",response)
+                return response;
+            } catch (error) {
+                console.error('Error fetching leave application by ID:', error);
+                throw new Error('Could not fetch leave application details');
+            }
+        }
+
+        async populateForm(item) {
+            this.resetForm();
+            this.elements.leaveApplicationId.val(item.ID || '');
+
+            // Set company value first
+            this.elements.companySelect.val(item.CompanyID);
+
+            // Load users for this company and wait for it to complete
+            await this.loadUsersByCompany();
+
+            // After users are loaded, set user and other values
+            // Use setTimeout to ensure the dropdown is populated
+            setTimeout(() => {
+                this.elements.userSelect.val(item.UserID);
+                this.elements.leaveSelect.val(item.LeaveID || '');
+                this.elements.leaveTypeSelect.val(item.LeaveType || 'F');
+            }, 100);
+
+            // Handle date formatting
+            const fromDate = item.FromDate || item.fromDate;
+            const toDate = item.Todate || item.ToDate || item.toDate || item.todate;
+
+            this.elements.fromDate.val(this.formatDateInput(fromDate));
+            this.elements.toDate.val(this.formatDateInput(toDate));
+            this.elements.leaveDays.val(item.LeaveDays || item.leaveDays || 0);
+            this.elements.reason.val(item.Reason || item.reason || '');
+            this.elements.statusSelect.val(this.normalizeStatus(item.Status || item.status));
+            this.elements.remark.val(item.Remark || item.remark || '');
+
+            // Handle approval fields
+            this.elements.approvedByName.val(item.ApprovedByName || item.approvedByName || '');
+            this.elements.approvedBy.val(item.ApprovedBy || item.approvedBy || '');
+            this.elements.approvedDate.val(this.formatDateInput(item.Approveddate || item.approvedDate));
+            this.elements.rejectedDate.val(this.formatDateInput(item.Rejecteddate || item.rejectedDate));
+
+            this.handleStatusChange();
+            this.disableAllFieldsInEditMode();
+        }
+
+        handleStatusChange() {
+            const status = this.elements.statusSelect.val();
+            const approvalContainer = $('.approval-fields-container');
+            const isNew = !this.elements.leaveApplicationId.val();
+            const today = new Date().toISOString().split('T')[0];
+            const loggedInUserId = window.LOGGED_IN_USER_ID;
+            const loggedInUserName = window.LOGGED_IN_USER_NAME;
+
+            if (status === 'A') {
+                approvalContainer.show();
+                this.elements.approvedDate.closest('.col-12').show();
+                this.elements.approvedByName.closest('.col-12').show();
+                this.elements.rejectedDate.closest('.col-12').hide();
+
+                if (isNew) {
+                    this.elements.approvedDate.val(today);
+                    if (loggedInUserId && loggedInUserName) {
+                        this.elements.approvedBy.val(loggedInUserId);
+                        this.elements.approvedByName.val(loggedInUserName);
+                    }
+                }
+
+            } else if (status === 'R') {
+                approvalContainer.show();
+                this.elements.rejectedDate.closest('.col-12').show();
+                this.elements.approvedByName.closest('.col-12').show();
+                this.elements.approvedDate.closest('.col-12').hide();
+
+                if (isNew) {
+                    this.elements.rejectedDate.val(today);
+                    if (loggedInUserId && loggedInUserName) {
+                        this.elements.approvedBy.val(loggedInUserId);
+                        this.elements.approvedByName.val(loggedInUserName);
+                    }
+                }
+
+            } else {
+                approvalContainer.hide();
+                this.elements.approvedBy.val('');
+                this.elements.approvedByName.val('');
+                this.elements.approvedDate.val('');
+                this.elements.rejectedDate.val('');
+            }
+
+            if (!isNew) this.disableAllFieldsInEditMode();
+        }
+
+        disableAllFieldsInEditMode() {
+            const fields = [this.elements.companySelect, this.elements.userSelect, this.elements.leaveSelect,
+            this.elements.leaveTypeSelect, this.elements.leaveDays, this.elements.reason,
+            this.elements.fromDate, this.elements.toDate];
+            fields.forEach(field => field?.prop('disabled', true).prop('readonly', true));
+
+            this.elements.statusSelect.prop('disabled', false);
+            this.elements.remark.prop('disabled', false);
+
+            const status = this.elements.statusSelect.val();
+            if (status === 'A') {
+                this.elements.approvedDate.prop('disabled', false);
+                this.elements.approvedBy.prop('disabled', false);
+                this.elements.rejectedDate.prop('disabled', true);
+            } else if (status === 'R') {
+                this.elements.rejectedDate.prop('disabled', false);
+                this.elements.approvedBy.prop('disabled', false);
+                this.elements.approvedDate.prop('disabled', true);
+            } else {
+                this.elements.approvedDate.prop('disabled', true);
+                this.elements.rejectedDate.prop('disabled', true);
+                this.elements.approvedBy.prop('disabled', true);
+            }
+        }
+
+        async handleFormSubmit(e) {
+            e.preventDefault();
+            if (!this.validateForm()) return this.showError('Please fill all required fields correctly');
+            await this.saveLeaveApplication();
+        }
+
+        validateForm() {
+            $('.is-invalid').removeClass('is-invalid');
+            let isValid = true;
+
+            const required = ['CompanyID', 'UserID', 'LeaveType', 'FromDate', 'ToDate'];
+            required.forEach(field => {
+                const $field = $(`#${field}`);
+                if (!$field.val()) {
+                    $field.addClass('is-invalid');
+                    isValid = false;
+                }
+            });
+
+            if (!this.elements.leaveSelect.val()) {
+                this.elements.leaveSelect.addClass('is-invalid');
+                isValid = false;
+            }
+
+            const fromDate = this.elements.fromDate.val();
+            const toDate = this.elements.toDate.val();
+            if (fromDate && toDate && new Date(fromDate) > new Date(toDate)) {
+                this.elements.toDate.addClass('is-invalid');
+                isValid = false;
+            }
+
+            if (this.elements.statusSelect.val() === 'R' && !this.elements.remark.val()?.trim()) {
+                this.elements.remark.addClass('is-invalid');
+                isValid = false;
+            }
+
+            return isValid;
+        }
+
+        prepareFormData() {
+            const data = {
+                ID: parseInt(this.elements.leaveApplicationId.val()) || 0,
+                CompanyID: parseInt(this.elements.companySelect.val()) || 0,
+                LeaveID: parseInt(this.elements.leaveSelect.val()) || 0,
+                UserID: parseInt(this.elements.hiddenUserId.val() || this.elements.userSelect.val()) || 0,
+                FromDate: this.elements.fromDate.val() || '',
+                LeaveType: this.elements.leaveTypeSelect.val() || '',
+                Todate: this.elements.toDate.val() || '',
+                LeaveDays: parseFloat(this.elements.leaveDays.val()) || 0,
+                Reason: this.elements.reason.val()?.trim() || '',
+                Status: this.elements.statusSelect.val() || 'P',
+                Remark: this.elements.remark.val()?.trim() || '',
+                // Add these if your backend expects them
+                IsActive: 1,
+                CreatedByUId: (window.LOGGED_IN_USER_ID && window.LOGGED_IN_USER_ID !== 'null') ? parseInt(window.LOGGED_IN_USER_ID) : 0,
+                CreatedByUName: window.LOGGED_IN_USER_NAME || 'System',
+                CreatedDate: new Date().toISOString(),
+                UpdatedByUId: (window.LOGGED_IN_USER_ID && window.LOGGED_IN_USER_ID !== 'null') ? parseInt(window.LOGGED_IN_USER_ID) : 0,
+                UpdatedByUName: window.LOGGED_IN_USER_NAME || 'System',
+                UpdatedDate: new Date().toISOString()
+            };
+
+            const status = data.Status;
+            const userId = (window.LOGGED_IN_USER_ID && window.LOGGED_IN_USER_ID !== 'null') ? parseInt(window.LOGGED_IN_USER_ID) : null;
+
+            if (status === "A") {
+                data.ApprovedBy = this.elements.approvedBy.val()?.trim() || userId;
+                data.Approveddate = this.elements.approvedDate.val() || new Date().toISOString().split('T')[0];
+                data.Rejecteddate = null;
+            } else if (status === "R") {
+                data.ApprovedBy = this.elements.approvedBy.val()?.trim() || userId;
+                data.Approveddate = null;
+                data.Rejecteddate = this.elements.rejectedDate.val() || new Date().toISOString().split('T')[0];
+            } else {
+                data.ApprovedBy = null;
+                data.Approveddate = null;
+                data.Rejecteddate = null;
+            }
+            return data;
+        }
+
+        async saveLeaveApplication() {
+            const data = this.prepareFormData();
+            const isEdit = data.ID > 0;
+            this.showLoading(isEdit ? 'Updating...' : 'Saving...');
+            try {
+                const response = await this.fetchData('/Employee/CREATELEAVEAPP', 'POST', data);
+                if (response?.success) {
+                    this.showSuccess(isEdit ? 'Leave updated successfully!' : 'Leave saved successfully!');
+                    await this.loadApplications();
+                    this.showTableView();
+                } else {
+                    throw new Error(response?.message || 'Save failed');
+                }
+            } catch (error) {
+                this.showError(error.message || 'Failed to save leave application');
+            } finally {
+                this.hideLoading();
+            }
+        }
+
+        async handleDelete(e) {
+            const id = $(e.currentTarget).data('id');
+            const result = await Swal.fire({
+                title: 'Delete Leave Application?',
+                text: 'This action cannot be undone!',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#f15e8c',
+                cancelButtonColor: '#6c757d',
+                confirmButtonText: 'Yes, delete it!'
+            });
+
+            if (!result.isConfirmed) return;
+
+            this.showLoading('Deleting...');
+            try {
+                const response = await this.fetchData('/Employee/DeleteLeaveAPP', 'POST', { id });
+                if (response?.success) {
+                    this.showSuccess('Leave application deleted successfully');
+                    await this.loadApplications();
+                } else {
+                    throw new Error(response?.message || 'Delete failed');
+                }
+            } catch (error) {
+                this.showError(error.message || 'Failed to delete leave application');
+            } finally {
+                this.hideLoading();
+            }
+        }
+
+        filterTable(searchTerm) {
+            const term = searchTerm.toLowerCase().trim();
+            const rows = this.elements.tableBody.find('tr');
+
+            if (!term) {
+                rows.show().each((idx, row) => $(row).find('td:first').text(idx + 1));
+                rows.find('td').each((i, cell) => $(cell).html($(cell).html().replace(/<mark class="search-highlight">|<\/mark>/g, '')));
+                return;
+            }
+
+            let visible = 0;
+            const pattern = new RegExp(`(${this.escapeRegex(term)})`, 'gi');
+
+            rows.each((idx, row) => {
+                let match = false;
+                $(row).find('td').each((i, cell) => {
+                    if (i < 2) return;
+                    const $cell = $(cell);
+                    let html = $cell.html().replace(/<mark class="search-highlight">|<\/mark>/g, '');
+                    if ($cell.text().toLowerCase().includes(term)) {
+                        match = true;
+                        html = html.replace(pattern, '<mark class="search-highlight">$1</mark>');
+                    }
+                    $cell.html(html);
+                });
+
+                if (match) {
+                    $(row).show();
+                    $(row).find('td:first').text(++visible);
+                } else {
+                    $(row).hide();
+                }
+            });
+        }
+
+        calculateLeaveDays() {
+            const from = this.elements.fromDate.val();
+            const to = this.elements.toDate.val();
+            const leaveType = this.elements.leaveTypeSelect.val();
+
+            // Don't auto-calculate if user manually modified leave days
+            if (!from || !to || this.elements.leaveDays.data('user-modified')) return;
+
+            const fromDate = new Date(from);
+            const toDate = new Date(to);
+
+            // Validate dates
+            if (fromDate > toDate) {
+                this.elements.leaveDays.val(0);
+                Swal.fire('Warning', 'From Date cannot be after To Date', 'warning');
+                return;
+            }
+
+            // Calculate total days including both start and end dates
+            const diffTime = Math.abs(toDate - fromDate);
+            const totalDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24)) + 1;
+
+            // Check if Half Day or Full Day
+            const isHalfDay = leaveType === 'H';
+
+            let leaveDays;
+            if (isHalfDay) {
+                // For Half Day: Calculate as 0.5 per day between dates
+                // Example: 22/5 to 24/5 = 3 days × 0.5 = 1.5
+                leaveDays = totalDays * 0.5;
+            } else {
+                // For Full Day: Calculate as 1 per day between dates
+                // Example: 22/5 to 24/5 = 3 days
+                leaveDays = totalDays;
+            }
+
+            // Round to 1 decimal place for half days
+            leaveDays = Math.round(leaveDays * 10) / 10;
+
+            this.elements.leaveDays.val(leaveDays);
+        }
+
+        populateSelect($select, data, valueField, textField, addAllOption = false) {
+            if (!$select?.length) return;
+            $select.empty();
+            $select.append(`<option value="">${addAllOption ? 'All Companies' : 'Select...'}</option>`);
+            data?.forEach(item => $select.append(`<option value="${item[valueField]}">${this.escapeHtml(item[textField])}</option>`));
+        }
+
+        formatDate(date) {
+            if (!date || date === '1900-01-01' || date === '0001-01-01') return '-';
+            const match = date.match(/(\d{4})-(\d{2})-(\d{2})/);
+            return match ? `${match[3]}-${match[2]}-${match[1]}` : date;
+        }
+
+        formatDateInput(date) {
+            if (!date || date === '1900-01-01' || date === '0001-01-01') return '';
+            const match = date.match(/(\d{2})-(\d{2})-(\d{4})/);
+            return match ? `${match[3]}-${match[2]}-${match[1]}` : date;
+        }
+
+        normalizeStatus(status) {
+            if (!status) return 'P';
+            const s = status.toString().toUpperCase();
+            if (['A', 'APPROVED', '1', 'TRUE'].includes(s)) return 'A';
+            if (['R', 'REJECTED', '2', 'FALSE'].includes(s)) return 'R';
+            return 'P';
+        }
+
+        getStatusBadge(status) {
+            const s = this.normalizeStatus(status);
+            const badges = { A: 'status-approved Approved', R: 'status-rejected Rejected', P: 'status-pending Pending' };
+            const [cls, text] = badges[s].split(' ');
+            return `<span class="status-badge ${cls}">${text}</span>`;
+        }
+
+        getCompanyName(id) { return this.data.companies.find(c => c.CompanyID == id)?.CompanyName || id || '-'; }
+        getLeaveName(id) { return this.data.leaves.find(l => l.LeaveID == id)?.LeaveName || id || '-'; }
+        escapeHtml(text) { return text?.replace(/[&<>]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[m])) || ''; }
+        truncate(text, len) { return text?.length > len ? text.substring(0, len - 3) + '...' : text || '-'; }
+        escapeRegex(str) { return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+
+        showLoading(msg) { Swal?.fire({ title: msg, allowOutsideClick: false, didOpen: () => Swal.showLoading() }); }
+        hideLoading() { Swal?.close(); }
+        showSuccess(msg) { Swal?.fire({ icon: 'success', title: 'Success!', text: msg, toast: true, position: 'top-end', showConfirmButton: false, timer: 3000 }); }
+        showError(msg) { Swal?.fire({ icon: 'error', title: 'Error', text: msg, toast: true, position: 'top-end', showConfirmButton: false, timer: 3000 }); }
+    }
+
+    // ================= INITIALIZE APPLICATION =================
+    $(document).ready(() => {
+        window.LOGGED_IN_USER_ID = null;
+        window.LOGGED_IN_USER_NAME = null;
+        window.leaveAppManager = new LeaveApplicationManager();
+    });
+</script>

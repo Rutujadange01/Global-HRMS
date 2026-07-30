@@ -1,0 +1,359 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login To Techno HRMS</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Poppins", sans-serif;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: #fff5f2;
+        }
+
+        .mobile-frame {
+            width: 360px;
+            height: 720px;
+            background: #fff;
+            border-radius: 35px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            position: relative;
+        }
+
+        /* Orange curved background */
+        .bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 50%;
+            background: linear-gradient(135deg, #FF3601, #ff7043);
+            border-bottom-left-radius: 50% 25%;
+            border-bottom-right-radius: 50% 25%;
+            z-index: 1;
+        }
+
+        .content {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 25px;
+            height: 100%;
+            overflow-y: auto;
+            scrollbar-width: none;
+        }
+
+            .content::-webkit-scrollbar {
+                display: none;
+            }
+
+        .logo {
+            text-align: center;
+            margin-top: 30px;
+            background-color: white;
+            width: 120px;
+            height: 120px;
+            border-radius: 20px;
+            padding: 6px;
+        }
+
+        .card {
+            background: #fff;
+            width: 100%;
+            border-radius: 30px;
+            padding: 35px 25px;
+            margin-top: 60px;
+            box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.1);
+            flex-grow: 1;
+            position: relative;
+        }
+
+            .card h2 {
+                text-align: center;
+                color: #333;
+                font-size: 24px;
+                margin-bottom: 20px;
+            }
+
+        .form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+            .form input {
+                width: 100%;
+                padding: 13px 15px;
+                border-radius: 12px;
+                border: 1px solid #ccc;
+                outline: none;
+                font-size: 15px;
+                transition: 0.3s;
+            }
+
+                .form input:focus {
+                    border-color: #FF3601;
+                    box-shadow: 0 0 5px rgba(255, 54, 1, 0.3);
+                }
+
+        .btn {
+            background: #FF3601;
+            color: #fff;
+            border: none;
+            padding: 13px;
+            border-radius: 12px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 10px;
+            width: 100%;
+        }
+
+            .btn:hover {
+                background: #e53000;
+            }
+
+        .remember {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 13px;
+            color: #555;
+            margin-top: 15px;
+        }
+
+        .forgot {
+            color: #FF3601;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+
+        .text-link {
+            text-align: center;
+            color: #FF3601;
+            font-size: 14px;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        footer {
+            text-align: center;
+            font-size: 12px;
+            color: #aaa;
+            margin-top: 10px;
+        }
+
+        .error-message {
+            color: #ff3333;
+            font-size: 13px;
+            text-align: center;
+            margin-top: 10px;
+            display: none;
+        }
+
+        .success-message {
+            color: #4CAF50;
+            font-size: 13px;
+            text-align: center;
+            margin-top: 10px;
+            display: none;
+        }
+
+        .password-container {
+            position: relative;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .company-logo {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+            .company-logo img {
+                max-width: 80%;
+                height: auto;
+            }
+
+        @@media (max-width: 480px) {
+            .mobile-frame {
+                width: 100%;
+                height: 100vh;
+                border-radius: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="mobile-frame">
+        <div class="bg"></div>
+
+        <div class="content">
+            <div class="logo">
+                <img style="width: 100%; height:100%;" src="~/img/Techno Logo/App Logo.jpeg" alt="Avatar" />
+            </div>
+            <div class="card">
+                <h2>Login</h2>
+                <div class="form">
+                    <input type="text" id="loginUsername" placeholder="Enter username" />
+                    <div class="password-container">
+                        <input type="password" id="loginPassword" placeholder="Enter password" />
+                        <span class="toggle-password" data-target="loginPassword">👁️</span>
+                    </div>
+
+                    <button class="btn" id="loginBtn">Login</button>
+                    <div class="error-message" id="loginError"></div>
+                    <div class="success-message" id="loginSuccess"></div>
+                </div>
+
+                <div class="company-logo">
+                    <img src="~/img/Techno Logo/TechnoSync_Final Logo_png_2.png" alt="TechnoSync Logo" />
+                </div>
+            </div>
+
+            <footer>© 2025 HRSync BY TECHNOSYNC INNOVATIONS</footer>
+        </div>
+    </div>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <script>
+        $(document).ready(function () {
+            // Check for saved token and auto-login
+            const savedToken = localStorage.getItem("deviceToken");
+            const savedUsername = localStorage.getItem("username");
+            if (savedToken && savedUsername) {
+                // Try auto-login
+                $.ajax({
+                    url: '@Url.Action("AutoLogin", "Home")',
+                    type: "POST",
+                    contentType: "application/json",
+                    data: JSON.stringify(savedToken),
+                    success: function (res) {
+                        if (res.redirectUrl) {
+                            window.location.href = res.redirectUrl;
+                        }
+                    },
+                    error: function () {
+                        console.log("Auto-login failed, showing login screen.");
+                        localStorage.removeItem("deviceToken");
+                    }
+                });
+            }
+            function showError(message) {
+                const $error = $("#loginError");
+                $error.text(message).show();
+                setTimeout(() => $error.hide(), 5000);
+            }
+            function showSuccess(message) {
+                const $success = $("#loginSuccess");
+                $success.text(message).show();
+                setTimeout(() => $success.hide(), 3000);
+            }
+            // Toggle password visibility
+            $(document).on("click", ".toggle-password", function() {
+                const targetId = $(this).data("target");
+                const $input = $("#" + targetId);
+                const type = $input.attr("type") === "password" ? "text" : "password";
+                $input.attr("type", type);
+                $(this).text(type === "password" ? "👁️" : "👁️‍🗨️");
+            });
+            // Login functionality
+            $("#loginBtn").click(function() {
+                const username = $("#loginUsername").val().trim();
+                const password = $("#loginPassword").val();
+                const rememberMe = $("#rememberMe").is(":checked");
+
+                if (!username || !password) {
+                    showError("Please enter both username and password");
+                    return;
+                }
+
+                // Disable button and show loading
+                const $btn = $(this);
+                $btn.prop("disabled", true).text("Logging in...");
+
+                $.ajax({
+                    url: '@Url.Action("Login", "Home")',
+                    type: "POST",
+                    contentType: "application/json",
+                    data: JSON.stringify({
+                        Username: username,
+                        Password: password
+                    }),
+                    success: function (res) {
+                        // Save device token to localStorage
+                        if (res.deviceToken) {
+                            localStorage.setItem("deviceToken", res.deviceToken);
+                        }
+
+                        // Save username if remember me is checked
+                        if (rememberMe) {
+                            localStorage.setItem("username", username);
+                        } else {
+                            localStorage.removeItem("username");
+                        }
+
+                        // Redirect to home page
+                        if (res.redirectUrl) {
+                            window.location.href = res.redirectUrl;
+                        } else {
+                            // Fallback redirect
+                            window.location.href = '@Url.Action("Home", "Home")';
+                        }
+                    },
+                    error: function (err) {
+                        $btn.prop("disabled", false).text("Login");
+
+                        let errorMessage = "Login failed. Please try again.";
+                        if (err.responseJSON && err.responseJSON.message) {
+                            errorMessage = err.responseJSON.message;
+                        } else if (err.status === 401) {
+                            errorMessage = "Invalid username or password";
+                        } else if (err.status === 0) {
+                            errorMessage = "Network error. Please check your connection.";
+                        }
+
+                        showError(errorMessage);
+                    }
+                });
+            });
+            // Allow pressing Enter to submit form
+            $("#loginUsername, #loginPassword").keypress(function(e) {
+                if (e.which === 13) { // Enter key
+                    $("#loginBtn").click();
+                }
+            });
+            // Auto-focus on username field
+            setTimeout(() => {
+                $("#loginUsername").focus();
+            }, 100);
+        });
+    </script>
+
+</body>
+</html>

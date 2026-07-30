@@ -1,0 +1,359 @@
+﻿@{
+    var role = Context.Session.GetString("Role");
+}
+<style>
+    .card {
+        border-radius: 12px;
+        border: none;
+        overflow: hidden;
+    }
+
+    .card-header {
+        border: none;
+        padding: 18px 22px;
+        background: linear-gradient(135deg, #0d6efd, #3b8afd);
+    }
+
+    .card-title {
+        font-size: 1.4rem;
+        font-weight: 600;
+    }
+
+    /* Input and select enhancement */
+    .form-label {
+        font-weight: 600;
+        color: #333;
+    }
+
+    .form-control, .form-select {
+        border-radius: 8px;
+        padding: 10px 12px;
+        font-size: 15px;
+    }
+
+    .table {
+        border-radius: 10px;
+        overflow: hidden;
+    }
+
+        /* Table Header */
+        .table thead th {
+            background: #1d3557 !important;
+            color: #fff !important;
+            font-size: 15px;
+            letter-spacing: .5px;
+        }
+
+    /* Table Row Hover */
+    #plansTable tbody tr {
+        transition: 0.2s ease;
+    }
+
+        #plansTable tbody tr:hover {
+            background-color: #edf7ff !important;
+            transform: scale(1.01);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+    .btn-sm {
+        padding: 6px 12px;
+        border-radius: 6px;
+    }
+
+    .badge {
+        padding: 6px 12px;
+        border-radius: 12px;
+        font-size: .85rem;
+    }
+    .input-percent {
+        position: relative;
+    }
+
+        .input-percent input {
+            padding-right: 25px; /* Space for % */
+        }
+
+    .percent-symbol {
+        position: absolute;
+        right: 10px;
+        top: 50%;
+        transform: translateY(-50%);
+        font-weight: bold;
+        color: #555;
+    }
+</style>
+
+<section id="pricingPlansSection">
+    <div class="container mt-5">
+        <div class="card shadow">
+            <div class="card-header text-white">
+                <h3 class="card-title">
+                    <i class="bi bi-currency-dollar me-2"></i>
+                    Pricing Plans Management
+                </h3>
+            </div>
+
+            <div class="card-body">
+
+                <!-- Form -->
+                <form id="pricingPlanForm">
+                    <input type="hidden" id="PlanId">
+
+                    <div class="row g-3">
+                        <div class="col-md-3">
+                            <label class="form-label">Plan Name *</label>
+                            <input class="form-control" id="PlanName">
+                        </div>
+
+                        <div class="col-md-3">
+                            <label class="form-label">Plan Type *</label>
+                            <select class="form-select" id="PlanType">
+                                <option value="">Select</option>
+                                <option value="N">New</option>
+                                <option value="R">Renew</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Silver Plan Price *</label>
+                            <input type="number" class="form-control" id="SilverPlanPrice">
+                        </div>
+
+                        <div class="col-md-3">
+                            <label class="form-label">Golden Plan Price *</label>
+                            <input type="number" class="form-control" id="GoldenPlanPrice">
+                        </div>
+
+                        <div class="col-md-3">
+                            <label class="form-label"> Per User Price *</label>
+                            <input type="number" class="form-control" id="UserPrice">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Discount %</label>
+                            <div class="input-percent">
+                                <input type="text" class="form-control" id="PlanDescription" min="0" max="100" step="0.01">
+                                <span class="percent-symbol">%</span>
+                            </div>
+                        </div>
+
+
+
+                        <div class="col-md-3 d-flex align-items-center">
+                            <input class="form-check-input me-2" type="checkbox" id="IsActive" checked>
+                            <label for="IsActive" class="form-check-label fw-bold">Active Plan</label>
+                        </div>
+
+                        <div class="col-md-12 text-end mt-3">
+                            <button type="button" id="btnSavePlan" class="btn btn-success me-2">
+                                <i class="bi bi-save"></i> Save
+                            </button>
+
+                            <button type="button" id="btnDeletePlan" class="btn btn-danger me-2" disabled>
+                                <i class="bi bi-trash"></i> Delete
+                            </button>
+
+                            <button type="reset" id="btnResetPlan" class="btn btn-warning">
+                                <i class="bi bi-arrow-clockwise"></i> Reset
+                            </button>
+                        </div>
+                    </div>
+                </form>
+
+                <!-- Table -->
+                <div class="table-responsive mt-4">
+                    <table class="table table-hover table-bordered" id="plansTable">
+                        <thead>
+                            <tr>
+                                <th>Plan Name</th>
+                                <th>Type</th>
+                                <th>Silver Price</th>
+                                <th>Golden Price</th>
+                                <th>Per User Price</th>
+                                <th>Status</th>
+                                <th style="width: 120px;">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Loaded Dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    $(document).ready(function () {
+        $(document).on("input", "#PlanDescription", function () {
+            let val = parseFloat($(this).val());
+
+            if (val > 100) {
+                $(this).val(100); 
+            } else if (val < 0) {
+                $(this).val(0);
+            }
+        });
+
+    // Load all plans
+    function loadPlans() {
+        $.ajax({
+            url: '@Url.Action("GETPLANS", "TECHNOTILESAPP")',
+            type: 'GET',
+            success: function(response) {
+                var tableBody = $('#plansTable tbody');
+                tableBody.empty();
+
+                if (response && response.length > 0) {
+                    $.each(response, function (index, plan) {
+
+                        // Convert IsActive string → boolean
+                        var isActive = plan.IsActive === "1" || plan.IsActive === "true";
+
+                        var statusBadge = isActive
+                            ? '<span class="badge bg-success">Active</span>'
+                            : '<span class="badge bg-danger">Inactive</span>';
+
+                        var row = `<tr data-id="${plan.PlanId}">
+                        <td>${plan.PlanName || ''}</td>
+                        <td>${plan.PlanType || ''}</td>
+                        <td>$${parseFloat(plan.SilverPlanPrice || 0).toFixed(2)}</td>
+                        <td>$${parseFloat(plan.GoldenPlanPrice || 0).toFixed(2)}</td>
+                        <td>$${parseFloat(plan.UserPrice || 0).toFixed(2)}</td>
+                        <td>${statusBadge}</td>
+                        <td>
+                            <button class="btn btn-sm btn-primary btn-edit-plan">
+                                <i class="bi bi-pencil"></i> Edit
+                            </button>
+                        </td>
+                    </tr>`;
+
+                        tableBody.append(row);
+                    });
+
+                } else {
+                    tableBody.html('<tr><td colspan="7" class="text-center">No plans found</td></tr>');
+                }
+            },
+            error: function(xhr) {
+                alert('Error loading plans: ' + (xhr.responseJSON || xhr.statusText));
+            }
+        });
+    }
+
+    // Save/Update Plan
+        $('#btnSavePlan').click(function () {
+            var isEdit = $('#PlanId').val() && $('#PlanId').val() != 0; // true if editing
+        // Basic validation
+        if (!$('#PlanName').val() || !$('#PlanType').val()) {
+            alert('Plan Name and Type are required!');
+            return;
+        }
+
+        var formData = {
+            PlanId: $('#PlanId').val() || 0,
+            PlanName: $('#PlanName').val(),
+            PlanDescription: $('#PlanDescription').val() || "0% Discount",
+            SilverPlanPrice: parseFloat($('#SilverPlanPrice').val()) || 0,
+            GoldenPlanPrice: parseFloat($('#GoldenPlanPrice').val()) || 0,
+            UserPrice: parseFloat($('#UserPrice').val()) || 0,
+            IsActive: $('#IsActive').is(':checked') ? "1" : "0",
+            PlanType: $('#PlanType').val()
+        };
+
+
+        console.log(formData)
+
+        $.ajax({
+            url: '@Url.Action("CREATEPLAN", "TECHNOTILESAPP")',
+            type: 'POST',
+            contentType: 'application/json',
+            data: JSON.stringify(formData),
+            success: function(response) {
+                if (response && response.success) {
+                    Notify('success', 'Success', response.Message || (isEdit ? 'Plan updated successfully!' : 'Plan created successfully!'));
+                    resetForm();
+                    loadPlans();
+                } else {
+                    alert(response || 'Error saving plan!');
+                }
+            },
+            error: function(xhr) {
+                alert('Error: ' + (xhr.responseJSON || xhr.statusText));
+            }
+        });
+    });
+
+    // Edit Plan
+    $(document).on('click', '.btn-edit-plan', function() {
+        var planId = $(this).closest('tr').data('id');
+
+        $.ajax({
+            url: '@Url.Action("GETPLANSBYID", "TECHNOTILESAPP")',
+            type: 'GET',
+            data: { id: planId },
+            success: function (plan) {
+                console.log(plan)
+                $('#PlanId').val(plan.PlanId);
+                $('#PlanName').val(plan.PlanName);
+                let discount = plan.PlanDescription ? plan.PlanDescription.replace('%', '') : '';
+                $('#PlanDescription').val(discount);
+                $('#SilverPlanPrice').val(plan.SilverPlanPrice);
+                $('#GoldenPlanPrice').val(plan.GoldenPlanPrice);
+                $('#UserPrice').val(plan.UserPrice);
+                $('#IsActive').prop('checked', plan.IsActive);
+                $('#PlanType').val(plan.PlanType);
+
+                $('#btnDeletePlan').prop('disabled', false);
+                $('html, body').animate({ scrollTop: 0 }, 'slow');
+            },
+            error: function(xhr) {
+                alert('Error loading plan: ' + (xhr.responseJSON || xhr.statusText));
+            }
+        });
+    });
+
+    // Delete Plan
+    $('#btnDeletePlan').click(function() {
+        var planId = $('#PlanId').val();
+         $.ajax({
+         url: '@Url.Action("DELETEPLAN", "Pricing")',
+         type: 'POST',
+         data: { id: planId },
+         success: function(response) {
+             if (response && response.success) {
+                 Notify('success', 'Success', response.message || 'Plan deleted successfully!');
+                 resetForm();
+                 loadPlans();
+             } else {
+                 alert(response || 'Error deleting plan!');
+             }
+         },
+         error: function(xhr) {
+             alert('Error: ' + (xhr.responseJSON || xhr.statusText));
+         }
+ });
+
+    });
+
+    // Reset Form
+    $('#btnResetPlan').click(function() {
+        resetForm();
+    });
+
+    function resetForm() {
+        $('#PlanId').val('');
+        $('#PlanName').val('');
+        $('#PlanDescription').val('');
+        $('#SilverPlanPrice').val('');
+        $('#GoldenPlanPrice').val('');
+        $('#UserPrice').val('');
+        $('#IsActive').prop('checked', true);
+        $('#PlanType').val('');
+        $('#btnDeletePlan').prop('disabled', true);
+    }
+
+    // Initial load
+    loadPlans();
+});
+</script>

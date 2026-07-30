@@ -1,0 +1,809 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Register - Techno HRMS</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Poppins", sans-serif;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: #fff5f2;
+            padding: 20px;
+        }
+
+        .mobile-frame {
+            width: 620px;
+            max-width: 100%;
+            background: #fff;
+            border-radius: 35px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            position: relative;
+        }
+
+        /* Orange curved background */
+        .bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 170px;
+            background: linear-gradient(135deg, #FF3601, #ff7043);
+            border-bottom-left-radius: 50% 20%;
+            border-bottom-right-radius: 50% 20%;
+            z-index: 1;
+        }
+
+        .content {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 25px 45px 15px;
+        }
+
+        .logo {
+            text-align: center;
+            margin-top: 5px;
+            background-color: white;
+            width: 85px;
+            height: 85px;
+            border-radius: 50%;
+            padding: 6px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+            .logo img {
+                width: 100%;
+                height: 100%;
+                border-radius: 50%;
+                object-fit: cover;
+            }
+
+        .card {
+            background: #fff;
+            width: 100%;
+            border-radius: 25px;
+            padding: 28px 42px 22px;
+            margin-top: 15px;
+            box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.06);
+            position: relative;
+        }
+
+        /* Header Section */
+        .card-header {
+            text-align: center;
+            margin-bottom: 22px;
+        }
+
+            .card-header .badge {
+                display: inline-block;
+                background: linear-gradient(135deg, #FF3601, #ff7043);
+                color: #fff;
+                font-size: 11px;
+                font-weight: 700;
+                padding: 5px 20px;
+                border-radius: 20px;
+                text-transform: uppercase;
+                letter-spacing: 1.5px;
+                margin-bottom: 4px;
+            }
+
+            .card-header h2 {
+                color: #2c3e50;
+                font-size: 28px;
+                font-weight: 700;
+                margin-bottom: 2px;
+            }
+
+            .card-header .subtitle {
+                color: #FF3601;
+                font-size: 14px;
+                font-weight: 500;
+            }
+
+                .card-header .subtitle i {
+                    margin-right: 5px;
+                }
+
+        /* Form Layout - Two Column Grid */
+        .form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px 28px;
+        }
+
+            /* Full width items */
+            .form .full-width {
+                grid-column: 1 / -1;
+            }
+
+        /* Input Group with Label */
+        .input-group-custom {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+            .input-group-custom label {
+                font-size: 13px;
+                font-weight: 600;
+                color: #555;
+                display: flex;
+                align-items: center;
+                gap: 6px;
+                white-space: nowrap;
+            }
+
+                .input-group-custom label i {
+                    color: #FF3601;
+                    font-size: 13px;
+                    width: 16px;
+                }
+
+            .input-group-custom input {
+                width: 100%;
+                padding: 13px 18px;
+                border-radius: 10px;
+                border: 2px solid #e8e8e8;
+                outline: none;
+                font-size: 15px;
+                transition: 0.3s;
+                background: #fafafa;
+                min-width: 0;
+            }
+
+                .input-group-custom input:focus {
+                    border-color: #FF3601;
+                    background: #fff;
+                    box-shadow: 0 0 0 4px rgba(255, 54, 1, 0.05);
+                }
+
+                .input-group-custom input::placeholder {
+                    color: #bbb;
+                    font-size: 14px;
+                }
+
+        /* Password Container */
+        .password-container {
+            position: relative;
+        }
+
+            .password-container input {
+                width: 100%;
+                padding: 13px 50px 13px 18px;
+                border-radius: 10px;
+                border: 2px solid #e8e8e8;
+                outline: none;
+                font-size: 15px;
+                transition: 0.3s;
+                background: #fafafa;
+                min-width: 0;
+            }
+
+                .password-container input:focus {
+                    border-color: #FF3601;
+                    background: #fff;
+                    box-shadow: 0 0 0 4px rgba(255, 54, 1, 0.05);
+                }
+
+                .password-container input::placeholder {
+                    color: #bbb;
+                    font-size: 14px;
+                }
+
+        .toggle-password {
+            position: absolute;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: #999;
+            font-size: 18px;
+            transition: 0.3s;
+        }
+
+            .toggle-password:hover {
+                color: #FF3601;
+            }
+
+        /* Feedback Message */
+        .feedback-message {
+            font-size: 12px;
+            padding-left: 5px;
+            margin-top: 2px;
+        }
+
+            .feedback-message.text-success {
+                color: #28a745;
+            }
+
+            .feedback-message.text-danger {
+                color: #dc3545;
+            }
+
+            .feedback-message.text-muted {
+                color: #6c757d;
+            }
+
+        /* Divider */
+        .divider {
+            display: flex;
+            align-items: center;
+            margin: 10px 0 8px;
+            grid-column: 1 / -1;
+        }
+
+            .divider hr {
+                flex: 1;
+                border: none;
+                border-top: 1px solid #f0f0f0;
+            }
+
+            .divider span {
+                padding: 0 18px;
+                color: #bbb;
+                font-size: 11px;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+                font-weight: 600;
+            }
+
+                .divider span i {
+                    margin-right: 5px;
+                }
+
+        /* Button */
+        .btn {
+            background: linear-gradient(135deg, #FF3601, #ff5722);
+            color: #fff;
+            border: none;
+            padding: 15px;
+            border-radius: 12px;
+            font-size: 17px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 4px;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            box-shadow: 0 4px 15px rgba(255, 54, 1, 0.2);
+            grid-column: 1 / -1;
+        }
+
+            .btn:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 8px 25px rgba(255, 54, 1, 0.3);
+            }
+
+            .btn:active {
+                transform: translateY(0);
+            }
+
+            .btn i {
+                font-size: 17px;
+            }
+
+            .btn:disabled {
+                opacity: 0.7;
+                cursor: not-allowed;
+                transform: none !important;
+            }
+
+        /* Text Link */
+        .text-link {
+            text-align: center;
+            margin-top: 12px;
+            font-size: 14px;
+            color: #888;
+            grid-column: 1 / -1;
+        }
+
+            .text-link a {
+                color: #FF3601;
+                text-decoration: none;
+                font-weight: 600;
+                transition: 0.3s;
+            }
+
+                .text-link a:hover {
+                    text-decoration: underline;
+                }
+
+        /* Messages */
+        .error-message {
+            color: #dc3545;
+            font-size: 13px;
+            text-align: center;
+            padding: 10px 14px;
+            background: #fde8e8;
+            border-radius: 8px;
+            display: none;
+            border-left: 3px solid #dc3545;
+            grid-column: 1 / -1;
+        }
+
+        .success-message {
+            color: #28a745;
+            font-size: 13px;
+            text-align: center;
+            padding: 10px 14px;
+            background: #e8f5e9;
+            border-radius: 8px;
+            display: none;
+            border-left: 3px solid #28a745;
+            grid-column: 1 / -1;
+        }
+
+        /* Company Logo */
+        .company-logo {
+            text-align: center;
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1px solid #f0f0f0;
+            grid-column: 1 / -1;
+        }
+
+            .company-logo img {
+                max-width: 55%;
+                height: auto;
+                opacity: 0.6;
+            }
+
+            .company-logo .tagline {
+                font-size: 12px;
+                color: #999;
+                margin-top: 4px;
+                font-weight: 500;
+                letter-spacing: 0.5px;
+            }
+
+                .company-logo .tagline span {
+                    color: #FF3601;
+                }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            font-size: 11px;
+            color: #ccc;
+            margin-top: 10px;
+            padding-bottom: 12px;
+            letter-spacing: 0.3px;
+        }
+
+        /* Responsive */
+        @@media (max-width: 650px) {
+            body {
+                padding: 10px;
+            }
+
+            .mobile-frame {
+                border-radius: 20px;
+            }
+
+            .content {
+                padding: 18px 16px 12px;
+            }
+
+            .card {
+                padding: 18px 16px 14px;
+            }
+
+            .card-header h2 {
+                font-size: 22px;
+            }
+
+            .logo {
+                width: 70px;
+                height: 70px;
+            }
+
+            .bg {
+                height: 130px;
+            }
+
+            .input-group-custom input {
+                padding: 11px 14px;
+                font-size: 14px;
+            }
+
+            .password-container input {
+                padding: 11px 45px 11px 14px;
+                font-size: 14px;
+            }
+
+            .btn {
+                padding: 12px;
+                font-size: 15px;
+            }
+            /* Stack to single column on mobile */
+            .form {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+                .form .full-width {
+                    grid-column: 1;
+                }
+
+            .divider {
+                grid-column: 1;
+            }
+
+            .btn {
+                grid-column: 1;
+            }
+
+            .text-link {
+                grid-column: 1;
+            }
+
+            .error-message {
+                grid-column: 1;
+            }
+
+            .success-message {
+                grid-column: 1;
+            }
+
+            .company-logo {
+                grid-column: 1;
+            }
+
+                .company-logo img {
+                    max-width: 70%;
+                }
+
+            .input-group-custom label {
+                white-space: normal;
+            }
+        }
+
+        @@media (min-width: 651px) and (max-width: 768px) {
+            .mobile-frame {
+                width: 100%;
+                max-width: 620px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="mobile-frame">
+        <div class="bg"></div>
+
+        <div class="content">
+            <!-- Logo -->
+            <div class="logo">
+                <img src="~/img/Techno Logo/App Logo.jpeg" alt="Avatar" />
+            </div>
+
+            <!-- Card -->
+            <div class="card">
+                <!-- Header -->
+                <div class="card-header">
+                    <div class="badge"><i class="fas fa-gem"></i> FREE TRIAL</div>
+                    <h2>Get Started</h2>
+                    <div class="subtitle">
+                        <i class="fas fa-calendar-alt"></i> Register for a 30-Day Free Trial
+                    </div>
+                </div>
+
+                <!-- Form - Two Column Grid -->
+                <div class="form">
+                    <!-- Full Name - Full Width (Single Line) -->
+                    <div class="input-group-custom full-width">
+                        <label><i class="fas fa-user"></i> Full Name</label>
+                        <input type="text" id="regFullName" placeholder="First Name · Middle Name · Last Name" />
+                    </div>
+
+                    <!-- Email & Mobile - One Line -->
+                    <div class="input-group-custom">
+                        <label><i class="fas fa-envelope"></i> Email Address</label>
+                        <input type="email" id="regEmail" placeholder="Enter your email address" />
+                    </div>
+
+                    <div class="input-group-custom">
+                        <label><i class="fas fa-phone"></i> Mobile Number</label>
+                        <input type="tel" id="regMobile" placeholder="Enter 10 digit mobile number" maxlength="10" minlength="10" />
+                    </div>
+
+                    <!-- UserCode & Username - One Line -->
+                    <div class="input-group-custom">
+                        <label><i class="fas fa-user"></i> User Code</label>
+                        <input type="text" id="regUserCode" maxlength="20" placeholder="Enter a unique user code (e.g. EMP001)" />
+                    </div>
+
+                    <div class="input-group-custom">
+                        <label><i class="fas fa-user-tag"></i> Username</label>
+                        <input type="text" id="regUsername" placeholder="Choose a unique username" />
+                        <div id="regUsernameFeedback" class="feedback-message" style="display: none;"></div>
+                    </div>
+
+                    <!-- Password - Full Width -->
+                    <div class="input-group-custom full-width">
+                        <label><i class="fas fa-lock"></i> Create Password</label>
+                        <div class="password-container">
+                            <input type="password" id="regPassword" placeholder="Create a strong password (min 6 characters)" />
+                            <span class="toggle-password" data-target="regPassword">
+                                <i class="fas fa-eye"></i>
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Confirm Password - Full Width -->
+                    <div class="input-group-custom full-width">
+                        <label><i class="fas fa-check-circle"></i> Confirm Password</label>
+                        <div class="password-container">
+                            <input type="password" id="regConfirmPassword" placeholder="Confirm your password" />
+                            <span class="toggle-password" data-target="regConfirmPassword">
+                                <i class="fas fa-eye"></i>
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Error/Success Messages -->
+                    <div class="error-message" id="regError"></div>
+                    <div class="success-message" id="regSuccess"></div>
+
+                    <!-- Divider -->
+                    <div class="divider">
+                        <hr />
+                        <span><i class="fas fa-shield-alt"></i> Secure Registration</span>
+                        <hr />
+                    </div>
+
+                    <!-- Register Button -->
+                    <button class="btn" id="registerBtn">
+                        <i class="fas fa-rocket"></i> Start Free Trial
+                    </button>
+
+                    <!-- Login Link -->
+                    <div class="text-link">
+                        Already have an account? <a href="@Url.Action("Index", "Home")">Sign In</a>
+                    </div>
+
+                    <!-- Company Logo -->
+                    <div class="company-logo">
+                        <img src="~/img/Techno Logo/TechnoSync_Final Logo_png_2.png" alt="TechnoSync Logo" />
+                        <div class="tagline">WHERE IDEAS MEET <span>INNOVATION</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <footer>© 2025 HRSync BY TECHNOSYNC INNOVATIONS</footer>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            // Toggle password visibility
+            $(document).on("click", ".toggle-password", function () {
+                const targetId = $(this).data("target");
+                const $input = $("#" + targetId);
+                const $icon = $(this).find("i");
+
+                if ($input.attr("type") === "password") {
+                    $input.attr("type", "text");
+                    $icon.removeClass("fa-eye").addClass("fa-eye-slash");
+                } else {
+                    $input.attr("type", "password");
+                    $icon.removeClass("fa-eye-slash").addClass("fa-eye");
+                }
+            });
+            // Confirm Password Validation - Real-time check (Frontend only)
+            $("#regConfirmPassword").on("input", function () {
+                const password = $("#regPassword").val();
+                const confirmPassword = $(this).val();
+
+                if (confirmPassword.length > 0) {
+                    if (password !== confirmPassword) {
+                        $(this).css("border-color", "#dc3545");
+                        $(this).css("background", "#fff5f5");
+                        if ($("#confirmError").length === 0) {
+                            $(this).after('<div id="confirmError" class="feedback-message text-danger" style="display:block;"><i class="fas fa-times-circle"></i> Passwords do not match</div>');
+                        }
+                        $("#confirmSuccess").remove();
+                    } else {
+                        $(this).css("border-color", "#28a745");
+                        $(this).css("background", "#f0fff0");
+                        $("#confirmError").remove();
+                        if ($("#confirmSuccess").length === 0) {
+                            $(this).after('<div id="confirmSuccess" class="feedback-message text-success" style="display:block;"><i class="fas fa-check-circle"></i> Passwords match</div>');
+                        }
+                    }
+                } else {
+                    $(this).css("border-color", "#e8e8e8");
+                    $(this).css("background", "#fafafa");
+                    $("#confirmError").remove();
+                    $("#confirmSuccess").remove();
+                }
+            });
+
+            // Also validate when password changes
+            $("#regPassword").on("input", function () {
+                const confirmPassword = $("#regConfirmPassword").val();
+                if (confirmPassword.length > 0) {
+                    $("#regConfirmPassword").trigger("input");
+                }
+            });
+            // Show error/success messages
+            function showError(message) {
+                const $error = $("#regError");
+                $error.text(message).show();
+                setTimeout(() => $error.hide(), 5000);
+            }
+
+            function showSuccess(message) {
+                const $success = $("#regSuccess");
+                $success.text(message).show();
+                setTimeout(() => $success.hide(), 3000);
+            }
+
+            // Username Availability Check
+            let usernameTimer;
+            const usernameInput = document.getElementById('regUsername');
+            const feedback = document.getElementById('regUsernameFeedback');
+
+            usernameInput.addEventListener('input', function () {
+                const username = this.value.trim();
+
+                clearTimeout(usernameTimer);
+
+                if (username.length < 3) {
+                    feedback.innerHTML = '<i class="fas fa-times-circle"></i> Min 3 characters required';
+                    feedback.className = 'feedback-message text-danger';
+                    feedback.style.display = 'block';
+                    this.setCustomValidity('Too short');
+                    return;
+                }
+
+                feedback.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Checking availability...';
+                feedback.className = 'feedback-message text-muted';
+                feedback.style.display = 'block';
+
+                usernameTimer = setTimeout(function () {
+                    $.ajax({
+                        url: '@Url.Action("CheckUsername", "Auth")',
+                        type: "GET",
+                        data: { username: username },
+                        success: function (data) {
+                            if (data.available) {
+                                feedback.innerHTML = '<i class="fas fa-check-circle"></i> Username available';
+                                feedback.className = 'feedback-message text-success';
+                                usernameInput.setCustomValidity('');
+                            } else {
+                                feedback.innerHTML = '<i class="fas fa-times-circle"></i> Username already taken';
+                                feedback.className = 'feedback-message text-danger';
+                                usernameInput.setCustomValidity('Username is already taken');
+                            }
+                        },
+                        error: function () {
+                            feedback.style.display = 'none';
+                        }
+                    });
+                }, 500);
+            });
+
+            // Register functionality
+            $("#registerBtn").click(function () {
+                const fullName = $("#regFullName").val().trim();
+                const email = $("#regEmail").val().trim();
+                const mobile = $("#regMobile").val().trim();
+                const username = $("#regUsername").val().trim();
+                const password = $("#regPassword").val();
+                const usercode = $("#regUserCode").val();
+
+                // Validation
+                if (!fullName || !email || !mobile || !username || !password|| !usercode) {
+                    showError("⚠️ Please fill in all fields");
+                    return;
+                }
+
+                // Validate email
+                const emailPattern = /^[^\s@@]+@@[^\s@@]+\.[^\s@@]+$/;
+                if (!emailPattern.test(email)) {
+                    showError("⚠️ Please enter a valid email address");
+                    return;
+                }
+
+                // Validate mobile (10 digits)
+                if (!/^[0-9]{10}$/.test(mobile)) {
+                    showError("⚠️ Please enter a valid 10-digit mobile number");
+                    return;
+                }
+
+                // Validate password (minimum 6 characters)
+                if (password.length < 6) {
+                    showError("⚠️ Password must be at least 6 characters");
+                    return;
+                }
+                // Validate confirm password (Frontend only - NOT sent to backend)
+                const confirmPassword = $("#regConfirmPassword").val();
+                if (password !== confirmPassword) {
+                    showError("⚠️ Passwords do not match");
+                    $btn.prop("disabled", false).html('<i class="fas fa-rocket"></i> Start Free Trial');
+                    return;
+                }
+                // Disable button and show loading
+                const $btn = $(this);
+                $btn.prop("disabled", true).html('<i class="fas fa-spinner fa-spin"></i> Creating Account...');
+
+                $.ajax({
+                    url: '@Url.Action("Register", "Home")',
+                    type: "POST",
+                    contentType: "application/json",
+                    data: JSON.stringify({
+                        FullName: fullName,
+                        Email: email,
+                        MobileNo: mobile,
+                        Username: username,
+                        PasswordHash: password,
+                        UserCode: usercode
+                    }),
+                    success: function (res) {
+                        $btn.prop("disabled", false).html('<i class="fas fa-rocket"></i> Start Free Trial');
+
+                        if (res.success) {
+                            showSuccess("✅ Account created successfully! Redirecting to login...");
+                            setTimeout(function () {
+                                window.location.href = '@Url.Action("Index", "Home")';
+                            }, 2000);
+                        } else {
+                            showError(res.message || "Registration failed. Please try again.");
+                        }
+                    },
+                    error: function (err) {
+                        $btn.prop("disabled", false).html('<i class="fas fa-rocket"></i> Start Free Trial');
+
+                        let errorMessage = "Registration failed. Please try again.";
+                        if (err.responseJSON && err.responseJSON.message) {
+                            errorMessage = err.responseJSON.message;
+                        } else if (err.status === 0) {
+                            errorMessage = "Network error. Please check your connection.";
+                        }
+
+                        showError(errorMessage);
+                    }
+                });
+            });
+
+            // Allow pressing Enter to submit
+            $("#regFullName, #regEmail, #regMobile, #regUsername, #regPassword,#regUserCode,#regConfirmPassword").keypress(function (e) {
+                if (e.which === 13) {
+                    $("#registerBtn").click();
+                }
+            });
+
+            // Auto-focus on first field
+            setTimeout(() => {
+                $("#regFullName").focus();
+            }, 100);
+        });
+    </script>
+
+</body>
+</html>

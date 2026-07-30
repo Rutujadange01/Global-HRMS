@@ -1,0 +1,1452 @@
+﻿<!-- Employee Attendance Management System -->
+<section id="MasterSection">
+    <div class="container-fluid py-2 py-md-2">
+        <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+            <!-- Card Header -->
+            <div class="card-header bg-gradient-primary text-white py-2" style="background: linear-gradient(135deg, #FF3301 0%, #FF6B3D 100%);">
+                <div class="d-flex align-items-center justify-content-between">
+                    <div class="d-flex align-items-center">
+                        <div class="icon-container bg-white bg-opacity-25 rounded-circle p-2 me-2">
+                            <i class="bi bi-calendar-check fs-5"></i>
+                        </div>
+                        <div>
+                            <h2 class="h5 mb-0 fw-bold">Employee Punch Monitor</h2>
+                            <p class="mb-0 opacity-85 small">Track and manage employee attendance records</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-body p-2 p-md-3">
+                <!-- Search and Filter Section -->
+                <div class="row g-2 mb-3">
+                    <div class="col-12 col-md-3">
+                        <label class="form-label small fw-semibold mb-1">Punch Date</label>
+                        <div class="input-group input-group-sm">
+                            <input type="date" class="form-control form-control-sm" id="PunchDate" value="">
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6"></div> <!-- Empty column for alignment -->
+                </div>
+
+                <div class="row g-2 mb-3">
+                    <div class="col-12 col-md-6">
+                        <div class="input-group input-group-sm">
+                            <span class="input-group-text bg-light border-end-0">
+                                <i class="bi bi-search text-muted"></i>
+                            </span>
+                            <input type="text" id="searchAttendance" class="form-control form-control-sm border-start-0" placeholder="Search by employee name, ID, designation, or status...">
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-md-6 d-flex justify-content-end gap-1">
+                        <button id="btnSearch" class="btn btn-orange btn-sm px-3">
+                            <i class="bi bi-search me-1"></i> Search
+                        </button>
+                        <button id="btnResetFilters" class="btn btn-outline-orange btn-sm px-3">
+                            <i class="bi bi-arrow-clockwise me-1"></i> Reset
+                        </button>
+                        <button id="btnAddManual" class="btn btn-success btn-sm px-3">
+                            <i class="bi bi-plus-circle me-1"></i> Add Manual
+                        </button>
+                        <button id="btnExport" class="btn btn-outline-success btn-sm px-3">
+                            <i class="bi bi-download me-1"></i> Export
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Attendance Records Table -->
+                <div class="table-responsive" style="height: 380px; overflow-y: auto;">
+                    <table class="table table-hover table-sm align-middle mb-0" id="attendanceTable">
+                        <thead class="table-light sticky-top" style="top: 0; z-index: 10;">
+                            <tr>
+                                <th class="text-center" style="width: 40px;">SR No</th>
+                                <th>Date</th>
+                                <th>Emp Code</th>
+                                <th>Emp Name</th>
+                                <th>Company</th>
+                                <th>Designation</th>
+                                <th class="text-center">In Time</th>
+                                <th class="text-center">Out Time</th>
+                                <th class="text-center">Working Hours</th>
+                                <th class="text-center">Status</th>
+                                <th class="text-center">Late Minutes</th>
+                                <th class="text-center">Late Mark Count</th>
+                            </tr>
+                        </thead>
+                        <tbody id="attendanceTableBody">
+                            <!-- Data will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- No Data Message -->
+                <div id="noDataMessage" class="text-center py-5 d-none">
+                    <i class="bi bi-calendar-x text-muted" style="font-size: 3rem;"></i>
+                    <h5 class="text-muted mt-3">No attendance records found</h5>
+                    <p class="text-muted">Try different search criteria or add manual attendance records</p>
+                </div>
+
+                <!-- Total Records Count (Removed Pagination) -->
+                <div class="row mt-2">
+                    <div class="col-12">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div class="small text-muted" id="totalRecordsInfo">
+                                Total records: <span id="recordCount">0</span>
+                            </div>
+                            <div class="small text-muted" id="filteredRecordsInfo" style="display: none;">
+                                Filtered: <span id="filteredCount">0</span> of <span id="totalCount">0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Manual Attendance Entry Modal -->
+<div class="modal fade" id="manualAttendanceModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-md">
+        <div class="modal-content">
+            <div class="modal-header bg-orange text-white">
+                <h5 class="modal-title">Add Manual Attendance</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-2">
+                <form id="manualAttendanceForm">
+                    <input type="hidden" id="attendanceID" name="attendanceID">
+
+                    <div class="row g-2 mb-2">
+                        <div class="col-12 col-md-6">
+                            <label for="manualCompany" class="form-label small fw-semibold mb-1">
+                                <span class="text-orange">*</span> Company
+                            </label>
+                            <select class="form-select form-select-sm" id="manualCompany" name="manualCompany" required>
+                                <option value="">Select Company</option>
+                                <!-- Companies will be populated dynamically -->
+                            </select>
+                            <div class="invalid-feedback small">Please select a company.</div>
+                        </div>
+
+                        <div class="col-12 col-md-6">
+                            <label for="manualUser" class="form-label small fw-semibold mb-1">
+                                <span class="text-orange">*</span> User
+                            </label>
+                            <select class="form-select form-select-sm" id="manualUser" name="manualUser" required>
+                                <option value="">Select User</option>
+                                <!-- Users will be populated dynamically -->
+                            </select>
+                            <div class="invalid-feedback small">Please select a user.</div>
+                        </div>
+                    </div>
+
+                    <div class="row g-2 mb-2">
+                        <div class="col-12 col-md-6">
+                            <label for="PostingDate" class="form-label small fw-semibold mb-1">
+                                <span class="text-orange">*</span> Date
+                            </label>
+                            <input type="date" class="form-control form-control-sm" id="PostingDate" name="PostingDate" required>
+                            <div class="invalid-feedback small">Please select a date.</div>
+                        </div>
+                        <div class="col-12 col-md-6">
+                            <label for="manualType" class="form-label small fw-semibold mb-1">
+                                <span class="text-orange">*</span> Type
+                            </label>
+                            <select class="form-select form-select-sm" id="manualType" name="manualType" required>
+                                <option value="I">In</option>
+                                <option value="O">Out</option>
+                            </select>
+                            <div class="invalid-feedback small">Please select type.</div>
+                        </div>
+                    </div>
+
+                    <div class="row g-2 mb-2">
+                        <div class="col-12 col-md-6">
+                            <label for="manualTime" class="form-label small fw-semibold mb-1">
+                                <span class="text-orange">*</span> Time
+                            </label>
+                            <input type="time" class="form-control form-control-sm" id="manualTime" name="manualTime" required>
+                            <div class="invalid-feedback small">Please enter time.</div>
+                        </div>
+                    </div>
+
+                    <div class="row g-2 mb-2">
+                        <div class="col-12">
+                            <div class="alert alert-info py-2 small">
+                                <i class="bi bi-info-circle me-2"></i>
+                                Manual attendance entries override system records. Use for corrections or missing data.
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer py-2">
+                <button type="button" class="btn btn-outline-orange btn-sm" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-orange btn-sm" id="btnSaveManual">
+                    <i class="bi bi-save me-1"></i> Save Attendance
+                </button>
+                <button type="button" class="btn btn-danger btn-sm d-none" id="btnDeleteManual">
+                    <i class="bi bi-trash me-1"></i> Delete
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    #attendanceTable th {
+        position: relative;
+        cursor: pointer;
+        user-select: none;
+    }
+
+        #attendanceTable th:hover {
+            background-color: #f0f0f0;
+        }
+
+        #attendanceTable th.sort-asc {
+            background-color: #e9ecef;
+            border-bottom: 2px solid #FF3301;
+        }
+
+        #attendanceTable th.sort-desc {
+            background-color: #e9ecef;
+            border-bottom: 2px solid #FF3301;
+        }
+
+    .sort-indicator {
+        margin-left: 4px;
+        font-size: 0.8rem;
+        color: #FF3301;
+    }
+
+        #MasterSection .container-fluid {
+            height: 100%;
+        }
+
+        #MasterSection .card {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        #MasterSection .card-body {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+    /* Table container with fixed height and scroll */
+    .table-responsive {
+        flex: 1;
+        overflow-y: auto;
+        border: 1px solid #dee2e6;
+        border-radius: 0.375rem;
+    }
+
+        /* Custom scrollbar for table container */
+        .table-responsive::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .table-responsive::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+
+        .table-responsive::-webkit-scrollbar-thumb {
+            background: #ff6b3d;
+            border-radius: 10px;
+        }
+
+            .table-responsive::-webkit-scrollbar-thumb:hover {
+                background: #ff3301;
+            }
+
+    /* Custom Colors - Match Company Master */
+    .bg-orange {
+        background-color: #FF3301 !important;
+    }
+
+    .text-orange {
+        color: #FF3301 !important;
+    }
+
+    .btn-orange {
+        background-color: #FF3301 !important;
+        border-color: #FF3301 !important;
+        color: white !important;
+    }
+
+        .btn-orange:hover {
+            background-color: #e52e00 !important;
+            border-color: #e52e00 !important;
+            color: white !important;
+        }
+
+    .btn-outline-orange {
+        color: #FF3301 !important;
+        border-color: #FF3301 !important;
+    }
+
+        .btn-outline-orange:hover {
+            background-color: #FF3301 !important;
+            color: white !important;
+        }
+
+    /* Status badges */
+    .status-present {
+        background-color: #d1e7dd;
+        color: #0f5132;
+    }
+
+    .status-absent {
+        background-color: #f8d7da;
+        color: #842029;
+    }
+
+    .status-late {
+        background-color: #fff3cd;
+        color: #664d03;
+    }
+
+    .status-halfday {
+        background-color: #cff4fc;
+        color: #055160;
+    }
+
+    .status-leave {
+        background-color: #d8f5e8;
+        color: #0c4128;
+    }
+
+    /* Table styling */
+    #attendanceTable {
+        width: 100%;
+        margin-bottom: 0;
+    }
+
+        #attendanceTable th {
+            position: sticky;
+            top: 0;
+            background-color: #f8f9fa;
+            z-index: 5;
+            font-weight: 600;
+            white-space: nowrap;
+            padding: 0.75rem 0.5rem;
+            font-size: 0.85rem;
+            border-bottom: 2px solid #dee2e6;
+        }
+
+        #attendanceTable td {
+            white-space: nowrap;
+            padding: 0.5rem 0.375rem;
+            font-size: 0.8rem;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        #attendanceTable tbody tr:hover {
+            background-color: rgba(255, 107, 61, 0.05);
+        }
+
+    /* Late Mark Count styling */
+    .late-mark-high {
+        background-color: #f8d7da !important;
+        color: #721c24 !important;
+        font-weight: bold;
+    }
+
+    /* Form controls */
+    .form-control-sm {
+        height: calc(1.8rem + 2px) !important;
+        padding: 0.25rem 0.5rem !important;
+        font-size: 0.8rem !important;
+        line-height: 1.3 !important;
+    }
+
+    .form-select-sm {
+        height: calc(1.8rem + 2px) !important;
+        padding: 0.25rem 0.5rem 0.25rem 0.5rem !important;
+        font-size: 0.8rem !important;
+        line-height: 1.3 !important;
+    }
+
+    .form-label {
+        margin-bottom: 0.25rem !important;
+    }
+
+    /* Modal styling */
+    .modal-content {
+        border-radius: 0.5rem;
+        border: none;
+    }
+
+    .modal-header {
+        border-bottom: 1px solid rgba(255,255,255,0.2);
+    }
+
+    /* Highlight search term */
+    mark {
+        background-color: #ffd700;
+        padding: 0 2px;
+        border-radius: 2px;
+    }
+
+    /* Responsive adjustments */
+    @@media (max-width: 768px) {
+            #MasterSection .card-body {
+                max-height: none;
+            }
+
+        .container-fluid {
+            padding-left: 5px !important;
+            padding-right: 5px !important;
+        }
+        /* Hide less important columns on mobile */
+        #attendanceTable th:nth-child(5), /* Company */
+        #attendanceTable td:nth-child(5),
+        #attendanceTable th:nth-child(6), /* Designation */
+        #attendanceTable td:nth-child(6),
+        #attendanceTable th:nth-child(10), /* Late Minutes */
+        #attendanceTable td:nth-child(10),
+        #attendanceTable th:nth-child(12), /* Late Mark Count */
+        #attendanceTable td:nth-child(12) {
+            display: none;
+        }
+    }
+
+
+    @@media (max-width: 576px) {
+            #MasterSection .card {
+                margin: 0 !important;
+                border-radius: 0.5rem !important;
+                min-height: auto;
+                max-height: none;
+            }
+
+            #MasterSection .card-body {
+                max-height: none;
+                overflow-y: visible;
+            }
+
+        .table-responsive {
+            height: 300px !important;
+        }
+    }
+</style>
+<script>
+    $(document).ready(function() {
+        // Global variables
+        let currentFilters = {};
+        let allAttendanceData = [];
+        let filteredAttendanceData = [];
+        let companies = [];
+        let users = [];
+        let searchTimeout;
+
+        // Sorting variables
+        let currentSortColumn = '';
+        let currentSortDirection = 'asc'; // 'asc' or 'desc'
+
+        function initializeAttendanceSystem() {
+            // Set default dates (today and 7 days ago)
+            const today = new Date();
+            const sevenDaysAgo = new Date();
+            sevenDaysAgo.setDate(today.getDate() - 1);
+
+            $('#PunchDate').val(formatDate(sevenDaysAgo));
+            loadCompanies();
+            loadUsers();
+
+            // Load attendance data with initial date range
+            loadAttendanceData();
+
+            // Setup event listeners
+            setupEventListeners();
+        }
+
+        // Format date to YYYY-MM-DD
+        function formatDate(date) {
+            return date.toISOString().split('T')[0];
+        }
+
+        // Format time from 12-hour to 24-hour format
+        function convertTo24Hour(time12h) {
+            if (!time12h || time12h === '--:--') return '--:--';
+
+            const [time, modifier] = time12h.split(/(AM|PM)/i);
+            let [hours, minutes] = time.split(':');
+
+            if (hours === '12') {
+                hours = '00';
+            }
+
+            if (modifier && modifier.toUpperCase() === 'PM') {
+                hours = parseInt(hours, 10) + 12;
+            }
+
+            return `${hours.toString().padStart(2, '0')}:${minutes}`;
+        }
+
+        // Format time for display (24-hour format)
+        function formatTimeForDisplay(time) {
+            if (!time || time === '--:--') return '--:--';
+
+            // Check if already in 24-hour format
+            if (time.includes('AM') || time.includes('PM')) {
+                return convertTo24Hour(time);
+            }
+
+            // Return as-is if already in 24-hour format
+            return time;
+        }
+
+        // Load companies dropdown
+        function loadCompanies() {
+            $.ajax({
+                url: '/Masters/GETCOMPANY',
+                type: 'GET',
+                success: function(response) {
+                    if (response && response.length > 0) {
+                        companies = response;
+                        populateCompaniesDropdown();
+                    } else {
+                        companies = [{ CompanyID: 1, CompanyName: 'Demo Company' }];
+                        populateCompaniesDropdown();
+                    }
+                },
+                error: function() {
+                    companies = [{ CompanyID: 1, CompanyName: 'Demo Company' }];
+                    populateCompaniesDropdown();
+                }
+            });
+        }
+
+        function populateCompaniesDropdown() {
+            const companySelect = $('#manualCompany');
+
+            let html = '<option value="">Select Company</option>';
+            companies.forEach(company => {
+                html += `<option value="${company.CompanyID}">${company.CompanyName}</option>`;
+            });
+
+            companySelect.html(html);
+        }
+
+        // Load users dropdown
+        function loadUsers() {
+            $.ajax({
+                url: '@Url.Action("GETUSERSE", "Masters")',
+                type: 'GET',
+                success: function(response) {
+                    if (response && response.length > 0) {
+                        users = response;
+                        populateUsersDropdown();
+                    } else {
+                        populateUsersDropdown();
+                    }
+                },
+                error: function() {
+                    populateUsersDropdown();
+                }
+            });
+        }
+
+        function populateUsersDropdown() {
+            const userSelect = $('#manualUser');
+
+            let html = '<option value="">Select User</option>';
+            users.forEach(user => {
+                const UserID = user.UserID;
+                const displayName = user.FullName || user.UserName || user.UserID;
+                const userCode = user.UserCode || user.UserID;
+                html += `<option value="${UserID}">${displayName} (${userCode})</option>`;
+            });
+
+            userSelect.html(html);
+        }
+
+        // Load attendance data - pass PunchDate and ToDate to API
+        function loadAttendanceData() {
+            // Show loading state
+            const tbody = $('#attendanceTableBody');
+            tbody.html(`
+                <tr>
+                    <td colspan="12" class="text-center py-4">
+                        <span class="spinner-border spinner-border-sm me-2"></span>
+                        Loading attendance data...
+                    </td>
+                </tr>
+            `);
+
+            // Get PunchDate and ToDate for API call
+            const PunchDate = $('#PunchDate').val();
+            // Call API to get attendance data with date range parameters
+            $.ajax({
+                url: '@Url.Action("AllUERSATTENCE", "Masters")',
+                type: 'GET',
+                data: { PunchDate: PunchDate},
+                success: function(response) {
+                    if (response && response.length > 0) {
+                        console.log(response)
+                        allAttendanceData = response;
+                        // Reset sorting
+                        currentSortColumn = '';
+                        currentSortDirection = 'asc';
+                        // Apply all filters locally
+                        applyLocalFilters();
+                    } else {
+                        allAttendanceData = [];
+                        filteredAttendanceData = [];
+                        renderAttendanceTable();
+                        $('#noDataMessage').removeClass('d-none');
+                        updateRecordCount();
+                    }
+                },
+                error: function(xhr, status, error) {
+                    console.error('Error loading attendance data:', error);
+                    allAttendanceData = [];
+                    filteredAttendanceData = [];
+                    renderAttendanceTable();
+                    $('#noDataMessage').removeClass('d-none');
+                    updateRecordCount();
+                    showToast('Error', 'Failed to load attendance data', 'error');
+                }
+            });
+        }
+
+        // Apply all filters locally (search)
+        function applyLocalFilters() {
+            if (allAttendanceData.length === 0) {
+                filteredAttendanceData = [];
+                renderAttendanceTable();
+                $('#noDataMessage').removeClass('d-none');
+                updateRecordCount();
+                return;
+            }
+
+            $('#noDataMessage').addClass('d-none');
+
+            // Get filter values
+            const filters = {
+                search: $('#searchAttendance').val()
+            };
+
+            currentFilters = filters;
+
+            // Start with all data
+            let filteredData = [...allAttendanceData];
+
+            // Apply search filter
+            if (filters.search && filters.search.trim() !== '') {
+                const searchTerm = filters.search.toLowerCase().trim();
+                filteredData = filteredData.filter(item => {
+                    return (
+                        (item["Emp Code"] && item["Emp Code"].toLowerCase().includes(searchTerm)) ||
+                        (item["Emp Name"] && item["Emp Name"].toLowerCase().includes(searchTerm)) ||
+                        (item.Company && item.Company.toLowerCase().includes(searchTerm)) ||
+                        (item.Designation && item.Designation.toLowerCase().includes(searchTerm)) ||
+                        (item.Status && item.Status.toLowerCase().includes(searchTerm))
+                    );
+                });
+            }
+
+            // Apply sorting if a column is selected
+            if (currentSortColumn) {
+                filteredData = sortData(filteredData, currentSortColumn, currentSortDirection);
+            }
+
+            filteredAttendanceData = filteredData;
+
+            // Render ALL filtered data on single page
+            renderAttendanceTable();
+            updateRecordCount();
+        }
+
+        // Sort data based on column and direction
+        function sortData(data, column, direction) {
+            return data.sort((a, b) => {
+                let valueA = getSortValue(a, column);
+                let valueB = getSortValue(b, column);
+
+                // Handle null/undefined values
+                if (valueA === null || valueA === undefined) valueA = '';
+                if (valueB === null || valueB === undefined) valueB = '';
+
+                // Convert to string for comparison
+                valueA = valueA.toString().toLowerCase();
+                valueB = valueB.toString().toLowerCase();
+
+                // For numeric columns, convert to numbers
+                if (column === 'Late Minutes' || column === 'Working Hours' || column === 'Late Mark Count') {
+                    // Extract numbers from working hours string (e.g., "8h 30m")
+                    if (column === 'Working Hours') {
+                        const hoursA = extractWorkingHours(valueA);
+                        const hoursB = extractWorkingHours(valueB);
+                        return direction === 'asc' ? hoursA - hoursB : hoursB - hoursA;
+                    }
+
+                    // For late minutes and late mark count, convert to number
+                    valueA = parseFloat(valueA) || 0;
+                    valueB = parseFloat(valueB) || 0;
+                    return direction === 'asc' ? valueA - valueB : valueB - valueA;
+                }
+
+                // For time columns
+                if (column === 'In Time' || column === 'Out Time') {
+                    const timeA = convertTimeToMinutes(valueA);
+                    const timeB = convertTimeToMinutes(valueB);
+                    return direction === 'asc' ? timeA - timeB : timeB - timeA;
+                }
+
+                // For date columns
+                if (column === 'Date') {
+                    const dateA = new Date(valueA);
+                    const dateB = new Date(valueB);
+                    return direction === 'asc' ? dateA - dateB : dateB - dateA;
+                }
+
+                // For string comparison
+                if (valueA < valueB) return direction === 'asc' ? -1 : 1;
+                if (valueA > valueB) return direction === 'asc' ? 1 : -1;
+                return 0;
+            });
+        }
+
+        // Get sort value based on column name
+        function getSortValue(item, column) {
+            switch(column) {
+                case '#': return item.rowIndex || 0;
+                case 'Date':
+                    const punchDate = $('#PunchDate').val();
+                    return punchDate || '';
+                case 'Emp Code': return item["Emp Code"] || '';
+                case 'Emp Name': return item["Emp Name"] || '';
+                case 'Company': return item.Company || '';
+                case 'Designation': return item.Designation || '';
+                case 'In Time': return formatTimeForDisplay(item.InTime) || '';
+                case 'Out Time': return formatTimeForDisplay(item.OutTime) || '';
+                case 'Working Hours':
+                    const inTime = formatTimeForDisplay(item.InTime);
+                    const outTime = formatTimeForDisplay(item.OutTime);
+                    return calculateWorkingHours(inTime, outTime);
+                case 'Status': return item.Status || '';
+                case 'Late Minutes':
+                    const time = formatTimeForDisplay(item.InTime);
+                    return calculateLateMinutes(time);
+                case 'Late Mark Count':
+                    const empCode = item["Emp Code"] || item.UserCode || '';
+                    const currentDate = item.Date ? formatDateForLateMark(new Date(item.Date)) :
+                                      (item.PostingDate ? formatDateForLateMark(new Date(item.PostingDate)) :
+                                      formatDateForLateMark(new Date($('#PunchDate').val())));
+
+                    const lateMarkCounts = calculateLateMarkCounts(filteredAttendanceData);
+                    const employeeLateMarks = lateMarkCounts[empCode];
+                    return (employeeLateMarks && employeeLateMarks[currentDate]) ? employeeLateMarks[currentDate] : 0;
+                default: return '';
+            }
+        }
+
+        // Extract working hours from string (e.g., "8h 30m")
+        function extractWorkingHours(workingHoursStr) {
+            if (!workingHoursStr || workingHoursStr === '0h 0m' || workingHoursStr === '--:--') {
+                return 0;
+            }
+
+            const match = workingHoursStr.match(/(\d+)h\s*(\d+)m/);
+            if (match) {
+                const hours = parseInt(match[1]) || 0;
+                const minutes = parseInt(match[2]) || 0;
+                return hours * 60 + minutes; // Convert to total minutes
+            }
+            return 0;
+        }
+
+        // Convert time string to minutes (e.g., "09:15" to 555)
+        function convertTimeToMinutes(timeStr) {
+            if (!timeStr || timeStr === '--:--') return 0;
+
+            const parts = timeStr.split(':');
+            if (parts.length >= 2) {
+                const hours = parseInt(parts[0]) || 0;
+                const minutes = parseInt(parts[1]) || 0;
+                return hours * 60 + minutes;
+            }
+            return 0;
+        }
+
+        // Update record count display
+        function updateRecordCount() {
+            const totalCount = allAttendanceData.length;
+            const filteredCount = filteredAttendanceData.length;
+
+            $('#recordCount').text(totalCount);
+            $('#totalCount').text(totalCount);
+            $('#filteredCount').text(filteredCount);
+
+            if (filteredCount < totalCount && filteredCount > 0) {
+                $('#filteredRecordsInfo').show();
+            } else {
+                $('#filteredRecordsInfo').hide();
+            }
+        }
+
+         // Function to calculate Late Mark Count for all employees
+    function calculateLateMarkCounts(attendanceData) {
+        const lateMarkCounts = {};
+
+        // First, group data by employee code
+        const dataByEmployee = {};
+
+        attendanceData.forEach(item => {
+            const empCode = item["Emp Code"] || item.UserCode;
+            if (!empCode) return;
+
+            if (!dataByEmployee[empCode]) {
+                dataByEmployee[empCode] = [];
+            }
+
+            // Get the date for this record
+            const recordDate = item.Date ? new Date(item.Date) :
+                             (item.PostingDate ? new Date(item.PostingDate) :
+                             new Date($('#PunchDate').val()));
+
+            // Get status and in time
+            const status = item.Status || '';
+            const inTime = formatTimeForDisplay(item.InTime);
+
+            // Check if it's late
+            const isLate = status.toLowerCase() === 'late' ||
+                          (inTime !== '--:--' && calculateLateMinutes(inTime) > 0);
+
+            dataByEmployee[empCode].push({
+                date: recordDate,
+                isLate: isLate,
+                originalItem: item // Keep reference to original data
+            });
+        });
+
+        // For each employee, sort their records by date
+        Object.keys(dataByEmployee).forEach(empCode => {
+            // Sort by date
+            dataByEmployee[empCode].sort((a, b) => a.date - b.date);
+
+            // Initialize late mark counts for this employee
+            lateMarkCounts[empCode] = {};
+
+            let consecutiveLateCount = 0;
+            let previousDate = null;
+            let previousWasLate = false;
+
+            // Process each record in chronological order
+            dataByEmployee[empCode].forEach((record, index) => {
+                const currentDate = formatDateForLateMark(record.date);
+
+                if (record.isLate) {
+                    // Check if this is consecutive to previous late
+                    if (previousDate && previousWasLate) {
+                        const prevDate = new Date(previousDate);
+                        const currDate = new Date(currentDate);
+
+                        // Calculate day difference
+                        const dayDiff = Math.floor((currDate - prevDate) / (1000 * 60 * 60 * 24));
+
+                        if (dayDiff === 1) {
+                            // Consecutive day - increment count
+                            consecutiveLateCount++;
+                        } else {
+                            // Not consecutive - reset to 1
+                            consecutiveLateCount = 1;
+                        }
+                    } else {
+                        // First late or previous not late
+                        consecutiveLateCount = 1;
+                    }
+
+                    lateMarkCounts[empCode][currentDate] = consecutiveLateCount;
+                    previousWasLate = true;
+                } else {
+                    // Not late - reset counter
+                    consecutiveLateCount = 0;
+                    lateMarkCounts[empCode][currentDate] = 0;
+                    previousWasLate = false;
+                }
+
+                // Update previous date
+                previousDate = currentDate;
+            });
+        });
+
+        return lateMarkCounts;
+    }
+
+    // Get late mark count for specific employee and date
+    function getLateMarkCountForEmployee(empCode, date, lateMarkCounts) {
+        if (!empCode || !date || !lateMarkCounts[empCode]) {
+            return 0;
+        }
+
+        const formattedDate = formatDateForLateMark(new Date(date));
+        return lateMarkCounts[empCode][formattedDate] || 0;
+    }
+
+        // Helper function to format date for late mark counting
+        function formatDateForLateMark(date) {
+            return date.toISOString().split('T')[0]; // YYYY-MM-DD
+        }
+
+          // Render attendance table with Late Mark Count
+    function renderAttendanceTable() {
+        const tbody = $('#attendanceTableBody');
+
+        if (filteredAttendanceData.length === 0) {
+            $('#noDataMessage').removeClass('d-none');
+            tbody.html('');
+            return;
+        }
+
+        $('#noDataMessage').addClass('d-none');
+
+        const searchTerm = currentFilters.search ? currentFilters.search.trim() : '';
+
+        // Calculate late mark counts for all employees
+        const lateMarkCounts = calculateLateMarkCounts(filteredAttendanceData);
+
+        let html = '';
+        filteredAttendanceData.forEach((item, index) => {
+            const rowNumber = index + 1;
+            const statusClass = getStatusClass(item.Status);
+
+            // Format times for display
+            const inTime = formatTimeForDisplay(item.InTime);
+            const outTime = formatTimeForDisplay(item.OutTime);
+            const workingHours = calculateWorkingHours(inTime, outTime);
+            const lateMinutes = calculateLateMinutes(inTime);
+
+            // Get employee code and date
+            const empCode = item["Emp Code"] || item.UserCode || '-';
+            const currentDate = item.Date || item.PostingDate || $('#PunchDate').val();
+
+            // Get late mark count
+            let lateMarkCount = getLateMarkCountForEmployee(empCode, currentDate, lateMarkCounts);
+
+            // Format date for display
+            const date = currentDate ? formatDisplayDate(new Date(currentDate)) :
+                         formatDisplayDate(new Date($('#PunchDate').val()));
+
+            // Apply highlighting to all text fields
+            const empCodeDisplay = highlightText(empCode, searchTerm);
+            const empName = highlightText(item["Emp Name"] || item.UserName || '-', searchTerm);
+            const company = highlightText(item.Company || '-', searchTerm);
+            const designation = highlightText(item.Designation || '-', searchTerm);
+            const status = highlightText(item.Status || '-', searchTerm);
+
+            // Determine if late mark count should be highlighted
+            let lateMarkDisplay = '<span class="text-muted">-</span>';
+            if (lateMarkCount > 0) {
+                let badgeClass = 'bg-warning text-dark';
+                if (lateMarkCount >= 3) {
+                    badgeClass = 'bg-danger text-white';
+                } else if (lateMarkCount >= 2) {
+                    badgeClass = 'bg-warning text-dark';
+                } else {
+                    badgeClass = 'bg-info text-white';
+                }
+
+                lateMarkDisplay = `<span class="badge ${badgeClass}">${lateMarkCount}</span>`;
+            }
+
+            html += `
+                <tr>
+                    <td class="text-center align-middle small">${rowNumber}</td>
+                    <td class="align-middle small">${date}</td>
+                    <td class="align-middle">
+                        <span class="fw-semibold small">${empCodeDisplay}</span>
+                    </td>
+                    <td class="align-middle small">${empName}</td>
+                    <td class="align-middle small">${company}</td>
+                    <td class="align-middle small">${designation}</td>
+                    <td class="text-center align-middle small">${inTime}</td>
+                    <td class="text-center align-middle small">${outTime}</td>
+                    <td class="text-center align-middle small">${workingHours}</td>
+                    <td class="text-center align-middle">
+                        <span class="badge ${statusClass} small">${status}</span>
+                    </td>
+                    <td class="text-center align-middle small">${lateMinutes > 0 ? lateMinutes + ' min' : '-'}</td>
+                    <td class="text-center align-middle">${lateMarkDisplay}</td>
+                </tr>
+            `;
+        });
+
+        tbody.html(html);
+
+        // Update sorting indicators
+        updateSortingIndicators();
+    }
+        // Update sorting indicators in table headers
+        function updateSortingIndicators() {
+            // Remove all sorting indicators first
+            $('#attendanceTable th').each(function() {
+                $(this).find('.sort-indicator').remove();
+                $(this).removeClass('sort-asc sort-desc');
+            });
+
+            // If a column is being sorted, add indicator
+            if (currentSortColumn) {
+                const header = $(`#attendanceTable th:contains('${currentSortColumn}')`).first();
+                if (header.length) {
+                    const indicator = currentSortDirection === 'asc' ?
+                        ' <i class="bi bi-sort-up sort-indicator"></i>' :
+                        ' <i class="bi bi-sort-down sort-indicator"></i>';
+
+                    header.append(indicator);
+                    header.addClass(currentSortDirection === 'asc' ? 'sort-asc' : 'sort-desc');
+                }
+            }
+        }
+
+        // Highlight text with search term (case-insensitive)
+        function highlightText(text, searchTerm) {
+            if (!text || !searchTerm || searchTerm.trim() === '') {
+                return escapeHtml(text || '');
+            }
+
+            const escapedText = escapeHtml(text.toString());
+            const escapedSearchTerm = escapeHtml(searchTerm);
+
+            // Create regex for case-insensitive search
+            const regex = new RegExp(`(${escapedSearchTerm.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
+
+            return escapedText.replace(regex, '<mark class="bg-warning px-1 rounded">$1</mark>');
+        }
+
+        // Calculate working hours
+        function calculateWorkingHours(inTime, outTime) {
+            if (inTime === '--:--' || outTime === '--:--') {
+                return '0h 0m';
+            }
+
+            try {
+                const [inHour, inMinute] = inTime.split(':').map(Number);
+                const [outHour, outMinute] = outTime.split(':').map(Number);
+
+                let totalMinutes = (outHour * 60 + outMinute) - (inHour * 60 + inMinute);
+
+                // If out time is before in time (overnight shift)
+                if (totalMinutes < 0) {
+                    totalMinutes += 24 * 60; // Add 24 hours
+                }
+
+                const hours = Math.floor(totalMinutes / 60);
+                const minutes = totalMinutes % 60;
+
+                return `${hours}h ${minutes}m`;
+            } catch (error) {
+                return '--:--';
+            }
+        }
+
+        // Calculate late minutes (assuming standard start time at 9:00 AM)
+        function calculateLateMinutes(inTime) {
+            if (inTime === '--:--') return 0;
+
+            try {
+                const [hour, minute] = inTime.split(':').map(Number);
+
+                // Standard start time: 9:00 AM
+                const standardStartHour = 9;
+                const standardStartMinute = 0;
+
+                const totalInMinutes = hour * 60 + minute;
+                const totalStandardMinutes = standardStartHour * 60 + standardStartMinute;
+
+                const lateMinutes = totalInMinutes - totalStandardMinutes;
+
+                return lateMinutes > 0 ? lateMinutes : 0;
+            } catch (error) {
+                return 0;
+            }
+        }
+
+        // Format date for display
+        function formatDisplayDate(date) {
+            return date.toLocaleDateString('en-GB', {
+                day: '2-digit',
+                month: '2-digit',
+                year: 'numeric'
+            });
+        }
+
+        // Escape HTML special characters
+        function escapeHtml(text) {
+            if (!text) return '';
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // Get status class
+        function getStatusClass(status) {
+            if (!status) return 'bg-secondary';
+
+            switch(status.toLowerCase()) {
+                case 'present': return 'status-present';
+                case 'absent': return 'status-absent';
+                case 'late': return 'status-late';
+                case 'half day': case 'halfday': return 'status-halfday';
+                case 'leave': return 'status-leave';
+                default: return 'bg-secondary';
+            }
+        }
+
+        // Setup event listeners
+        function setupEventListeners() {
+            // Search button - apply local filters only
+            $('#btnSearch').click(function() {
+                applyLocalFilters();
+            });
+
+            // Reset filters button
+            $('#btnResetFilters').click(function() {
+                const today = new Date();
+                const sevenDaysAgo = new Date();
+                sevenDaysAgo.setDate(today.getDate() - 7);
+                $('#PunchDate').val(formatDate(sevenDaysAgo));
+                $('#toDate').val(formatDate(today));
+                $('#searchAttendance').val('');
+                currentFilters = {};
+                currentSortColumn = '';
+                currentSortDirection = 'asc';
+                loadAttendanceData();
+            });
+            
+            // Add manual button
+            $('#btnAddManual').click(function() {
+                $('#manualAttendanceForm')[0].reset();
+                $('#attendanceID').val('');
+                $('#btnDeleteManual').addClass('d-none');
+                $('#PostingDate').val(formatDate(new Date()));
+                $('#manualTime').val('09:00');
+                $('#manualType').val('I');
+                $('#manualAttendanceModal').modal('show');
+            });
+
+            // Export button
+            $('#btnExport').click(function() {
+                exportAttendanceData();
+            });
+
+            // Company change - filter users by company
+            $('#manualCompany').change(function() {
+                const companyId = $(this).val();
+                filterUsersByCompany(companyId);
+            });
+
+            // Save manual attendance
+            $('#btnSaveManual').click(function() {
+                saveManualAttendance();
+            });
+
+            // Delete manual attendance
+            $('#btnDeleteManual').click(function() {
+                deleteManualAttendance();
+            });
+
+            // Enter key in search - apply filtering
+            $('#searchAttendance').keypress(function(e) {
+                if (e.which === 13) { // Enter key
+                    applyLocalFilters();
+                }
+            });
+
+            // Real-time search as user types
+            $('#searchAttendance').on('input', function() {
+                const searchTerm = $(this).val().trim();
+
+                // Clear previous timeout
+                if (searchTimeout) {
+                    clearTimeout(searchTimeout);
+                }
+
+                // Debounce the search
+                searchTimeout = setTimeout(function() {
+                    applyLocalFilters();
+                }, 300);
+            });
+
+            // Clear search when clicking X in search box
+            $('#searchAttendance').on('search', function() {
+                if ($(this).val() === '') {
+                    applyLocalFilters();
+                }
+            });
+
+            // Sorting on table headers
+            $('#attendanceTable th').click(function() {
+                const columnText = $(this).text().trim();
+
+                // If clicking the same column, toggle direction
+                if (currentSortColumn === columnText) {
+                    currentSortDirection = currentSortDirection === 'asc' ? 'desc' : 'asc';
+                } else {
+                    // New column, start with ascending
+                    currentSortColumn = columnText;
+                    currentSortDirection = 'asc';
+                }
+
+                // Apply sorting
+                applyLocalFilters();
+            });
+
+            // Make table headers clickable with cursor pointer
+            $('#attendanceTable th').css('cursor', 'pointer');
+        }
+
+        // Filter users by company
+        function filterUsersByCompany(companyId) {
+            if (!companyId) {
+                // If no company selected, show all users
+                populateUsersDropdown();
+                return;
+            }
+
+            $.ajax({
+                url: '@Url.Action("GETUSERSE", "Masters")',
+                type: 'GET',
+                contentType: "application/json; charset=utf-8",
+                success: function(response) {
+                    if (response && response.length > 0) {
+                        const userSelect = $('#manualUser');
+                        let html = '<option value="">Select User</option>';
+                        response.forEach(user => {
+                            const displayName = user.FullName || user.UserName || user.UserID;
+                            const userCode = user.UserID;
+                            html += `<option value="${userCode}">${displayName} (${userCode})</option>`;
+                        });
+                        userSelect.html(html);
+                    } else {
+                        $('#manualUser').html('<option value="">No users found for this company</option>');
+                    }
+                },
+                error: function() {
+                    $('#manualUser').html('<option value="">Error loading users</option>');
+                }
+            });
+        }
+
+        // Save manual attendance
+        function saveManualAttendance() {
+            const form = $('#manualAttendanceForm')[0];
+            if (!form.checkValidity()) {
+                form.classList.add('was-validated');
+                return;
+            }
+
+            // Get selected company data
+            const selectedCompanyId = $('#manualCompany').val();
+            const selectedCompany = companies.find(c => c.CompanyID == selectedCompanyId);
+
+            if (!selectedCompany) {
+                showToast('Error', 'Please select a valid company', 'error');
+                return;
+            }
+
+            // Prepare data - matching your database structure
+            const attendanceData = {
+                CompanyID: selectedCompanyId,
+                MPunchID: $('#attendanceID').val() || 0,
+                UserID: $('#manualUser').val(),
+                PostingDate: $('#PostingDate').val(),
+                UserName: getSelectedUserName(),
+                Time: $('#manualTime').val(),
+                Type: $('#manualType').val(),
+                Flag:"M",
+                // Add only location data from company
+                Longitude: selectedCompany.Longitude || '',
+                Latitude: selectedCompany.Latitude || '',
+                Location: selectedCompany.Location || '',
+                Photo: ''
+            };
+
+            // Call API to save attendance
+            $.ajax({
+                url: '@Url.Action("SaveManualAttendence", "Masters")',
+                type: 'POST',
+                contentType: 'application/json',
+                data: JSON.stringify(attendanceData),
+                success: function(response) {
+                    if (response.success) {
+                        // Close modal
+                        $('#manualAttendanceModal').modal('hide');
+
+                        // Reload attendance data with current date
+                        loadAttendanceData();
+
+                        showToast('Success', 'Attendance saved successfully', 'success');
+                    } else {
+                        showToast('Error', response.message || 'Failed to save attendance', 'error');
+                    }
+                },
+                error: function() {
+                    showToast('Error', 'Failed to save attendance', 'error');
+                }
+            });
+        }
+
+        function getSelectedUserName() {
+            const selectedUserId = $('#manualUser').val();
+            const user = users.find(u => String(u.UserID) === String(selectedUserId));
+            return user ? user.FullName : '';
+        }
+
+        // Delete manual attendance
+        function deleteManualAttendance() {
+            const attendanceId = $('#attendanceID').val();
+            if (!attendanceId) return;
+
+            if (confirm('Are you sure you want to delete this attendance record?')) {
+                $.ajax({
+                    url: '/Masters/DeleteAttendance',
+                    type: 'POST',
+                    data: { attendanceId: attendanceId },
+                    success: function(response) {
+                        if (response.success) {
+                            $('#manualAttendanceModal').modal('hide');
+                            loadAttendanceData();
+                            showToast('Success', 'Attendance record deleted', 'success');
+                        } else {
+                            showToast('Error', response.message || 'Failed to delete attendance', 'error');
+                        }
+                    },
+                    error: function() {
+                        showToast('Error', 'Failed to delete attendance record', 'error');
+                    }
+                });
+            }
+        }
+
+        // Export attendance data
+        function exportAttendanceData() {
+            if (filteredAttendanceData.length === 0) {
+                showToast('No Data', 'No attendance records to export', 'warning');
+                return;
+            }
+
+            // Calculate late mark counts for export
+            const lateMarkCounts = calculateLateMarkCounts(filteredAttendanceData);
+
+            // Prepare data for export
+            const exportData = filteredAttendanceData.map(item => {
+                const empCode = item["Emp Code"] || item.UserCode || '-';
+                const currentDate = item.Date ? formatDateForLateMark(new Date(item.Date)) :
+                                  (item.PostingDate ? formatDateForLateMark(new Date(item.PostingDate)) :
+                                  formatDateForLateMark(new Date($('#PunchDate').val())));
+
+                // Get late mark count
+                let lateMarkCount = '-';
+                const employeeLateMarks = lateMarkCounts[empCode];
+                if (employeeLateMarks && employeeLateMarks[currentDate]) {
+                    lateMarkCount = employeeLateMarks[currentDate];
+                }
+
+                return {
+                    Date: $('#punchDate').val() ? formatDisplayDate(new Date($('#punchDate').val())) : '-',
+                    EmpCode: empCode,
+                    EmpName: item["Emp Name"] || '-',
+                    Company: item.Company || '-',
+                    Designation: item.Designation || '-',
+                    InTime: formatTimeForDisplay(item.InTime),
+                    OutTime: formatTimeForDisplay(item.OutTime),
+                    WorkingHours: calculateWorkingHours(
+                        formatTimeForDisplay(item.InTime),
+                        formatTimeForDisplay(item.OutTime)
+                    ),
+                    Status: item.Status || '-',
+                    LateMinutes: calculateLateMinutes(formatTimeForDisplay(item.InTime)),
+                    LateMarkCount: lateMarkCount
+                };
+            });
+
+            // Convert to CSV
+            const csv = convertToCSV(exportData);
+            const filename = `attendance_${$('#punchDate').val() || 'export'}.csv`;
+            downloadCSV(csv, filename);
+
+            showToast('Export Complete', 'Attendance data exported successfully', 'success');
+        }
+
+        // Convert array to CSV
+        function convertToCSV(data) {
+            if (data.length === 0) return '';
+
+            const headers = Object.keys(data[0]);
+            const csvRows = [
+                headers.join(','),
+                ...data.map(row => headers.map(header => {
+                    const cell = row[header] === null || row[header] === undefined ? '' : row[header];
+                    return typeof cell === 'string' && cell.includes(',') ? `"${cell}"` : cell;
+                }).join(','))
+            ];
+
+            return csvRows.join('\n');
+        }
+
+        // Download CSV file
+        function downloadCSV(csv, filename) {
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            const url = URL.createObjectURL(blob);
+
+            link.setAttribute('href', url);
+            link.setAttribute('download', filename);
+            link.style.visibility = 'hidden';
+
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        // Show toast notification
+        function showToast(title, message, type = 'info') {
+            // Remove existing toasts
+            $('.toast-container').remove();
+
+            const toastId = 'toast-' + Date.now();
+            const toast = $(`
+                <div class="toast-container position-fixed bottom-0 end-0 p-3">
+                    <div id="${toastId}" class="toast" role="alert">
+                        <div class="toast-header bg-${type} text-white">
+                            <strong class="me-auto">
+                                <i class="bi ${type === 'success' ? 'bi-check-circle' : type === 'error' ? 'bi-exclamation-circle' : 'bi-info-circle'} me-1"></i>
+                                ${title}
+                            </strong>
+                            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="toast"></button>
+                        </div>
+                        <div class="toast-body">
+                            ${message}
+                        </div>
+                    </div>
+                </div>
+            `);
+
+            $('body').append(toast);
+
+            // Initialize and show toast
+            const bsToast = new bootstrap.Toast(document.getElementById(toastId), {
+                autohide: true,
+                delay: 3000
+            });
+            bsToast.show();
+
+            // Remove from DOM after hiding
+            toast.find('.toast').on('hidden.bs.toast', function () {
+                $(this).closest('.toast-container').remove();
+            });
+        }
+
+        // Initialize the system
+        initializeAttendanceSystem();
+    });
+</script>

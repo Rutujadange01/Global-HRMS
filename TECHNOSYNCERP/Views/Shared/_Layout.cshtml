@@ -1,0 +1,3057 @@
+﻿@using System.Security.Claims
+@using Newtonsoft.Json
+@{
+    // ========== DYNAMIC USER DATA FROM SESSION & CLAIMS ==========
+
+    // Try to get from Session first (faster), then fallback to Claims
+    var userId = Context.Session.GetString("UserId") ?? User.FindFirstValue(ClaimTypes.NameIdentifier);
+    var username = User.FindFirst(ClaimTypes.Name)?.Value;
+    var role = Context.Session.GetString("UserRole") ?? User.FindFirst(ClaimTypes.Role)?.Value ?? "User";
+    var mobile = User.FindFirst(ClaimTypes.MobilePhone)?.Value;
+    var email = User.FindFirst(ClaimTypes.Email)?.Value;
+    var companyName = Context.Session.GetString("CompanyName") ?? User.FindFirst("CompanyName")?.Value ?? "Technosync";
+    var companyID = Context.Session.GetString("CompanyID") ?? User.FindFirst("CompanyID")?.Value;
+    var Designation = Context.Session.GetString("Designation") ?? User.FindFirst("Designation")?.Value;
+
+    // Get user photo from Session (set after login)
+    var userPhoto = Context.Session.GetString("UserPhoto") ?? "";
+
+    // Check if user is Admin (role "A")
+    bool isAdmin = role == "A";
+
+    // Get menu auth from Session
+    var authJson = Context.Session.GetString("MenuAuth");
+    // Try to get from claims first, then from ViewBag
+    List<Dictionary<string, string>> menuAuth = null;
+
+    if (!string.IsNullOrEmpty(authJson))
+    {
+        menuAuth = Newtonsoft.Json.JsonConvert.DeserializeObject<List<Dictionary<string, string>>>(authJson);
+    }
+    else if (ViewBag.MenuAuth != null)
+    {
+        menuAuth = ViewBag.MenuAuth as List<Dictionary<string, string>>;
+    }
+
+    // Ensure non-null lists
+    menuAuth = menuAuth ?? new List<Dictionary<string, string>>();
+
+    // Get current controller and action
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
+    var currentAction = ViewContext.RouteData.Values["action"]?.ToString();
+
+    // Check if current page is UserDashboard
+    bool isUserDashboard = currentController == "Home" && currentAction == "UserDashboard";
+
+    // At the top of your layout file
+    bool isUserDashboardPage = false;
+    try
+    {
+        var currentPath = Context.Request.Path.ToString().ToLower();
+        isUserDashboardPage = currentPath.Contains("userdashboard") ||
+                              currentPath == "/" ||
+                              currentPath == "/home";
+    }
+    catch
+    {
+        isUserDashboardPage = false;
+    }
+
+    // Show buttons ONLY on UserDashboard
+    bool shouldShowButtons = !isAdmin && (isUserDashboard || isUserDashboardPage);
+
+    // User avatar letter
+    string userAvatarLetter = !string.IsNullOrEmpty(username) ? username.Substring(0, 1).ToUpper() : "U";
+}
+<!doctype html>
+<html lang="en">
+<!--begin::Head-->
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title>Technosync - @(isAdmin ? "Admin Panel" : "Attendance Panel")</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#007bff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1a1a1a" media="(prefers-color-scheme: dark)" />
+    <meta name="supported-color-schemes" content="light dark" />
+    <link rel="preload" href="~/css/adminlte.css" as="style" />
+    <link href="~/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet" />
+    <link href="~/bootstrap-icons/font/bootstrap-icons.min.css" rel="stylesheet" />
+    <link href="~/css/alert.css" rel="stylesheet" />
+    <link href="~/sweetalert/sweetalert2.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet">
+
+    <!-- Fonts & Icons - SINGLE SOURCE (FIXED) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <!-- Font Awesome - Single CDN that properly serves font files -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@@fortawesome/fontawesome-free@6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@@fontsource/source-sans-3@5.0.12/index.css"
+          integrity="sha256-tXJfXfp6Ewt1ilPzLDtQnJV4hclT9XuaZUKyUvmyr+Q="
+          crossorigin="anonymous"
+          media="print"
+          onload="this.media='all'" />
+
+    <!-- Core CSS -->
+    <link rel="stylesheet" href="~/css/adminlte.css" />
+    <link href="~/css/shimmer.css" rel="stylesheet" />
+
+    <!-- DataTables CSS -->
+    <link href="~/jqdatatable/jquery.datatables.min.css" rel="stylesheet" />
+    <link href="~/jqdatatable/buttons.datatables.min.css" rel="stylesheet" />
+    <link href="~/jqdatatable/responsive.datatables.min.css" rel="stylesheet" />
+    <!-- REMOVED duplicate FontAwesome.css reference -->
+    <link rel="icon" href="~/favicon.ico" type="image/x-icon" />
+
+    <!-- JavaScript Dependencies - Loaded in correct order -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/overlayscrollbars.browser.es6.min.js"></script>
+    <script src="~/js/overlaypopper.min.js"></script>
+    <script src="~/js/bootstrap.min.js"></script>
+    <script src="~/js/adminlte.js"></script>
+    <script src="~/sweetalert/sweetalert2@11.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.14.0/Sortable.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+    <!-- DataTables JS -->
+    <script src="~/jqdatatable/jquery.datatables.min.js"></script>
+    <script src="~/jqdatatable/datatables.buttons.min.js"></script>
+    <script src="~/jqdatatable/buttons.html5.min.js"></script>
+    <script src="~/jqdatatable/buttons.print.min.js"></script>
+    <script src="~/jqdatatable/datatables.responsive.min.js"></script>
+    <script src="~/jqdatatable/jszip.min.js"></script>
+    <script src="~/jqdatatable/pdfmake.min.js"></script>
+    <script src="~/jqdatatable/vfs_fonts.js"></script>
+
+    <!-- PDF Generation -->
+    <script src="~/js/jspdf.umd.min.js"></script>
+    <script src="~/js/jspdf.plugin.autotable.min.js"></script>
+    <script src="~/js/xlsx.full.min.js"></script>
+
+    <!-- QR Scanner -->
+    <script src="https://unpkg.com/html5-qrcode"></script>
+
+    <style>
+        /* ================= BASE STYLES ================= */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--light-gradient);
+            font-family: 'Segoe UI', 'Roboto', sans-serif;
+            min-height: 100vh;
+            overflow-x: auto;
+            overflow-y: auto;
+            color: var(--text-dark);
+        }
+
+        /* Hide scrollbar for Chrome, Safari (WebKit) */
+        ::-webkit-scrollbar {
+            display: none;
+        }
+
+        /* Hide scrollbar for Firefox */
+        html {
+            scrollbar-width: none;
+        }
+
+        /* Hide scrollbar for IE/Edge */
+        body {
+            -ms-overflow-style: none;
+        }
+
+        :root {
+            --primary: #f15e8c;
+            --secondary: #fdac64;
+            --accent: #f15e8c;
+            --background: #FEFEFE;
+            --card-bg: #FFFFFF;
+            --text-primary: #3f4752;
+            --text-secondary: #6c757d;
+            --border: #e2e8f0;
+            --shadow: rgba(63, 71, 82, 0.08);
+            --hover: #f15e8c;
+            --gradient-primary: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            --gradient-accent: linear-gradient(135deg, var(--accent) 0%, var(--secondary) 100%);
+            --gradient-light: linear-gradient(135deg, rgba(253, 172, 100, 0.1) 0%, rgba(252, 144, 110, 0.1) 100%);
+            --shadow-sm: 0 2px 8px var(--shadow);
+            --shadow-md: 0 4px 12px var(--shadow);
+            --shadow-lg: 0 8px 24px var(--shadow);
+            --shadow-inner: inset 0 2px 4px rgba(0, 0, 0, 0.06);
+            --transition-fast: all 0.2s ease;
+            --transition-normal: all 0.3s ease;
+            --transition-slow: all 0.4s ease;
+            --radius-sm: 0.375rem;
+            --radius-md: 0.5rem;
+            --radius-lg: 0.75rem;
+            --radius-xl: 1rem;
+        }
+        @@media (max-width: 367px) {
+            #MasterSection {
+                padding: 0px !important;
+                margin: 0px !important;
+            }
+        }
+         .select2-container--default .select2-selection--single {
+            border-radius: 12px !important;
+            border: 2px solid var(--border) !important;
+            height: calc(1.5em + 0.75rem + 2px) !important;
+            background-color: #ffffff !important;
+        }
+
+            .select2-container--default .select2-selection--single .select2-selection__rendered {
+                line-height: calc(1.5em + 0.75rem) !important;
+                color: #3f4752 !important;
+            }
+
+        /* Dropdown - ALWAYS WHITE BACKGROUND */
+        .select2-dropdown {
+            border-radius: 12px !important;
+            border: 2px solid #e2e8f0 !important;
+            overflow: hidden !important;
+            background-color: #ffffff !important;
+        }
+
+        /* Search box - ALWAYS WHITE */
+        .select2-search--dropdown {
+            padding: 8px !important;
+            background-color: #ffffff !important;
+            border-bottom: 1px solid #e2e8f0 !important;
+        }
+
+            .select2-search--dropdown .select2-search__field {
+                border-radius: 8px !important;
+                border: 1px solid #e2e8f0 !important;
+                padding: 8px 12px !important;
+                background-color: #ffffff !important;
+                color: #1e293b !important;
+                font-size: 14px !important;
+            }
+
+                .select2-search--dropdown .select2-search__field:focus {
+                    border-color: #f15e8c !important;
+                    box-shadow: 0 0 0 2px rgba(241, 94, 140, 0.2) !important;
+                    outline: none !important;
+                }
+
+                .select2-search--dropdown .select2-search__field::placeholder {
+                    color: #94a3b8 !important;
+                }
+
+        /* Results container - ALWAYS WHITE */
+        .select2-results {
+            background-color: #ffffff !important;
+        }
+
+        .select2-results__options {
+            background-color: #ffffff !important;
+        }
+
+        /* Options - ALWAYS WHITE BACKGROUND with BLACK TEXT */
+        .select2-results__option {
+            border-radius: 8px !important;
+            margin: 4px 8px !important;
+            padding: 10px 12px !important;
+            background-color: #ffffff !important;
+            color: #1e293b !important;
+            font-size: 14px !important;
+        }
+
+            .select2-results__option:hover {
+                background: linear-gradient(135deg, #f15e8c 0%, #fdac64 100%) !important;
+                color: #ffffff !important;
+            }
+
+        .select2-results__option--highlighted {
+            background: linear-gradient(135deg, #f15e8c 0%, #fdac64 100%) !important;
+            color: #ffffff !important;
+        }
+
+        .select2-results__option[aria-selected="true"] {
+            background: linear-gradient(135deg, #f15e8c20 0%, #fdac6420 100%) !important;
+            color: #f15e8c !important;
+        }
+
+        /* Force white background for all dark mode scenarios */
+        .dark-mode .select2-dropdown,
+        .dark-mode .select2-search--dropdown,
+        .dark-mode .select2-results,
+        .dark-mode .select2-results__options,
+        .dark-mode .select2-results__option {
+            background-color: #ffffff !important;
+        }
+
+            .dark-mode .select2-search--dropdown .select2-search__field {
+                background-color: #ffffff !important;
+                color: #1e293b !important;
+                border-color: #e2e8f0 !important;
+            }
+
+        .dark-mode .select2-results__option {
+            color: #1e293b !important;
+        }
+
+            .dark-mode .select2-results__option:hover,
+            .dark-mode .select2-results__option--highlighted {
+                background: linear-gradient(135deg, #f15e8c 0%, #fdac64 100%) !important;
+                color: #ffffff !important;
+            }
+
+        /* Override any dark mode specific styles that might make it black */
+        @@media (prefers-color-scheme: dark) {
+            .select2-dropdown,
+            .select2-search--dropdown,
+            .select2-results,
+            .select2-results__options,
+            .select2-results__option {
+                background-color: #ffffff !important;
+            }
+
+                .select2-search--dropdown .select2-search__field {
+                    background-color: #ffffff !important;
+                    color: #1e293b !important;
+                }
+        }
+
+
+
+/* Select2 Custom Styling - Light/Dark Mode Compatible */
+
+.select2-container--default .select2-selection--single {
+
+    border-radius: 12px !important;
+
+    border: 2px solid var(--border) !important;
+
+    height: calc(1.5em + 0.75rem + 2px) !important;
+
+    background-color: #ffffff !important;
+
+}
+
+.select2-container--default .select2-selection--single .select2-selection__rendered {
+
+    line-height: calc(1.5em + 0.75rem) !important;
+
+    color: #3f4752 !important;
+
+}
+
+/* Dropdown - ALWAYS WHITE BACKGROUND */
+
+.select2-dropdown {
+
+    border-radius: 12px !important;
+
+    border: 2px solid #e2e8f0 !important;
+
+    overflow: hidden !important;
+
+    background-color: #ffffff !important;
+
+}
+
+/* Search box - ALWAYS WHITE */
+
+.select2-search--dropdown {
+
+    padding: 8px !important;
+
+    background-color: #ffffff !important;
+
+    border-bottom: 1px solid #e2e8f0 !important;
+
+}
+
+.select2-search--dropdown .select2-search__field {
+
+    border-radius: 8px !important;
+
+    border: 1px solid #e2e8f0 !important;
+
+    padding: 8px 12px !important;
+
+    background-color: #ffffff !important;
+
+    color: #1e293b !important;
+
+    font-size: 14px !important;
+
+}
+
+.select2-search--dropdown .select2-search__field:focus {
+
+    border-color: #f15e8c !important;
+
+    box-shadow: 0 0 0 2px rgba(241, 94, 140, 0.2) !important;
+
+    outline: none !important;
+
+}
+
+/* Results container - ALWAYS WHITE */
+
+.select2-results {
+
+    background-color: #ffffff !important;
+
+}
+
+.select2-results__options {
+
+    background-color: #ffffff !important;
+
+}
+
+/* Options - ALWAYS WHITE BACKGROUND with BLACK TEXT */
+
+.select2-results__option {
+
+    border-radius: 8px !important;
+
+    margin: 4px 8px !important;
+
+    padding: 10px 12px !important;
+
+    background-color: #ffffff !important;
+
+    color: #1e293b !important;
+
+    font-size: 14px !important;
+
+}
+
+.select2-results__option:hover {
+
+    background: linear-gradient(135deg, #f15e8c 0%, #fdac64 100%) !important;
+
+    color: #ffffff !important;
+
+}
+
+.select2-results__option--highlighted {
+
+    background: linear-gradient(135deg, #f15e8c 0%, #fdac64 100%) !important;
+
+    color: #ffffff !important;
+
+}
+
+.select2-results__option[aria-selected="true"] {
+
+    background: linear-gradient(135deg, #f15e8c20 0%, #fdac6420 100%) !important;
+
+    color: #f15e8c !important;
+
+}
+
+/* Force white background for all dark mode scenarios */
+
+.dark-mode .select2-dropdown,
+
+.dark-mode .select2-search--dropdown,
+
+.dark-mode .select2-results,
+
+.dark-mode .select2-results__options,
+
+.dark-mode .select2-results__option {
+
+    background-color: #ffffff !important;
+
+}
+
+.dark-mode .select2-search--dropdown .select2-search__field {
+
+    background-color: #ffffff !important;
+
+    color: #1e293b !important;
+
+    border-color: #e2e8f0 !important;
+
+}
+
+.dark-mode .select2-results__option {
+
+    color: #1e293b !important;
+
+}
+
+.dark-mode .select2-results__option:hover,
+
+.dark-mode .select2-results__option--highlighted {
+
+    background: linear-gradient(135deg, #f15e8c 0%, #fdac64 100%) !important;
+
+    color: #ffffff !important;
+
+}
+
+/* Override any dark mode specific styles */
+
+@@media (prefers-color-scheme: dark) {
+
+    .select2-dropdown,
+
+    .select2-search--dropdown,
+
+    .select2-results,
+
+    .select2-results__options,
+
+    .select2-results__option {
+
+        background-color: #ffffff !important;
+
+    }
+
+    .select2-search--dropdown .select2-search__field {
+
+        background-color: #ffffff !important;
+
+        color: #1e293b !important;
+
+    }
+
+}
+/* For darktheme class on select - Blue background */
+
+.darktheme + .select2-container--default .select2-selection--single,
+
+.select2-container--default .darktheme + .select2-selection--single {
+
+    background-color: #1a1a2e !important;
+
+    color: #e6e6e6 !important;
+
+    border-color: #2d2d4d !important;
+
+    border-radius: 12px !important;
+
+    height: 55px;
+
+}
+
+.darktheme + .select2-container--default .select2-selection--single .select2-selection__rendered,
+
+.select2-container--default .darktheme + .select2-selection--single .select2-selection__rendered {
+
+    color: var(--text-dark);
+
+    line-height: 55px;
+
+    border-radius: 12px !important;
+
+    background-color: var(--white);
+
+    border: 2px solid var(--border-color);
+
+}
+
+        /* ========== NON-ADMIN (EMPLOYEE) NAVBAR STYLES ========== */
+            @if (!isAdmin)
+        {
+            <text>
+        @@media (max-width: 367px) {
+            #MasterSection {
+                padding: 0px !important;
+                margin: 15px 0px 0px 0px !important;
+                width:100%!important;
+            }
+        }
+        #MasterSection {
+            padding: 0px !important;
+            margin:15px 0px 0px 0px !important;
+        }
+
+        /* Employee Navbar - Fixed at top */
+        .employee-navbar {
+            position: fixed !important;
+            top: 0 !important;
+            left: 0 !important;
+            right: 0 !important;
+            width: 100% !important;
+            background: rgba(255, 255, 255, 0.95) !important;
+            backdrop-filter: blur(10px) !important;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06) !important;
+            border-bottom: 1px solid rgba(241, 94, 140, 0.15) !important;
+            z-index: 999 !important;
+            padding: 10px 16px !important;
+        }
+        body.drawer-open .employee-navbar {
+            z-index: 998 !important;
+        }
+        .employee-navbar .navbar-content {
+            display: flex !important;
+            align-items: center !important;
+            justify-content: space-between !important;
+            width: 100% !important;
+        }
+
+        .menu-hamburger {
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            width: 44px !important;
+            height: 44px !important;
+            background: rgba(241, 94, 140, 0.1) !important;
+            border: 1px solid rgba(241, 94, 140, 0.2) !important;
+            border-radius: 14px !important;
+            color: #f15e8c !important;
+            font-size: 1.375rem !important;
+            cursor: pointer !important;
+            transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1) !important;
+        }
+
+        .menu-hamburger:hover {
+            background: linear-gradient(135deg, #f15e8c, #fdac64) !important;
+            color: white !important;
+            transform: scale(1.02) !important;
+            box-shadow: 0 4px 12px rgba(241, 94, 140, 0.3) !important;
+        }
+
+        .navbar-brand-center {
+            text-align: center !important;
+        }
+
+        .navbar-brand-center h6 {
+            font-size: 1rem !important;
+            font-weight: 700 !important;
+            background: linear-gradient(135deg, #f15e8c, #fdac64) !important;
+            background-clip: text !important;
+            -webkit-background-clip: text !important;
+            color: transparent !important;
+            margin: 0 !important;
+        }
+
+        .navbar-brand-center small {
+            font-size: 0.7rem !important;
+            color: #6b7280 !important;
+        }
+
+        /* ========== MOBILE MENU DRAWER - PREMIUM ATTRACTIVE DESIGN ========== */
+        .mobile-menu-overlay {
+            position: fixed !important;
+            top: 0 !important;
+            left: 0 !important;
+            width: 100% !important;
+            height: 100% !important;
+            background: rgba(0, 0, 0, 0.3) !important;
+            backdrop-filter: blur(4px) !important;
+            z-index: 1100 !important;
+            display: none !important;
+            animation: fadeIn 0.2s ease !important;
+        }
+
+        .mobile-menu-overlay.show {
+            display: block !important;
+        }
+
+        @@keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @@keyframes slideIn {
+            from { left: -300px; opacity: 0; }
+            to { left: 0; opacity: 1; }
+        }
+
+        /* DRAWER - PREMIUM GLASS DESIGN */
+        .mobile-menu-drawer {
+            position: fixed !important;
+            top: 0 !important;
+            left: -300px !important;
+            width: 300px !important;
+            height: 100% !important;
+            background: #FFFFFF !important;
+            z-index: 1101 !important;
+            transition: left 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1) !important;
+            overflow-y: auto !important;
+            box-shadow: -5px 0 30px rgba(0, 0, 0, 0.1) !important;
+            border-right: 1px solid rgba(241, 94, 140, 0.1) !important;
+        }
+
+        .mobile-menu-drawer.show {
+            left: 0 !important;
+            animation: slideIn 0.3s ease !important;
+        }
+
+        /* Custom scroll */
+        .mobile-menu-drawer::-webkit-scrollbar {
+            width: 4px !important;
+        }
+        .mobile-menu-drawer::-webkit-scrollbar-track {
+            background: #f5f5f5 !important;
+        }
+        .mobile-menu-drawer::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #f15e8c, #fdac64) !important;
+            border-radius: 10px !important;
+        }
+
+        /* DRAWER HEADER - GLASS MORPHISM */
+        .drawer-header {
+            padding: 24px 20px !important;
+            background: linear-gradient(135deg, rgba(241, 94, 140, 0.08), rgba(253, 172, 100, 0.05)) !important;
+            backdrop-filter: blur(4px) !important;
+            display: flex !important;
+            align-items: center !important;
+            gap: 14px !important;
+            cursor: pointer !important;
+            border-bottom: 1px solid rgba(241, 94, 140, 0.12) !important;
+            margin-bottom: 12px !important;
+            transition: all 0.3s ease !important;
+        }
+
+        .drawer-header:hover {
+            background: linear-gradient(135deg, rgba(241, 94, 140, 0.12), rgba(253, 172, 100, 0.08)) !important;
+        }
+
+        .drawer-avatar {
+            width: 52px !important;
+            height: 52px !important;
+            border-radius: 50% !important;
+            background: linear-gradient(135deg, #f15e8c, #fdac64) !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            color: white !important;
+            font-size: 1.5rem !important;
+            font-weight: bold !important;
+            box-shadow: 0 4px 12px rgba(241, 94, 140, 0.3) !important;
+            transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1) !important;
+        }
+
+        .drawer-header:hover .drawer-avatar {
+            transform: scale(1.08) !important;
+            box-shadow: 0 6px 18px rgba(241, 94, 140, 0.4) !important;
+        }
+
+        .drawer-info h5 {
+            font-size: 1rem !important;
+            margin: 0 !important;
+            color: #1e293b !important;
+            font-weight: 700 !important;
+        }
+
+        .drawer-info small {
+            font-size: 0.7rem !important;
+            color: #6b7280 !important;
+        }
+
+        .drawer-close {
+            margin-left: auto !important;
+            background: rgba(241, 94, 140, 0.1) !important;
+            border: none !important;
+            width: 32px !important;
+            height: 32px !important;
+            border-radius: 50% !important;
+            font-size: 1.3rem !important;
+            color: #f15e8c !important;
+            cursor: pointer !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            transition: all 0.3s ease !important;
+        }
+
+        .drawer-close:hover {
+            background: linear-gradient(135deg, #f15e8c, #fdac64) !important;
+            color: white !important;
+            transform: rotate(90deg) scale(1.1) !important;
+        }
+
+        /* DRAWER MENU - PREMIUM STYLING */
+        .drawer-menu {
+            padding: 8px 12px !important;
+        }
+
+        /* Parent menu items - PREMIUM HOVER EFFECTS */
+        .drawer-menu-item {
+            display: flex !important;
+            align-items: center !important;
+            padding: 12px 16px !important;
+            margin: 4px 0 !important;
+            border-radius: 12px !important;
+            color: #334155 !important;
+            text-decoration: none !important;
+            transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1) !important;
+            font-size: 0.9rem !important;
+            gap: 14px !important;
+            cursor: pointer !important;
+            border-left: 3px solid transparent !important;
+            background: transparent !important;
+            position: relative !important;
+            overflow: hidden !important;
+        }
+
+        /* Ripple effect container */
+        .drawer-menu-item::before {
+            content: '' !important;
+            position: absolute !important;
+            top: 50% !important;
+            left: 50% !important;
+            width: 0 !important;
+            height: 0 !important;
+            border-radius: 50% !important;
+            background: rgba(241, 94, 140, 0.2) !important;
+            transform: translate(-50%, -50%) !important;
+            transition: width 0.5s, height 0.5s !important;
+            pointer-events: none !important;
+        }
+
+        .drawer-menu-item:active::before {
+            width: 300px !important;
+            height: 300px !important;
+        }
+
+        .drawer-menu-item i {
+            width: 24px !important;
+            font-size: 1.2rem !important;
+            color: #f15e8c !important;
+            transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1) !important;
+        }
+
+        .drawer-menu-item span {
+            flex: 1 !important;
+            font-size: 0.9rem !important;
+            font-weight: 500 !important;
+            transition: transform 0.25s ease !important;
+        }
+
+        /* PREMIUM HOVER EFFECTS */
+        .drawer-menu-item:hover {
+            background: linear-gradient(135deg, rgba(241, 94, 140, 0.08), rgba(253, 172, 100, 0.05)) !important;
+            border-left-color: #f15e8c !important;
+            color: #f15e8c !important;
+            transform: translateX(6px) !important;
+            box-shadow: 0 4px 12px rgba(241, 94, 140, 0.12) !important;
+        }
+
+        .drawer-menu-item:hover i {
+            color: #f15e8c !important;
+            transform: scale(1.15) rotate(2deg) !important;
+        }
+
+        .drawer-menu-item:hover span {
+            transform: translateX(3px) !important;
+        }
+
+        /* ACTIVE MENU */
+        .drawer-menu-item.active {
+            background: linear-gradient(135deg, rgba(241, 94, 140, 0.12), rgba(253, 172, 100, 0.08)) !important;
+            border-left-color: #f15e8c !important;
+            color: #f15e8c !important;
+            font-weight: 600 !important;
+        }
+
+        .drawer-menu-item.active i {
+            color: #f15e8c !important;
+            transform: scale(1.08) !important;
+        }
+
+        /* Chevron arrow animation */
+        .menu-arrow {
+            margin-left: auto !important;
+            font-size: 0.7rem !important;
+            color: #cbd5e1 !important;
+            transition: all 0.3s ease !important;
+        }
+
+        .drawer-menu-item:hover .menu-arrow {
+            color: #f15e8c !important;
+            transform: translateX(3px) rotate(90deg) !important;
+        }
+
+        /* SUBMENU - PREMIUM STYLE */
+        .drawer-submenu {
+            margin-left: 30px !important;
+            padding-left: 14px !important;
+            border-left: 2px solid rgba(241, 94, 140, 0.2) !important;
+            display: none !important;
+            margin-top: 4px !important;
+            margin-bottom: 6px !important;
+        }
+
+        .drawer-submenu.show {
+            display: block !important;
+            animation: fadeSlideDown 0.2s ease !important;
+        }
+
+        @@keyframes fadeSlideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Submenu items premium */
+        .drawer-submenu-item {
+            display: block !important;
+            padding: 8px 12px !important;
+            margin: 3px 0 !important;
+            border-radius: 10px !important;
+            color: #475569 !important;
+            text-decoration: none !important;
+            font-size: 0.85rem !important;
+            transition: all 0.25s cubic-bezier(0.2, 0.9, 0.4, 1.1) !important;
+            border-left: 2px solid transparent !important;
+            position: relative !important;
+        }
+
+        .drawer-submenu-item i {
+            margin-right: 10px !important;
+            font-size: 0.85rem !important;
+            color: #f15e8c !important;
+            width: 20px !important;
+            transition: all 0.25s ease !important;
+        }
+
+        .drawer-submenu-item:hover {
+            background: linear-gradient(135deg, rgba(241, 94, 140, 0.08), rgba(253, 172, 100, 0.04)) !important;
+            border-left-color: #f15e8c !important;
+            color: #f15e8c !important;
+            padding-left: 16px !important;
+            transform: translateX(4px) !important;
+        }
+
+        .drawer-submenu-item:hover i {
+            transform: scale(1.1) translateX(2px) !important;
+            color: #f15e8c !important;
+        }
+
+        /* Bottom Navigation - Premium */
+        .bottom-nav {
+            position: fixed !important;
+            bottom: 0 !important;
+            left: 0 !important;
+            right: 0 !important;
+            background: rgba(255, 255, 255, 0.95) !important;
+            backdrop-filter: blur(10px) !important;
+            display: flex !important;
+            justify-content: space-around !important;
+            padding: 10px 16px !important;
+            border-top: 1px solid rgba(241, 94, 140, 0.15) !important;
+            z-index: 999 !important;
+            box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.04) !important;
+        }
+
+        .bottom-nav-item {
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: center !important;
+            text-decoration: none !important;
+            color: #6b7280 !important;
+            font-size: 0.7rem !important;
+            transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1) !important;
+            padding: 6px 12px !important;
+            border-radius: 40px !important;
+        }
+
+        .bottom-nav-item i {
+            font-size: 1.3rem !important;
+            margin-bottom: 4px !important;
+            transition: all 0.3s ease !important;
+        }
+
+        .bottom-nav-item:hover {
+            background: rgba(241, 94, 140, 0.1) !important;
+            color: #f15e8c !important;
+            transform: translateY(-3px) !important;
+        }
+
+        .bottom-nav-item:hover i {
+            transform: scale(1.15) !important;
+        }
+
+        .bottom-nav-item.active {
+            background: linear-gradient(135deg, rgba(241, 94, 140, 0.15), rgba(253, 172, 100, 0.1)) !important;
+            color: #f15e8c !important;
+        }
+
+        /* App Main for Employee */
+        .employee-app-main {
+            margin-top: 45px !important;
+            margin-bottom: 65px !important;
+            min-height: calc(100vh - 135px) !important;
+        }
+
+        /* Click pulse animation */
+        @@keyframes menuClickPulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(0.97); }
+            100% { transform: scale(1); }
+        }
+
+        .drawer-menu-item:active {
+            animation: menuClickPulse 0.15s ease !important;
+        }
+
+        .drawer-submenu-item:active {
+            animation: menuClickPulse 0.15s ease !important;
+        }
+
+        /* Responsive */
+        @@media (max-width: 576px) {
+            .navbar-brand-center h6 {
+                font-size: 0.85rem !important;
+            }
+            .navbar-brand-center small {
+                font-size: 0.6rem !important;
+            }
+            .drawer-menu-item {
+                padding: 10px 14px !important;
+            }
+            .bottom-nav-item {
+                padding: 4px 8px !important;
+            }
+        }
+            </text>
+        }
+
+        /* ========== ADMIN STYLES (ORIGINAL - NO CHANGES) ========== */
+        @if (isAdmin)
+        {
+            <text>
+        .la-dashboard-wrapper {
+            padding: 0px !important;
+            margin: 0px !important;
+        }
+        .modern-calendar-wrapper {
+            padding: 0px !important;
+            margin: 0px !important;
+        }
+        .la-main-card {
+            padding: 10px !important;
+            margin: 0px !important;
+            width:86% !important;
+        }
+        /* Admin styles - exactly as your original */
+        .admin-user .app-sidebar {
+            background: linear-gradient(180deg, #1a1a2e 0%, #16213e 100%) !important;
+            width: 280px !important;
+        }
+        .la-dashboard-wrapper {
+            margin-top: 0 !important;
+        }
+        .admin-user .sidebar-brand {
+            text-align: center !important;
+            padding: 25px 0 !important;
+            border-bottom: 1px solid rgba(255,255,255,0.1) !important;
+            margin-bottom: 20px !important;
+        }
+
+        .admin-user .nav-sidebar {
+            width: 100% !important;
+            padding: 0 10px !important;
+        }
+
+        .admin-user .nav-sidebar .nav-item {
+            margin: 5px 0 !important;
+            list-style: none !important;
+        }
+
+        .admin-user .nav-sidebar .nav-link {
+            display: flex !important;
+            align-items: center !important;
+            justify-content: flex-start !important;
+            gap: 15px !important;
+            padding: 12px 15px !important;
+            border-radius: 12px !important;
+            color: #e0e0e0 !important;
+            transition: all 0.3s ease !important;
+            text-decoration: none !important;
+        }
+
+        .admin-user .nav-sidebar .nav-link .nav-icon {
+            font-size: 1.3rem !important;
+            width: 30px !important;
+            text-align: center !important;
+            color: #f15e8c !important;
+        }
+
+        .admin-user .nav-sidebar .nav-link p {
+            margin: 0 !important;
+            flex: 1 !important;
+            text-align: left !important;
+            font-size: 0.95rem !important;
+            font-weight: 500 !important;
+            color: #e0e0e0 !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: space-between !important;
+        }
+
+        .admin-user .nav-sidebar .nav-link p .nav-arrow {
+            margin-left: auto !important;
+            font-size: 0.7rem !important;
+            transition: transform 0.3s ease !important;
+            color: #f15e8c !important;
+        }
+
+        .admin-user .nav-sidebar .nav-link:hover {
+            background: rgba(241, 94, 140, 0.15) !important;
+            transform: translateX(5px) !important;
+        }
+
+        .admin-user .nav-sidebar .nav-link.active {
+            background: linear-gradient(135deg, #f15e8c, #fdac64) !important;
+        }
+
+        .admin-user .nav-sidebar .nav-link.active .nav-icon,
+        .admin-user .nav-sidebar .nav-link.active p {
+            color: white !important;
+        }
+
+        .admin-user .nav-treeview {
+            margin-left: 35px !important;
+            padding-left: 10px !important;
+            border-left: 2px solid rgba(241, 94, 140, 0.3) !important;
+        }
+
+        .admin-user .nav-treeview .nav-link {
+            padding: 8px 12px !important;
+        }
+
+        .admin-user .nav-treeview .nav-link .nav-icon {
+            font-size: 1rem !important;
+            width: 22px !important;
+        }
+
+        .admin-user .sidebar-wrapper {
+            overflow-y: auto !important;
+            overflow-x: hidden !important;
+            height: calc(100vh - 100px) !important;
+        }
+        @@media (max-width: 990px) {
+            .la-main-card {
+                margin: 0px !important;
+                width: 100% !important;
+            }
+
+        }
+            </text>
+        }
+
+        /* ========== COMMON STYLES (Your original) ========== */
+        #mainitemtable td {
+            outline: none;
+        }
+
+        #mainitemtable td[tabindex] {
+            tab-index: -1;
+        }
+
+        .suggestions-container {
+            position: absolute;
+            width: 70%;
+            max-height: 400px;
+            overflow-y: auto;
+            border: 1px solid #ccc;
+            background-color: white;
+            z-index: 1000;
+            display: none;
+        }
+
+        .suggestion-item {
+            padding: 5px 10px;
+            cursor: pointer;
+        }
+
+        ::-webkit-scrollbar {
+            width: 7px;
+            height: 7px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 8px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #888;
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+
+        .dataTables_filter input {
+            margin-bottom: 10px;
+        }
+
+        @@media (max-width: 767px) {
+            #mainitemtable input, #mainitemtable select, #mainitemtable textarea {
+                width: 150px !important;
+            }
+            #mainitemtable .input-group {
+                width: 200px !important;
+            }
+        }
+
+        .suggestion-item:hover {
+            background-color: #FF3301 !important;
+            color: white !important;
+        }
+
+        .dropdown-menu {
+            border: none;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+            border-radius: 10px;
+            padding: 0.5rem;
+        }
+
+        /* Select2 Custom Styling */
+        .select2-container--default .select2-selection--single {
+            border-radius: 12px !important;
+            border: 2px solid var(--border) !important;
+            height: calc(1.5em + 0.75rem + 2px) !important;
+            background-color: #ffffff !important;
+        }
+
+        .select2-container--default .select2-selection--single .select2-selection__rendered {
+            line-height: calc(1.5em + 0.75rem) !important;
+            color: #3f4752 !important;
+        }
+
+        .select2-dropdown {
+            border-radius: 12px !important;
+            border: 2px solid #e2e8f0 !important;
+            overflow: hidden !important;
+            background-color: #ffffff !important;
+        }
+
+        .select2-results__option {
+            border-radius: 8px !important;
+            margin: 4px 8px !important;
+            padding: 10px 12px !important;
+            background-color: #ffffff !important;
+            color: #1e293b !important;
+        }
+
+        .select2-results__option:hover {
+            background: linear-gradient(135deg, #f15e8c 0%, #fdac64 100%) !important;
+            color: #ffffff !important;
+        }
+
+        /* Table Scroll Styles */
+        #listView {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        #listView .table-responsive {
+            flex: 1 1 auto;
+            overflow: auto !important;
+            max-height: calc(100vh - 250px) !important;
+            min-height: 300px !important;
+            height: auto !important;
+            position: relative;
+            border: 1px solid #dee2e6;
+            border-radius: 4px;
+            scroll-behavior: smooth !important;
+            cursor: grab;
+        }
+
+        #listView .table-responsive:active {
+            cursor: grabbing;
+        }
+
+        #MainTable tr {
+            height: 60px !important;
+        }
+
+        #MainTable td {
+            padding: 1rem 0.9rem !important;
+            white-space: nowrap !important;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            height: 60px !important;
+            vertical-align: middle;
+        }
+
+        @@media (max-width: 768px) {
+            #listView .table-responsive {
+                max-height: calc(100vh - 220px) !important;
+                min-height: 250px !important;
+            }
+        }
+
+        /* Loader Styles */
+        #load {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #f15e8c 0%, #fdac64 100%);
+            z-index: 999999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+
+        .loader-container {
+            text-align: center;
+            color: white;
+        }
+
+        .loader {
+            width: 60px;
+            height: 60px;
+            border: 5px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+            margin: 0 auto 20px;
+        }
+
+        @@keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .fade-out {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .highlight {
+            background-color: yellow;
+            font-weight: bold;
+        }
+        .notification-btn {
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            gap: 8px !important;
+            padding: 10px 20px !important;
+            height: 38px !important;
+            background: linear-gradient(135deg, #f15e8c 0%, #fdac64 100%) !important;
+            border: none !important;
+            border-radius: 30px !important;
+            color: white !important;
+            font-size: 0.9375rem !important;
+            font-weight: 600 !important;
+            cursor: pointer !important;
+            transition: all 0.3s ease !important;
+            position: relative !important;
+        }
+        .logout-btn {
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            gap: 8px !important;
+            padding: 10px 20px !important;
+            height: 38px !important;
+            background: linear-gradient(135deg, #f15e8c 0%, #fdac64 100%) !important;
+            border: none !important;
+            border-radius: 30px !important;
+            color: white !important;
+            font-size: 0.9375rem !important;
+            font-weight: 600 !important;
+            cursor: pointer !important;
+            transition: all 0.3s ease !important;
+            text-decoration: none !important;
+            box-shadow: 0 4px 15px rgba(241, 94, 140, 0.3) !important;
+        }
+
+            .logout-btn:hover {
+                transform: translateY(-2px) !important;
+                box-shadow: 0 6px 20px rgba(241, 94, 140, 0.4) !important;
+                background: linear-gradient(135deg, #e8437a 0%, #fd9f4a 100%) !important;
+            }
+        .notification-btn:hover {
+            transform: translateY(-2px) !important;
+            background: linear-gradient(135deg, #e8437a 0%, #fd9f4a 100%) !important;
+        }
+
+        .notification-badge {
+            position: absolute !important;
+            top: -8px !important;
+            right: -8px !important;
+            background: #dc3545 !important;
+            color: white !important;
+            border-radius: 50% !important;
+            padding: 3px 7px !important;
+            font-size: 0.7rem !important;
+            font-weight: bold !important;
+            min-width: 18px !important;
+            text-align: center !important;
+            border: 2px solid white !important;
+        }
+
+        .notification-btn.has-notifications .notification-bell-icon {
+            animation: gentleRingBell 2.5s ease-in-out infinite !important;
+        }
+
+        @@keyframes gentleRingBell {
+            0%, 60%, 100% {
+                transform: rotate(0deg);
+            }
+
+            10%, 30% {
+                transform: rotate(4deg);
+            }
+
+            20%, 40% {
+                transform: rotate(-3deg);
+            }
+
+            50% {
+                transform: rotate(1deg);
+            }
+        }
+         /* ========== MOBILE RESPONSIVE - ICON ONLY BUTTONS ========== */
+/* Mobile: Hide text, show only icons */
+@@media (max-width: 768px) {
+    .employee-navbar .navbar-right {
+        display: flex !important;
+        align-items: center !important;
+        gap: 8px !important;
+    }
+
+    /* Notification button - icon only */
+        .notification-btn {
+            width: 44px !important;
+            height: 44px !important;
+            padding: 0 !important;
+            border-radius: 30px !important;
+            color: white !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            background: linear-gradient(135deg, #f15e8c 0%, #fdac64 100%) !important;
+            border: none !important;
+            cursor: pointer !important;
+            position: relative !important;
+        }
+
+    /* Hide text span on mobile */
+    .notification-btn span:not(.notification-badge) {
+        display: none !important;
+    }
+
+    /* Show only the bell icon */
+    .notification-btn .notification-icon-wrapper {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+    }
+
+    .notification-btn i {
+        font-size: 1.3rem !important;
+        margin: 0 !important;
+    }
+
+    /* Logout button - icon only */
+    .logout-btn {
+        width: 44px !important;
+        height: 44px !important;
+        padding: 0 !important;
+        border-radius: 12px !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        background: linear-gradient(135deg, #f15e8c 0%, #fdac64 100%) !important;
+        border: none !important;
+        cursor: pointer !important;
+    }
+
+    /* Hide text span on mobile */
+    .logout-btn span {
+        display: none !important;
+    }
+
+    /* Show only the icon */
+    .logout-btn i {
+        font-size: 1.3rem !important;
+        margin: 0 !important;
+    }
+
+    /* Notification badge positioning */
+    .notification-badge {
+        position: absolute !important;
+        top: -5px !important;
+        right: -5px !important;
+        min-width: 18px !important;
+        height: 18px !important;
+        font-size: 0.65rem !important;
+        padding: 2px 5px !important;
+    }
+}
+
+/* Very small screens (below 480px) */
+@@media (max-width: 480px) {
+    .employee-navbar .navbar-right {
+        gap: 6px !important;
+    }
+
+    .notification-btn,
+    .logout-btn {
+        width: 38px !important;
+        height: 38px !important;
+    }
+
+    .notification-btn i,
+    .logout-btn i {
+        font-size: 1.1rem !important;
+    }
+}
+
+/* Desktop/Tablet: Show both icon and text */
+@@media (min-width: 769px) {
+    .notification-btn span:not(.notification-badge) {
+        display: inline !important;
+    }
+
+    .logout-btn span {
+        display: inline !important;
+    }
+
+    .notification-btn {
+        padding: 10px 20px !important;
+        width: auto !important;
+        height: 38px !important;
+        gap: 8px !important;
+    }
+
+    .logout-btn {
+        padding: 10px 20px !important;
+        width: auto !important;
+        height: 38px !important;
+        gap: 8px !important;
+    }
+}
+
+/* Make buttons inline together */
+.employee-navbar .navbar-right {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+}
+
+/* Ensure buttons are side by side */
+.notification-btn,
+.logout-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    transition: all 0.3s ease !important;
+}
+
+.notification-btn:hover,
+.logout-btn:hover {
+    transform: translateY(-2px) !important;
+    opacity: 0.95 !important;
+}
+    </style>
+    <!-- Add hover effects via small dynamic style (inline not possible for hover on button? using style tag but only for enhanced experience, keeps modal intact) -->
+    <style>
+        /* micro-interactions to make modal more attractive, but all original inline styles preserved - only adds hover transforms */
+        #logoutModal .modal-content button:first-of-type:hover {
+            transform: scale(1.02);
+            filter: brightness(1.02);
+            box-shadow: 0 12px 22px -10px rgba(241, 94, 140, 0.6);
+        }
+
+        #logoutModal .modal-content button:last-of-type:hover {
+            background: #f8fafc;
+            border-color: #cbd5e1;
+            transform: scale(1.01);
+        }
+
+        #logoutModal .btn-close:hover {
+            background-color: #f0dbd4 !important;
+            transform: rotate(90deg);
+            transition: all 0.25s ease;
+        }
+        /* smoother fade in animation for modal */
+        .modal.fade .modal-dialog {
+            transition: transform 0.2s ease-out;
+        }
+        /* responsive touch */
+        @@media (max-width: 576px) {
+            .modal-body {
+                padding: 20px 20px 30px 20px !important;
+            }
+
+            .modal-content {
+                margin: 0 12px;
+            }
+        }
+        /* ===== COMPACT DATE FILTER MODAL - GLOBAL ===== */
+        .date-filter-modal .modal-content {
+            border-radius: 20px !important;
+            border: none !important;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15) !important;
+            overflow: hidden !important;
+            background: #ffffff !important;
+            max-width: 420px !important;
+            margin: 0 auto !important;
+        }
+
+        .date-filter-modal .modal-header {
+            background: linear-gradient(135deg, #f15e8c 0%, #fdac64 100%) !important;
+            color: white !important;
+            border-bottom: none !important;
+            padding: 14px 20px !important;
+        }
+
+            .date-filter-modal .modal-header .modal-title {
+                font-size: 16px !important;
+                font-weight: 700 !important;
+            }
+
+            .date-filter-modal .modal-header .btn-close {
+                background: rgba(255, 255, 255, 0.2) !important;
+                border-radius: 50% !important;
+                padding: 6px !important;
+                opacity: 1 !important;
+                color: white !important;
+                width: 30px !important;
+                height: 30px !important;
+            }
+
+        .date-filter-modal .modal-body {
+            padding: 16px 20px !important;
+            background: #f8faff !important;
+        }
+
+        .date-filter-modal .modal-footer {
+            border-top: 1px solid #f0f0f0 !important;
+            padding: 12px 20px !important;
+            background: #ffffff !important;
+        }
+
+        .date-filter-modal .filter-date-group {
+            display: flex !important;
+            align-items: center !important;
+            gap: 10px !important;
+            background: white !important;
+            border-radius: 12px !important;
+            padding: 10px 14px !important;
+            margin-bottom: 10px !important;
+            border: 1px solid #e8ecf1 !important;
+        }
+
+            .date-filter-modal .filter-date-group:last-child {
+                margin-bottom: 0 !important;
+            }
+
+            .date-filter-modal .filter-date-group label {
+                font-weight: 600 !important;
+                font-size: 12px !important;
+                color: #2c3e50 !important;
+                white-space: nowrap !important;
+                min-width: 50px !important;
+                margin: 0 !important;
+            }
+
+            .date-filter-modal .filter-date-group input[type="date"] {
+                flex: 1 !important;
+                padding: 6px 10px !important;
+                border: 1.5px solid #e8ecf1 !important;
+                border-radius: 8px !important;
+                font-size: 13px !important;
+                color: #2c3e50 !important;
+                background: #fafbfc !important;
+                transition: all 0.3s ease !important;
+                outline: none !important;
+                min-width: 0 !important;
+            }
+
+                .date-filter-modal .filter-date-group input[type="date"]:focus {
+                    border-color: #f15e8c !important;
+                    box-shadow: 0 0 0 3px rgba(241, 94, 140, 0.1) !important;
+                    background: #ffffff !important;
+                }
+
+                .date-filter-modal .filter-date-group input[type="date"]::-webkit-calendar-picker-indicator {
+                    filter: invert(0.3) !important;
+                    cursor: pointer !important;
+                    padding: 2px !important;
+                }
+
+        .date-filter-modal .filter-quick-options {
+            display: flex !important;
+            gap: 6px !important;
+            flex-wrap: wrap !important;
+            margin-top: 12px !important;
+            padding-top: 12px !important;
+            border-top: 1px solid #f0f0f0 !important;
+        }
+
+            .date-filter-modal .filter-quick-options button {
+                padding: 4px 12px !important;
+                border-radius: 16px !important;
+                border: 1px solid #e8ecf1 !important;
+                background: white !important;
+                font-size: 11px !important;
+                font-weight: 500 !important;
+                color: #6c7a8d !important;
+                cursor: pointer !important;
+                transition: all 0.3s ease !important;
+                flex: 1 !important;
+                min-width: 50px !important;
+                text-align: center !important;
+            }
+
+                .date-filter-modal .filter-quick-options button:hover {
+                    background: rgba(241, 94, 140, 0.08) !important;
+                    border-color: #f15e8c !important;
+                    color: #f15e8c !important;
+                }
+
+                .date-filter-modal .filter-quick-options button.active {
+                    background: linear-gradient(135deg, #f15e8c 0%, #fdac64 100%) !important;
+                    color: white !important;
+                    border-color: transparent !important;
+                }
+
+        .date-filter-modal .btn-filter-apply {
+            padding: 8px 20px !important;
+            border-radius: 25px !important;
+            background: linear-gradient(135deg, #f15e8c 0%, #fdac64 100%) !important;
+            border: none !important;
+            color: white !important;
+            font-weight: 600 !important;
+            font-size: 13px !important;
+            transition: all 0.3s ease !important;
+            box-shadow: 0 3px 12px rgba(241, 94, 140, 0.3) !important;
+        }
+
+            .date-filter-modal .btn-filter-apply:hover {
+                transform: translateY(-1px) !important;
+                box-shadow: 0 4px 18px rgba(241, 94, 140, 0.4) !important;
+            }
+
+        .date-filter-modal .btn-filter-clear {
+            padding: 8px 16px !important;
+            border-radius: 25px !important;
+            background: #f0f0f0 !important;
+            border: none !important;
+            color: #6c7a8d !important;
+            font-weight: 500 !important;
+            font-size: 13px !important;
+            transition: all 0.3s ease !important;
+        }
+
+            .date-filter-modal .btn-filter-clear:hover {
+                background: #e0e0e0 !important;
+            }
+
+        .date-filter-modal .active-filter-info {
+            display: flex !important;
+            align-items: center !important;
+            gap: 8px !important;
+            padding: 8px 12px !important;
+            background: rgba(241, 94, 140, 0.06) !important;
+            border-radius: 10px !important;
+            border: 1px solid rgba(241, 94, 140, 0.12) !important;
+            margin-top: 10px !important;
+            font-size: 12px !important;
+            color: #2c3e50 !important;
+        }
+
+            .date-filter-modal .active-filter-info i {
+                color: #f15e8c !important;
+            }
+
+            .date-filter-modal .active-filter-info .clear-filter-btn {
+                margin-left: auto !important;
+                cursor: pointer !important;
+                color: #f15e8c !important;
+                font-weight: 600 !important;
+                font-size: 11px !important;
+                background: none !important;
+                border: none !important;
+                padding: 2px 6px !important;
+            }
+
+                .date-filter-modal .active-filter-info .clear-filter-btn:hover {
+                    text-decoration: underline !important;
+                }
+
+        /* Header button style - Global */
+        .header-btn {
+            width: 38px !important;
+            height: 38px !important;
+            border-radius: 50% !important;
+            background: rgba(241, 94, 140, 0.08) !important;
+            border: 1px solid rgba(241, 94, 140, 0.15) !important;
+            color: #f15e8c !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            font-size: 16px !important;
+            cursor: pointer !important;
+            transition: all 0.3s ease !important;
+            position: relative !important;
+        }
+
+            .header-btn:hover {
+                background: linear-gradient(135deg, #f15e8c 0%, #fdac64 100%) !important;
+                color: white !important;
+                transform: scale(1.05) !important;
+                box-shadow: 0 4px 15px rgba(241, 94, 140, 0.3) !important;
+            }
+
+            .header-btn .filter-dot {
+                display: none !important;
+                position: absolute !important;
+                bottom: 2px !important;
+                right: 2px !important;
+                width: 8px !important;
+                height: 8px !important;
+                background: #f15e8c !important;
+                border-radius: 50% !important;
+                border: 2px solid white !important;
+            }
+
+            .header-btn.has-filter .filter-dot {
+                display: block !important;
+            }
+
+        /* Mobile responsive */
+        @@media (max-width: 575.98px) {
+            .date-filter-modal .modal-dialog {
+                margin: 10px !important;
+            }
+
+            .date-filter-modal .modal-body {
+                padding: 12px 16px !important;
+            }
+
+            .date-filter-modal .filter-quick-options button {
+                padding: 3px 8px !important;
+                font-size: 10px !important;
+                min-width: 40px !important;
+            }
+
+            .date-filter-modal .filter-date-group {
+                padding: 8px 12px !important;
+            }
+
+                .date-filter-modal .filter-date-group label {
+                    font-size: 11px !important;
+                    min-width: 40px !important;
+                }
+
+                .date-filter-modal .filter-date-group input[type="date"] {
+                    font-size: 12px !important;
+                    padding: 4px 8px !important;
+                }
+        }
+    </style>
+</head>
+<body class="layout-fixed sidebar-expand-lg sidebar-mini bg-body-tertiary @(isAdmin ? "admin-user" : "")">
+    <script>
+        // ================= GLOBAL DATE UTILITY =================
+        (function (window) {
+            'use strict';
+
+            window.TSDateUtils = {
+                config: {
+                    displayFormat: 'DD-MM-YYYY',
+                    dateSeparator: '-',
+                    useLocale: false,
+                    fallbackLocale: 'en-IN'
+                },
+
+                parse: function (dateValue) {
+                    if (!dateValue) return null;
+                    if (dateValue instanceof Date) return isNaN(dateValue.getTime()) ? null : dateValue;
+
+                    if (typeof dateValue === 'string') {
+                        dateValue = dateValue.trim();
+                        if (!dateValue) return null;
+
+                        const msMatch = dateValue.match(/\/Date\((\d+)\)\//);
+                        if (msMatch) {
+                            const date = new Date(parseInt(msMatch[1]));
+                            return isNaN(date.getTime()) ? null : date;
+                        }
+                        // ✅ ADD THIS: Handle DD-MM-YYYY HH:mm:ss format
+                        if (dateValue.match(/^\d{2}-\d{2}-\d{4} \d{2}:\d{2}:\d{2}/)) {
+                            const parts = dateValue.split(' ');
+                            const dateParts = parts[0].split('-');
+                            const timeParts = parts[1].split(':');
+                            const date = new Date(
+                                parseInt(dateParts[2]),  // year
+                                parseInt(dateParts[1]) - 1, // month (0-indexed)
+                                parseInt(dateParts[0]),  // day
+                                parseInt(timeParts[0]),  // hours
+                                parseInt(timeParts[1]),  // minutes
+                                parseInt(timeParts[2])   // seconds
+                            );
+                            if (!isNaN(date.getTime())) return date;
+                        }
+                        if (dateValue.match(/^\d{4}-\d{2}-\d{2}T/)) {
+                            const date = new Date(dateValue);
+                            if (!isNaN(date.getTime())) return date;
+                        }
+
+                        const formats = [
+                            { regex: /^(\d{4})-(\d{2})-(\d{2})$/, parser: (m) => new Date(m[1], m[2] - 1, m[3]) },
+                            { regex: /^(\d{2})-(\d{2})-(\d{4})$/, parser: (m) => new Date(m[3], m[2] - 1, m[1]) },
+                            { regex: /^(\d{2})\/(\d{2})\/(\d{4})$/, parser: (m) => new Date(m[3], m[2] - 1, m[1]) },
+                            { regex: /^(\d{2})-(\d{2})-(\d{4})$/, parser: (m) => new Date(m[3], m[1] - 1, m[2]) },
+                            { regex: /^(\d{2})\/(\d{2})\/(\d{4})$/, parser: (m) => new Date(m[3], m[1] - 1, m[2]) }
+                        ];
+
+                        for (const format of formats) {
+                            const match = dateValue.match(format.regex);
+                            if (match) {
+                                const date = format.parser(match);
+                                if (!isNaN(date.getTime())) return date;
+                            }
+                        }
+
+                        const date = new Date(dateValue);
+                        if (!isNaN(date.getTime())) return date;
+                    }
+                    return null;
+                },
+
+                formatDisplay: function (dateValue, customFormat = null) {
+                    const date = this.parse(dateValue);
+                    if (!date) return '-';
+                    if (isNaN(date.getTime())) return 'Invalid Date';
+
+                    const format = customFormat || this.config.displayFormat;
+                    const day = date.getDate().toString().padStart(2, '0');
+                    const month = (date.getMonth() + 1).toString().padStart(2, '0');
+                    const year = date.getFullYear();
+                    const monthName = date.toLocaleString(this.config.fallbackLocale, { month: 'short' });
+                    const monthFull = date.toLocaleString(this.config.fallbackLocale, { month: 'long' });
+                    const formats = {
+                        'DD-MM-YYYY': `${day}-${month}-${year}`,
+                        'DD/MM/YYYY': `${day}/${month}/${year}`,
+                        'MM-DD-YYYY': `${month}-${day}-${year}`,
+                        'MM/DD/YYYY': `${month}/${day}/${year}`,
+                        'YYYY-MM-DD': `${year}-${month}-${day}`,
+                        'MMMM DD, YYYY': `${monthFull} ${day}, ${year}`,
+                        // ✅ ADD THIS - "Dec 2025" format
+                        'MMM YYYY': `${monthName} ${year}`
+                    };
+
+                    return formats[format] || formats['DD-MM-YYYY'];
+                },
+
+                formatForInput: function (dateValue) {
+                    const date = this.parse(dateValue);
+                    if (!date) return '';
+
+                    const year = date.getFullYear();
+                    const month = (date.getMonth() + 1).toString().padStart(2, '0');
+                    const day = date.getDate().toString().padStart(2, '0');
+
+                    return `${year}-${month}-${day}`;
+                },
+                getDayName: function (dateValue) {
+                    const date = this.parse(dateValue);
+                    if (!date) return '';
+                    return date.toLocaleDateString('en-US', { weekday: 'long' });
+                },
+                // ✅ These are the missing methods
+                formatForServer: function (dateValue) {
+                    return this.formatForInput(dateValue);
+                },
+
+                formatForAPI: function (dateValue) {
+                    return this.formatForInput(dateValue);
+                },
+
+                formatDateTime: function (dateValue, includeSeconds = false) {
+                    const date = this.parse(dateValue);
+                    if (!date) return '-';
+
+                    const datePart = this.formatDisplay(dateValue);
+                    const hours = date.getHours().toString().padStart(2, '0');
+                    const minutes = date.getMinutes().toString().padStart(2, '0');
+                    const seconds = date.getSeconds().toString().padStart(2, '0');
+
+                    let timePart = `${hours}:${minutes}`;
+                    if (includeSeconds) timePart += `:${seconds}`;
+
+                    return `${datePart} ${timePart}`;
+                },
+
+                getToday: function () {
+                    return this.formatForInput(new Date());
+                },
+
+                getTodayDisplay: function () {
+                    return this.formatDisplay(new Date());
+                },
+
+                getNow: function () {
+                    return this.formatDateTime(new Date());
+                },
+
+                isValid: function (dateValue) {
+                    return this.parse(dateValue) !== null;
+                },
+
+                compare: function (date1, date2) {
+                    const d1 = this.parse(date1);
+                    const d2 = this.parse(date2);
+                    if (!d1 || !d2) return 0;
+                    if (d1 < d2) return -1;
+                    if (d1 > d2) return 1;
+                    return 0;
+                },
+
+                addDays: function (dateValue, days) {
+                    const date = this.parse(dateValue);
+                    if (!date) return null;
+                    const result = new Date(date);
+                    result.setDate(result.getDate() + days);
+                    return this.formatForAPI(result);
+                },
+
+                diffDays: function (date1, date2) {
+                    const d1 = this.parse(date1);
+                    const d2 = this.parse(date2);
+                    if (!d1 || !d2) return 0;
+                    const diffTime = Math.abs(d2 - d1);
+                    return Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+                }
+            };
+
+            // Create aliases for backward compatibility
+            window.UniversalDate = window.TSDateUtils;
+            window.DateHelper = window.TSDateUtils;
+            window.GlobalDateUtils = window.TSDateUtils;
+
+        })(window);
+    </script>
+    <!-- Hidden Google Translate widget -->
+    <div id="google_translate_element" style="display:none;"></div>
+    <div id="load">
+        <div class="loader-container">
+            <img src="~/img/techno logo/TEC.png" alt="Technosync Logo" class="loader-logo" style="width: 120px; margin-bottom: 30px;" />
+            <div class="loader"></div>
+            <div class="loader-text">Loading @(isAdmin ? "Admin" : "Attendance") Panel</div>
+            <div class="loader-subtext">Please wait...</div>
+        </div>
+    </div>
+    <div id="alertContainer"></div>
+
+    <div class="app-wrapper">
+        @if (isAdmin)
+        {
+            <!-- ========== ADMIN HEADER ========== -->
+            <nav class="app-header navbar navbar-expand bg-body">
+                <div class="container-fluid py-2 py-md-2">
+                    <ul class="navbar-nav">
+                        <li class="nav-item" id="menutoggle">
+                            <a class="nav-link" data-lte-toggle="sidebar" href="#" role="button">
+                                <i class="bi bi-list"></i>
+                            </a>
+                        </li>
+                    </ul>
+                    <div class="text-center align-items-center w-100">
+                    </div>
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" data-lte-toggle="fullscreen">
+                                <i data-lte-icon="maximize" class="bi bi-arrows-fullscreen"></i>
+                                <i data-lte-icon="minimize" class="bi bi-fullscreen-exit" style="display: none"></i>
+                            </a>
+                        </li>
+                        <li class="nav-item dropdown user-menu">
+                            <a href="#" class="nav-link dropdown-toggle d-flex align-items-center" id="userMenuBtn" data-bs-toggle="modal" data-bs-target="#logoutModal">
+                                <img src="~/bootstrap-icons/person.svg" class="user-image rounded-circle border border-dark p-1 me-2" alt="User Image" />
+                                <span class="d-none d-md-inline">@username</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+
+            <!-- ========== LOGOUT MODAL WITH USER DATA - ENHANCED ATTRACTIVE DESIGN ========== -->
+            <div class="modal fade" id="logoutModal" tabindex="-1" aria-labelledby="logoutModalLabel" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content" style="border-radius: 32px; background: linear-gradient(145deg, #ffffff 0%, #fff9f5 100%); border: none; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25); overflow: hidden; backdrop-filter: blur(0px);">
+
+                        <!-- Decorative top accent bar -->
+                        <div style="height: 5px; background: linear-gradient(90deg, #f15e8c, #fdac64, #f15e8c); width: 100%;"></div>
+
+                        <div class="modal-header" style="border-bottom: none; padding: 24px 28px 0 28px;">
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" style="background-color: #f0e6e2; border-radius: 50%; opacity: 1; padding: 10px; transition: all 0.2s ease;"></button>
+                        </div>
+
+                        <div class="modal-body text-center" style="padding: 20px 30px 35px 30px;">
+
+                            <!-- User Avatar - Enhanced with glow + ring effect -->
+                            <div class="mb-4" style="position: relative;">
+                                <div style="width: 100px; height: 100px; background: linear-gradient(135deg, #f15e8c 0%, #fdac64 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto; box-shadow: 0 10px 25px -5px rgba(241, 94, 140, 0.4), 0 0 0 4px rgba(241, 94, 140, 0.2); transition: transform 0.2s ease;">
+                                    @if (!string.IsNullOrEmpty(userPhoto))
+                                    {
+                                        <img src="data:image/jpeg;base64,@userPhoto" style="width: 92px; height: 92px; border-radius: 50%; object-fit: cover; border: 3px solid white; box-shadow: 0 2px 8px rgba(0,0,0,0.1);" />
+                                    }
+                                    else
+                                    {
+                                        <i class="bi bi-person-fill" style="font-size: 52px; color: white; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));"></i>
+                                    }
+                                </div>
+                                <!-- online indicator badge -->
+                                <div style="position: absolute; bottom: 5px; right: calc(50% - 50px); transform: translateX(35px); background: #2ecc71; width: 16px; height: 16px; border-radius: 50%; border: 2px solid white; box-shadow: 0 2px 6px rgba(0,0,0,0.1);"></div>
+                            </div>
+
+                            <!-- User Name - refined typography -->
+                            <h4 id="logoutModalLabel" style="color: #1e293b; font-weight: 800; font-size: 1.65rem; margin-bottom: 6px; letter-spacing: -0.3px; background: linear-gradient(135deg, #2d3a4a, #1e293b); background-clip: text; -webkit-background-clip: text; color: #1e293b;">@username</h4>
+
+                            <!-- User Role - pill style badge -->
+                            <div style="display: inline-block; margin-bottom: 18px;">
+                                <span style="background: linear-gradient(135deg, rgba(241, 94, 140, 0.12), rgba(253, 172, 100, 0.12)); color: #f15e8c; font-size: 12px; font-weight: 700; padding: 5px 14px; border-radius: 40px; letter-spacing: 0.3px; backdrop-filter: blur(2px);">
+                                    @(role == "A" ? "✨ ADMINISTRATOR ✨" : "👔 EMPLOYEE")
+                                </span>
+                            </div>
+
+                            <!-- Company Info - modern card style -->
+                            <div style="margin-bottom: 22px; padding: 10px 16px; background: linear-gradient(115deg, rgba(241, 94, 140, 0.06), rgba(253, 172, 100, 0.06)); border-radius: 60px; border: 1px solid rgba(241, 94, 140, 0.15); backdrop-filter: blur(2px); width: fit-content; margin-left: auto; margin-right: auto;">
+                                <div style="display: flex; align-items: center; justify-content: center; gap: 10px;">
+                                    <div style="background: linear-gradient(135deg, #f15e8c20, #fdac6420); border-radius: 30px; padding: 5px 12px; display: flex; align-items: center; gap: 8px;">
+                                        <i class="bi bi-building" style="color: #f15e8c; font-size: 15px;"></i>
+                                        <span style="color: #334155; font-size: 14px; font-weight: 600;">@companyName</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- User Details - elegant glass card -->
+                            <div style="background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(4px); border-radius: 28px; padding: 16px 18px; margin-bottom: 28px; border: 1px solid rgba(241, 94, 140, 0.2); box-shadow: 0 8px 20px -8px rgba(0, 0, 0, 0.05);">
+                                @if (!string.IsNullOrEmpty(Designation))
+                                {
+                                    <div style="display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 12px; padding: 5px 0;">
+                                        <div style="background: linear-gradient(135deg, #f15e8c10, #fdac6410); width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; border-radius: 40px;">
+                                            <i class="bi bi-briefcase-fill" style="color: #f15e8c; font-size: 15px;"></i>
+                                        </div>
+                                        <span style="color: #334155; font-size: 14px; font-weight: 500; letter-spacing: -0.2px;">@Designation</span>
+                                    </div>
+                                }
+                                @if (!string.IsNullOrEmpty(email))
+                                {
+                                    <div style="display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 12px; padding: 5px 0;">
+                                        <div style="background: linear-gradient(135deg, #f15e8c10, #fdac6410); width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; border-radius: 40px;">
+                                            <i class="bi bi-envelope-fill" style="color: #f15e8c; font-size: 14px;"></i>
+                                        </div>
+                                        <span style="color: #475569; font-size: 13.5px; font-weight: 500; word-break: break-all;">@email</span>
+                                    </div>
+                                }
+                                @if (!string.IsNullOrEmpty(mobile))
+                                {
+                                    <div style="display: flex; align-items: center; justify-content: center; gap: 12px; padding: 5px 0;">
+                                        <div style="background: linear-gradient(135deg, #f15e8c10, #fdac6410); width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; border-radius: 40px;">
+                                            <i class="bi bi-phone-fill" style="color: #f15e8c; font-size: 14px;"></i>
+                                        </div>
+                                        <span style="color: #475569; font-size: 13.5px; font-weight: 500;">@mobile</span>
+                                    </div>
+                                }
+                            </div>
+
+                            <!-- Action Buttons - refined gradient + hover effect (inline style with interactive dynamics) -->
+                            <!-- Action Buttons - refined gradient + hover effect (inline style with interactive dynamics) -->
+                            <div class="d-grid gap-3" style="margin-top: 5px;">
+                                <button type="button" onclick="window.location.href='/Web/MyActivePlan'" style="border-radius: 60px; padding: 14px 10px; font-weight: 700; font-size: 0.95rem; background: linear-gradient(105deg, #6366f1, #8b5cf6); border: none; color: white; box-shadow: 0 8px 18px -6px rgba(99, 102, 241, 0.5); transition: all 0.2s ease; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; letter-spacing: 0.3px;">
+                                    <i class="bi bi-award-fill" style="font-size: 1.2rem;"></i> MY CURRENT PLAN
+                                </button>
+
+                                <button type="button" onclick="logoutAdmin()" style="border-radius: 60px; padding: 14px 10px; font-weight: 700; font-size: 0.95rem; background: linear-gradient(105deg, #f15e8c, #fdac64); border: none; color: white; box-shadow: 0 8px 18px -6px rgba(241, 94, 140, 0.5); transition: all 0.2s ease; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; letter-spacing: 0.3px;">
+                                    <i class="bi bi-box-arrow-right" style="font-size: 1.2rem;"></i> LOGOUT SECURELY
+                                </button>
+                                <button type="button" data-bs-dismiss="modal" style="border-radius: 60px; padding: 13px 10px; font-weight: 600; font-size: 0.9rem; background: #ffffff; border: 1.5px solid #e2e8f0; color: #475569; transition: all 0.2s ease; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; backdrop-filter: blur(2px);">
+                                    <i class="bi bi-x-lg"></i> STAY LOGGED IN
+                                </button>
+                            </div>
+
+                            <!-- subtle footnote -->
+                            <div style="margin-top: 20px; font-size: 11px; color: #94a3b8; display: flex; align-items: center; justify-content: center; gap: 6px;">
+                                <i class="bi bi-shield-check" style="font-size: 11px;"></i> <span>Session will be terminated</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========== ADMIN SIDEBAR ========== -->
+            <aside class="app-sidebar bg-body-secondary shadow" data-bs-theme="dark">
+                <div class="sidebar-brand mt-1">
+                    <a href="@Url.Action("Home", "Home")" class="brand-link">
+                        <img src="~/img/techno logo/HRMS (1).png" alt="Logo" class="logo" style="height:145px;" />
+                        <img src="~/img/techno logo/HRMS (1).png" alt="Logo" class="d-none logo" style="height:50px;" />
+                    </a>
+                </div>
+                <div class="sidebar-wrapper">
+                    <nav class="mt-2">
+                        @{
+                            var mainMenus = menuAuth.Where(x => x["ParentID"] == "0" && x["Auth"] == "Y").OrderBy(x => int.Parse(x["MenuOrderID"])).ToList();
+                            var childMenus = menuAuth.Where(x => x["ParentID"] != "0" && x["Auth"] == "Y").GroupBy(x => x["ParentID"]).ToDictionary(g => g.Key, g => g.OrderBy(x => int.Parse(x["MenuOrderID"])).ToList());
+                            <ul class="nav sidebar-menu flex-column" data-lte-toggle="treeview" data-accordion="false" id="navigation">
+                                @foreach (var menu in mainMenus)
+                                {
+                                    string menuId = menu["MenuID"];
+                                    bool hasChildren = childMenus.ContainsKey(menuId);
+                                    if (hasChildren)
+                                    {
+                                        <li class="nav-item">
+                                            <a href="#" class="nav-link">
+                                                <i class="nav-icon @menu["Icon"]"></i>
+                                                <p>@menu["MenuName"] <i class="nav-arrow bi bi-chevron-right"></i></p>
+                                            </a>
+                                            <ul class="nav nav-treeview">
+                                                @foreach (var child in childMenus[menuId])
+                                                {
+                                                    <li class="nav-item">
+                                                        <a href="@Url.Action(child["Action"], child["Controller"])" class="nav-link">
+                                                            <i class="nav-icon @child["Icon"]"></i>
+                                                            <p>@child["MenuName"]</p>
+                                                        </a>
+                                                    </li>
+                                                }
+                                            </ul>
+                                        </li>
+                                    }
+                                    else
+                                    {
+                                        <li class="nav-item">
+                                            <a href="@Url.Action(menu["Action"], menu["Controller"])" class="nav-link">
+                                                <i class="nav-icon @menu["Icon"]"></i>
+                                                <p>@menu["MenuName"]</p>
+                                            </a>
+                                        </li>
+                                    }
+                                }
+                            </ul>
+                        }
+                    </nav>
+                </div>
+            </aside>
+        }
+        else
+        {
+            <!-- ========== EMPLOYEE / NON-ADMIN NAVBAR ========== -->
+            <nav class="employee-navbar">
+                <div class="navbar-content">
+                    <div class="navbar-left">
+                        <button class="menu-hamburger" id="menuHamburgerBtn">
+                            <i class="bi bi-list"></i>
+                        </button>
+                    </div>
+                    <div class="navbar-brand-center">
+                        <h6 id="pageTitle">@companyName</h6>
+                        <small>@username</small>
+                    </div>
+                    <div class="navbar-right">
+                        @if (!isAdmin && shouldShowButtons)
+                        {
+                            <button class="notification-btn" id="notificationBtn" onclick="refreshAndNavigate()" aria-label="Notifications">
+                                <div class="notification-icon-wrapper">
+                                    <i class="bi bi-bell notification-bell-icon"></i>
+                                    <span id="notificationBadge" class="notification-badge" style="display: none;">0</span>
+                                </div>
+                                <span>Notifications</span>
+                            </button>
+
+                            <button class="logout-btn" onclick="logoutUser()" aria-label="Logout">
+                                <i class="bi bi-box-arrow-right"></i>
+                                <span>Logout</span>
+                            </button>
+                        }
+                    </div>
+                </div>
+            </nav>
+
+            <!-- Mobile Menu Drawer -->
+            <div class="mobile-menu-overlay" id="mobileMenuOverlay"></div>
+            <div class="mobile-menu-drawer" id="mobileMenuDrawer">
+                <div class="drawer-header" onclick="redirectToProfile()">
+                    <div class="drawer-avatar" id="drawerAvatar">
+                        @if (!string.IsNullOrEmpty(userPhoto))
+                        {
+                            <img src="data:image/jpeg;base64,@userPhoto" style="width:100%;height:100%;border-radius:50%;object-fit:cover;" />
+                        }
+                        else
+                        {
+                            @userAvatarLetter
+                        }
+                    </div>
+                    <div class="drawer-info">
+                        <h5>@username</h5>
+                        <small>@companyName</small>
+                    </div>
+                    <button class="drawer-close" id="closeDrawerBtn">&times;</button>
+                </div>
+                <div class="drawer-menu" id="drawerMenuContent">
+                    <!-- Menu will be dynamically loaded here -->
+                    <div style="padding: 20px; text-align: center;">Loading menu...</div>
+                </div>
+            </div>
+
+            <!-- Bottom Navigation -->
+            <nav class="bottom-nav">
+                <a href="@Url.Action("UserDashboard", "Home")" class="bottom-nav-item" id="bottomNavHome">
+                    <i class="bi bi-house"></i>
+                    <span>Home</span>
+                </a>
+                <a href="@Url.Action("ManualAttendance", "ManualAttendance")" class="bottom-nav-item" id="bottomNavPunch">
+                    <i class="bi bi-plus-circle"></i>
+                    <span>Punch</span>
+                </a>
+                <a href="@Url.Action("History", "ManualAttendance")" class="bottom-nav-item" id="bottomNavHistory">
+                    <i class="bi bi-clock-history"></i>
+                    <span>History</span>
+                </a>
+                <a href="@Url.Action("Profile", "Home")" class="bottom-nav-item" id="bottomNavProfile">
+                    <i class="bi bi-person"></i>
+                    <span>Profile</span>
+                </a>
+            </nav>
+        }
+
+        <!--begin::App Main-->
+        <main class="app-main @(!isAdmin ? "employee-app-main" : "")">
+            @RenderBody()
+        </main>
+    </div>
+
+    <script src="https://unpkg.com/pdf-lib/dist/pdf-lib.min.js"></script>
+    <script src="~/js/alert.js"></script>
+    <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+    <script>
+    function logoutAdmin() {
+        // Close modal if open
+        const modalElement = document.getElementById('logoutModal');
+        if (modalElement) {
+            const modal = bootstrap.Modal.getInstance(modalElement);
+            if (modal) {
+                modal.hide();
+            }
+        }
+
+        Swal.fire({
+            title: 'Logging out...',
+            text: 'Please wait',
+            allowOutsideClick: false,
+            didOpen: () => {
+                Swal.showLoading();
+            }
+        });
+
+        fetch('@Url.Action("Logout", "Home")', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            }
+        }).then(function(response) {
+            sessionStorage.clear();
+            localStorage.clear();
+
+            var cookies = document.cookie.split(";");
+            for (var i = 0; i < cookies.length; i++) {
+                var cookie = cookies[i];
+                var eqPos = cookie.indexOf("=");
+                var name = eqPos > -1 ? cookie.substr(0, eqPos) : cookie;
+                document.cookie = name + "=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/";
+            }
+
+            window.location.href = '@Url.Action("Index", "Home")';
+        }).catch(function(error) {
+            Swal.fire({
+                title: 'Error!',
+                text: 'Failed to logout. Please try again.',
+                icon: 'error',
+                confirmButtonText: 'OK'
+            });
+        });
+    }
+    </script>
+    <script>
+        let lastNotificationCount = 0;
+        let notificationRefreshInterval;
+        let isFetching = false;
+        let menuRefreshInterval = null;
+        // ========== GOOGLE TRANSLATE ==========
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement({ pageLanguage: 'en', includedLanguages: 'en,mr,hi', autoDisplay: false }, 'google_translate_element');
+        }
+        function triggerTranslate(lang) {
+            var select = document.querySelector(".goog-te-combo");
+            if (select) { select.value = lang; select.dispatchEvent(new Event("change")); }
+        }
+        document.getElementById("toMarathi")?.addEventListener("click", function () { triggerTranslate("mr"); });
+        document.getElementById("toEnglish")?.addEventListener("click", function () { triggerTranslate("en"); });
+
+        // ========== COMMON FUNCTIONS ==========
+        function logoutUser() {
+    // Call server-side logout
+    fetch('@Url.Action("Logout", "Home")', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        }
+    }).then(function() {
+        // Clear client-side
+        sessionStorage.clear();
+        localStorage.clear();
+
+        var cookies = document.cookie.split(";");
+        for (var i = 0; i < cookies.length; i++) {
+            var cookie = cookies[i];
+            var eqPos = cookie.indexOf("=");
+            var name = eqPos > -1 ? cookie.substr(0, eqPos) : cookie;
+            document.cookie = name + "=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/";
+        }
+
+        window.location.href = '@Url.Action("Index", "Home")';
+    });
+}
+        function redirectToProfile() {
+            window.location.href = '@Url.Action("Profile", "Home")';
+        }
+
+        // ========== EMPLOYEE MENU FUNCTIONS ==========
+        @if (!isAdmin)
+        {
+            <text>
+        let menuData = [];
+
+        // Get menu data from server-side
+        const serverMenuJson = '@Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(menuAuth))';
+        if (serverMenuJson && serverMenuJson !== '[]') {
+            try {
+                menuData = JSON.parse(serverMenuJson);
+                menuData = menuData.filter(x => x.Auth === "Y");
+                console.log('Menu loaded:', menuData.length, 'items');
+            } catch(e) { console.error('Parse error:', e); }
+        }
+
+        // Function to render drawer menu
+        function renderDrawerMenu() {
+            const drawerContent = document.getElementById('drawerMenuContent');
+            if (!drawerContent) return;
+
+            if (!menuData || menuData.length === 0) {
+                drawerContent.innerHTML = '<div style="padding: 20px; text-align: center; color: #999;">No menu available</div>';
+                return;
+            }
+
+            // Get main menus (ParentID = 0)
+            const mainMenus = menuData.filter(x => x.ParentID === "0").sort((a,b) => (parseInt(a.MenuOrderID||999) - parseInt(b.MenuOrderID||999)));
+            // Get child menus
+            const childMenus = {};
+            menuData.filter(x => x.ParentID !== "0").forEach(menu => {
+                if (!childMenus[menu.ParentID]) childMenus[menu.ParentID] = [];
+                childMenus[menu.ParentID].push(menu);
+                childMenus[menu.ParentID].sort((a,b) => (parseInt(a.MenuOrderID||999) - parseInt(b.MenuOrderID||999)));
+            });
+
+            let html = '';
+
+            mainMenus.forEach(menu => {
+                const menuId = menu.MenuID;
+                const hasChildren = childMenus[menuId] && childMenus[menuId].length > 0;
+                const icon = menu.Icon || 'bi bi-grid';
+                const menuName = menu.MenuName || 'Menu';
+
+                if (hasChildren) {
+                    html += `<div class="drawer-menu-parent">
+                        <div class="drawer-menu-item" onclick="toggleSubmenu('${menuId}')" style="cursor: pointer;">
+                            <i class="${icon}"></i>
+                            <span>${escapeHtml(menuName)}</span>
+                            <i class="bi bi-chevron-down" id="arrow-${menuId}" style="font-size: 0.8rem;"></i>
+                        </div>
+                        <div class="drawer-submenu" id="submenu-${menuId}">`;
+                    childMenus[menuId].forEach(child => {
+                        const childIcon = child.Icon || 'bi bi-circle';
+                        const childName = child.MenuName || 'Sub Menu';
+                        const childController = child.Controller || '';
+                        const childAction = child.Action || '';
+                        html += `<a href="/${childController}/${childAction}" class="drawer-submenu-item">
+                            <i class="${childIcon}" style="margin-right: 8px;"></i> ${escapeHtml(childName)}
+                        </a>`;
+                    });
+                    html += `</div></div>`;
+                } else {
+                    const controller = menu.Controller || '';
+                    const action = menu.Action || '';
+                    html += `<a href="/${controller}/${action}" class="drawer-menu-item">
+                        <i class="${icon}"></i>
+                        <span>${escapeHtml(menuName)}</span>
+                    </a>`;
+                }
+            });
+
+            drawerContent.innerHTML = html;
+        }
+
+        function toggleSubmenu(menuId) {
+            const submenu = document.getElementById(`submenu-${menuId}`);
+            const arrow = document.getElementById(`arrow-${menuId}`);
+            if (submenu) {
+                submenu.classList.toggle('show');
+                if (arrow) {
+                    if (submenu.classList.contains('show')) {
+                        arrow.classList.remove('bi-chevron-down');
+                        arrow.classList.add('bi-chevron-up');
+                    } else {
+                        arrow.classList.remove('bi-chevron-up');
+                        arrow.classList.add('bi-chevron-down');
+                    }
+                }
+            }
+        }
+
+        function escapeHtml(text) {
+            if (!text) return '';
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // Drawer functions
+        // Update openDrawer and closeDrawer functions
+        function openDrawer() {
+            const drawer = document.getElementById('mobileMenuDrawer');
+            const overlay = document.getElementById('mobileMenuOverlay');
+            if (drawer && overlay) {
+                drawer.classList.add('show');
+                overlay.classList.add('show');
+                document.body.style.overflow = 'hidden';
+                document.body.classList.add('drawer-open'); // Add this line
+            }
+        }
+
+        function closeDrawer() {
+            const drawer = document.getElementById('mobileMenuDrawer');
+            const overlay = document.getElementById('mobileMenuOverlay');
+            if (drawer && overlay) {
+                drawer.classList.remove('show');
+                overlay.classList.remove('show');
+                document.body.style.overflow = '';
+                document.body.classList.remove('drawer-open'); // Add this line
+            }
+        }
+
+        // Update bottom nav active state
+        function updateBottomNavActive() {
+            const currentPath = window.location.pathname.toLowerCase();
+            document.querySelectorAll('.bottom-nav-item').forEach(item => item.classList.remove('active'));
+
+            if (currentPath.includes('userdashboard') || currentPath === '/' || currentPath === '/home') {
+                document.getElementById('bottomNavHome')?.classList.add('active');
+            } else if (currentPath.includes('manualattendance') && !currentPath.includes('history')) {
+                document.getElementById('bottomNavPunch')?.classList.add('active');
+            } else if (currentPath.includes('history')) {
+                document.getElementById('bottomNavHistory')?.classList.add('active');
+            } else if (currentPath.includes('profile')) {
+                document.getElementById('bottomNavProfile')?.classList.add('active');
+            }
+        }
+
+
+
+        // Load user image in drawer
+        function loadDrawerUserImage() {
+            $.ajax({
+                type: "GET",
+                url: '@Url.Action("GETUSERSImage", "Masters")',
+                success: function(data) {
+                    if (data && data.length > 0 && data[0].UserImage) {
+                        document.getElementById('drawerAvatar').innerHTML = '<img src="data:image/jpeg;base64,' + data[0].UserImage + '" style="width:100%;height:100%;border-radius:50%;object-fit:cover;" />';
+                    }
+                }
+            });
+        }
+
+        // Initialize
+        $(document).ready(function() {
+            renderDrawerMenu();
+            updateBottomNavActive();
+            loadDrawerUserImage();
+
+            // Event listeners
+            $('#menuHamburgerBtn').on('click', openDrawer);
+            $('#closeDrawerBtn').on('click', closeDrawer);
+            $('#mobileMenuOverlay').on('click', closeDrawer);
+
+            // Close drawer on escape key
+            $(document).on('keydown', function(e) {
+                if (e.key === 'Escape') closeDrawer();
+            });
+
+            // Update active state on navigation
+            $(document).on('click', '.bottom-nav-item, .drawer-menu-item, .drawer-submenu-item', function() {
+                setTimeout(() => {
+                    updateBottomNavActive();
+
+                }, 100);
+            });
+
+            // Handle page navigation
+            $(window).on('popstate', function() {
+                updateBottomNavActive();
+
+            });
+
+            // Hide loader
+            $('#load').fadeOut(500);
+        });
+            </text>
+        }
+        else
+        {
+            <text>
+        // ========== ADMIN SCRIPTS (ORIGINAL) ==========
+        $(document).ready(function() {
+            // Cursor scroll for table
+            let startX, scrollLeft, isDown = false;
+            $('#listView .table-responsive')
+                .on('mousedown', function(e) {
+                    isDown = true;
+                    startX = e.pageX - this.offsetLeft;
+                    scrollLeft = this.scrollLeft;
+                })
+                .on('mouseleave mouseup', function() { isDown = false; })
+                .on('mousemove', function(e) {
+                    if (!isDown) return;
+                    e.preventDefault();
+                    this.scrollLeft = scrollLeft - ((e.pageX - this.offsetLeft) - startX) * 2;
+                });
+
+            $(document).off('focus', 'input[type="text"], input[type="number"], textarea')
+                .on('focus', 'input[type="text"], input[type="number"], textarea', function() {
+                    var self = this;
+                    if (self.selectTimeout) clearTimeout(self.selectTimeout);
+                    self.selectTimeout = setTimeout(function() {
+                        if (document.activeElement === self) self.select();
+                    }, 50);
+                });
+
+            $(document).off('mouseup', 'input[type="text"], textarea')
+                .on('mouseup', 'input[type="text"], textarea', function(e) { e.preventDefault(); });
+
+            $(".nav-item").click(function() {
+                sessionStorage.setItem("Activemenu", $(".nav-item").index(this));
+            });
+            var idx = sessionStorage.getItem("Activemenu");
+            if (idx !== null) $(".nav-item").eq(idx).addClass("menu-open active");
+
+            $("#menutoggle").click(function() { $(".logo").toggleClass("d-none"); });
+
+            $("#load").hide();
+        });
+            </text>
+        }
+
+
+
+        // Admin select2 initialization
+        @if (isAdmin)
+        {
+            <text>
+               (function () {
+    const isAdminUser = '@isAdmin' === 'True' || '@isAdmin' === 'true';
+
+    if (!isAdminUser) {
+        console.log('Select2 disabled for employee users');
+        return;
+    }
+
+    // Prevent multiple rapid refreshes
+    let refreshTimeout = null;
+    let isRefreshing = false;
+
+    // ✅ Check if element is inside modal/dialog/swal that should NOT have Select2
+    function shouldSkipSelect2($element) {
+        // Skip Select2 for SweetAlert, custom dialogs, confirmation boxes
+        return $element.closest('.swal2-container, .sweet-alert, .modal-dialog, .confirm, .dialog, [role="dialog"], .swal-modal, .delete-confirmation').length > 0;
+    }
+
+    // Store original jQuery val function
+    const originalVal = $.fn.val;
+    $.fn.val = function (value) {
+        const isSettingValue = arguments.length > 0;
+        const $element = this;
+        const isSelect = $element.is('select');
+
+        const result = originalVal.apply(this, arguments);
+
+        if (isSettingValue && isSelect && $element.hasClass('select2-hidden-accessible')) {
+            setTimeout(() => {
+                $element.trigger('change.select2');
+                $element.trigger('change');
+            }, 30);
+        }
+
+        return result;
+    };
+
+    function destroySelect2($select) {
+        // ✅ Don't destroy if inside swal/modal that will be removed
+        if (shouldSkipSelect2($select)) {
+            return;
+        }
+        if ($select.data('select2')) {
+            try {
+                $select.select2('destroy');
+            } catch (e) {
+                console.warn('Error destroying Select2:', e);
+            }
+        }
+    }
+
+    function initSelect2ForElement($select) {
+        // ✅ Skip if inside confirmation dialog / swal
+        if (shouldSkipSelect2($select)) {
+            return;
+        }
+
+        if (!$select.hasClass('select2-hidden-accessible') && !$select.data('select2')) {
+            const placeholder = $select.find('option:first').text() || "-- Select --";
+            $select.select2({
+                placeholder: placeholder,
+                allowClear: false,
+                width: '100%'
+            });
+        }
+    }
+
+    function initSelect2(shouldDestroyExisting = false) {
+        $('select').each(function () {
+            const $select = $(this);
+
+            // ✅ Skip selects inside swal/dialogs
+            if (shouldSkipSelect2($select)) {
+                return;
+            }
+
+            if (shouldDestroyExisting && $select.data('select2')) {
+                destroySelect2($select);
+            }
+            if (!$select.data('select2')) {
+                initSelect2ForElement($select);
+            }
+        });
+    }
+
+    // Debounced refresh - prevents rapid multiple calls
+    function debouncedRefresh(delay = 150) {
+        if (refreshTimeout) {
+            clearTimeout(refreshTimeout);
+        }
+        refreshTimeout = setTimeout(() => {
+            if (!isRefreshing) {
+                smartSelect2Refresh();
+            }
+        }, delay);
+    }
+
+    function isEditModeActive() {
+        let hasPrefilledValues = false;
+        $('select').each(function () {
+            const $select = $(this);
+            // Skip swal/dialog selects
+            if (shouldSkipSelect2($select)) return;
+
+            const selectedVal = $select.val();
+            if (selectedVal && selectedVal !== "" && selectedVal !== $select.find('option:first').val()) {
+                hasPrefilledValues = true;
+            }
+        });
+        return hasPrefilledValues;
+    }
+
+    // For Add mode
+    function refreshSelect2ForAddMode() {
+        $('select').each(function () {
+            const $select = $(this);
+            if (shouldSkipSelect2($select)) return;
+
+            // Only destroy if it's a company or user select
+            if ($select.closest('form').length) {
+                destroySelect2($select);
+            }
+        });
+        initSelect2(false);
+        resetAllSelects();
+    }
+
+    // For Edit mode - gentle refresh without destroying
+    function refreshSelect2ForEditMode() {
+        $('select').each(function () {
+            const $select = $(this);
+            if (shouldSkipSelect2($select)) return;
+
+            if ($select.data('select2')) {
+                // Just trigger change, don't destroy
+                $select.trigger('change.select2');
+            } else {
+                initSelect2ForElement($select);
+            }
+        });
+    }
+
+    function resetAllSelects() {
+        $('select').each(function () {
+            const $select = $(this);
+            if (shouldSkipSelect2($select)) return;
+
+            const firstOptionValue = $select.find('option:first').val();
+            if ($select.val() !== firstOptionValue) {
+                $select.val(firstOptionValue);
+            }
+        });
+    }
+
+    function smartSelect2Refresh() {
+        if (isRefreshing) return;
+        isRefreshing = true;
+
+        try {
+            if (isEditModeActive()) {
+                refreshSelect2ForEditMode();
+            } else {
+                refreshSelect2ForAddMode();
+            }
+        } finally {
+            setTimeout(() => {
+                isRefreshing = false;
+            }, 200);
+        }
+    }
+
+    // Special handler for company change → users load
+    $(document).on('change', 'select[name*="company"], select[name*="Company"]', function () {
+        const $companySelect = $(this);
+        if (shouldSkipSelect2($companySelect)) return;
+
+        const $form = $companySelect.closest('form');
+        if (!$form.length) return;
+
+        // Find users select in same form
+        const $usersSelect = $form.find('select[name*="user"], select[name*="User"], select[name*="employee"], select[name*="Employee"]');
+
+        if ($usersSelect.length && $usersSelect.data('select2')) {
+            // Don't destroy, just let AJAX handle it
+            setTimeout(() => {
+                $usersSelect.trigger('change.select2');
+            }, 100);
+        }
+    });
+
+    // ========== INITIALIZATION ==========
+    $(document).ready(function () {
+        initSelect2(false);
+
+        // Single refresh after page load
+        setTimeout(() => {
+            smartSelect2Refresh();
+        }, 200);
+    });
+
+    // MutationObserver with debounce - BUT skip swal/modal content
+    const observer = new MutationObserver(function (mutations) {
+        let shouldInit = false;
+        mutations.forEach(function (mutation) {
+            if (mutation.addedNodes.length) {
+                mutation.addedNodes.forEach(function (node) {
+                    // ✅ Check if added node or its parent is inside swal/dialog
+                    const $node = $(node);
+                    if (shouldSkipSelect2($node)) {
+                        return;
+                    }
+
+                    if ($node.is('select') || $node.find('select').length) {
+                        // Double-check that selects inside are not in swal
+                        const $selects = $node.is('select') ? $node : $node.find('select');
+                        $selects.each(function() {
+                            if (!shouldSkipSelect2($(this))) {
+                                shouldInit = true;
+                            }
+                        });
+                    }
+                });
+            }
+        });
+        if (shouldInit) {
+            debouncedRefresh(150);
+        }
+    });
+
+    observer.observe(document.body, {
+        childList: true,
+        subtree: true
+    });
+
+    // AJAX complete with debounce
+    $(document).ajaxComplete(function (event, xhr, settings) {
+        // Ignore our own AJAX calls if needed
+        if (settings.url && settings.url.includes('getUsers')) {
+            return; // Don't refresh on users AJAX
+        }
+        debouncedRefresh(200);
+    });
+
+    // Modal events
+    $(document).on('hidden.bs.modal', function () {
+        // ✅ Don't refresh if it's a confirmation dialog
+        const $activeModal = $('.modal.show');
+        if ($activeModal.length && shouldSkipSelect2($activeModal)) {
+            return;
+        }
+        debouncedRefresh(100);
+    });
+
+    $(document).on('shown.bs.modal', function () {
+        const $activeModal = $('.modal.show');
+        if ($activeModal.length && shouldSkipSelect2($activeModal)) {
+            return;
+        }
+        debouncedRefresh(150);
+    });
+
+    // Form reset
+    $(document).on('reset', 'form', function () {
+        if (shouldSkipSelect2($(this))) return;
+        debouncedRefresh(80);
+    });
+
+    // Override show with debounce
+    const originalShow = $.fn.show;
+    $.fn.show = function () {
+        const result = originalShow.apply(this, arguments);
+        if ((this.is('form') || this.find('form').length) && !shouldSkipSelect2(this)) {
+            debouncedRefresh(120);
+        }
+        return result;
+    };
+  })();
+            </text>
+        }
+            // ========== NOTIFICATION FUNCTIONS ==========
+async function updateNotificationCount() {
+    if (isFetching) return;
+    isFetching = true;
+    try {
+        const response = await fetch('/Employee/GetNotificationCount');
+        const data = await response.json();
+        if (data.success) {
+            const newCount = data.notificationCount || 0;
+            updateNotificationBadge(newCount);
+            const notificationBtn = document.getElementById('notificationBtn');
+            if (notificationBtn) {
+                if (newCount > 0) {
+                    notificationBtn.classList.add('has-notifications');
+                } else {
+                    notificationBtn.classList.remove('has-notifications');
+                }
+            }
+            lastNotificationCount = newCount;
+        }
+    } catch (error) {
+        console.error('Error fetching notification count:', error);
+        updateNotificationBadge(0);
+    } finally {
+        isFetching = false;
+    }
+}
+
+function updateNotificationBadge(count) {
+    const badge = document.getElementById('notificationBadge');
+    if (!badge) return;
+    if (count > 0) {
+        badge.textContent = count > 99 ? '99+' : count.toString();
+        badge.style.display = 'inline-block';
+    } else {
+        badge.style.display = 'none';
+        badge.textContent = '0';
+    }
+}
+
+function startNotificationRefresh() {
+    updateNotificationCount();
+    notificationRefreshInterval = setInterval(updateNotificationCount, 30000);
+}
+  $(document).ready(function () {
+
+        const isAdmin = '@isAdmin' === 'True' || '@isAdmin' === 'true';
+
+        if (!isAdmin) {
+            startNotificationRefresh();
+        }
+
+        let companiesData = [];
+        loadCompaniesGlobal()
+        function loadCompaniesGlobal(callback) {
+
+            $.ajax({
+                type: "GET",
+                url: '/Masters/GETCOMPANYY',
+                contentType: "application/json; charset=utf-8",
+                success: function (data) {
+                    companiesData = data || [];
+                    populateCompanyDropdowns();
+
+                    if (callback) callback(); // optional next step
+                },
+                error: function () {
+                    console.error("Failed to load companies");
+                }
+            });
+        }
+
+        function populateCompanyDropdowns() {
+            $('.companydropdown').each(function () {
+                const $select = $(this);
+                const selectedVal = $select.data('selected'); // optional preselect
+
+                $select.empty();
+                $select.append('<option value="">Select Company</option>');
+
+                companiesData.forEach(comp => {
+                    const isSelected = selectedVal == comp.CompanyID ? 'selected' : '';
+                    $select.append(`<option value="${comp.CompanyID}" ${isSelected}>${comp.CompanyName}</option>`);
+                });
+            });
+        }
+    });
+    // Refresh when page becomes visible again
+    document.addEventListener('visibilitychange', function () {
+        if (!document.hidden) {
+
+            updateNotificationCount();
+        }
+    });
+   async function refreshAndNavigate() {
+    const notificationBtn = document.getElementById('notificationBtn');
+    if (notificationBtn) {
+        notificationBtn.style.transform = 'scale(0.95)';
+        setTimeout(() => { notificationBtn.style.transform = ''; }, 150);
+    }
+    await updateNotificationCount();
+    window.location.href = '@Url.Action("Notifications", "Employee")';
+}
+    </script>
+
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

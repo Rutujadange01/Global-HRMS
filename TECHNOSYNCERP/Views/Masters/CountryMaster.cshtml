@@ -1,0 +1,1511 @@
+﻿<section id="MasterSection" >
+    <div class="container-fluid py-2 py-md-2">
+        <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+            <!-- Updated header without Add button -->
+            <div class="card-header bg-gradient-primary text-white py-2" style="background: linear-gradient(135deg, #f15e8c 0%,#fdac64 100%);">
+                <div class="row g-2 align-items-center">
+                    <div class="col-12">
+                        <div class="d-flex align-items-center">
+                            <div class="icon-container bg-white bg-opacity-25 rounded-circle p-2 me-2">
+                                <i class="bi bi-globe fs-5"></i>
+                            </div>
+                            <div class="d-flex flex-column">
+                                <h2 class="h5 mb-0 fw-bold text-truncate">Country</h2>
+                             </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- List View (Default) -->
+            <div id="listView" class="card-body p-2 p-md-3">
+                <!-- Search Bar and Add Button - SEPARATE -->
+                <div class="row g-2 mb-3 align-items-center">
+                    <div class="col-12 col-md-6">
+                        <div class="input-group input-group-sm">
+                            <span class="input-group-text bg-light border-end-0">
+                                <i class="bi bi-search text-muted"></i>
+                            </span>
+                            <input type="text" id="searchCountry" class="form-control form-control-sm border-start-0"
+                                   placeholder="Search countries by code or name...">
+
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6 d-flex justify-content-md-end gap-2">
+                        <button id="exportBtn" class="btn btn-orange btn-sm">
+                            <i class="bi bi-file-excel me-1"></i> <span class="d-none d-sm-inline">Export Excel</span>
+                            <span class="d-inline d-sm-none">Export</span>
+                        </button>
+
+                        <button id="btnAddNew" class="btn btn-orange btn-sm">
+                            <i class="bi bi-plus-circle me-1"></i> <span class="d-none d-sm-inline">Add</span>
+                            <span class="d-inline d-sm-none">Add New</span>
+                        </button>
+                    </div>
+                </div>
+ 
+
+                <!-- Countries Grid with FIXED height 350px, sticky header, hidden scrollbar -->
+                <div class="table-responsive" style="height: 350px; overflow-y: auto; overflow-x: auto; scrollbar-width: none; -ms-overflow-style: none;">
+                    <table class="table table-hover table-sm align-middle mb-0" id="MainTable" style="position: relative;">
+                        <thead class="table-light" style="position: sticky; top: 0; z-index: 10; background-color: #f8f9fa;">
+                            <tr>
+                                <th class="text-center">Sr No</th>
+                                <th class="text-center">Actions</th>
+                                <th>Country Code</th>
+                                <th>Country Name</th>
+                                <th class="text-center">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="MainTableBody">
+                            <!-- Data will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- No Data Message -->
+                <div id="noDataMessage" class="text-center py-5 d-none">
+                    <i class="bi bi-globe text-muted" style="font-size: 3rem;"></i>
+                    <h5 class="text-muted mt-3">No countries found</h5>
+                    <p class="text-muted">Click "Add Country" to create your first country</p>
+                </div>
+            </div>
+
+            <!-- Form View (Hidden by default) -->
+            <div id="formView" class="card-body p-2 p-md-3 d-none">
+                <form id="CountryMasterForm">
+                    <input type="hidden" id="Coun_Id" name="Coun_Id">
+
+                    <!-- Basic Information -->
+                    <div class="row g-2 mb-3">
+                        <div class="col-12 col-md-4">
+                            <label for="Code" class="form-label small fw-semibold mb-1">
+                                <span class="text-orange">*</span> Country Code
+                            </label>
+                            <input type="text" class="form-control form-control-sm"
+                                   id="Code" name="Code"
+                                   placeholder="e.g., US, IN, UK" required maxlength="3">
+                            <div class="invalid-feedback">Please enter a country code (max 3 characters).</div>
+                        </div>
+
+                        <div class="col-12 col-md-8">
+                            <label for="Name" class="form-label small fw-semibold mb-1">
+                                <span class="text-orange">*</span> Country Name
+                            </label>
+                            <input type="text" class="form-control form-control-sm"
+                                   id="Name" name="Name"
+                                   placeholder="e.g., United States, India, United Kingdom" required maxlength="100">
+                            <div class="invalid-feedback">Please enter country name.</div>
+                        </div>
+                    </div>
+
+                    <!-- Status -->
+                    <div class="row g-2 mb-3">
+                        <div class="col-12 col-md-4">
+                            <label for="IsActive" class="form-label small fw-semibold mb-1">Status</label>
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" role="switch"  id="IsActive" name="IsActive" checked>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="row g-2">
+                        <div class="col-12">
+                            <div class="d-flex justify-content-end gap-2 border-top pt-3">
+                                <button type="button" id="btnCancel" class="btn btn-outline-orange btn-sm px-3">
+                                    <i class="bi bi-x-circle me-1"></i>Cancel
+                                </button>
+                                <button id="importBtn" class="btn btn-outline-orange btn-sm" data-bs-toggle="modal" data-bs-target="#importModal">
+                                    <i class="bi bi-upload me-1"></i> <span class="d-none d-sm-inline">Import Excel</span>
+                                    <span class="d-inline d-sm-none">Import</span>
+                                </button>
+                                <button type="button" id="btnClear" class="btn btn-secondary btn-sm px-3">
+                                    <i class="bi bi-arrow-counterclockwise me-1"></i> Reset
+                                </button>
+                                <button type="submit" id="btnSave" class="btn btn-orange btn-sm px-3">
+                                    <i class="bi bi-save me-1"></i> Save
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+
+                <!-- Import Preview -->
+                <div id="importPreview" class="mt-5 d-none">
+                    <div class="card">
+                        <div class="card-header d-flex justify-content-between align-items-center">
+                            <h5 class="mb-0">Imported Data Preview</h5>
+                            <button type="button" id="saveImportedBtn" class="btn btn-success btn-sm">
+                                Save All
+                            </button>
+                        </div>
+
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-bordered table-hover" id="importPreviewTable">
+                                    <thead class="table-head-custom text-white">
+                                        <tr>
+                                            <th>Sr No</th>
+                                            <th class="d-none">Country ID</th>
+                                            <th>Country Code</th>
+                                            <th>Country Name</th>
+                                            <th>Is Active</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="importPreviewBody"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- Import Modal -->
+<div class="modal fade" id="importModal" tabindex="-1" aria-labelledby="importModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="importModalLabel">Import Countries from Excel</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="mb-3">
+                    <label for="excelFile" class="form-label">Select Excel File</label>
+
+                    <!-- Custom file input -->
+                    <div class="file-input-container">
+                        <div class="input-group input-group-sm">
+                            <input type="text" class="form-control" id="fileDisplay"
+                                   placeholder="No file chosen" readonly>
+                            <button type="button" class="btn btn-outline-secondary"
+                                    onclick="$('#excelFile').click()">
+                                <i class="bi bi-folder2-open"></i> Browse
+                            </button>
+                        </div>
+                        <input type="file" class="d-none" id="excelFile"
+                               accept=".xlsx, .xls, .csv">
+
+                        <!-- File info display -->
+                        <div id="fileInfo" class="mt-2 d-none">
+                            <div class="d-flex align-items-center">
+                                <i class="bi bi-file-earmark-excel text-success me-2"></i>
+                                <div class="flex-grow-1">
+                                    <small class="d-block fw-semibold" id="fileName"></small>
+                                    <small class="text-muted" id="fileSize"></small>
+                                </div>
+                                <div class="ms-auto">
+                                    <span id="fileStatus" class="badge bg-info">Reading...</span>
+                                    <button type="button" id="clearFileBtn" class="btn btn-sm btn-link text-danger p-0 ms-2">
+                                        <i class="bi bi-x-circle"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="progress mt-2 d-none" id="fileProgress" style="height: 3px;">
+                                <div class="progress-bar progress-bar-striped progress-bar-animated"
+                                     role="progressbar" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-text">Excel should have these columns in any order: Country ID, Country Code, Country Name, Is Active</div>
+                </div>
+
+                <div class="template-section mt-4">
+                    <h6 class="mb-2">Download Template</h6>
+                    <p class="small text-muted">Use this template to ensure proper data format:</p>
+                    <button type="button" id="downloadTemplateBtn" class="btn btn-outline-primary btn-sm">
+                        <i class="bi bi-download me-1"></i> Download Template
+                    </button>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" id="processImportBtn" class="btn btn-primary" disabled>
+                    <i class="bi bi-upload me-1"></i> Import
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* ===== SECTION STYLES (from Branch Master) ===== */
+    #MasterSection {
+        height: auto !important;
+        overflow: hidden;
+    }
+
+        #MasterSection .card {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            transition: var(--transition-normal);
+        }
+
+        #MasterSection .card-body {
+            flex: 1;
+            background: var(--background);
+            overflow-y: auto;
+        }
+
+        #MasterSection .container-fluid {
+            height: 100%;
+        }
+
+    /* ===== HEADER STYLES ===== */
+    .card-header.bg-gradient-primary {
+        background: var(--gradient-primary) !important;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        transition: var(--transition-normal);
+    }
+
+    .card-header:hover {
+        background: var(--gradient-accent) !important;
+    }
+
+    .icon-container {
+        background: rgba(255, 255, 255, 0.2) !important;
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        transition: var(--transition-fast);
+    }
+
+        .icon-container:hover {
+            background: rgba(255, 255, 255, 0.3) !important;
+            transform: translateY(-1px);
+        }
+
+    /* ===== BUTTON STYLES ===== */
+    .btn-orange {
+        background: var(--primary) !important;
+        border: 1px solid var(--primary) !important;
+        color: white !important;
+        font-weight: 600;
+        padding: 0.375rem 1rem;
+        border-radius: var(--radius-md);
+        transition: var(--transition-fast);
+        box-shadow: var(--shadow-sm);
+    }
+
+        .btn-orange:hover {
+            background: var(--hover) !important;
+            border-color: var(--hover) !important;
+            color: white !important;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+    .btn-outline-orange {
+        color: var(--primary) !important;
+        border: 2px solid var(--primary) !important;
+        background: transparent;
+        font-weight: 600;
+        padding: 0.375rem 1rem;
+        border-radius: var(--radius-md);
+        transition: var(--transition-fast);
+    }
+
+        .btn-outline-orange:hover {
+            background: var(--primary) !important;
+            color: white !important;
+            border-color: var(--primary) !important;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-sm);
+        }
+
+    /* ===== TABLE STYLES ===== */
+    .table-responsive {
+        overflow-x: auto !important;
+        overflow-y: auto !important;
+        -webkit-overflow-scrolling: touch;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        margin-top: 10px;
+        max-height: 350px;
+    }
+
+    #MainTable {
+        width: 100%;
+        table-layout: auto;
+        min-width: 600px;
+        border-collapse: separate;
+        border-spacing: 0;
+    }
+
+        #MainTable th {
+            background: linear-gradient(to bottom, #f8fafc, #f1f5f9) !important;
+            color: var(--text-primary);
+            font-weight: 700;
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border-bottom: 2px solid var(--border);
+            padding: 0.6rem 0.4rem !important;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            backdrop-filter: blur(10px);
+            white-space: nowrap !important;
+            text-align: center;
+        }
+
+        #MainTable td {
+            padding: 1rem 0.8rem !important;
+            border-bottom: 1px solid var(--border);
+            vertical-align: middle;
+            transition: var(--transition-fast);
+            white-space: nowrap !important;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+            /* Column widths */
+            #MainTable th:nth-child(1), #MainTable td:nth-child(1) {
+                width: 60px;
+                min-width: 60px;
+            }
+
+            #MainTable th:nth-child(2), #MainTable td:nth-child(2) {
+                width: 100px;
+                min-width: 100px;
+            }
+
+            #MainTable th:nth-child(3), #MainTable td:nth-child(3) {
+                width: 120px;
+            }
+
+            #MainTable th:nth-child(4), #MainTable td:nth-child(4) {
+                width: 200px;
+            }
+
+            #MainTable th:nth-child(5), #MainTable td:nth-child(5) {
+                width: 100px;
+            }
+
+    /* Hover effects */
+    .table-hover tbody tr {
+        transition: var(--transition-fast);
+    }
+
+        .table-hover tbody tr:hover {
+            background: var(--gradient-light) !important;
+            transform: translateX(2px);
+            box-shadow: inset 4px 0 0 var(--primary);
+        }
+
+    /* Action buttons */
+    .action-btn {
+        width: 28px;
+        height: 28px;
+        padding: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 2px;
+        border-radius: var(--radius-md);
+        border: 1px solid var(--border);
+        background: var(--background);
+        color: var(--text-secondary);
+        transition: var(--transition-fast);
+        flex-shrink: 0;
+    }
+
+        .action-btn:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-sm);
+        }
+
+    /* Status badges */
+    .status-badge {
+        display: inline-block !important;
+        padding: 4px 10px;
+        font-size: 12px;
+        font-weight: 700;
+        border-radius: 20px;
+        min-width: 80px;
+        text-align: center;
+        letter-spacing: 0.5px;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        white-space: nowrap !important;
+    }
+
+    .status-active {
+        background: linear-gradient(135deg, #4ade80, #22c55e);
+        color: #064e3b;
+    }
+
+    .status-inactive {
+        background: linear-gradient(135deg, #fca5a5, #f87171);
+        color: #7f1d1d;
+    }
+
+    /* ===== FORM STYLES ===== */
+    .form-control, .form-select {
+        border: 2px solid var(--border);
+        border-radius: var(--radius-md);
+        padding: 0.5rem 0.75rem;
+        font-size: 0.875rem;
+        transition: var(--transition-fast);
+        background: var(--card-bg);
+        color: var(--text-primary);
+    }
+
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(253, 172, 100, 0.2);
+            outline: none;
+            transform: translateY(-1px);
+        }
+
+    .form-label {
+        color: var(--text-primary);
+        font-weight: 600;
+        font-size: 0.875rem;
+    }
+
+    /* Switch styles */
+    .form-switch .form-check-input {
+        height: 1.5rem;
+        width: 3rem;
+        background-color: var(--border);
+        border: 2px solid var(--border);
+        cursor: pointer;
+        transition: var(--transition-normal);
+    }
+
+        .form-switch .form-check-input:checked {
+            background-color: var(--primary);
+            border-color: var(--primary);
+        }
+
+    /* Scrollbar */
+    .table-responsive::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+    }
+
+    .table-responsive::-webkit-scrollbar-track {
+        background: var(--background);
+        border-radius: 10px;
+    }
+
+    .table-responsive::-webkit-scrollbar-thumb {
+        background: linear-gradient(to bottom, var(--primary), var(--secondary));
+        border-radius: 10px;
+    }
+
+    /* Search highlight styling */
+    .highlight {
+        background-color: #fff3cd !important;
+        color: #856404 !important;
+        font-weight: bold !important;
+        border-radius: 2px;
+        padding: 0 2px;
+    }
+
+    /* Row highlight for search matches */
+    .search-match-row {
+        background-color: #fff8e1 !important;
+        border-left: 3px solid #ffc107 !important;
+    }
+
+    /* Form validation */
+    .is-invalid {
+        border-color: #dc3545 !important;
+    }
+
+    .invalid-feedback {
+        font-size: 0.75rem !important;
+        display: none;
+    }
+
+    .form-control.is-invalid ~ .invalid-feedback {
+        display: block;
+    }
+
+    /* Loading animation */
+    .btn-loading {
+        position: relative;
+        color: transparent !important;
+    }
+
+        .btn-loading::after {
+            content: '';
+            position: absolute;
+            width: 14px;
+            height: 14px;
+            top: 50%;
+            left: 50%;
+            margin-left: -7px;
+            margin-top: -7px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+    @@keyframes spin {
+        to {
+            transform: rotate(360deg);
+        }
+    }
+
+    /* File info animation */
+    #fileInfo {
+        background-color: #f8f9fa;
+        border-radius: 4px;
+        padding: 8px 12px;
+        border-left: 3px solid #28a745;
+        animation: fadeInSafe 0.3s ease-out;
+    }
+
+    @@keyframes fadeInSafe {
+        from {
+            opacity: 0;
+        }
+
+        to {
+            opacity: 1;
+        }
+    }
+
+    /* Responsive */
+    @@media (max-width: 768px) {
+        #MasterSection {
+            width: 100% !important;
+            height: auto !important;
+        }
+
+        #MainTable {
+            min-width: 550px;
+        }
+
+        .table td, .table th {
+            padding: 8px 6px !important;
+            font-size: 12px !important;
+        }
+
+        .action-btn {
+            width: 26px !important;
+            height: 26px !important;
+        }
+
+        .status-badge {
+            min-width: 60px;
+            padding: 3px 8px;
+            font-size: 10px;
+        }
+    }
+
+    @@media (max-width: 480px) {
+        .d-flex.justify-content-end.gap-2 {
+            justify-content: center !important;
+            flex-wrap: wrap !important;
+        }
+
+            .d-flex.justify-content-end.gap-2 .btn {
+                padding: 0.5rem 1.4rem !important;
+                font-size: 0.65rem !important;
+            }
+    }
+</style>
+
+ 
+<script>
+    $(document).ready(function () {
+        // Initialize variables
+        let countriesData = [];
+        let importedData = [];
+        let excelFileData = null;
+        let isEditMode = false;
+        let currentCountryId = null;
+        let lastSearchTermCountry = '';
+        let selectedExcelFile = null;
+        let isFileReading = false;
+
+        // Initialize the module
+        initCountryMaster();
+
+        function initCountryMaster() {
+            loadCountriesFromServer();
+            bindEvents();
+        }
+
+        // Load countries from server
+        function loadCountriesFromServer() {
+            $.ajax({
+                url: '@Url.Action("GETCOUNTRY", "Masters")',
+                type: 'GET',
+                dataType: 'json',
+                success: function(response) {
+                    const data = Array.isArray(response) ? response : response.data;
+
+                    if (data && data.length > 0) {
+                        countriesData = data.map(item => ({
+                            Coun_Id: item.Coun_Id,
+                            Code: item.Code,
+                            Name: item.Name,
+                            IsActive: item.IsActive === 'Y' ? 'Y' : 'N'
+                        }));
+                        renderMainTable(countriesData, lastSearchTermCountry);
+                    } else {
+                        console.warn("No countries found on server");
+                        renderMainTable([], '');
+                    }
+                },
+                error: function(error) {
+                    console.error("Failed to load countries from server:", error);
+                    showNotification('Failed to load data from server', 'error');
+                }
+            });
+        }
+
+        // Clear button
+        $('#btnClear').click(function() {
+            clearForm();
+        });
+
+        // Function to clear form
+        function clearForm() {
+            $('#CountryMasterForm')[0].reset();
+            clearValidation();
+            $('#IsActive').prop('checked', true);
+            if (isEditMode) {
+                isEditMode = false;
+                currentCountryId = null;
+                $('#Coun_Id').val('');
+                $('#btnDelete').addClass('d-none');
+                $('#btnSave').html('<i class="bi bi-save me-1"></i> Save Country');
+            }
+            $('#Code').focus();
+            showNotification('Form cleared', 'info');
+        }
+
+        // Function to check if country row contains search term
+        function countryRowContainsSearchTerm(country, searchTerm) {
+            if (!searchTerm) return false;
+            const fieldsToSearch = [
+                country.Code || '',
+                country.Name || ''
+            ];
+            return fieldsToSearch.some(field =>
+                field.toLowerCase().includes(searchTerm.toLowerCase())
+            );
+        }
+
+        // Function to highlight text in a string
+        function highlightText(text, searchTerm) {
+            if (!text || !searchTerm) return text;
+            const regex = new RegExp(`(${searchTerm.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
+            return text.toString().replace(regex, '<span class="highlight">$1</span>');
+        }
+
+        // Render countries table with highlighting
+        function renderMainTable(countriesData, searchTerm = '') {
+            const $tbody = $('#MainTableBody');
+            const $noData = $('#noDataMessage');
+
+            $tbody.empty();
+
+            if (!countriesData || countriesData.length === 0) {
+                $noData.removeClass('d-none');
+                return;
+            }
+
+            $noData.addClass('d-none');
+
+            countriesData.forEach((country, index) => {
+                const isActive = country.IsActive === 'Y';
+                const isSearchMatch = searchTerm ? countryRowContainsSearchTerm(country, searchTerm) : false;
+                const rowClass = isSearchMatch ? 'search-match-row' : '';
+
+                const row = `
+                    <tr data-id="${country.Coun_Id}" class="${rowClass}">
+                        <td class="text-center">${index + 1}</td>
+                        <td class="text-center">
+                            <button class="action-btn btn-edit"><i class="bi bi-pencil"></i></button>
+                            <button class="action-btn btn-delete"><i class="bi bi-trash"></i></button>
+                        </td>
+                        <td>${searchTerm ? highlightText(country.Code, searchTerm) : (country.Code || '')}</td>
+                        <td>${searchTerm ? highlightText(country.Name, searchTerm) : (country.Name || '')}</td>
+                        <td class="text-center">
+                            <span class="status-badge ${isActive ? 'status-active' : 'status-inactive'}">
+                                ${isActive ? 'Active' : 'Inactive'}
+                            </span>
+                        </td>
+                    </tr>
+                `;
+                $tbody.append(row);
+            });
+
+            if (searchTerm) {
+                setTimeout(() => {
+                    const firstMatch = $('.search-match-row').first();
+                    if (firstMatch.length) {
+                        const tableContainer = $('.table-responsive')[0];
+                        const rowPosition = firstMatch.position().top + tableContainer.scrollTop;
+                        tableContainer.scrollTo({
+                            top: rowPosition - 50,
+                            behavior: 'smooth'
+                        });
+                    }
+                }, 100);
+            }
+        }
+
+        // Function to filter countries based on search
+        function filterCountries() {
+            const searchTerm = $('#searchCountry').val().toLowerCase().trim();
+            lastSearchTermCountry = searchTerm;
+
+            const filteredData = countriesData.filter(country => {
+                if (searchTerm && !countryRowContainsSearchTerm(country, searchTerm)) {
+                    return false;
+                }
+                return true;
+            });
+
+            renderMainTable(filteredData, searchTerm);
+        }
+
+        // ===== FORM VIEW FUNCTIONS =====
+        function showFormView() {
+            $('#listView').addClass('d-none');
+            $('#formView').removeClass('d-none');
+            $('#importBtn').hide();
+        }
+
+        function showListView() {
+            $('#formView').addClass('d-none');
+            $('#listView').removeClass('d-none');
+            $('#importBtn').show();
+        }
+
+        function resetForm() {
+            isEditMode = false;
+            currentCountryId = null;
+            $('#CountryMasterForm')[0].reset();
+            $('#Coun_Id').val('');
+            $('#btnDelete').addClass('d-none');
+            $('#btnSave').html('<i class="bi bi-save me-1"></i> Save ');
+            $('#IsActive').prop('checked', true);
+            clearValidation();
+            $('#importBtn').show();
+        }
+
+        function clearValidation() {
+            $('.is-invalid').removeClass('is-invalid');
+            $('.invalid-feedback').hide();
+            $('.form-control').removeClass('is-invalid');
+            $('.form-select').removeClass('is-invalid');
+        }
+
+        function loadCountryForEdit(countryId) {
+            const country = countriesData.find(c => c.Coun_Id == countryId);
+            if (!country) {
+                showNotification('Country not found', 'error');
+                return;
+            }
+
+            isEditMode = true;
+            currentCountryId = countryId;
+
+            $('#Coun_Id').val(country.Coun_Id);
+            $('#Code').val(country.Code || '');
+            $('#Name').val(country.Name || '');
+            $('#IsActive').prop('checked', country.IsActive === 'Y');
+
+            $('#btnDelete').removeClass('d-none');
+            $('#btnSave').html('<i class="bi bi-save me-1"></i> Update');
+
+            clearValidation();
+            $('#importBtn').hide();
+            showFormView();
+        }
+
+        function validateForm() {
+            let isValid = true;
+            clearValidation();
+
+            const requiredFields = ['Code', 'Name'];
+            requiredFields.forEach(field => {
+                const $field = $(`#${field}`);
+                if (!$field.val() || $field.val().trim() === '') {
+                    $field.addClass('is-invalid');
+                    isValid = false;
+                }
+            });
+
+            const Code = $('#Code').val()?.trim();
+            if (Code && Code.length > 3) {
+                $('#Code').addClass('is-invalid');
+                isValid = false;
+            }
+
+            return isValid;
+        }
+
+        function saveCountry() {
+            if (!validateForm()) {
+                return false;
+            }
+
+            const countryData = {
+                Coun_Id: $('#Coun_Id').val()?.trim() || 0,
+                Code: $('#Code').val()?.trim() || "",
+                Name: $('#Name').val()?.trim() || "",
+                IsActive: $('#IsActive').is(':checked') ? "Y" : "N"
+            };
+
+            const $btn = $('#btnSave');
+            const originalText = $btn.html();
+            $btn.addClass('btn-loading').prop('disabled', true);
+
+            const formattedPayload = [{
+                Coun_Id: parseInt(countryData.Coun_Id) || 0,
+                Code: countryData.Code,
+                Name: countryData.Name,
+                IsActive: countryData.IsActive
+            }];
+
+            $.ajax({
+                type: "POST",
+                url: '@Url.Action("INSERTCOUNTRY", "Masters")',
+                contentType: "application/json; charset=utf-8",
+                data: JSON.stringify(formattedPayload),
+                success: function(response) {
+                    $btn.removeClass('btn-loading').prop('disabled', false).html(originalText);
+                    if (response && response.success) {
+                        showSuccessToast(`Country ${isEditMode ? 'updated' : 'saved'} successfully`);
+                        loadCountriesFromServer();
+                        showListView();
+                    } else {
+                        showErrorToast(response?.message || `Error ${isEditMode ? 'updating' : 'saving'} country`);
+                    }
+                },
+                error: function(xhr) {
+                    $btn.removeClass('btn-loading').prop('disabled', false).html(originalText);
+                    showErrorToast('Error saving country. Please try again.');
+                }
+            });
+        }
+
+        $(document).on('click', '.btn-delete', function () {
+            const $deleteBtn = $(this);
+            const countryId = $deleteBtn.closest('tr').data('id');
+
+            Swal.fire({
+                title: 'Delete Country?',
+                text: 'This action cannot be undone!',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#f15e8c',
+                cancelButtonColor: '#6c757d',
+                confirmButtonText: 'Yes, delete it!'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    const originalHtml = $deleteBtn.html();
+                    $deleteBtn.html('<span class="spinner-border spinner-border-sm"></span>');
+                    $deleteBtn.prop('disabled', true);
+
+                    $.ajax({
+                        url: '@Url.Action("DELETECOUNTRY", "Masters")',
+                        type: 'POST',
+                        contentType: 'application/json',
+                        data: JSON.stringify(countryId),
+                        success: function (response) {
+                            $deleteBtn.html(originalHtml);
+                            $deleteBtn.prop('disabled', false);
+                            if (response.success) {
+                                Swal.fire({ icon: 'success', title: 'Deleted!', text: response.message, timer: 2000, showConfirmButton: false });
+                                loadCountriesFromServer();
+                            } else {
+                                Swal.fire('Error', response.message, 'error');
+                            }
+                        },
+                        error: function (err) {
+                            $deleteBtn.html(originalHtml);
+                            $deleteBtn.prop('disabled', false);
+                            Swal.fire('Error', 'Server error occurred', 'error');
+                        }
+                    });
+                }
+            });
+        });
+
+        function showSuccessToast(message) {
+            if ($('#successToast').length === 0) {
+                $('body').append(`
+                    <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index:9999">
+                        <div id="successToast" class="toast align-items-center text-bg-success border-0 shadow-lg" role="alert">
+                            <div class="d-flex">
+                                <div class="toast-body fw-semibold" id="successToastMsg"></div>
+                                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+                            </div>
+                        </div>
+                    </div>
+                `);
+            }
+            $('#successToastMsg').text('✅ ' + message);
+            const toast = new bootstrap.Toast(document.getElementById('successToast'), { delay: 2500 });
+            toast.show();
+        }
+
+        function showErrorToast(message) {
+            if ($('#errorToast').length === 0) {
+                $('body').append(`
+                    <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index:9999">
+                        <div id="errorToast" class="toast align-items-center text-bg-danger border-0 shadow-lg" role="alert">
+                            <div class="d-flex">
+                                <div class="toast-body fw-semibold" id="errorToastMsg"></div>
+                                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+                            </div>
+                        </div>
+                    </div>
+                `);
+            }
+            $('#errorToastMsg').text('❌ ' + message);
+            const toast = new bootstrap.Toast(document.getElementById('errorToast'), { delay: 2500 });
+            toast.show();
+        }
+
+        // ===== SIMPLIFIED IMPORT/EXPORT FUNCTIONS (keeping existing logic) =====
+        function handleFileSelect(e) { /* Keeping existing implementation */ }
+        function showFileError(message) { /* Keeping existing */ }
+        function resetFileInput() { /* Keeping existing */ }
+        function formatFileSize(bytes) { /* Keeping existing */ }
+        function processExcelFile(data) { /* Keeping existing */ }
+        function showImportPreview() { /* Keeping existing */ }
+        function saveImportedData() { /* Keeping existing */ }
+        function downloadTemplate() { /* Keeping existing */ }
+        function exportToExcel() { /* Keeping existing */ }
+        function openImportModal() { /* Keeping existing */ }
+        function showNotification(message, type) { /* Keeping existing */ }
+
+        // Bind events (simplified for brevity - keeping original functionality)
+        function bindEvents() {
+            $('#btnAddNew').click(function () { resetForm(); showFormView(); });
+            $('#btnCancel').click(function () { showListView(); });
+            $('#CountryMasterForm').submit(function(e) { e.preventDefault(); saveCountry(); });
+            $('#btnDelete').click(function() { if (currentCountryId) { /* delete logic */ } });
+            $(document).on('click', '.btn-edit', function() { const countryId = $(this).closest('tr').data('id'); loadCountryForEdit(countryId); });
+            $('input[required], select[required]').on('input change', function() { const $field = $(this); if ($field.val() && $field.val().trim() !== '') { $field.removeClass('is-invalid'); } });
+            let searchTimeout; $('#searchCountry').on('input', function() { clearTimeout(searchTimeout); searchTimeout = setTimeout(() => { filterCountries(); }, 300); });
+            $('#searchCountry').keypress(function(e) { if (e.which === 13) { e.preventDefault(); filterCountries(); } });
+            $('#searchCountry').keydown(function(e) { if (e.keyCode === 27) { $(this).val(''); lastSearchTermCountry = ''; filterCountries(); } });
+            $('#importBtn').on('click', openImportModal);
+            $('#excelFile').on('change', handleFileSelect);
+            $('#clearFileBtn').on('click', function(e) { e.preventDefault(); resetFileInput(); showNotification('File cleared', 'info'); });
+            $('#processImportBtn').on('click', function () { if (selectedExcelFile && excelFileData && !isFileReading) { processExcelFile(excelFileData); } else { showNotification('Please select a valid Excel file first.', 'warning'); } });
+            $('#downloadTemplateBtn').on('click', downloadTemplate);
+            $('#saveImportedBtn').on('click', saveImportedData);
+            $('#exportBtn').on('click', exportToExcel);
+            $('#importModal').on('hidden.bs.modal', function () { resetFileInput(); });
+            $(window).resize(function() {});
+        }
+         // ===== IMPORT/EXPORT FUNCTIONS =====
+         function handleFileSelect(e) {
+             const file = e.target.files[0];
+
+             if (!file) {
+                 // No file selected - reset everything
+                 resetFileInput();
+                 return;
+             }
+
+             console.log("File selected:", file.name);
+
+             // ✅ IMMEDIATE FEEDBACK - Show file name right away
+             const fileName = file.name;
+             const fileSize = formatFileSize(file.size);
+
+             // Update file display
+             $('#fileDisplay').val(fileName);
+
+             // Show file info with immediate feedback
+             $('#fileName').text(fileName);
+             $('#fileSize').text(fileSize);
+             $('#fileStatus').html('<span class="badge bg-info">Reading...</span>');
+             $('#fileInfo').removeClass('d-none error');
+
+             // Show progress bar for large files
+             if (file.size > 102400) { // > 100KB
+                 $('#fileProgress').removeClass('d-none');
+                 $('#fileProgress .progress-bar').css('width', '30%');
+             }
+
+             // Disable import button while reading
+             $('#processImportBtn').prop('disabled', true).html('<span class="spinner-border spinner-border-sm me-1"></span> Reading...');
+
+             // Validate file type
+             const allowedExtensions = ['.xlsx', '.xls', '.csv'];
+             const fileExt = '.' + file.name.split('.').pop().toLowerCase();
+
+             if (!allowedExtensions.includes(fileExt)) {
+                 showFileError('Please select a valid Excel file (.xlsx, .xls, .csv)');
+                 return;
+             }
+
+             // Validate file size (max 10MB)
+             const maxSize = 10 * 1024 * 1024; // 10MB
+             if (file.size > maxSize) {
+                 showFileError('File size exceeds 10MB limit. Please select a smaller file.');
+                 return;
+             }
+
+             // Store file reference
+             selectedExcelFile = file;
+             isFileReading = true;
+
+             // Read file asynchronously
+             const reader = new FileReader();
+
+             reader.onloadstart = function() {
+                 // Update status
+                 $('#fileStatus').html('<span class="badge bg-warning">Reading file...</span>');
+                 if (file.size > 102400) {
+                     $('#fileProgress .progress-bar').css('width', '60%');
+                 }
+             };
+
+             reader.onload = function(e) {
+                 // File successfully read
+                 try {
+                     const data = new Uint8Array(e.target.result);
+                     const workbook = XLSX.read(data, { type: 'array' });
+                     const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
+                     excelFileData = XLSX.utils.sheet_to_json(firstSheet, { defval: '' });
+
+                     // Update UI
+                     $('#fileStatus').html('<span class="badge bg-success">Ready</span>');
+                     $('#fileProgress').addClass('d-none');
+                     $('#fileProgress .progress-bar').css('width', '0%');
+                     $('#processImportBtn').prop('disabled', false).html('<i class="bi bi-upload me-1"></i> Import');
+
+                     showNotification(`"${fileName}" loaded (${excelFileData.length} rows)`, 'success');
+                     console.log(`Excel data loaded: ${excelFileData.length} rows`);
+
+                     isFileReading = false;
+                 } catch (error) {
+                     console.error("Error parsing Excel file:", error);
+                     showFileError('Error parsing Excel file. Please check the file format.');
+                 }
+             };
+
+             reader.onprogress = function(e) {
+                 if (e.lengthComputable && file.size > 102400) {
+                     const percentComplete = Math.round((e.loaded / e.total) * 100);
+                     $('#fileProgress .progress-bar').css('width', percentComplete + '%');
+                 }
+             };
+
+             reader.onerror = function() {
+                 showFileError('Error reading file. Please try again.');
+             };
+
+             reader.onabort = function() {
+                 showFileError('File reading was cancelled.');
+             };
+
+             // Start reading
+             reader.readAsArrayBuffer(file);
+         }
+         // Show file error
+         function showFileError(message) {
+             $('#fileInfo').addClass('error');
+             $('#fileStatus').html(`<span class="badge bg-danger">Error</span>`);
+             $('#fileProgress').addClass('d-none');
+             $('#processImportBtn').prop('disabled', true).html('<i class="bi bi-upload me-1"></i> Import');
+             showNotification(message, 'error');
+
+             // Reset file input
+             $('#excelFile').val('');
+             $('#fileDisplay').val('');
+             selectedExcelFile = null;
+             excelFileData = null;
+             isFileReading = false;
+         }
+         // Reset file input
+         function resetFileInput() {
+             $('#excelFile').val('');
+             $('#fileDisplay').val('');
+             $('#fileInfo').addClass('d-none');
+             $('#fileProgress').addClass('d-none');
+             $('#fileProgress .progress-bar').css('width', '0%');
+             $('#processImportBtn').prop('disabled', true).html('<i class="bi bi-upload me-1"></i> Import');
+             selectedExcelFile = null;
+             excelFileData = null;
+             isFileReading = false;
+         }
+         // Format file size
+         function formatFileSize(bytes) {
+             if (bytes === 0) return '0 Bytes';
+             const k = 1024;
+             const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+             const i = Math.floor(Math.log(bytes) / Math.log(k));
+             return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+         }
+         // Process Excel file data
+         function processExcelFile(data) {
+             if (!data || data.length === 0) {
+                 showNotification('No data found in the Excel file.', 'error');
+                 return;
+             }
+
+             // Process data rows
+             importedData = [];
+
+             data.forEach((row, index) => {
+                 let country = {
+                     Coun_Id: 0,
+                     Code: '',
+                     Name: '',
+                     IsActive: 'Y',
+                     importStatus: 'new',
+                     importMessage: 'Ready to import',
+                     rowNumber: index + 2
+                 };
+
+                 // Map Excel columns to our fields
+                 for (const key in row) {
+                     if (row.hasOwnProperty(key)) {
+                         const value = row[key];
+                         const keyLower = key.toString().toLowerCase().trim();
+
+                         if (keyLower.includes('code') || keyLower.includes('country code') || keyLower === 'code') {
+                             country.Code = value ? value.toString().trim() : '';
+                         } else if (keyLower.includes('name') || keyLower.includes('country name') || keyLower === 'name') {
+                             country.Name = value ? value.toString().trim() : '';
+                         } else if (keyLower.includes('active') || keyLower.includes('is active') || keyLower === 'isactive') {
+                             const activeValue = value ? value.toString().trim() : 'Y';
+                             if (activeValue.toLowerCase() === 'yes' ||
+                                 activeValue === '1' ||
+                                 activeValue.toLowerCase() === 'true' ||
+                                 activeValue.toLowerCase() === 'y') {
+                                 country.IsActive = 'Y';
+                             } else if (activeValue.toLowerCase() === 'no' ||
+                                       activeValue === '0' ||
+                                       activeValue.toLowerCase() === 'false' ||
+                                       activeValue.toLowerCase() === 'n') {
+                                 country.IsActive = 'N';
+                             } else {
+                                 country.IsActive = activeValue.toUpperCase();
+                             }
+                         }
+                     }
+                 }
+
+                 // Alternative mapping if column names don't match
+                 if (!country.Code && !country.Name) {
+                     const values = Object.values(row);
+
+                     if (values.length >= 3) {
+                         country.Code = values[0] ? values[0].toString().trim() : '';
+                         country.Name = values[1] ? values[1].toString().trim() : '';
+
+                         if (values[2] !== undefined) {
+                             const activeValue = values[2].toString().trim();
+                             if (activeValue.toLowerCase() === 'yes' ||
+                                 activeValue === '1' ||
+                                 activeValue.toLowerCase() === 'true') {
+                                 country.IsActive = 'Y';
+                             } else if (activeValue.toLowerCase() === 'no' ||
+                                       activeValue === '0' ||
+                                       activeValue.toLowerCase() === 'false') {
+                                 country.IsActive = 'N';
+                             } else {
+                                 country.IsActive = activeValue.toUpperCase();
+                             }
+                         }
+                     }
+                 }
+
+                 // Validate the row
+                 let isValid = true;
+                 let errorMessage = '';
+
+                 // Required field validation
+                 if (!country.Code) {
+                     isValid = false;
+                     errorMessage = 'Country Code is required';
+                 } else if (country.Code.length > 3) {
+                     isValid = false;
+                     errorMessage = 'Country Code cannot exceed 3 characters';
+                 } else if (!country.Name) {
+                     isValid = false;
+                     errorMessage = 'Country Name is required';
+                 }
+
+                 // Check for duplicates in Excel file itself
+                 if (isValid) {
+                     const duplicateIndex = importedData.findIndex(item =>
+                         item.Code.toLowerCase() === country.Code.toLowerCase()
+                     );
+
+                     if (duplicateIndex !== -1) {
+                         isValid = false;
+                         errorMessage = `Duplicate Code in Excel (Row ${importedData[duplicateIndex].rowNumber})`;
+                     }
+                 }
+
+                 // Check for duplicates in existing database
+                 if (isValid) {
+                     const existingDuplicate = countriesData.find(item =>
+                         item.Code.toLowerCase() === country.Code.toLowerCase()
+                     );
+
+                     if (existingDuplicate) {
+                         country.importStatus = 'duplicate';
+                         country.importMessage = `Duplicate: ${existingDuplicate.Name}`;
+                     } else {
+                         country.importStatus = 'new';
+                         country.importMessage = 'Ready to import';
+                     }
+                 } else {
+                     country.importStatus = 'error';
+                     country.importMessage = errorMessage;
+                 }
+
+                 importedData.push(country);
+             });
+
+             // Show preview
+             showImportPreview();
+
+             // Close modal
+             $('#importModal').modal('hide');
+
+             console.log(`Processed ${importedData.length} rows from Excel`);
+             showNotification(`Processed ${importedData.length} rows. Ready to import.`, 'success');
+         }
+         // Show import preview
+         function showImportPreview() {
+             const $tbody = $('#importPreviewBody');
+             const $importPreview = $('#importPreview');
+
+             $tbody.empty();
+
+             if (importedData.length === 0) {
+                 $importPreview.addClass('d-none');
+                 return;
+             }
+
+             // Render table rows
+             importedData.forEach((item, index) => {
+                 const isActive = item.IsActive === 'Y';
+                 $tbody.append(`
+                     <tr class="${item.importStatus === 'error' ? 'table-danger' :
+                                  item.importStatus === 'duplicate' ? 'table-warning' :
+                                  'table-success'}">
+                         <td>${index + 1}</td>
+                         <td class="d-none">${item.Coun_Id}</td>
+                         <td>${item.Code}</td>
+                         <td>${item.Name}</td>
+                         <td>
+                             <span class="badge ${isActive ? 'bg-success' : 'bg-secondary'}">
+                                 ${isActive ? 'Y' : 'N'}
+                             </span>
+                         </td>
+                         <td>
+                             <span class="badge ${item.importStatus === 'new' ? 'bg-success' :
+                                               item.importStatus === 'duplicate' ? 'bg-warning' :
+                                               'bg-danger'}">
+                                 ${item.importMessage}
+                             </span>
+                         </td>
+                     </tr>
+                 `);
+             });
+
+             $importPreview.removeClass('d-none');
+             console.log(`Showing preview of ${importedData.length} rows`);
+         }
+         // Save imported data
+         function saveImportedData() {
+             const $btn = $('#saveImportedBtn');
+             const originalText = $btn.html();
+
+             $btn.prop('disabled', true).html('<span class="spinner-border spinner-border-sm me-1"></span> Saving...');
+
+             const validData = importedData.filter(item => item.importStatus === 'new');
+
+             if (validData.length === 0) {
+                 showNotification('No valid data to import.', 'warning');
+                 $btn.prop('disabled', false).html(originalText);
+                 return;
+             }
+
+             // Map to exact structure expected by backend
+             const payload = validData.map(item => ({
+                 Coun_Id: 0,
+                 Code: item.Code,
+                 Name: item.Name,
+                 IsActive: item.IsActive
+             }));
+
+             console.log("Sending payload:", payload);
+
+             $.ajax({
+                 url: '@Url.Action("INSERTCOUNTRY", "Masters")',
+                 type: 'POST',
+                 contentType: 'application/json',
+                 data: JSON.stringify(payload),
+                 success: function (res) {
+                     showNotification(`Successfully imported ${validData.length} countries!`, 'success');
+
+                     // Hide import preview after successful import
+                     $('#importPreview').addClass('d-none');
+
+                     // Reset everything
+                     importedData = [];
+                     resetFileInput();
+
+                     // Reload data
+                     loadCountriesFromServer();
+
+                     $btn.prop('disabled', false).html(originalText);
+                 },
+                 error: function (err) {
+                     console.error(err.responseText || err);
+                     showNotification('Import failed. Please try again.', 'error');
+                     $btn.prop('disabled', false).html(originalText);
+                 }
+             });
+         }
+         // Download template
+         function downloadTemplate() {
+             console.log("Downloading template...");
+
+             // Create template data
+             const templateData = [
+                 ['Country Code', 'Country Name', 'Is Active'],
+                 ['US', 'United States', 'Y'],
+                 ['IN', 'India', 'Y'],
+                 ['UK', 'United Kingdom', 'Y'],
+                 ['JP', 'Japan', 'Y'],
+                 ['AU', 'Australia', 'N']
+             ];
+
+             // Create workbook
+             const ws = XLSX.utils.aoa_to_sheet(templateData);
+             const wb = XLSX.utils.book_new();
+             XLSX.utils.book_append_sheet(wb, ws, 'Countries');
+
+             // Set column widths
+             const wscols = [
+                 {wch: 15}, // Country Code
+                 {wch: 25}, // Country Name
+                 {wch: 10}  // Is Active
+             ];
+             ws['!cols'] = wscols;
+
+             // Generate and download
+             XLSX.writeFile(wb, 'Country_Master_Template.xlsx');
+
+             console.log("Template downloaded");
+             showNotification('Template downloaded successfully', 'success');
+         }
+         // Export to Excel
+         function exportToExcel() {
+             if (countriesData.length === 0) {
+                 showNotification('No data to export!', 'warning');
+                 return;
+             }
+
+             console.log("Exporting data to Excel...");
+
+             // Prepare data for export
+             const exportData = [
+                 ['S.No', 'Country ID', 'Country Code', 'Country Name', 'Is Active'],
+                 ...countriesData.map((item, index) => [
+                     index + 1,
+                     item.Coun_Id || '',
+                     item.Code,
+                     item.Name,
+                     item.IsActive === 'Y' ? 'Y' : 'N'
+                 ])
+             ];
+
+             // Create workbook
+             const ws = XLSX.utils.aoa_to_sheet(exportData);
+             const wb = XLSX.utils.book_new();
+             XLSX.utils.book_append_sheet(wb, ws, 'Countries');
+
+             // Set column widths
+             const wscols = [
+                 {wch: 8},   // S.No
+                 {wch: 12},  // Country ID
+                 {wch: 15},  // Country Code
+                 {wch: 25},  // Country Name
+                 {wch: 10}   // Is Active
+             ];
+             ws['!cols'] = wscols;
+
+             // Generate and download
+             const fileName = `Countries_Export_${new Date().toISOString().split('T')[0]}.xlsx`;
+             XLSX.writeFile(wb, fileName);
+
+             console.log(`Exported ${countriesData.length} records`);
+             showNotification(`Exported ${countriesData.length} records to ${fileName}`, 'success');
+         }
+         // Open import modal
+         function openImportModal() {
+             console.log("Opening import modal...");
+             resetFileInput();
+             $('#importModal').modal('show');
+         }
+         // Show notification
+         function showNotification(message, type = 'info') {
+             // Remove existing toasts
+             $('.toast').remove();
+
+             let toastClass = 'bg-orange';
+             if (type === 'success') toastClass = 'bg-success';
+             else if (type === 'error') toastClass = 'bg-danger';
+
+             let toast = $(`
+                 <div class="toast align-items-center text-white ${toastClass} border-0 position-fixed bottom-0 end-0 m-3" role="alert">
+                     <div class="d-flex">
+                         <div class="toast-body">
+                             ${message}
+                         </div>
+                         <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+                     </div>
+                 </div>
+             `);
+
+             $('body').append(toast);
+             toast.toast({ autohide: true, delay: 3000 }).toast('show');
+
+             toast.on('hidden.bs.toast', function() {
+                 $(this).remove();
+             });
+         }
+        // Placeholder implementations for missing functions to avoid errors
+        window.handleFileSelect = handleFileSelect;
+        window.resetFileInput = resetFileInput;
+        window.formatFileSize = formatFileSize;
+        window.processExcelFile = processExcelFile;
+        window.showImportPreview = showImportPreview;
+        window.saveImportedData = saveImportedData;
+        window.downloadTemplate = downloadTemplate;
+        window.exportToExcel = exportToExcel;
+        window.openImportModal = openImportModal;
+        window.showNotification = showNotification;
+        window.showFileError = showFileError;
+    });
+</script>

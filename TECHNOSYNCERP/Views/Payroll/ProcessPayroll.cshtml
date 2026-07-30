@@ -1,0 +1,2845 @@
+﻿@{
+    string department = ViewBag.Department as string;
+    string isReportingUser = ViewBag.IsReportingUser as string;
+    int userId = ViewBag.UserId != null ? Convert.ToInt32(ViewBag.UserId) : 0;
+    int? linkedUserId = ViewBag.LinkedUserId as int?;
+}
+
+<section id="MasterSection">
+    <div class="container-fluid py-2">
+        <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+            <!-- HEADER -->
+            <div class="card-header bg-gradient-primary text-white py-2">
+                <div class="row g-2 align-items-center">
+                    <div class="col-12">
+                        <div class="d-flex align-items-center">
+                            <div class="icon-container bg-white bg-opacity-25 rounded-circle p-2 me-2">
+                                <i class="bi bi-calculator fs-5"></i>
+                            </div>
+                            <div class="d-flex flex-column">
+                                <h2 class="h5 mb-0 fw-bold">Process Payroll</h2>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-body p-2 p-md-3">
+                <!-- Company and Month Selection -->
+                <div class="row g-3 mb-4">
+                    <div class="col-12 col-md-3">
+                        <label class="form-label small fw-semibold">Company</label>
+                        <select id="companySelect" class="form-select form-select-sm">
+                            <option value="">-- Select Company --</option>
+                        </select>
+                    </div>
+                    <div class="col-12 col-md-2">
+                        <label class="form-label small fw-semibold">Month</label>
+                        <select id="monthSelect" class="form-select form-select-sm">
+                            <!-- Options will be populated by JavaScript -->
+                        </select>
+                    </div>
+                   @*  <div class="col-12 col-md-2">
+                        <label class="form-label small fw-semibold">Select Year</label>
+                        <select id="yearSelect" class="form-select form-select-sm">
+                            <option value="@DateTime.Now.Year" selected>
+                                @DateTime.Now.Year
+                            </option>
+                        </select>
+                    </div> *@
+                    <div class="col-12 col-md-2">
+                        <label class="form-label small fw-semibold"> Year</label>
+                        <select id="yearSelect" class="form-select form-select-sm">
+                            @for (int y = DateTime.Now.Year - 5; y <= DateTime.Now.Year + 1; y++)
+                            {
+                                <option value="@y" @@(y= =DateTime.Now.Year ? "selected" : "" )>@y</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="col-12 col-md-2 d-flex align-items-end">
+                        <button id="btnProcessPayroll" class="btn btn-orange btn-sm" disabled>
+                            <i class="bi bi-play-circle me-1"></i> Process Payroll
+                        </button>
+                    </div>
+                    <div class="col-12 col-md-3 d-flex align-items-end justify-content-md-end">
+                        <button id="btnRefresh" class="btn btn-outline-secondary btn-sm">
+                            <i class="bi bi-arrow-clockwise me-1"></i> Refresh
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Hidden fields for department and user info -->
+                <input type="hidden" id="currentDepartment" value="@department" />
+                <input type="hidden" id="currentUserId" value="@userId" />
+                <input type="hidden" id="linkedUserId" value="@linkedUserId" />
+                <input type="hidden" id="isReportingUser" value="@isReportingUser" />
+
+                <!-- Main Payroll List Table -->
+                <div class="row g-3" id="mainTableContainer">
+                    <div class="col-12">
+                        <div class="table-responsive" style="max-height: 350px; overflow: auto; border: 1px solid #dee2e6; border-radius: 8px;">
+                            <table class="table table-hover table-sm align-middle" id="payrollTable" style="min-width: 1600px; font-size: 0.95rem;">
+                                <thead class="table-light" style="position: sticky; top: 0; z-index: 10; background-color: #f8f9fa;">
+                                    <tr>
+                                        <th style="white-space: nowrap; border-right: 1px solid #dee2e6;">Payroll #</th>
+                                        <th style="white-space: nowrap; border-right: 1px solid #dee2e6;">Company</th>
+                                        <th style="white-space: nowrap; border-right: 1px solid #dee2e6;">Month</th>
+                                        <th style="white-space: nowrap; border-right: 1px solid #dee2e6;">Year</th>
+                                        <th style="white-space: nowrap; border-right: 1px solid #dee2e6;">Employees</th>
+                                        <th style="white-space: nowrap; border-right: 1px solid #dee2e6;">Gross Pay</th>
+                                        <th style="white-space: nowrap; border-right: 1px solid #dee2e6;">Deductions</th>
+                                        <th style="white-space: nowrap; border-right: 1px solid #dee2e6;">Net Pay</th>
+                                        <th style="white-space: nowrap; border-right: 1px solid #dee2e6;">Status</th>
+                                        <th style="white-space: nowrap; border-right: 1px solid #dee2e6;">Processed By</th>
+                                        <th style="white-space: nowrap; border-right: 1px solid #dee2e6;">Processed Date</th>
+                                        <th style="white-space: nowrap;">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="payrollTableBody">
+                                    <tr>
+                                        <td colspan="12" class="text-center py-4">
+                                            Select a company to view payrolls
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Employee Details Card (Hidden by default) -->
+                <div class="row g-3 mt-3" id="employeeDetailsContainer" style="display: none;">
+                    <div class="col-12">
+                        <div id="listView" class="card border-0 shadow-lg rounded-4 overflow-hidden">
+                            <div class="card-header bg-gradient-info text-white py-2 d-flex justify-content-between align-items-center">
+                                <div class="d-flex align-items-center">
+                                    <div class="icon-container bg-white bg-opacity-25 rounded-circle p-2 me-2">
+                                        <i class="bi bi-people fs-5"></i>
+                                    </div>
+                                    <div>
+                                        <h5 class="mb-0 fw-bold" id="employeeCardTitle">Payroll Details</h5>
+                                        <small id="employeeCardSubtitle" class="text-white-50"></small>
+                                    </div>
+                                </div>
+                                <button class="btn btn-sm btn-light" onclick="hideEmployeeDetails()">
+                                    <i class="bi bi-x-lg"></i> Close
+                                </button>
+                            </div>
+                            <div class="card-body p-3">
+                                <!-- Summary Cards Inline -->
+                                <div class="row g-2 mb-4">
+                                    <div class="col-md-3">
+                                        <div class="card bg-primary bg-opacity-10 border-0">
+                                            <div class="card-body p-2">
+                                                <div class="d-flex align-items-center">
+                                                    <div class="flex-shrink-0">
+                                                        <i class="bi bi-people fs-4 text-primary"></i>
+                                                    </div>
+                                                    <div class="flex-grow-1 ms-2">
+                                                        <small class="text-muted d-block">Total Employees</small>
+                                                        <span class="h5 mb-0 fw-bold" id="detailTotalEmployees">0</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="card bg-success bg-opacity-10 border-0">
+                                            <div class="card-body p-2">
+                                                <div class="d-flex align-items-center">
+                                                    <div class="flex-shrink-0">
+                                                        <i class="bi bi-cash-stack fs-4 text-success"></i>
+                                                    </div>
+                                                    <div class="flex-grow-1 ms-2">
+                                                        <small class="text-muted d-block">Gross Pay</small>
+                                                        <span class="h5 mb-0 fw-bold" id="detailGrossPay">₹0</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="card bg-danger bg-opacity-10 border-0">
+                                            <div class="card-body p-2">
+                                                <div class="d-flex align-items-center">
+                                                    <div class="flex-shrink-0">
+                                                        <i class="bi bi-dash-circle fs-4 text-danger"></i>
+                                                    </div>
+                                                    <div class="flex-grow-1 ms-2">
+                                                        <small class="text-muted d-block">Deductions</small>
+                                                        <span class="h5 mb-0 fw-bold" id="detailDeductions">₹0</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="card bg-info bg-opacity-10 border-0">
+                                            <div class="card-body p-2">
+                                                <div class="d-flex align-items-center">
+                                                    <div class="flex-shrink-0">
+                                                        <i class="bi bi-wallet2 fs-4 text-info"></i>
+                                                    </div>
+                                                    <div class="flex-grow-1 ms-2">
+                                                        <small class="text-muted d-block">Net Pay</small>
+                                                        <span class="h5 mb-0 fw-bold" id="detailNetPay">₹0</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Employee Table with Both Scrolls and Column Borders -->
+                                <div class="table-responsive" style="max-height: 450px; overflow: auto; border: 1px solid #dee2e6; border-radius: 8px;">
+                                    <table class="table table-hover" id="employeeDetailsTable" style="min-width: 2200px; font-size: 0.95rem; border-collapse: collapse;">
+                                        <thead class="table-light" style="position: sticky; top: 0; z-index: 10; background-color: #f8f9fa;">
+                                            <tr id="employeeTableHeader">
+                                                <!-- Headers will be dynamically added here -->
+                                            </tr>
+                                        </thead>
+                                        <tbody id="employeeDetailsBody">
+                                            <tr>
+                                                <td colspan="20" class="text-center py-4">
+                                                    Select a payroll to view employee details
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Success Modal -->
+<div class="modal fade" id="successModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header bg-success text-white">
+                <h5 class="modal-title">
+                    <i class="bi bi-check-circle-fill me-2"></i>
+                    Payroll Processed Successfully
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="text-center py-3">
+                    <i class="bi bi-check-circle-fill text-success" style="font-size: 4rem;"></i>
+                </div>
+                <div class="row g-3">
+                    <div class="col-6">
+                        <div class="border rounded p-2">
+                            <small class="text-muted d-block">Payroll Number</small>
+                            <strong id="modalPayrollNumber" class="fs-6"></strong>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="border rounded p-2">
+                            <small class="text-muted d-block">Total Employees</small>
+                            <strong id="modalTotalEmployees" class="fs-6"></strong>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="border rounded p-2">
+                            <small class="text-muted d-block">Gross Pay</small>
+                            <strong id="modalGrossPay" class="fs-6 text-primary"></strong>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="border rounded p-2">
+                            <small class="text-muted d-block">Deductions</small>
+                            <strong id="modalDeductions" class="fs-6 text-danger"></strong>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="border rounded p-2">
+                            <small class="text-muted d-block">Net Pay</small>
+                            <strong id="modalNetPay" class="fs-6 text-success"></strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-primary" onclick="viewPayrollDetailsModal()" id="viewDetailsBtn">
+                    View Details
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Verify Modal -->
+<div class="modal fade" id="verifyModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header bg-warning text-white">
+                <h5 class="modal-title">
+                    <i class="bi bi-shield-check me-2"></i>
+                    Verify Payroll
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="text-center py-3">
+                    <i class="bi bi-shield-check text-warning" style="font-size: 4rem;"></i>
+                </div>
+                <div class="row g-3">
+                    <div class="col-12">
+                        <div class="border rounded p-3">
+                            <p class="mb-2">Are you sure you want to verify this payroll?</p>
+                            <div class="row g-2">
+                                <div class="col-6">
+                                    <small class="text-muted d-block">Payroll Number</small>
+                                    <strong id="verifyPayrollNumber" class="fs-6"></strong>
+                                </div>
+                                <div class="col-6">
+                                    <small class="text-muted d-block">Current Status</small>
+                                    <span id="verifyCurrentStatus" class="badge bg-warning">Pending</span>
+                                </div>
+                                <div class="col-12 mt-2">
+                                    <small class="text-muted d-block">New Status</small>
+                                    <span id="verifyNewStatus" class="badge bg-success">Verified</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label small fw-semibold">Remarks (Optional)</label>
+                        <textarea id="verifyRemarks" class="form-control" rows="2" placeholder="Enter any remarks..."></textarea>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-warning" onclick="confirmVerify()">
+                    <i class="bi bi-check-circle me-1"></i> Confirm Verify
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Approve Modal -->
+<div class="modal fade" id="approveModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header bg-info text-white">
+                <h5 class="modal-title">
+                    <i class="bi bi-check2-circle me-2"></i>
+                    Approve Payroll
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="text-center py-3">
+                    <i class="bi bi-check2-circle text-info" style="font-size: 4rem;"></i>
+                </div>
+                <div class="row g-3">
+                    <div class="col-12">
+                        <div class="border rounded p-3">
+                            <p class="mb-2">Are you sure you want to approve this payroll?</p>
+                            <div class="row g-2">
+                                <div class="col-6">
+                                    <small class="text-muted d-block">Payroll Number</small>
+                                    <strong id="approvePayrollNumber" class="fs-6"></strong>
+                                </div>
+                                <div class="col-6">
+                                    <small class="text-muted d-block">Current Status</small>
+                                    <span id="approveCurrentStatus" class="badge bg-warning">Pending</span>
+                                </div>
+                                <div class="col-12 mt-2">
+                                    <small class="text-muted d-block">New Status</small>
+                                    <span id="approveNewStatus" class="badge bg-info">Approved</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label small fw-semibold">Remarks (Optional)</label>
+                        <textarea id="approveRemarks" class="form-control" rows="2" placeholder="Enter any remarks..."></textarea>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-info" onclick="confirmApprove()">
+                    <i class="bi bi-check2-circle me-1"></i> Confirm Approve
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    :root {
+        --primary: #f15e8c;
+        --secondary: #fdac64;
+        --border: #e2e8f0;
+    }
+    /* Target the main container */
+    #mainTableContainer {
+        width: 100%;
+    }
+
+        /* Target the table responsive div */
+        #mainTableContainer .table-responsive {
+            max-height: 350px;
+            overflow: auto;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            cursor: grab; /* GRAB CURSOR */
+        }
+
+            #mainTableContainer .table-responsive:active {
+                cursor: grabbing; /* GRABBING CURSOR WHEN DRAGGING/SCROLLING */
+            }
+
+        /* Target the table using its ID */
+        #mainTableContainer #payrollTable {
+            min-width: 1600px;
+            font-size: 0.95rem;
+            margin-bottom: 0;
+        }
+
+            /* Target table headers */
+            #mainTableContainer #payrollTable thead th {
+                position: sticky;
+                top: 0;
+                z-index: 10;
+                background-color: #f8f9fa;
+                white-space: nowrap;
+                border-right: 1px solid #dee2e6;
+            }
+
+            /* Target table cells */
+            #mainTableContainer #payrollTable tbody td {
+                white-space: nowrap;
+                border-right: 1px solid #dee2e6;
+            }
+
+        /* Optional: Make table responsive container scroll smoothly */
+        #mainTableContainer .table-responsive {
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+        }
+    .bg-gradient-primary {
+        background: linear-gradient(135deg, #f15e8c 0%, #fdac64 100%) !important;
+    }
+
+    .bg-gradient-info {
+        background: linear-gradient(135deg, #3b7cff 0%, #6eb5ff 100%) !important;
+    }
+
+    .btn-orange {
+        background: #f15e8c !important;
+        border: 1px solid #f15e8c !important;
+        color: white !important;
+    }
+
+        .btn-orange:hover:not(:disabled) {
+            background: #e04d7a !important;
+        }
+
+        .btn-orange:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+    .modal-content {
+        border: none;
+        border-radius: 15px;
+    }
+
+    .modal-header {
+        border-top-left-radius: 15px;
+        border-top-right-radius: 15px;
+    }
+
+    /* Blur effect for main table when details are shown */
+    .blur-effect {
+        filter: blur(2px);
+        opacity: 0.7;
+        pointer-events: none;
+        transition: all 0.3s ease;
+    }
+
+    /* Employee details card animation */
+    #employeeDetailsContainer {
+        animation: slideUp 0.4s ease;
+    }
+
+    @@keyframes slideUp {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .text-white-50 {
+        color: rgba(255, 255, 255, 0.7) !important;
+    }
+
+    /* Table Styles with Borders */
+    .table {
+        margin-bottom: 0;
+        border-collapse: collapse;
+    }
+
+        .table th {
+            white-space: nowrap;
+            background-color: #f8f9fa;
+            font-weight: 600;
+            font-size: 0.95rem;
+            padding: 0.6rem 0.5rem;
+            vertical-align: middle;
+            border-right: 1px solid #dee2e6;
+            border-bottom: 2px solid #dee2e6;
+        }
+
+        .table td {
+            white-space: nowrap;
+            padding: 0.5rem 0.5rem;
+            vertical-align: middle;
+            border-right: 1px solid #dee2e6;
+            border-bottom: 1px solid #dee2e6;
+            font-size: 0.95rem;
+        }
+
+            .table th:last-child,
+            .table td:last-child {
+                border-right: none;
+            }
+
+    /* Custom scrollbar */
+    .table-responsive::-webkit-scrollbar {
+        width: 10px;
+        height: 10px;
+    }
+
+    .table-responsive::-webkit-scrollbar-track {
+        background: #f1f1f1;
+        border-radius: 4px;
+    }
+
+    .table-responsive::-webkit-scrollbar-thumb {
+        background: #888;
+        border-radius: 4px;
+    }
+
+        .table-responsive::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+
+    /* Summary cards */
+    .card.bg-opacity-10 {
+        transition: transform 0.2s;
+    }
+
+        .card.bg-opacity-10:hover {
+            transform: translateY(-2px);
+        }
+
+    /* Text alignment for numbers */
+    .text-end {
+        text-align: right !important;
+    }
+
+    /* Notification Styles */
+    .notification-container {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        z-index: 9999;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        max-width: 350px;
+    }
+
+    .notification {
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15), 0 0 0 1px rgba(0, 0, 0, 0.05);
+        display: flex;
+        align-items: flex-start;
+        padding: 16px;
+        animation: slideIn 0.3s ease forwards;
+        border-left: 4px solid;
+        margin-bottom: 10px;
+    }
+
+    @@keyframes slideIn {
+        from {
+            transform: translateX(100%);
+            opacity: 0;
+        }
+
+        to {
+            transform: translateX(0);
+            opacity: 1;
+        }
+    }
+
+    @@keyframes slideOut {
+        from {
+            transform: translateX(0);
+            opacity: 1;
+        }
+
+        to {
+            transform: translateX(100%);
+            opacity: 0;
+        }
+    }
+
+    .notification.success {
+        border-left-color: #10b981;
+    }
+
+        .notification.success .notification-icon i {
+            color: #10b981;
+        }
+
+    .notification.error {
+        border-left-color: #ef4444;
+    }
+
+        .notification.error .notification-icon i {
+            color: #ef4444;
+        }
+
+    .notification.warning {
+        border-left-color: #f59e0b;
+    }
+
+        .notification.warning .notification-icon i {
+            color: #f59e0b;
+        }
+
+    .notification.info {
+        border-left-color: #3b82f6;
+    }
+
+        .notification.info .notification-icon i {
+            color: #3b82f6;
+        }
+
+    .notification-icon {
+        margin-right: 14px;
+        display: flex;
+        align-items: center;
+    }
+
+        .notification-icon i {
+            font-size: 24px;
+        }
+
+    .notification-content {
+        flex: 1;
+    }
+
+    .notification-title {
+        font-size: 16px;
+        font-weight: 600;
+        color: #1f2937;
+        margin-bottom: 4px;
+    }
+
+    .notification-message {
+        font-size: 14px;
+        color: #4b5563;
+        line-height: 1.5;
+    }
+
+    .notification-close {
+        background: none;
+        border: none;
+        padding: 4px;
+        cursor: pointer;
+        color: #9ca3af;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 6px;
+        transition: all 0.2s;
+        margin-left: 10px;
+    }
+
+        .notification-close:hover {
+            background-color: #f3f4f6;
+            color: #4b5563;
+        }
+
+        .notification-close i {
+            font-size: 18px;
+        }
+
+    #employeeDetailsTable th {
+        background-color: #f8f9fa;
+        font-weight: 600;
+        font-size: 0.9rem;
+        padding: 0.75rem 0.5rem;
+        vertical-align: middle;
+        border-bottom: 2px solid #dee2e6;
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        box-shadow: 0 2px 2px -1px rgba(0, 0, 0, 0.1);
+    }
+
+    #employeeDetailsTable td {
+        padding: 0.5rem;
+        vertical-align: middle;
+        font-size: 0.9rem;
+    }
+
+    #employeeDetailsTable .text-end {
+        text-align: right !important;
+    }
+
+    #employeeDetailsTable .text-start {
+        text-align: left !important;
+    }
+
+    /* Highlight summary cards */
+    .bg-opacity-10 .h5 {
+        font-size: 1.25rem;
+    }
+
+    /* Column hover effect */
+    #employeeDetailsTable tbody tr:hover {
+        background-color: rgba(0, 123, 255, 0.05);
+    }
+
+    /* Action buttons styling */
+    #employeeDetailsTable .btn-sm {
+        padding: 0.25rem 0.4rem;
+        font-size: 0.75rem;
+    }
+
+    /* Currency and number formatting */
+    .text-end {
+        font-family: 'Courier New', monospace;
+    }
+    /* ===== PROCESS PAYROLL - FULL RESPONSIVE CSS ===== */
+
+    /* Base responsive fixes */
+    @@media (max-width: 768px) {
+        .card-header {
+            padding: 10px 12px !important;
+        }
+
+            .card-header h2, .card-header .h5 {
+                font-size: 0.9rem !important;
+            }
+
+            .card-header small {
+                font-size: 0.65rem !important;
+            }
+
+        .card-body {
+            padding: 10px !important;
+        }
+
+        /* Company and Month Selection Row */
+        .row.g-3.mb-4 {
+            display: grid !important;
+            grid-template-columns: 1fr 1fr !important;
+            gap: 10px !important;
+        }
+
+            .row.g-3.mb-4 .col-12 {
+                width: 100% !important;
+            }
+
+                .row.g-3.mb-4 .col-12.col-md-3,
+                .row.g-3.mb-4 .col-12.col-md-2 {
+                    width: 100% !important;
+                }
+
+                    .row.g-3.mb-4 .col-12.col-md-2.d-flex.align-items-end {
+                        grid-column: span 2 !important;
+                    }
+
+        /* Form elements */
+        .form-label {
+            font-size: 0.7rem !important;
+        }
+
+        .form-select-sm {
+            font-size: 0.7rem !important;
+            padding: 0.3rem 0.5rem !important;
+        }
+
+        .btn-sm {
+            font-size: 0.7rem !important;
+            padding: 0.35rem 0.7rem !important;
+        }
+
+            .btn-sm i {
+                font-size: 0.7rem !important;
+            }
+
+        /* Main table container */
+        #mainTableContainer .table-responsive {
+            max-height: 280px !important;
+            overflow-x: auto !important;
+            overflow-y: auto !important;
+            cursor: grab;
+        }
+
+            #mainTableContainer .table-responsive:active {
+                cursor: grabbing;
+            }
+
+        #payrollTable {
+            min-width: 1200px !important;
+        }
+
+            #payrollTable th,
+            #payrollTable td {
+                white-space: nowrap !important;
+                padding: 6px 4px !important;
+                font-size: 0.7rem !important;
+            }
+
+            #payrollTable .btn-sm {
+                padding: 0.2rem 0.4rem !important;
+                font-size: 0.6rem !important;
+            }
+
+                #payrollTable .btn-sm i {
+                    font-size: 0.6rem !important;
+                }
+
+        /* Summary cards */
+        .row.g-2.mb-4 {
+            display: grid !important;
+            grid-template-columns: 1fr 1fr !important;
+            gap: 8px !important;
+        }
+
+            .row.g-2.mb-4 .col-md-3 {
+                width: 100% !important;
+            }
+
+        .card .card-body.p-2 {
+            padding: 8px !important;
+        }
+
+        .card .d-flex.align-items-center .flex-shrink-0 i {
+            font-size: 1.2rem !important;
+        }
+
+        .card .h5 {
+            font-size: 1rem !important;
+        }
+
+        .card small {
+            font-size: 0.6rem !important;
+        }
+
+        /* Employee details table */
+        #employeeDetailsContainer .card-header {
+            padding: 8px 12px !important;
+        }
+
+            #employeeDetailsContainer .card-header h5 {
+                font-size: 0.85rem !important;
+            }
+
+            #employeeDetailsContainer .card-header small {
+                font-size: 0.6rem !important;
+            }
+
+        #employeeDetailsContainer .table-responsive {
+            max-height: 350px !important;
+            overflow-x: auto !important;
+            overflow-y: auto !important;
+        }
+
+        #employeeDetailsTable {
+            min-width: 1400px !important;
+        }
+
+            #employeeDetailsTable th,
+            #employeeDetailsTable td {
+                white-space: nowrap !important;
+                padding: 6px 4px !important;
+                font-size: 0.7rem !important;
+            }
+
+            #employeeDetailsTable .btn-sm {
+                padding: 0.2rem 0.4rem !important;
+                font-size: 0.6rem !important;
+            }
+    }
+
+    /* Small mobile devices */
+    @@media (max-width: 576px) {
+        .card-header {
+            padding: 8px 10px !important;
+        }
+
+        /* Selection row - 1 column */
+        .row.g-3.mb-4 {
+            grid-template-columns: 1fr !important;
+        }
+
+            .row.g-3.mb-4 .col-12.col-md-2.d-flex.align-items-end {
+                grid-column: span 1 !important;
+            }
+
+        /* Summary cards - 1 column */
+        .row.g-2.mb-4 {
+            grid-template-columns: 1fr !important;
+        }
+
+        /* Tables */
+        #payrollTable {
+            min-width: 1000px !important;
+        }
+
+        #employeeDetailsTable {
+            min-width: 1200px !important;
+        }
+
+            #payrollTable th,
+            #payrollTable td,
+            #employeeDetailsTable th,
+            #employeeDetailsTable td {
+                padding: 4px 3px !important;
+                font-size: 0.65rem !important;
+            }
+
+        /* Badges */
+        .badge {
+            font-size: 0.6rem !important;
+            padding: 0.2rem 0.5rem !important;
+        }
+
+        /* Modal responsive */
+        .modal-dialog {
+            margin: 10px !important;
+        }
+
+        .modal-body {
+            padding: 12px !important;
+        }
+
+        .modal-footer {
+            flex-direction: column !important;
+            gap: 8px !important;
+        }
+
+            .modal-footer .btn {
+                width: 100% !important;
+            }
+
+        .row.g-3 .col-6 {
+            width: 100% !important;
+        }
+    }
+
+    /* Tablet devices */
+    @@media (min-width: 769px) and (max-width: 1024px) {
+        #payrollTable {
+            min-width: 1100px !important;
+        }
+
+        #employeeDetailsTable {
+            min-width: 1300px !important;
+        }
+    }
+
+   
+
+    /* ID fields styling */
+    #employeeDetailsTable .id-field {
+        font-size: 0.85rem;
+        color: #6c757d;
+        background-color: #f8f9fa;
+    }
+
+    /* Numeric fields styling */
+    #employeeDetailsTable .numeric-field {
+        font-family: 'Courier New', monospace;
+        font-weight: 500;
+    }
+
+    /* Toast/Notification responsive */
+    .notification-container {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        z-index: 9999;
+        max-width: 350px;
+    }
+
+    @@media (max-width: 576px) {
+        .notification-container {
+            left: 10px !important;
+            right: 10px !important;
+            top: 10px !important;
+            max-width: calc(100% - 20px) !important;
+        }
+
+        .notification {
+            padding: 12px !important;
+        }
+
+        .notification-icon i {
+            font-size: 18px !important;
+        }
+
+        .notification-title {
+            font-size: 14px !important;
+        }
+
+        .notification-message {
+            font-size: 12px !important;
+        }
+    }
+
+    /* Ensure no body horizontal scroll */
+    body {
+        overflow-x: hidden !important;
+        max-width: 100% !important;
+    }
+
+    /* Blur effect for main table */
+    .blur-effect {
+        filter: blur(2px);
+        opacity: 0.7;
+        pointer-events: none;
+        transition: all 0.3s ease;
+    }
+
+    /* Employee details card animation */
+    #employeeDetailsContainer {
+        animation: slideUp 0.4s ease;
+    }
+
+    @@keyframes slideUp {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* Custom scrollbar */
+    .table-responsive::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+    }
+
+    .table-responsive::-webkit-scrollbar-track {
+        background: #f1f1f1;
+        border-radius: 4px;
+    }
+
+    .table-responsive::-webkit-scrollbar-thumb {
+        background: #888;
+        border-radius: 4px;
+    }
+
+        .table-responsive::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+    #monthSelect option:disabled {
+        color: #cccccc !important;
+        background-color: #f5f5f5 !important;
+    }
+</style>
+
+<script>
+    let currentPayrollId = 0;
+    let currentPayrollData = null;
+    let successModal;
+    let verifyModal;
+    let approveModal;
+    let verifyPayrollId = 0;
+    let approvePayrollId = 0;
+    let currentDepartment = $('#currentDepartment').val() || '';
+    let currentUserId = $('#currentUserId').val() || '0';
+    let linkedUserId = $('#linkedUserId').val() || '';
+    let isReportingUser = $('#isReportingUser').val() || 'false';
+        // ===== SCROLL FIX FUNCTION =====
+    function fixTableScroll() {
+        // Target your table container - use ID or class as per your structure
+        const $tableResponsive = $('#mainTableContainer .table-responsive');
+        // Alternative if using listView: $('#listView .table-responsive')
+
+        if (!$tableResponsive.length) return;
+
+        // Height calculate karo
+        const windowHeight = $(window).height();
+        const navbarHeight = $('.non-admin-navbar').outerHeight() || 56;
+        const searchHeight = $('#mainTableContainer .row.g-2.mb-3').outerHeight() || 50;
+        // If search is outside mainTableContainer, use this:
+        // const searchHeight = $('.search-section').outerHeight() || 50;
+
+        const headerHeight = $('.card-header').outerHeight() || 50;
+        const padding = 40;
+
+        const availableHeight = windowHeight - navbarHeight - searchHeight - headerHeight - padding;
+
+        $tableResponsive.css('max-height', availableHeight + 'px');
+    }
+
+    // ===== CURSOR SCROLL =====
+    let startX;
+    let scrollLeft;
+    let isDown = false;
+
+    // Target your table container using ID or class
+    $('#mainTableContainer .table-responsive')
+        .on('mousedown', function(e) {
+            isDown = true;
+            startX = e.pageX - this.offsetLeft;
+            scrollLeft = this.scrollLeft;
+            $(this).css('cursor', 'grabbing');
+        })
+        .on('mouseleave mouseup', function() {
+            isDown = false;
+            $(this).css('cursor', 'grab');
+        })
+        .on('mousemove', function(e) {
+            if (!isDown) return;
+            e.preventDefault();
+            const x = e.pageX - this.offsetLeft;
+            const walk = (x - startX) * 2;
+            this.scrollLeft = scrollLeft - walk;
+        });
+
+    // Alternative: If you want to target specifically by the table's ID container
+    // $('#mainTableContainer')
+    //     .on('mousedown', '.table-responsive', function(e) {
+    //         isDown = true;
+    //         startX = e.pageX - this.offsetLeft;
+    //         scrollLeft = this.scrollLeft;
+    //         $(this).css('cursor', 'grabbing');
+    //     })
+    //     .on('mouseleave mouseup', '.table-responsive', function() {
+    //         isDown = false;
+    //         $(this).css('cursor', 'grab');
+    //     })
+    //     .on('mousemove', '.table-responsive', function(e) {
+    //         if (!isDown) return;
+    //         e.preventDefault();
+    //         const x = e.pageX - this.offsetLeft;
+    //         const walk = (x - startX) * 2;
+    //         this.scrollLeft = scrollLeft - walk;
+    //     });
+
+    // Initialize on page load
+    $(document).ready(function() {
+        fixTableScroll();
+        populateMonths();
+        // Recalculate on window resize
+        $(window).on('resize', function() {
+            fixTableScroll();
+        });
+    });
+    $(document).ready(function () {
+        successModal = new bootstrap.Modal(document.getElementById('successModal'));
+        verifyModal = new bootstrap.Modal(document.getElementById('verifyModal'));
+        approveModal = new bootstrap.Modal(document.getElementById('approveModal'));
+        loadCompanies();
+
+        $('#companySelect').on('change', function() {
+            const companyId = $(this).val();
+            console.log("Company selected:", companyId);
+            $('#btnProcessPayroll').prop('disabled', !companyId);
+            if (companyId) {
+                loadPayrolls();
+                // Hide employee details if visible
+                hideEmployeeDetails();
+            } else {
+                $('#payrollTableBody').html('<tr><td colspan="12" class="text-center py-4">Select a company to view payrolls</td></tr>');
+            }
+        });
+
+        $('#monthSelect, #yearSelect').on('change', function() {
+            if ($('#companySelect').val()) {
+                loadPayrolls();
+                // Hide employee details if visible
+                hideEmployeeDetails();
+            }
+        });
+
+        $('#btnProcessPayroll').on('click', function () {
+            checkPendingEMI();
+        });
+
+        $('#btnRefresh').on('click', function () {
+            if ($('#companySelect').val()) {
+                loadPayrolls();
+                hideEmployeeDetails();
+            } else {
+                loadCompanies();
+                showNotification('Company list refreshed', 'info');
+            }
+        });
+    });
+
+    // Check if user can verify (Accounts/Finance department)
+    function canVerify() {
+        const dept = currentDepartment.toLowerCase();
+        return dept.includes('account') || dept.includes('finance') || dept.includes('accounts');
+    }
+
+    // Check if user can approve (CFO/CEO/Management roles)
+    function canApprove() {
+        const dept = currentDepartment.toLowerCase();
+        return dept.includes('cfo') || dept.includes('ceo') ||
+               dept.includes('chief') || dept.includes('management') ||
+               dept.includes('director') || isReportingUser === 'true';
+    }
+
+
+    function populateMonths() {
+        var currentMonth = new Date().getMonth() + 1;
+        var monthNames = ['January', 'February', 'March', 'April', 'May', 'June',
+            'July', 'August', 'September', 'October', 'November', 'December'];
+
+        var monthSelect = $('#monthSelect');
+        monthSelect.empty();
+
+        for (var m = 1; m <= 12; m++) {
+            var option = $('<option></option>')
+                .val(m)
+                .text(monthNames[m - 1]);
+
+            // Disable future months
+            if (m > currentMonth) {
+                option.prop('disabled', true);
+                option.css('color', '#cccccc');
+            }
+
+            // Select current month
+            if (m === currentMonth) {
+                option.prop('selected', true);
+            }
+
+            monthSelect.append(option);
+        }
+    }
+    // Notification System
+    function showNotification(message, type = 'info', title = '') {
+        if (!$('#notificationContainer').length) {
+            $('body').append('<div id="notificationContainer" class="notification-container"></div>');
+        }
+
+        const container = $('#notificationContainer');
+        const id = 'notification-' + Date.now();
+
+        const titles = {
+            success: 'Success',
+            error: 'Error',
+            warning: 'Warning',
+            info: 'Information'
+        };
+
+        const icons = {
+            success: 'bi-check-circle-fill',
+            error: 'bi-exclamation-circle-fill',
+            warning: 'bi-exclamation-triangle-fill',
+            info: 'bi-info-circle-fill'
+        };
+
+        const notificationTitle = title || titles[type] || 'Notification';
+
+        const notification = $(`
+            <div id="${id}" class="notification ${type}">
+                <div class="notification-icon">
+                    <i class="bi ${icons[type] || icons.info}"></i>
+                </div>
+                <div class="notification-content">
+                    <div class="notification-title">${notificationTitle}</div>
+                    <div class="notification-message">${message}</div>
+                </div>
+                <button class="notification-close" onclick="closeNotification('${id}')">
+                    <i class="bi bi-x"></i>
+                </button>
+            </div>
+        `);
+
+        container.append(notification);
+
+        setTimeout(() => {
+            closeNotification(id);
+        }, 5000);
+    }
+
+    window.closeNotification = function(id) {
+        const notification = $('#' + id);
+        if (notification.length) {
+            notification.css('animation', 'slideOut 0.3s ease forwards');
+            setTimeout(() => {
+                notification.remove();
+                if ($('#notificationContainer .notification').length === 0) {
+                    $('#notificationContainer').remove();
+                }
+            }, 300);
+        }
+    };
+    function openDeleteModal(payrollId, payrollNumber) {
+
+    $.post('@Url.Action("DELETEPAYROLL", "Payroll")', { id: payrollId }, function () {
+        loadPayrolls(); // Refresh the payroll list
+    });
+  }
+    function loadCompanies() {
+        $('#payrollTableBody').html('<tr><td colspan="12" class="text-center py-4"><div class="spinner-border spinner-border-sm text-primary me-2"></div>Loading companies...</td></tr>');
+
+        $.ajax({
+            type: "GET",
+            url: '/Masters/GETCOMPANYY',
+            contentType: "application/json; charset=utf-8",
+            dataType: 'json',
+            success: function (data) {
+                console.log("Companies loaded:", data);
+                if (data && data.length > 0) {
+                    const select = $('#companySelect');
+                    select.empty().append('<option value="">-- Select Company --</option>');
+
+                    $.each(data, function(index, c) {
+                        select.append(`<option value="${c.CompanyID}">${c.CompanyName} (${c.CompanyCode})</option>`);
+                    });
+
+                    $('#payrollTableBody').html('<tr><td colspan="12" class="text-center py-4">Select a company to view payrolls</td></tr>');
+                } else {
+                    $('#payrollTableBody').html('<tr><td colspan="12" class="text-center py-4 text-warning">No companies found</td></tr>');
+                    showNotification('No companies found in the system', 'warning');
+                }
+            },
+            error: function (xhr, status, error) {
+                console.error("Error loading companies:", error);
+                $('#payrollTableBody').html('<tr><td colspan="12" class="text-center py-4 text-danger">Error loading companies</td></tr>');
+                showNotification('Failed to load companies. Please refresh the page.', 'error');
+            }
+        });
+    }
+
+    function loadPayrolls() {
+        const companyId = $('#companySelect').val();
+        const month = $('#monthSelect').val();
+        const year = $('#yearSelect').val();
+
+        if (!companyId) {
+            $('#payrollTableBody').html('<tr><td colspan="12" class="text-center py-4">Please select a company</td></tr>');
+            return;
+        }
+
+        console.log("Loading payrolls for:", { companyId, month, year });
+
+        $('#payrollTableBody').html('<tr><td colspan="12" class="text-center py-4"><div class="spinner-border spinner-border-sm text-primary me-2"></div>Loading payrolls...</td></tr>');
+
+        $.ajax({
+            url: '/Payroll/GetPayrollList',
+            type: 'GET',
+            data: {
+                companyId: companyId,
+                month: month,
+                year: year
+            },
+            dataType: 'json',
+            success: function (response) {
+                console.log("Payrolls response:", response);
+
+                // Handle the response format { success: true, data: [...] }
+                if (response && response.success === true && response.data) {
+                    const payrolls = response.data;
+
+                    if (payrolls && payrolls.length > 0) {
+                        renderPayrollTable(payrolls);
+                        showNotification('Payroll records loaded successfully', 'success');
+                    } else {
+                        $('#payrollTableBody').html('<tr><td colspan="12" class="text-center py-4">No payrolls found for the selected period</td></tr>');
+                        showNotification('No payroll records found for the selected period', 'info');
+                    }
+                }
+                // Handle if response is directly an array (fallback)
+                else if (Array.isArray(response)) {
+                    if (response.length > 0) {
+                        renderPayrollTable(response);
+                        showNotification('Payroll records loaded successfully', 'success');
+                    } else {
+                        $('#payrollTableBody').html('<tr><td colspan="12" class="text-center py-4">No payrolls found for the selected period</td></tr>');
+                        showNotification('No payroll records found for the selected period', 'info');
+                    }
+                }
+                else {
+                    $('#payrollTableBody').html('<tr><td colspan="12" class="text-center py-4 text-danger">Invalid response format</td></tr>');
+                    showNotification('Error loading payrolls: Invalid response format', 'error');
+                }
+            },
+            error: function (xhr, status, error) {
+                console.error("Error loading payrolls:", error);
+                $('#payrollTableBody').html('<tr><td colspan="12" class="text-center py-4 text-danger">Error loading payrolls</td></tr>');
+                showNotification('Failed to load payroll records', 'error');
+            }
+        });
+    }
+
+       function renderPayrollTable(payrolls) {
+        console.log("Rendering payrolls:", payrolls);
+        const tbody = $('#payrollTableBody');
+        tbody.empty();
+
+        if (!payrolls || payrolls.length === 0) {
+            tbody.html('<tr><td colspan="12" class="text-center py-4">No payrolls found for the selected period</td></tr>');
+            return;
+        }
+
+        const userCanVerify = canVerify();
+        const userCanApprove = canApprove();
+
+        console.log("User Can Verify:", userCanVerify);
+        console.log("User Can Approve:", userCanApprove);
+
+        $.each(payrolls, function(index, p) {
+            // Format dates
+            let processedDate = '-';
+            if (p.ProcessedDate) {
+                processedDate = UniversalDate.formatDisplay(p.ProcessedDate);
+            }
+
+            // Get month name
+            let monthName = p.MonthName || getMonthName(p.Month);
+
+            // Get company name
+            let companyName = p.CompanyName || '';
+
+            // Handle property names (case sensitivity)
+            const payrollNumber = p.PayrollNumber || p.payrollNumber || 'N/A';
+            const totalEmployees = p.TotalEmployees || p.totalEmployees || 0;
+            const totalGrossPay = p.TotalGrossPay || p.totalGrossPay || 0;
+            const totalDeductions = p.TotalDeductions || p.totalDeductions || 0;
+            const totalNetPay = p.TotalNetPay || p.totalNetPay || 0;
+            const status = p.Status || p.status || 'Draft';
+            const processedByName = p.ProcessedByName || p.processedByName || p.CreatedByUName || p.createdByUName || '-';
+            const payrollId = p.PayrollId || p.payrollId;
+
+            // Determine which buttons to show based on status and user role
+            let actionButtons = `
+                <button class="btn btn-sm btn-outline-primary" onclick="viewPayrollDetails(${payrollId})" title="View Details">
+                    <i class="bi bi-eye"></i>
+                </button>
+            `;
+
+            // Check exact status values
+            const isPending = status === 'P' || status === 'Pending' || status === 'pending' ||
+                              status === 'Processed' || status === 'processed';
+
+            const isVerified = status === 'V' || status === 'Verified' || status === 'verified';
+
+            const isApproved = status === 'A' || status === 'Approved' || status === 'approved';
+
+            // Add Export button ONLY for Approved status (A)
+            if (isApproved) {
+                actionButtons += `
+                    <button class="btn btn-sm btn-outline-success ms-1" onclick="exportPayroll(${payrollId})" title="Export Payroll">
+                        <i class="bi bi-download"></i>
+                    </button>
+                `;
+            }
+
+            // For Accounts/Finance: Show Verify button ONLY for Pending status (P)
+            if (userCanVerify && isPending) {
+                actionButtons += `
+                    <button class="btn btn-sm btn-outline-warning ms-1" onclick="openVerifyModal(${payrollId}, '${payrollNumber}', '${status}')" title="Verify Payroll">
+                        <i class="bi bi-shield-check"></i>
+                    </button>
+                `;
+            }
+
+            // For CFO/CEO/Management: Show Approve button for Verified status (V)
+            if (userCanApprove && isVerified) {
+                actionButtons += `
+                    <button class="btn btn-sm btn-outline-info ms-1" onclick="openApproveModal(${payrollId}, '${payrollNumber}', '${status}')" title="Approve Payroll">
+                        <i class="bi bi-check2-circle"></i>
+                    </button>
+
+                `;
+            }
+
+            const row = `
+                <tr>
+                    <td style="white-space: nowrap; border-right: 1px solid #dee2e6;">
+                        <span class="fw-semibold">${payrollNumber}</span>
+                    </td>
+                    <td style="white-space: nowrap; border-right: 1px solid #dee2e6;">
+                        ${companyName || 'Company #' + (p.CompanyID || p.companyId || '')}
+                    </td>
+                    <td style="white-space: nowrap; border-right: 1px solid #dee2e6;">
+                        ${monthName || p.Month || ''}
+                    </td>
+                    <td style="white-space: nowrap; border-right: 1px solid #dee2e6;">
+                        ${p.Year || p.year || ''}
+                    </td>
+                    <td style="white-space: nowrap; border-right: 1px solid #dee2e6;" class="text-center">
+                        ${totalEmployees}
+                    </td>
+                    <td style="white-space: nowrap; border-right: 1px solid #dee2e6;" class="text-end">
+                        ₹${formatNumber(totalGrossPay)}
+                    </td>
+                    <td style="white-space: nowrap; border-right: 1px solid #dee2e6;" class="text-end">
+                        ₹${formatNumber(totalDeductions)}
+                    </td>
+                    <td style="white-space: nowrap; border-right: 1px solid #dee2e6;" class="text-end fw-bold">
+                        ₹${formatNumber(totalNetPay)}
+                    </td>
+                    <td style="white-space: nowrap; border-right: 1px solid #dee2e6;">
+                        <span class="badge bg-${getStatusColor(status)}">${getStatusText(status)}</span>
+                    </td>
+                    <td style="white-space: nowrap; border-right: 1px solid #dee2e6;">
+                        ${processedByName}
+                    </td>
+                    <td style="white-space: nowrap; border-right: 1px solid #dee2e6;">
+                        ${processedDate}
+                    </td>
+                   <td style="white-space: nowrap;">
+                      ${actionButtons}
+                <button class="btn btn-sm btn-outline-danger ms-1" onclick="openDeleteModal(${payrollId}, '${payrollNumber}')" title="Delete Payroll">
+                <i class="bi bi-trash"></i>
+                </button>
+                </tr>
+            `;
+            tbody.append(row);
+        });
+    }
+
+    // Function to open verify modal
+    function openVerifyModal(payrollId, payrollNumber, currentStatus) {
+        verifyPayrollId = payrollId;
+        $('#verifyPayrollNumber').text(payrollNumber);
+        $('#verifyCurrentStatus').text(getStatusText(currentStatus)).removeClass().addClass(`badge bg-${getStatusColor(currentStatus)}`);
+        $('#verifyNewStatus').text('Verified').removeClass().addClass('badge bg-success');
+        $('#verifyRemarks').val('');
+
+        if (verifyModal) {
+            verifyModal.show();
+        }
+    }
+        function exportPayroll(payrollId) {
+        if (!payrollId) {
+            showNotification('Invalid payroll ID', 'error');
+            return;
+        }
+
+        showNotification('Exporting payroll data...', 'info');
+
+        $.ajax({
+            url: '/Payroll/ExportPayrollDetails',
+            type: 'GET',
+            data: { payrollId: payrollId },
+            dataType: 'json',
+            success: function(response) {
+                console.log("Employee details response:", response);
+
+                let employeesDATA = [];
+                let monthNumber = 1; // Default to January
+
+                // Check response format - handle your specific response structure
+                if (response && response.success === true && response.data) {
+                    employeesDATA = response.data;
+                    // Get month from first employee if available
+                    if (employeesDATA.length > 0 && employeesDATA[0].Months) {
+                        monthNumber = employeesDATA[0].Months;
+                    }
+                } else if (Array.isArray(response)) {
+                    employeesDATA = response;
+                    if (employeesDATA.length > 0 && employeesDATA[0].Months) {
+                        monthNumber = employeesDATA[0].Months;
+                    }
+                } else if (response && response.Data && Array.isArray(response.Data)) {
+                    employeesDATA = response.Data;
+                    if (employeesDATA.length > 0 && employeesDATA[0].Months) {
+                        monthNumber = employeesDATA[0].Months;
+                    }
+                }
+
+                // Generate Excel with proper formatting using the month from payroll
+                generateExcelWithFormatting(employeesDATA, payrollId, monthNumber);
+            },
+            error: function(xhr, status, error) {
+                console.error("Error loading employee details:", error);
+                showNotification('Failed to load employee details', 'error');
+            }
+        });
+    }
+
+    function generateExcelWithFormatting(employees, payrollId, monthNumber) {
+        // Create workbook
+        var wb = XLSX.utils.book_new();
+
+        // Get month name from month number (1 = JAN, 2 = FEB, etc.)
+        const monthNames = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
+        const currentMonth = monthNames[monthNumber - 1] || "DEC"; // Default to DEC if invalid
+
+        // Get current year
+        // Get current year using UniversalDate
+        const currentYear = UniversalDate.parse(UniversalDate.getToday())?.getFullYear() || new Date().getFullYear();
+        const monthYear = `${currentMonth} ${currentYear}`;
+
+        // Define column headers matching your structure with dynamic month
+        var headers = [
+            [`STAFF SALARY SHEET FOR THE MONTH OF ${monthYear}`],
+            [],
+            [currentMonth, "1.0", "2.0", "3.0", "5.0", "6.0", "7.0", "8.0", "9.0", "10.0", "11.0", "12.0", "13.0", "14.0", "15.0", "16.0", "17.0", "18.0", "19.0", "20.0", "21.0", "22.0", "23.0", "24.0", "25.0", "26.0", "27.0", "28", "29.0", "30.0", "31.0", "32.0"],
+            ["Sr. No", "Emp. No.", "Name", "PRESENT DAYS", "WEEKLY OFF", "PAYABLE DAYS", "RATE/MONTH", "FINAL SALARY", "Days", "Basic", "Dearnes Allow.", "Basic + D.A.", "HRA", "Conv.", "statutory Bonus", "Leave Encashment", "Incentive", "Payslip Gross", "PF", "ESIC", "MLWF/ JUN-DEC", "P.Tax", "Other Ded.", "Salary Advance", "TDS", "Total Ded.", "Net Pay", "", "Employer PF", "Employer ESI", "MLWF", "CTC"]
+        ];
+
+        // Prepare data rows
+        var dataRows = [];
+        var totals = {
+            finalSalary: 0,
+            basic: 0,
+            da: 0,
+            basicDa: 0,
+            hra: 0,
+            conv: 0,
+            bonus: 0,
+            leaveEncashment: 0,
+            incentive: 0,
+            gross: 0,
+            pf: 0,
+            esic: 0,
+            mlwf: 0,
+            pTax: 0,
+            otherDed: 0,
+            salaryAdvance: 0,
+            tds: 0,
+            totalDed: 0,
+            netPay: 0,
+            employerPf: 0,
+            employerEsi: 0,
+            mlwfTotal: 0,
+            ctc: 0
+        };
+
+        // Process each employee
+        employees.forEach((emp, index) => {
+            // Calculate values (use static values from response or default to 0)
+            var rateMonth = (emp.Basic || 0) + (emp.HRA || 0) + (emp.Conveyance || 0) + (emp.SpecialAllowance || 0);
+            var finalSalary = emp.GrossEarnings || 0;
+            var basic = emp.Basic || 0;
+            var da = 0; // Dearness Allowance is 0 as per your structure
+            var basicDa = basic + da;
+            var hra = emp.HRA || 0;
+            var conveyance = emp.Conveyance || 0;
+            var statutoryBonus = emp.Bonus || 0;
+            var leaveEncashment = emp.LeaveEncashment || 0;
+            var incentive = emp.Incentive || 0;
+            var payslipGross = emp.GrossEarnings || 0;
+            var pf = emp.PFEmployee || 0;
+            var esic = emp.ESIEmployee || 0;
+            var mlwf = emp.MLWF || 0;
+            var pTax = emp.ProfessionalTax || 0;
+            var otherDed = emp.OtherDeductions || 0;
+            var salaryAdvance = emp.AdvanceDeduction || 0;
+            var tds = emp.TDS || 0;
+            var totalDed = emp.TotalDeductions || 0;
+            var netPay = emp.NetPay || 0;
+            var employerPf = emp.PFEmployer || 0;
+            var employerEsi = emp.ESIEmployer || 0;
+            var mlwfTotal = emp.MLWF || 0;
+            var ctc = (payslipGross + employerPf + employerEsi + mlwfTotal) || 0;
+
+            // Update totals
+            totals.finalSalary += finalSalary;
+            totals.basic += basic;
+            totals.da += da;
+            totals.basicDa += basicDa;
+            totals.hra += hra;
+            totals.conv += conveyance;
+            totals.bonus += statutoryBonus;
+            totals.leaveEncashment += leaveEncashment;
+            totals.incentive += incentive;
+            totals.gross += payslipGross;
+            totals.pf += pf;
+            totals.esic += esic;
+            totals.mlwf += mlwf;
+            totals.pTax += pTax;
+            totals.otherDed += otherDed;
+            totals.salaryAdvance += salaryAdvance;
+            totals.tds += tds;
+            totals.totalDed += totalDed;
+            totals.netPay += netPay;
+            totals.employerPf += employerPf;
+            totals.employerEsi += employerEsi;
+            totals.mlwfTotal += mlwfTotal;
+            totals.ctc += ctc;
+
+            // Create row
+            var row = [
+                index + 1,
+                emp.EmployeeCode || '',
+                emp.EmployeeName || '',
+                emp.PresentDays || 0,
+                emp.WeekOffs || 0,
+                (emp.PresentDays || 0) + (emp.WeekOffs || 0),
+                rateMonth,
+                finalSalary,
+                31, // Days in month
+                basic,
+                da,
+                basicDa,
+                hra,
+                conveyance,
+                statutoryBonus,
+                leaveEncashment,
+                incentive,
+                payslipGross,
+                pf,
+                esic,
+                mlwf,
+                pTax,
+                otherDed,
+                salaryAdvance,
+                tds,
+                totalDed,
+                netPay,
+                '', // Empty column
+                employerPf,
+                employerEsi,
+                mlwfTotal,
+                ctc
+            ];
+            dataRows.push(row);
+        });
+
+        // Add totals row
+        var totalsRow = [
+            '',
+            '',
+            'Total',
+            '',
+            '',
+            '',
+            '',
+            totals.finalSalary,
+            '',
+            totals.basic,
+            totals.da,
+            totals.basicDa,
+            totals.hra,
+            totals.conv,
+            totals.bonus,
+            totals.leaveEncashment,
+            totals.incentive,
+            totals.gross,
+            totals.pf,
+            totals.esic,
+            totals.mlwf,
+            totals.pTax,
+            totals.otherDed,
+            totals.salaryAdvance,
+            totals.tds,
+            totals.totalDed,
+            totals.netPay,
+            '',
+            totals.employerPf,
+            totals.employerEsi,
+            totals.mlwfTotal,
+            totals.ctc
+        ];
+
+        dataRows.push(totalsRow);
+
+        // Combine all data
+        var wsData = [...headers, ...dataRows];
+
+        // Create worksheet
+        var ws = XLSX.utils.aoa_to_sheet(wsData);
+
+        // Apply styling and formatting
+        applyExcelFormatting(ws, dataRows.length);
+
+        // Add the worksheet to workbook
+        XLSX.utils.book_append_sheet(wb, ws, "Salary Sheet");
+
+        // Generate filename with dynamic month from payroll
+        const filename = `SALARY_${currentMonth}${currentYear}.xlsx`;
+
+        // Save the file
+        XLSX.writeFile(wb, filename);
+
+        showNotification('Excel exported successfully!', 'success');
+    }
+
+    function applyExcelFormatting(ws, rowCount) {
+        // Set column widths
+        var colWidths = [
+            { wch: 8 },   // Sr. No
+            { wch: 10 },  // Emp. No.
+            { wch: 25 },  // Name
+            { wch: 12 },  // PRESENT DAYS
+            { wch: 12 },  // WEEKLY OFF
+            { wch: 12 },  // PAYABLE DAYS
+            { wch: 12 },  // RATE/MONTH
+            { wch: 12 },  // FINAL SALARY
+            { wch: 8 },   // Days
+            { wch: 10 },  // Basic
+            { wch: 12 },  // Dearnes Allow.
+            { wch: 12 },  // Basic + D.A.
+            { wch: 8 },   // HRA
+            { wch: 8 },   // Conv.
+            { wch: 12 },  // statutory Bonus
+            { wch: 14 },  // Leave Encashment
+            { wch: 10 },  // Incentive
+            { wch: 12 },  // Payslip Gross
+            { wch: 8 },   // PF
+            { wch: 8 },   // ESIC
+            { wch: 12 },  // MLWF
+            { wch: 8 },   // P.Tax
+            { wch: 10 },  // Other Ded.
+            { wch: 12 },  // Salary Advance
+            { wch: 8 },   // TDS
+            { wch: 10 },  // Total Ded.
+            { wch: 12 },  // Net Pay
+            { wch: 5 },   // Empty
+            { wch: 12 },  // Employer PF
+            { wch: 12 },  // Employer ESI
+            { wch: 8 },   // MLWF
+            { wch: 12 }   // CTC
+        ];
+
+        ws['!cols'] = colWidths;
+
+        // Apply styles to header rows
+        var headerRows = [0, 2, 3]; // Title row, month row, column headers row
+
+        headerRows.forEach(rowNum => {
+            var range = XLSX.utils.decode_range(ws['!ref']);
+            for (var C = range.s.c; C <= range.e.c; ++C) {
+                var cellRef = XLSX.utils.encode_cell({ r: rowNum, c: C });
+                if (ws[cellRef]) {
+                    ws[cellRef].s = {
+                        font: {
+                            bold: true,
+                            sz: rowNum === 0 ? 14 : 11,
+                            color: { rgb: rowNum === 0 ? "1E4A7A" : "000000" }
+                        },
+                        alignment: {
+                            horizontal: "center",
+                            vertical: "center"
+                        },
+                        fill: rowNum === 3 ? {
+                            fgColor: { rgb: "E6F0FA" }
+                        } : undefined
+                    };
+                }
+            }
+        });
+
+        // Style data rows
+        var startRow = 4; // First data row
+        var endRow = startRow + rowCount - 1;
+
+        for (var R = startRow; R <= endRow; R++) {
+            for (var C = 0; C <= 31; C++) {
+                var cellRef = XLSX.utils.encode_cell({ r: R, c: C });
+                if (ws[cellRef]) {
+                    // Check if it's the totals row
+                    if (R === endRow) {
+                        ws[cellRef].s = {
+                            font: { bold: true },
+                            fill: { fgColor: { rgb: "F2F2F2" } },
+                            alignment: { horizontal: "center" }
+                        };
+                    } else {
+                        ws[cellRef].s = {
+                            alignment: { horizontal: C <= 2 ? "left" : "right" },
+                            font: { sz: 10 }
+                        };
+                    }
+
+                    // Format numbers
+                    if (C >= 3 && ws[cellRef].v && !isNaN(ws[cellRef].v)) {
+                        ws[cellRef].t = 'n';
+                        ws[cellRef].z = '#,##0.00';
+                    }
+                }
+            }
+        }
+
+        // Add borders to all cells
+        var range = XLSX.utils.decode_range(ws['!ref']);
+        for (var R = range.s.r; R <= range.e.r; R++) {
+            for (var C = range.s.c; C <= range.e.c; C++) {
+                var cellRef = XLSX.utils.encode_cell({ r: R, c: C });
+                if (ws[cellRef]) {
+                    if (!ws[cellRef].s) ws[cellRef].s = {};
+                    ws[cellRef].s.border = {
+                        top: { style: "thin", color: { rgb: "CCCCCC" } },
+                        bottom: { style: "thin", color: { rgb: "CCCCCC" } },
+                        left: { style: "thin", color: { rgb: "CCCCCC" } },
+                        right: { style: "thin", color: { rgb: "CCCCCC" } }
+                    };
+                }
+            }
+        }
+    }
+
+    // Make export function global
+    window.exportPayroll = exportPayroll;
+    // Function to open approve modal
+    function openApproveModal(payrollId, payrollNumber, currentStatus) {
+        approvePayrollId = payrollId;
+        $('#approvePayrollNumber').text(payrollNumber);
+        $('#approveCurrentStatus').text(getStatusText(currentStatus)).removeClass().addClass(`badge bg-${getStatusColor(currentStatus)}`);
+        $('#approveNewStatus').text('Approved').removeClass().addClass('badge bg-info');
+        $('#approveRemarks').val('');
+
+        if (approveModal) {
+            approveModal.show();
+        }
+    }
+
+    // Function to confirm verification
+    function confirmVerify() {
+        if (!verifyPayrollId) {
+            showNotification('Invalid payroll ID', 'error');
+            return;
+        }
+
+        const remarks = $('#verifyRemarks').val();
+
+        // Disable verify button and show loading
+        const verifyBtn = document.querySelector('#verifyModal .btn-warning');
+        const originalText = verifyBtn.innerHTML;
+        verifyBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span>Verifying...';
+        verifyBtn.disabled = true;
+
+        const requestData = {
+            PayrollId: verifyPayrollId,
+            Remarks: remarks,
+            Status: 'V', // Verified
+            ActionType: 'Verify'
+        };
+
+        console.log("Verify Payroll - Request data:", requestData);
+
+        $.ajax({
+            url: '/Payroll/VerifyPayroll',
+            type: 'POST',
+            contentType: 'application/json',
+            data: JSON.stringify(requestData),
+            dataType: 'json',
+            success: function (response) {
+                console.log("Verify Payroll - Response:", response);
+
+                // Reset button
+                verifyBtn.innerHTML = originalText;
+                verifyBtn.disabled = false;
+
+                if (response && response.success === true) {
+                    // Hide modal
+                    verifyModal.hide();
+
+                    // Show success notification
+                    showNotification(response.message || 'Payroll verified successfully', 'success');
+
+                    // Reload payrolls to show updated status
+                    loadPayrolls();
+
+                    // Hide employee details if visible
+                    hideEmployeeDetails();
+                } else {
+                    showNotification(response?.message || 'Error verifying payroll', 'error');
+                }
+            },
+            error: function (xhr, status, error) {
+                console.error("Verify Payroll - Error:", error);
+
+                // Reset button
+                verifyBtn.innerHTML = originalText;
+                verifyBtn.disabled = false;
+
+                let errorMessage = 'Error verifying payroll';
+                if (xhr.responseJSON) {
+                    errorMessage = xhr.responseJSON.message || xhr.responseJSON.Message || errorMessage;
+                }
+                showNotification(errorMessage, 'error');
+            }
+        });
+    }
+
+    // Function to confirm approval
+    function confirmApprove() {
+        if (!approvePayrollId) {
+            showNotification('Invalid payroll ID', 'error');
+            return;
+        }
+
+        const remarks = $('#approveRemarks').val();
+
+        // Disable approve button and show loading
+        const approveBtn = document.querySelector('#approveModal .btn-info');
+        const originalText = approveBtn.innerHTML;
+        approveBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span>Approving...';
+        approveBtn.disabled = true;
+
+        const requestData = {
+            PayrollId: approvePayrollId,
+            Remarks: remarks,
+            Status: 'A', // Approved
+            ActionType: 'Approve'
+        };
+
+        console.log("Approve Payroll - Request data:", requestData);
+
+        $.ajax({
+            url: '/Payroll/VerifyPayroll',
+            type: 'POST',
+            contentType: 'application/json',
+            data: JSON.stringify(requestData),
+            dataType: 'json',
+            success: function (response) {
+                console.log("Approve Payroll - Response:", response);
+
+                // Reset button
+                approveBtn.innerHTML = originalText;
+                approveBtn.disabled = false;
+
+                if (response && response.success === true) {
+                    // Hide modal
+                    approveModal.hide();
+
+                    // Show success notification
+                    showNotification(response.message || 'Payroll approved successfully', 'success');
+
+                    // Reload payrolls to show updated status
+                    loadPayrolls();
+
+                    // Hide employee details if visible
+                    hideEmployeeDetails();
+                } else {
+                    showNotification(response?.message || 'Error approving payroll', 'error');
+                }
+            },
+            error: function (xhr, status, error) {
+                console.error("Approve Payroll - Error:", error);
+
+                // Reset button
+                approveBtn.innerHTML = originalText;
+                approveBtn.disabled = false;
+
+                let errorMessage = 'Error approving payroll';
+                if (xhr.responseJSON) {
+                    errorMessage = xhr.responseJSON.message || xhr.responseJSON.Message || errorMessage;
+                }
+                showNotification(errorMessage, 'error');
+            }
+        });
+    }
+
+    // Function to view payroll details in card
+    function viewPayrollDetails(payrollId) {
+        console.log("Viewing payroll details for ID:", payrollId);
+        currentPayrollId = payrollId;
+
+        // Show employee details container and blur main table
+        showEmployeeDetails();
+
+        // Load employee details using AJAX
+        loadEmployeeDetails(payrollId);
+    }
+
+    // Function to load employee details using AJAX
+    function loadEmployeeDetails(payrollId) {
+        $('#employeeDetailsBody').html('<tr><td colspan="20" class="text-center py-4"><div class="spinner-border spinner-border-sm text-primary me-2"></div>Loading employee details...</td></tr>');
+
+        // Make AJAX call to get employee payroll details
+        $.ajax({
+            url: '/Payroll/GetEmployeePayrollDetails',
+            type: 'GET',
+            data: { payrollId: payrollId },
+            dataType: 'json',
+            success: function(response) {
+                console.log("Employee details response:", response);
+
+                let employees = [];
+
+                // Check response format - handle your specific response structure
+                if (response && response.success === true && response.data) {
+                    employees = response.data;
+                } else if (Array.isArray(response)) {
+                    employees = response;
+                } else if (response && response.Data && Array.isArray(response.Data)) {
+                    employees = response.Data;
+                }
+
+                // Calculate summary from employees data
+                if (employees && employees.length > 0) {
+                    const summary = calculateEmployeeSummary(employees);
+                    updateSummaryCards(summary);
+
+                    // Get payroll info from first employee
+                    const firstEmp = employees[0];
+                    const month = firstEmp.Months || '';
+                    const year = firstEmp.CreatedDate ? UniversalDate.parse(firstEmp.CreatedDate)?.getFullYear() || '' : '';
+                    $('#employeeCardSubtitle').text(`${getMonthName(month)} ${year}`);
+
+                    renderDynamicEmployeeTable(employees);
+                    showNotification('Employee details loaded successfully', 'success');
+                } else {
+                    $('#employeeDetailsBody').html('<tr><td colspan="20" class="text-center py-4">No employee records found for this payroll</td></tr>');
+                    resetSummaryCards();
+                    showNotification('No employee records found', 'info');
+                }
+            },
+            error: function(xhr, status, error) {
+                console.error("Error loading employee details:", error);
+                $('#employeeDetailsBody').html('<tr><td colspan="20" class="text-center py-4 text-danger">Error loading employee details</td></tr>');
+                showNotification('Failed to load employee details', 'error');
+            }
+        });
+    }
+
+    // Calculate summary from employees data
+    function calculateEmployeeSummary(employees) {
+        let summary = {
+            totalEmployees: employees.length,
+            totalGrossPay: 0,
+            totalDeductions: 0,
+            totalNetPay: 0
+        };
+
+        $.each(employees, function(index, emp) {
+            summary.totalGrossPay += parseFloat(emp.GrossEarnings || emp.grossEarnings || 0);
+            summary.totalDeductions += parseFloat(emp.TotalDeductions || emp.totalDeductions || 0);
+            summary.totalNetPay += parseFloat(emp.NetPay || emp.netPay || 0);
+        });
+
+        return summary;
+    }
+
+    // Update summary cards
+    function updateSummaryCards(summary) {
+        $('#detailTotalEmployees').text(summary.totalEmployees || 0);
+        $('#detailGrossPay').text('₹' + formatNumber(summary.totalGrossPay));
+        $('#detailDeductions').text('₹' + formatNumber(summary.totalDeductions));
+        $('#detailNetPay').text('₹' + formatNumber(summary.totalNetPay));
+    }
+
+    // Reset summary cards
+    function resetSummaryCards() {
+        $('#detailTotalEmployees').text('0');
+        $('#detailGrossPay').text('₹0.00');
+        $('#detailDeductions').text('₹0.00');
+        $('#detailNetPay').text('₹0.00');
+        $('#employeeCardSubtitle').text('');
+    }
+
+    // Function to create dynamic headers with proper field ordering and including IDs
+    function createDynamicHeaders(employees) {
+        if (!employees || employees.length === 0) return [];
+
+        // Define complete field categories with proper ordering
+        const fieldCategories = {
+            // IDs and Identifiers (shown first)
+            identifiers: ['EmployeePayrollId', 'PayrollId', 'UserID', 'EmployeeCode'],
+
+            // Employee Information
+            employee: ['EmployeeName', 'Designation', 'DepartmentID', 'DepartmentName'],
+
+            // Attendance and Working Days
+            attendance: ['PresentDays', 'AbsentDays', 'LeaveDays', 'Holidays', 'WeekOffs', 'TotalWorkingDays', 'OTHours', 'TotalHoursWorked'],
+
+            // Earnings
+            earnings: ['Basic', 'HRA', 'Conveyance', 'MedicalAllowance', 'SpecialAllowance', 'Bonus', 'Incentive', 'Arrears', 'OvertimeWages', 'GrossEarnings'],
+
+            // Deductions
+            deductions: ['PFEmployee', 'PFEmployer', 'ESIEmployee', 'ESIEmployer', 'ProfessionalTax', 'TDS', 'LoanDeduction', 'AdvanceDeduction', 'OtherDeductions', 'TotalDeductions'],
+
+            // Net Pay and Financial
+            financial: ['NetPay', 'MLWF', 'LeaveEncashment', 'SalaryAdvance'],
+
+            // Bank Details
+            bank: ['BankName', 'BankAccountNo', 'IFSCCode', 'PANNo', 'UANNo', 'ESINo', 'PFNo'],
+
+            // Dates and Status
+            metadata: ['DOJ', 'CreatedDate', 'IsVerified', 'EmployeeStatus', 'Months']
+        };
+
+        // Define field display names with proper formatting
+        const fieldDisplayMap = {
+            // IDs
+            'EmployeePayrollId': 'Emp Payroll ID',
+            'PayrollId': 'Payroll ID',
+            'UserID': 'User ID',
+            'EmployeeCode': 'Emp Code',
+
+            // Employee Info
+            'EmployeeName': 'Employee Name',
+            'Designation': 'Designation',
+            'DepartmentID': 'Dept ID',
+            'DepartmentName': 'Department',
+
+            // Attendance
+            'PresentDays': 'Present',
+            'AbsentDays': 'Absent',
+            'LeaveDays': 'Leave',
+            'Holidays': 'Holiday',
+            'WeekOffs': 'Week Off',
+            'TotalWorkingDays': 'Total Days',
+            'OTHours': 'OT Hours',
+            'TotalHoursWorked': 'Total Hours',
+
+            // Earnings
+            'Basic': 'Basic',
+            'HRA': 'HRA',
+            'Conveyance': 'Conv',
+            'MedicalAllowance': 'Medical',
+            'SpecialAllowance': 'Special',
+            'Bonus': 'Bonus',
+            'Incentive': 'Incentive',
+            'Arrears': 'Arrears',
+            'OvertimeWages': 'OT Wages',
+            'GrossEarnings': 'Gross',
+
+            // Deductions
+            'PFEmployee': 'PF(Emp)',
+            'PFEmployer': 'PF(Empr)',
+            'ESIEmployee': 'ESI(Emp)',
+            'ESIEmployer': 'ESI(Empr)',
+            'ProfessionalTax': 'PT',
+            'TDS': 'TDS',
+            'LoanDeduction': 'Loan',
+            'AdvanceDeduction': 'Advance',
+            'OtherDeductions': 'Other Ded',
+            'TotalDeductions': 'Total Ded',
+
+            // Financial
+            'NetPay': 'Net Pay',
+            'MLWF': 'MLWF',
+            'LeaveEncashment': 'Leave Encash',
+            'SalaryAdvance': 'Salary Adv',
+
+            // Bank
+            'BankName': 'Bank',
+            'BankAccountNo': 'A/c No',
+            'IFSCCode': 'IFSC',
+            'PANNo': 'PAN',
+            'UANNo': 'UAN',
+            'ESINo': 'ESI No',
+            'PFNo': 'PF No',
+            'CreatedDate': 'Created Date',
+            'IsVerified': 'Verified',
+            'EmployeeStatus': 'Status',
+            'Months': 'Month'
+        };
+
+        // Fields that should be hidden (internal fields)
+        const hiddenFields = [
+            'NetPayInWords', 'PaymentDate', 'PaymentReference',
+            'VerifiedBy', 'VerifiedDate', 'Remarks'
+        ];
+
+        // Fields that should be visible but with a special class (can be hidden via CSS if needed)
+        const idFields = ['EmployeePayrollId', 'PayrollId', 'UserID', 'DepartmentID'];
+
+        const fields = [];
+
+        // Add fields in category order
+        Object.values(fieldCategories).forEach(category => {
+            category.forEach(field => {
+                // Check if field exists in the data and is not in hidden list
+                if (employees[0].hasOwnProperty(field) && !hiddenFields.includes(field)) {
+                    // For ID fields, always show them but mark them as ID fields
+                    if (category === 'identifiers' || idFields.includes(field)) {
+                        fields.push({
+                            name: field,
+                            displayName: fieldDisplayMap[field] || field,
+                            isId: true,
+                            category: 'identifier'
+                        });
+                    }
+                    // For other fields, check if they have any non-zero/null values
+                    else {
+                        const hasValue = employees.some(emp => {
+                            const val = emp[field];
+                            return val !== null && val !== undefined && val !== '' && val !== 0;
+                        });
+
+                        // Always show employee info fields, even if empty
+                        if (category === 'employee' || hasValue) {
+                            fields.push({
+                                name: field,
+                                displayName: fieldDisplayMap[field] || field.replace(/([A-Z])/g, ' $1').trim(),
+                                isId: false,
+                                category: category
+                            });
+                        }
+                    }
+                }
+            });
+        });
+
+        return fields;
+    }
+
+    // Function to format field value based on type
+    function formatFieldValue(value, fieldName) {
+        if (value === null || value === undefined || value === '') return '-';
+
+        // Handle boolean values
+        if (typeof value === 'boolean') {
+            return value ? 'Yes' : 'No';
+        }
+
+        // Check if it's a number field
+        if (typeof value === 'number' || !isNaN(parseFloat(value))) {
+            const numValue = parseFloat(value);
+
+            // Check if it's a monetary field
+            const monetaryFields = [
+                'Basic', 'HRA', 'Conveyance', 'MedicalAllowance', 'SpecialAllowance',
+                'Bonus', 'Incentive', 'Arrears', 'OvertimeWages', 'GrossEarnings',
+                'PFEmployee', 'PFEmployer', 'ESIEmployee', 'ESIEmployer',
+                'ProfessionalTax', 'TDS', 'LoanDeduction', 'AdvanceDeduction',
+                'OtherDeductions', 'TotalDeductions', 'NetPay', 'MLWF',
+                'LeaveEncashment', 'SalaryAdvance'
+            ];
+
+            if (monetaryFields.includes(fieldName)) {
+                return '₹' + formatNumber(numValue);
+            }
+
+            // Check if it's a decimal field (like days, hours)
+            if (fieldName.includes('Days') || fieldName.includes('Hours') || fieldName.includes('OT')) {
+                return numValue.toFixed(2);
+            }
+
+            // For ID fields, show as is
+            if (fieldName.includes('Id') || fieldName.includes('ID') || fieldName === 'UserID' || fieldName === 'DepartmentID') {
+                return numValue.toString();
+            }
+
+            return numValue.toString();
+        }
+
+        // Handle date fields
+        // Handle date fields
+        if (fieldName.includes('Date') || fieldName === 'DOJ') {
+            if (value) {
+                try {
+                    const formattedDate = UniversalDate.formatDisplay(value);
+                    if (formattedDate) {
+                        return formattedDate;
+                    }
+                } catch (e) {
+                    return value;
+                }
+            }
+            return '-';
+        }
+
+        return value;
+    }
+
+    // Function to get field alignment
+    function getFieldAlignment(fieldName) {
+        // Right align numeric fields
+        const rightAlignedFields = [
+            'PresentDays', 'AbsentDays', 'LeaveDays', 'Holidays', 'WeekOffs',
+            'TotalWorkingDays', 'OTHours', 'TotalHoursWorked',
+            'Basic', 'HRA', 'Conveyance', 'MedicalAllowance', 'SpecialAllowance',
+            'Bonus', 'Incentive', 'Arrears', 'OvertimeWages', 'GrossEarnings',
+            'PFEmployee', 'PFEmployer', 'ESIEmployee', 'ESIEmployer',
+            'ProfessionalTax', 'TDS', 'LoanDeduction', 'AdvanceDeduction',
+            'OtherDeductions', 'TotalDeductions', 'NetPay', 'MLWF',
+            'LeaveEncashment', 'SalaryAdvance'
+        ];
+
+        // Center align ID fields
+        if (fieldName.includes('Id') || fieldName.includes('ID') || fieldName === 'UserID' || fieldName === 'DepartmentID') {
+            return 'text-center';
+        }
+
+        return rightAlignedFields.includes(fieldName) ? 'text-end' : 'text-start';
+    }
+
+    // Function to get field background color for IDs
+    function getFieldBackground(fieldName) {
+        if (fieldName.includes('Id') || fieldName.includes('ID') || fieldName === 'UserID' || fieldName === 'DepartmentID') {
+            return 'background-color: #f0f0f0;'; // Light gray background for ID fields
+        }
+        return '';
+    }
+
+    // Function to get additional CSS classes for fields
+    function getFieldClasses(field) {
+        let classes = [];
+
+        // Add class for ID fields
+        if (field.isId || field.name.includes('Id') || field.name.includes('ID') ||
+            field.name === 'UserID' || field.name === 'DepartmentID') {
+            classes.push('id-field');
+        }
+
+        // Add class for numeric fields
+        const numericFields = [
+            'PresentDays', 'AbsentDays', 'LeaveDays', 'Holidays', 'WeekOffs',
+            'TotalWorkingDays', 'OTHours', 'TotalHoursWorked',
+            'Basic', 'HRA', 'Conveyance', 'MedicalAllowance', 'SpecialAllowance',
+            'Bonus', 'Incentive', 'Arrears', 'OvertimeWages', 'GrossEarnings',
+            'PFEmployee', 'PFEmployer', 'ESIEmployee', 'ESIEmployer',
+            'ProfessionalTax', 'TDS', 'LoanDeduction', 'AdvanceDeduction',
+            'OtherDeductions', 'TotalDeductions', 'NetPay', 'MLWF',
+            'LeaveEncashment', 'SalaryAdvance'
+        ];
+
+        if (numericFields.includes(field.name)) {
+            classes.push('numeric-field');
+        }
+
+        return classes.join(' ');
+    }
+
+    // Function to render dynamic employee table with borders
+    function renderDynamicEmployeeTable(employees) {
+        const tbody = $('#employeeDetailsBody');
+        const thead = $('#employeeTableHeader');
+        tbody.empty();
+        thead.empty();
+
+        // Get dynamic fields with display names
+        const fields = createDynamicHeaders(employees);
+
+        if (fields.length === 0) {
+            tbody.html('<tr><td colspan="20" class="text-center py-4">No data available</td></tr>');
+            return;
+        }
+
+        console.log("Dynamic fields created:", fields);
+
+        // Add headers with borders and styling
+        fields.forEach((field, index) => {
+            const borderStyle = index < fields.length - 1 ? 'border-right: 1px solid #dee2e6;' : '';
+            const alignment = getFieldAlignment(field.name);
+            const bgStyle = getFieldBackground(field.name);
+            const fieldClasses = getFieldClasses(field);
+
+            thead.append(`<th style="white-space: nowrap; ${borderStyle} ${bgStyle}" class="${alignment} ${fieldClasses}">${field.displayName}</th>`);
+        });
+        thead.append('<th style="white-space: nowrap;">Actions</th>');
+
+        // Render rows
+        $.each(employees, function(index, emp) {
+            let row = '<tr>';
+
+            // Add all field values with borders and styling
+            fields.forEach((field, fieldIndex) => {
+                let value = emp[field.name];
+                const alignment = getFieldAlignment(field.name);
+                const borderStyle = fieldIndex < fields.length - 1 ? 'border-right: 1px solid #dee2e6;' : '';
+                const bgStyle = getFieldBackground(field.name);
+                const fieldClasses = getFieldClasses(field);
+                const formattedValue = formatFieldValue(value, field.name);
+
+                row += `<td style="white-space: nowrap; ${borderStyle} ${bgStyle}" class="${alignment} ${fieldClasses}">${formattedValue}</td>`;
+            });
+
+            // Add actions column
+            const empCode = emp.EmployeeCode || emp.employeeCode || '';
+            row += `
+                <td style="white-space: nowrap;">
+                    <button class="btn btn-sm btn-outline-info py-0 px-1" onclick="viewEmployeePayslip('${empCode}')" title="View Payslip">
+                        <i class="bi bi-file-text"></i>
+                    </button>
+                    <button class="btn btn-sm btn-outline-success py-0 px-1 ms-1" onclick="downloadPayslip('${empCode}')" title="Download Payslip">
+                        <i class="bi bi-download"></i>
+                    </button>
+                </td>
+            `;
+
+            row += '</tr>';
+            tbody.append(row);
+        });
+
+        // After rendering, adjust column widths based on content
+        adjustColumnWidths();
+    }
+
+    // Function to adjust column widths
+    function adjustColumnWidths() {
+        const table = document.getElementById('employeeDetailsTable');
+        if (table) {
+            const headers = table.querySelectorAll('th');
+            headers.forEach(header => {
+                header.style.whiteSpace = 'nowrap';
+            });
+        }
+    }
+
+    // Function to download payslip
+    function downloadPayslip(employeeCode) {
+        if (employeeCode && employeeCode !== 'N/A' && employeeCode !== '') {
+            showNotification(`Downloading payslip for employee: ${employeeCode}`, 'info');
+            window.open('/Payroll/DownloadPayslip?employeeCode=' + encodeURIComponent(employeeCode) + '&payrollId=' + currentPayrollId, '_blank');
+        } else {
+            showNotification('Invalid employee code', 'error');
+        }
+    }
+
+    // Function to show employee details card
+    function showEmployeeDetails() {
+        $('#mainTableContainer').addClass('blur-effect');
+        $('#employeeDetailsContainer').show();
+
+        // Scroll to employee details
+        setTimeout(() => {
+            $('#employeeDetailsContainer')[0].scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 100);
+    }
+
+    // Function to hide employee details card
+    function hideEmployeeDetails() {
+        $('#mainTableContainer').removeClass('blur-effect');
+        $('#employeeDetailsContainer').hide();
+        currentPayrollId = 0;
+    }
+
+    // Function to view employee payslip
+    function viewEmployeePayslip(employeeCode) {
+        if (employeeCode && employeeCode !== 'N/A' && employeeCode !== '') {
+            showNotification(`Loading payslip for employee: ${employeeCode}`, 'info');
+            window.location.href = '/Payroll/EmployeePayslip?employeeCode=' + encodeURIComponent(employeeCode) + '&payrollId=' + currentPayrollId;
+        } else {
+            showNotification('Invalid employee code', 'error');
+        }
+    }
+
+    function checkPendingEMI() {
+        const companyId = $('#companySelect').val();
+        const month = $('#monthSelect').val();
+        const year = $('#yearSelect').val();
+
+        if (!companyId || !month || !year) {
+            showNotification('Please select company, month and year', 'warning');
+            return;
+        }
+
+        // Show loading
+        $('#btnProcessPayroll').prop('disabled', true).html('<span class="spinner-border spinner-border-sm me-1"></span>Checking EMIs...');
+
+        // Call the separate CheckPendingEMI method
+        $.ajax({
+            url: '/Loan/CheckPendingEMI',
+            type: 'GET',
+            data: {
+                companyId: companyId,
+                month: month,
+                year: year
+            },
+            dataType: 'json',
+            success: function (response) {
+                // Reset button
+                $('#btnProcessPayroll').prop('disabled', false).html('<i class="bi bi-play-circle me-1"></i> Process Payroll');
+
+                if (response.success) {
+                    if (response.hasPendingEMI) {
+                        // EMIs are pending - show warning
+                        showEMIAlert(response.employees);
+                    } else {
+                        // No EMIs pending - proceed with payroll
+                        processPayroll();
+                    }
+                } else {
+                    showNotification(response.message || 'Error checking EMIs', 'error');
+                }
+            },
+            error: function (xhr, status, error) {
+                $('#btnProcessPayroll').prop('disabled', false).html('<i class="bi bi-play-circle me-1"></i> Process Payroll');
+                showNotification('Error checking pending EMIs', 'error');
+            }
+        });
+    }
+
+    function processPayroll() {
+        const companyId = $('#companySelect').val();
+        const month = $('#monthSelect').val();
+        const year = $('#yearSelect').val();
+
+        if (!companyId) {
+            showNotification('Please select a company', 'warning');
+            return;
+        }
+
+        if (!month) {
+            showNotification('Please select a month', 'warning');
+            return;
+        }
+
+        if (!year) {
+            showNotification('Please select a year', 'warning');
+            return;
+        }
+
+        const parsedCompanyId = parseInt(companyId);
+        const parsedMonth = parseInt(month);
+        const parsedYear = parseInt(year);
+
+        $('#btnProcessPayroll').prop('disabled', true).html('<span class="spinner-border spinner-border-sm me-1"></span>Processing...');
+
+        const requestData = {
+            CompanyId: parsedCompanyId,
+            Month: parsedMonth,
+            Year: parsedYear
+        };
+
+        console.log("Process Payroll - Request data:", requestData);
+
+        $.ajax({
+            url: '/Payroll/ProcessPayroll',
+            type: 'POST',
+            contentType: 'application/json',
+            data: JSON.stringify(requestData),
+            dataType: 'json',
+            success: function (response) {
+                console.log("Process Payroll - Response:", response);
+
+                $('#btnProcessPayroll').prop('disabled', false).html('<i class="bi bi-play-circle me-1"></i> Process Payroll');
+
+                if (response && response.success === true) {
+                    showNotification(response.message || 'Payroll processed successfully', 'success');
+
+                    // Show success modal with data
+                    if (response.data) {
+                        showSuccessModal(response.data);
+                    }
+
+                    // Reload payrolls
+                    loadPayrolls();
+                } else {
+                    showNotification(response?.message || 'Error processing payroll', 'error');
+                }
+            },
+            error: function (xhr, status, error) {
+                console.error("Process Payroll - Error:", error);
+
+                $('#btnProcessPayroll').prop('disabled', false).html('<i class="bi bi-play-circle me-1"></i> Process Payroll');
+
+                let errorMessage = 'Error processing payroll';
+                if (xhr.responseJSON) {
+                    errorMessage = xhr.responseJSON.message || xhr.responseJSON.Message || errorMessage;
+                }
+                showNotification(errorMessage, 'error');
+            }
+        });
+    }
+
+    function showEMIAlert(employeeNames) {
+        // Build employee list with proper formatting
+        let employeeList = '';
+        employeeNames.forEach(function (name, index) {
+            employeeList += `👤 ${index + 1}. ${name}\n`;
+        });
+
+        // Show SweetAlert2 with button to redirect
+        Swal.fire({
+            title: '⚠️ PAYROLL BLOCKED!',
+            html: `
+            <div style="text-align: left;">
+                <p style="color: #dc3545; font-weight: bold; font-size: 16px;">
+                    <i class="bi bi-exclamation-triangle-fill"></i> 
+                    The following employees have pending EMIs:
+                </p>
+                <div style="background: #f8f9fa; padding: 12px; border-radius: 8px; margin: 10px 0; max-height: 200px; overflow-y: auto;">
+                    <pre style="margin: 0; font-family: inherit; white-space: pre-wrap; line-height: 1.8;">${employeeList}</pre>
+                </div>
+                <p style="color: #6c757d; font-size: 14px; margin-top: 10px;">
+                    <i class="bi bi-info-circle"></i> 
+                    Please clear these EMIs before processing payroll.
+                </p>
+            </div>
+        `,
+            icon: 'warning',
+            confirmButtonColor: '#28a745',
+            cancelButtonColor: '#6c757d',
+            confirmButtonText: '✅ Complete EMI Now',
+            reverseButtons: true,
+            backdrop: 'rgba(0,0,0,0.6)',
+            width: 500,
+            padding: '20px',
+            showCloseButton: true,
+            allowOutsideClick: false
+        }).then((result) => {
+            if (result.isConfirmed) {
+                // User clicked "Complete EMI Now" - Redirect to EMI form
+                redirectToEMIForm();
+            } else {
+                // User clicked Cancel or closed the modal
+                showNotification('Payroll processing cancelled. Please clear EMIs first.', 'info');
+            }
+        });
+    }
+    function redirectToEMIForm() {
+        // Get current company, month, year for context
+        const companyId = $('#companySelect').val();
+        const month = $('#monthSelect').val();
+        const year = $('#yearSelect').val();
+
+        // Show loading state
+        Swal.fire({
+            title: 'Redirecting...',
+            text: 'Please wait while we take you to the EMI management page.',
+            icon: 'info',
+            showConfirmButton: false,
+            allowOutsideClick: false,
+            didOpen: () => {
+                Swal.showLoading();
+            }
+        });
+        window.location.href = '/Loan/AdminLoanDeduction';
+    }
+
+    function showSuccessModal(data) {
+        console.log("Success modal data:", data);
+
+        // Handle case-insensitive property names
+        const payrollId = data.PayrollId || data.payrollId;
+        const payrollNumber = data.PayrollNumber || data.payrollNumber || 'N/A';
+        const totalEmployees = data.TotalEmployees || data.totalEmployees || 0;
+        const totalGrossPay = data.TotalGrossPay || data.totalGrossPay || 0;
+        const totalDeductions = data.TotalDeductions || data.totalDeductions || 0;
+        const totalNetPay = data.TotalNetPay || data.totalNetPay || 0;
+
+        currentPayrollId = payrollId;
+        $('#modalPayrollNumber').text(payrollNumber);
+        $('#modalTotalEmployees').text(totalEmployees);
+        $('#modalGrossPay').text('₹' + formatNumber(totalGrossPay));
+        $('#modalDeductions').text('₹' + formatNumber(totalDeductions));
+        $('#modalNetPay').text('₹' + formatNumber(totalNetPay));
+
+        if (successModal) {
+            successModal.show();
+        }
+    }
+
+    function viewPayrollDetailsModal() {
+        successModal.hide();
+        viewPayrollDetails(currentPayrollId);
+    }
+
+    function formatNumber(num) {
+        if (num === null || num === undefined) return '0.00';
+        return parseFloat(num).toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,');
+    }
+
+    function getMonthName(monthNumber) {
+        const months = ['January', 'February', 'March', 'April', 'May', 'June',
+                       'July', 'August', 'September', 'October', 'November', 'December'];
+        return months[monthNumber - 1] || monthNumber;
+    }
+
+    function getStatusColor(status) {
+        switch(status) {
+            case 'P':
+            case 'Pending':
+            case 'Processed':
+                return 'warning';
+            case 'V':
+            case 'Verified':
+                return 'primary';
+            case 'A':
+            case 'Approved':
+                return 'info';
+            case 'Completed':
+            case 'Paid':
+                return 'success';
+            case 'Draft':
+                return 'secondary';
+            default:
+                return 'secondary';
+        }
+    }
+
+    function getStatusText(status) {
+        switch(status) {
+            case 'P':
+                return 'Pending';
+            case 'Pending':
+                return 'Pending';
+            case 'Processed':
+                return 'Processed';
+            case 'V':
+                return 'Verified';
+            case 'Verified':
+                return 'Verified';
+            case 'A':
+                return 'Approved';
+            case 'Approved':
+                return 'Approved';
+            case 'Completed':
+                return 'Completed';
+            case 'Paid':
+                return 'Paid';
+            case 'Draft':
+                return 'Draft';
+            default:
+                return status || 'Unknown';
+        }
+    }
+
+    // Make functions global
+    window.hideEmployeeDetails = hideEmployeeDetails;
+    window.viewPayrollDetails = viewPayrollDetails;
+    window.viewEmployeePayslip = viewEmployeePayslip;
+    window.viewPayrollDetailsModal = viewPayrollDetailsModal;
+    window.downloadPayslip = downloadPayslip;
+    window.closeNotification = closeNotification;
+    window.openVerifyModal = openVerifyModal;
+    window.confirmVerify = confirmVerify;
+    window.openApproveModal = openApproveModal;
+    window.confirmApprove = confirmApprove;
+</script>
+
+<!-- Add this CSS to hide ID fields if needed -->
+<style>
+  
+        #employeeDetailsTable .id-field {
+            display: none;
+        }
+       
+
+    /* Or make ID fields smaller and less prominent */
+    #employeeDetailsTable .id-field {
+        font-size: 0.85rem;
+        color: #6c757d;
+        background-color: #f8f9fa;
+    }
+
+    /* Style for numeric fields */
+    #employeeDetailsTable .numeric-field {
+        font-family: 'Courier New', monospace;
+        font-weight: 500;
+    }
+
+    /* Optional: Add tooltip to show field info */
+    #employeeDetailsTable th.id-field {
+        cursor: help;
+        border-bottom: 1px dashed #6c757d;
+    }
+</style>

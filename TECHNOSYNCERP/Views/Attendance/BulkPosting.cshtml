@@ -1,0 +1,2717 @@
+﻿
+<style>
+    :root {
+        --primary: #f15e8c;
+        --secondary: #fdac64;
+        --gradient-primary: linear-gradient(135deg, #f15e8c 0%, #fdac64 100%);
+    }
+
+    body {
+        background: #f4f7fc;
+        font-family: 'Segoe UI', system-ui, sans-serif;
+        padding-bottom: 2rem;
+    }
+
+    .bg-gradient-primary {
+        background: var(--gradient-primary) !important;
+    }
+
+    .btn-orange {
+        background: var(--gradient-primary);
+        border: none;
+        color: white;
+        border-radius: 0.5rem;
+        font-weight: 500;
+        transition: all 0.2s;
+    }
+
+        .btn-orange:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(241, 94, 140, 0.3);
+            color: white;
+        }
+
+    .btn-outline-orange {
+        border: 1px solid var(--primary);
+        color: var(--primary);
+        background: transparent;
+        border-radius: 0.5rem;
+    }
+
+        .btn-outline-orange:hover {
+            background: var(--gradient-primary);
+            color: white;
+        }
+
+    .excel-scroll-container {
+        width: 100%;
+        max-height: 520px;
+        overflow: auto !important;
+        border: 1px solid #dee2e6;
+        border-radius: 0.75rem;
+        background: white;
+    }
+
+    .exact-excel-table {
+        border-collapse: collapse;
+        font-size: 0.75rem;
+        font-family: 'Segoe UI', 'Calibri', monospace;
+        min-width: max-content;
+    }
+
+        .exact-excel-table th, .exact-excel-table td {
+            border: 1px solid #d4d4d4;
+            padding: 6px 8px;
+            white-space: nowrap;
+            vertical-align: middle;
+        }
+
+        .exact-excel-table th {
+            background: #f2f2f2;
+            font-weight: 600;
+        }
+
+    .edit-attendance-btn {
+        background: var(--gradient-primary);
+        border: none;
+        border-radius: 20px;
+        padding: 5px 16px;
+        font-size: 0.7rem;
+        font-weight: 600;
+        color: white;
+        transition: all 0.2s;
+        cursor: pointer;
+    }
+
+        .edit-attendance-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 2px 8px rgba(241,94,140,0.4);
+        }
+
+    .loading-spinner {
+        display: inline-block;
+        width: 1rem;
+        height: 1rem;
+        border: 2px solid #f3f3f3;
+        border-top: 2px solid #f15e8c;
+        border-radius: 50%;
+        animation: spin 0.6s linear infinite;
+    }
+
+    @@keyframes spin {
+        0% {
+            transform: rotate(0deg);
+        }
+
+        100% {
+            transform: rotate(360deg);
+        }
+    }
+
+    .attendance-table {
+        font-size: 0.85rem;
+    }
+
+        .attendance-table th {
+            background: var(--gradient-primary);
+            color: white;
+            padding: 10px;
+            text-align: center;
+        }
+
+        .attendance-table td {
+            padding: 8px;
+            vertical-align: middle;
+        }
+
+    .api-status {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        z-index: 9999;
+        min-width: 300px;
+    }
+
+    .month-year-selector {
+        background: white;
+        border-radius: 10px;
+        padding: 15px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    /* Add these new styles to existing CSS */
+    .card-collapsible {
+        transition: all 0.3s ease;
+    }
+
+        .card-collapsible .card-body,
+        .card-collapsible .excel-scroll-container {
+            transition: all 0.3s ease;
+        }
+
+        .card-collapsible.collapsed .card-body,
+        .card-collapsible.collapsed .excel-scroll-container,
+        .card-collapsible.collapsed #excelTableContainer,
+        .card-collapsible.collapsed .excel-scroll-container > div:not(.card-header),
+        .card-collapsible.collapsed .excel-scroll-container .text-center.p-5,
+        .card-collapsible.collapsed #excelDataCard .card-body {
+            display: none !important;
+        }
+
+        .card-collapsible.collapsed #excelTableContainer {
+            min-height: 0;
+            height: 0;
+            overflow: hidden;
+        }
+
+        .card-collapsible.collapsed .card-header {
+            border-radius: 0.75rem !important;
+        }
+
+    .toggle-minimize-btn {
+        background: rgba(255,255,255,0.2);
+        border: none;
+        color: white;
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+        display: inline-flex;
+        align-items: center;
+        border: 1px solid yellow;
+        justify-content: center;
+        transition: all 0.2s;
+        cursor: pointer;
+    }
+
+        .toggle-minimize-btn:hover {
+            background: rgba(255,255,255,0.3);
+            transform: scale(1.05);
+        }
+
+        .toggle-minimize-btn i {
+            font-size: 1.2rem;
+        }
+
+    /* Style for the Excel Data Card to work with main toggle */
+    #excelDataCard.collapsed-by-main .card-body {
+        display: none !important;
+    }
+
+    /* New styles for Employee Master PTPL form */
+    .master-tab-buttons {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 20px;
+        border-bottom: 2px solid #e9ecef;
+        padding-bottom: 10px;
+    }
+
+    .master-tab-btn {
+        padding: 10px 24px;
+        border: none;
+        background: transparent;
+        font-weight: 600;
+        color: #6c757d;
+        border-radius: 30px;
+        transition: all 0.3s;
+    }
+
+        .master-tab-btn.active {
+            background: linear-gradient(135deg, #f15e8c 0%, #fdac64 100%);
+            color: white;
+            box-shadow: 0 2px 8px rgba(241,94,140,0.3);
+        }
+
+        .master-tab-btn:hover:not(.active) {
+            background: #f8f9fa;
+            color: #f15e8c;
+        }
+
+    .master-pane {
+        display: none;
+    }
+
+        .master-pane.active-pane {
+            display: block;
+        }
+
+    .filter-bar {
+        background: #f8f9fa;
+        padding: 15px;
+        border-radius: 12px;
+        margin-bottom: 20px;
+        display: flex;
+        gap: 15px;
+        flex-wrap: wrap;
+        align-items: flex-end;
+    }
+
+        .filter-bar .form-group {
+            flex: 1;
+            min-width: 180px;
+        }
+
+        .filter-bar label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #6c757d;
+            margin-bottom: 4px;
+        }
+
+    .master-table-container {
+        max-height: 450px;
+        overflow: auto;
+        border: 1px solid #dee2e6;
+        border-radius: 12px;
+        background: white;
+    }
+
+    .master-table {
+        font-size: 0.7rem;
+        border-collapse: collapse;
+        min-width: 1200px;
+    }
+
+        .master-table th, .master-table td {
+            border: 1px solid #e2e6e9;
+            padding: 6px 8px;
+            white-space: nowrap;
+            vertical-align: middle;
+        }
+
+        .master-table th {
+            background: linear-gradient(135deg, #f15e8c 0%, #fdac64 100%);
+            color: white;
+            font-weight: 600;
+        }
+
+    .action-buttons-bar {
+        display: flex;
+        gap: 12px;
+        margin-bottom: 20px;
+        flex-wrap: wrap;
+    }
+
+    .master-card {
+        border: none;
+        border-radius: 20px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+        overflow: hidden;
+    }
+
+        .master-card .card-header {
+            background: linear-gradient(135deg, #f15e8c 0%, #fdac64 100%);
+            padding: 15px 20px;
+        }
+
+    .stats-badge {
+        background: rgba(255,255,255,0.2);
+        border-radius: 30px;
+        padding: 4px 12px;
+        font-size: 0.75rem;
+    }
+    /* Multi-sheet viewer styles */
+    .sheet-tab-buttons {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 15px;
+        flex-wrap: wrap;
+        border-bottom: 1px solid #e9ecef;
+        padding-bottom: 10px;
+    }
+
+    .sheet-tab-btn {
+        padding: 6px 16px;
+        border: none;
+        background: #f8f9fa;
+        font-weight: 500;
+        font-size: 0.75rem;
+        color: #6c757d;
+        border-radius: 20px;
+        transition: all 0.2s;
+        cursor: pointer;
+    }
+
+        .sheet-tab-btn:hover {
+            background: #e9ecef;
+            color: #f15e8c;
+        }
+
+        .sheet-tab-btn.active {
+            background: linear-gradient(135deg, #f15e8c 0%, #fdac64 100%);
+            color: white;
+        }
+
+    .sheet-post-btn {
+        background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+        border: none;
+        border-radius: 20px;
+        padding: 4px 12px;
+        font-size: 0.65rem;
+        font-weight: 600;
+        color: white;
+        margin-left: 8px;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+
+        .sheet-post-btn:hover {
+            transform: scale(1.02);
+            opacity: 0.9;
+        }
+    /* Add this to your existing CSS - targets ONLY the sheet dropdown */
+    #sheetDropdown {
+        width: 250px;
+        min-width: 180px;
+        max-width: 100%;
+    }
+    /* ===== EXCEL ATTENDANCE MANAGER + EMPLOYEE MASTER - FULL RESPONSIVE CSS ===== */
+
+    /* Base responsive fixes */
+    @@media (max-width: 768px) {
+        /* Attendance Manager Card */
+        .card {
+            margin-bottom: 15px !important;
+        }
+
+        .card-header {
+            padding: 12px !important;
+        }
+
+            .card-header h3, .card-header .h5 {
+                font-size: 0.9rem !important;
+            }
+
+        .card-body {
+            padding: 12px !important;
+        }
+
+        /* Row grid - stack on mobile */
+        .row.g-4 {
+            display: flex !important;
+            flex-direction: column !important;
+            gap: 12px !important;
+        }
+
+            .row.g-4 .col-md-3 {
+                width: 100% !important;
+            }
+
+        /* Form elements */
+        .form-select-sm, .form-select {
+            font-size: 0.75rem !important;
+            padding: 0.35rem 0.5rem !important;
+        }
+
+        .btn {
+            font-size: 0.75rem !important;
+            padding: 0.35rem 0.75rem !important;
+        }
+
+            .btn i {
+                font-size: 0.75rem !important;
+            }
+
+        /* Excel scroll container */
+        .excel-scroll-container {
+            max-height: 350px !important;
+            overflow-x: auto !important;
+            overflow-y: auto !important;
+        }
+
+        .exact-excel-table {
+            min-width: 800px !important;
+        }
+
+            .exact-excel-table th,
+            .exact-excel-table td {
+                padding: 4px 6px !important;
+                font-size: 0.7rem !important;
+                white-space: nowrap !important;
+            }
+
+        /* Edit attendance button */
+        .edit-attendance-btn {
+            padding: 3px 10px !important;
+            font-size: 0.65rem !important;
+        }
+
+        /* Employee Master Card */
+        .master-card .card-header {
+            padding: 12px 15px !important;
+        }
+
+            .master-card .card-header h3 {
+                font-size: 0.9rem !important;
+            }
+
+        .stats-badge {
+            font-size: 0.65rem !important;
+            padding: 2px 8px !important;
+        }
+
+        /* Action buttons bar */
+        .action-buttons-bar {
+            display: grid !important;
+            grid-template-columns: 1fr !important;
+            gap: 10px !important;
+        }
+
+            .action-buttons-bar .col-12.col-md-3 {
+                width: 100% !important;
+            }
+
+        /* Filter bar */
+        .filter-bar {
+            display: grid !important;
+            grid-template-columns: 1fr 1fr !important;
+            gap: 10px !important;
+        }
+
+            .filter-bar .form-group {
+                min-width: auto !important;
+            }
+
+        /* Master table container */
+        .master-table-container {
+            max-height: 350px !important;
+            overflow-x: auto !important;
+            overflow-y: auto !important;
+        }
+
+        .master-table {
+            min-width: 1000px !important;
+        }
+
+            .master-table th,
+            .master-table td {
+                padding: 4px 6px !important;
+                font-size: 0.65rem !important;
+                white-space: nowrap !important;
+            }
+
+        /* Sheet dropdown */
+        #sheetDropdown {
+            width: 100% !important;
+            margin-bottom: 10px !important;
+        }
+
+        /* Modal responsive */
+        .modal-dialog.modal-xl {
+            margin: 10px !important;
+            max-width: calc(100% - 20px) !important;
+        }
+
+        .modal-body {
+            padding: 10px !important;
+        }
+
+        .modal-footer {
+            flex-direction: column !important;
+            gap: 8px !important;
+        }
+
+            .modal-footer .btn {
+                width: 100% !important;
+            }
+
+        /* Daily attendance modal table */
+        .attendance-table {
+            min-width: 500px !important;
+        }
+
+            .attendance-table th,
+            .attendance-table td {
+                padding: 6px 4px !important;
+                font-size: 0.7rem !important;
+                white-space: nowrap !important;
+            }
+
+            .attendance-table input {
+                font-size: 0.7rem !important;
+                padding: 4px 6px !important;
+            }
+
+        /* Status message */
+        #statusMsg, #masterStatusMsg {
+            font-size: 0.7rem !important;
+            padding: 8px !important;
+        }
+    }
+
+    /* Small mobile devices */
+    @@media (max-width: 576px) {
+        .card-header {
+            padding: 10px !important;
+        }
+
+            .card-header .d-flex {
+                flex-wrap: wrap !important;
+                gap: 8px !important;
+            }
+
+        .toggle-minimize-btn {
+            width: 28px !important;
+            height: 28px !important;
+        }
+
+            .toggle-minimize-btn i {
+                font-size: 1rem !important;
+            }
+
+        /* Filter bar - 1 column */
+        .filter-bar {
+            grid-template-columns: 1fr !important;
+        }
+
+        /* Master tables */
+        .master-table {
+            min-width: 800px !important;
+        }
+
+            .master-table th,
+            .master-table td {
+                padding: 3px 4px !important;
+                font-size: 0.6rem !important;
+            }
+
+        /* Excel table */
+        .exact-excel-table {
+            min-width: 650px !important;
+        }
+
+            .exact-excel-table th,
+            .exact-excel-table td {
+                font-size: 0.65rem !important;
+                padding: 3px 4px !important;
+            }
+
+        /* Row count badge */
+        #rowCountBadge {
+            font-size: 0.65rem !important;
+            padding: 2px 6px !important;
+        }
+
+        /* Alert messages */
+        .alert {
+            font-size: 0.7rem !important;
+            padding: 6px !important;
+        }
+
+        /* Toast notification */
+        .api-status .toast {
+            min-width: 250px !important;
+            font-size: 0.7rem !important;
+        }
+    }
+
+    /* Tablet devices */
+    @@media (min-width: 769px) and (max-width: 1024px) {
+        .master-table {
+            min-width: 900px !important;
+        }
+
+        .exact-excel-table {
+            min-width: 700px !important;
+        }
+
+        .action-buttons-bar {
+            grid-template-columns: repeat(2, 1fr) !important;
+        }
+    }
+
+   
+
+    /* Fix for horizontal scroll on all devices */
+    .excel-scroll-container,
+    .master-table-container {
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+    }
+
+    /* Ensure no body horizontal scroll */
+    body {
+        overflow-x: hidden !important;
+        max-width: 100% !important;
+    }
+
+    /* Loading spinner */
+    .loading-spinner {
+        width: 1rem !important;
+        height: 1rem !important;
+        border-width: 2px !important;
+    }
+
+    /* Tab buttons responsive */
+    .master-tab-buttons {
+        flex-wrap: wrap !important;
+        gap: 8px !important;
+    }
+
+    .master-tab-btn {
+        padding: 6px 16px !important;
+        font-size: 0.75rem !important;
+    }
+
+    @@media (max-width: 576px) {
+        .master-tab-btn {
+            padding: 4px 12px !important;
+            font-size: 0.7rem !important;
+        }
+    }
+
+    /* Form labels */
+    .form-label {
+        font-size: 0.75rem !important;
+    }
+
+    @@media (max-width: 576px) {
+        .form-label {
+            font-size: 0.7rem !important;
+        }
+    }
+
+    /* Button group */
+    .d-flex.gap-2 {
+        gap: 6px !important;
+    }
+
+    @@media (max-width: 576px) {
+        .d-flex.gap-2 {
+            flex-wrap: wrap !important;
+        }
+
+            .d-flex.gap-2 .btn {
+                flex: 1 !important;
+            }
+    }
+   
+</style>
+
+<!-- Shift Roster Master Section with Asset Deployment Styling -->
+<section id="MasterSection" class="mt-1">
+    <div class="container-fluid ">
+        <!-- Main Attendance Manager Card -->
+        <div class="card border-0 shadow-lg rounded-4 overflow-hidden mb-4" id="attendanceManagerCard">
+            <div class="card-header bg-gradient-primary text-white py-3 d-flex align-items-center">
+
+                <div class="d-flex align-items-center gap-2">
+                    <i class="bi bi-file-earmark-excel fs-3"></i>
+                    <h3 class="h5 mb-0 fw-bold">Excel Attendance Manager</h3>
+                </div>
+
+                <button class="toggle-minimize-btn ms-auto" id="toggleMinimizeBtn" title="Minimize/Maximize">
+                    <i class="bi bi-plus-lg"></i>
+                </button>
+
+            </div>
+            <div class="card-body p-4" id="attendanceCardBody">
+                <div class="row g-4">
+                    <div class="col-md-3">
+                        <div class="p-3 rounded-3 border bg-light">
+                            <div class="d-flex align-items-center gap-2 mb-2">
+                                <i class="bi bi-cloud-upload fs-4 text-primary"></i>
+                                <span class="fw-bold">1️⃣ Import Excel</span>
+                            </div>
+                            <button id="importBtn" class="btn btn-orange w-100 py-2"><i class="bi bi-folder2-open me-2"></i> Choose Excel File</button>
+                            <div id="fileNameDisplay" class="small text-muted mt-2">No file selected</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 d-none">
+                        <div class="p-3 rounded-3 border bg-light">
+                            <div class="d-flex align-items-center gap-2 mb-2">
+                                <i class="bi bi-eye fs-4 text-warning"></i>
+                                <span class="fw-bold">2️⃣ Read Excel</span>
+                            </div>
+                            <button id="readBtn" class="btn btn-outline-orange w-100 py-2" disabled>
+                                <i class="bi bi-table me-2"></i> Load & Preview
+                            </button>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="p-3 rounded-3 border bg-light">
+                            <div class="d-flex align-items-center gap-2 mb-2">
+                                <i class="bi bi-calendar-month fs-4 text-success"></i>
+                                <span class="fw-bold">3️⃣ Select Month/Year</span>
+                            </div>
+
+                            <div class="row g-2">
+
+                                <!-- Month Dropdown -->
+                                <div class="col-6">
+                                    <select id="monthSelect" class="form-select form-select-sm" disabled>
+                                        @for (int i = 1; i <= 12; i++)
+                                        {
+                                            var monthName = System.Globalization.CultureInfo.CurrentCulture.DateTimeFormat.GetMonthName(i);
+                                            var isSelected = i == DateTime.Now.Month;
+
+                                            <option value="@i" selected="@(isSelected ? "selected" : null)">
+                                                @monthName
+                                            </option>
+                                        }
+                                    </select>
+                                </div>
+
+                                <!-- Year Dropdown (Dynamic Range) -->
+                                <div class="col-6">
+                                    <select id="yearSelect" class="form-select form-select-sm" disabled>
+                                        @{
+                                            int currentYear = DateTime.Now.Year;
+                                            int endYear = currentYear + 50;
+                                        }
+
+                                        @for (int y = currentYear; y <= endYear; y++)
+                                        {
+                                            var isSelected = y == currentYear;
+
+                                            <option value="@y" selected="@(isSelected ? "selected" : null)">
+                                                @y
+                                            </option>
+                                        }
+                                    </select>
+                                </div>
+
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="col-md-3">
+                        <div class="p-3 rounded-3 border bg-light">
+                            <div class="d-flex align-items-center gap-2 mb-2">
+                                <i class="bi bi-layout-three-columns fs-4 text-info"></i>
+                                <span class="fw-bold">📑 Select Sheet</span>
+                            </div>
+                            <select id="sheetSelect" class="form-select form-select-sm" disabled>
+                                <option value="">-- Select Sheet --</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-md-3" hidden>
+                        <div class="p-3 rounded-3 border bg-light">
+                            <div class="d-flex align-items-center gap-2 mb-2">
+                                <i class="bi bi-pencil-square fs-4 text-success"></i>
+                                <span class="fw-bold">4️⃣ Edit Records</span>
+                            </div>
+                            <button id="modalViewBtn" class="btn btn-outline-secondary w-100 py-2" disabled><i class="bi bi-arrow-right-circle me-2"></i> Modal View</button>
+                        </div>
+                    </div>
+                </div>
+                <div id="statusMsg" class="alert alert-info mt-4 mb-0 py-2 small">
+                    <i class="bi bi-info-circle-fill"></i> Import Excel → Read Data → Select Month/Year → Click "Edit Records" for any employee
+                </div>
+            </div>
+        </div>
+
+        <!-- Excel Raw Data Card -->
+        <div class="card border-0 shadow-lg rounded-4 mb-4" id="excelDataCard">
+            <div class="card-header bg-gradient-primary text-white py-2 d-flex justify-content-between align-items-center">
+                <span><i class="bi bi-grid-3x3-gap-fill me-2"></i>📋 Excel Raw Data</span>
+                <span class="badge bg-light text-dark" id="rowCountBadge">0 rows</span>
+            </div>
+            <div class="card-body p-0" id="excelDataBody">
+                <div id="excelTableContainer" class="excel-scroll-container p-0">
+                    <div class="text-center p-5 text-muted">
+                        <i class="bi bi-file-spreadsheet fs-1 opacity-50"></i>
+                        <p class="mt-2">Import & read Excel file</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Saved Records Card -->
+        <div id="savedContainer" class="card border-0 shadow-lg rounded-4" style="display: none;">
+            <div class="card-header bg-gradient-primary text-white py-2">
+                <h5 class="mb-0"><i class="bi bi-archive me-2"></i>📌 Saved Attendance Records</h5>
+            </div>
+            <div class="card-body p-2" id="savedRecordsBody"></div>
+        </div>
+        <!-- Employee Master PTPL Section - New Form -->
+        <div class="card border-0 shadow-lg rounded-4 master-card mt-4" id="employeeMasterCard">
+            <div class="card-header bg-gradient-primary text-white d-flex justify-content-between align-items-center">
+                <div class="d-flex align-items-center gap-2">
+                    <i class="bi bi-database fs-3"></i>
+                    <h3 class="h5 mb-0 fw-bold">📁 EMPLOYEE MASTER</h3>
+                </div>
+                <div>
+                    <span class="stats-badge" id="masterStatsBadge">Ready</span>
+                </div>
+            </div>
+            <div class="card-body p-4">
+                <!-- Import/Export Action Bar -->
+                <div class="action-buttons-bar">
+                    <div class="col-12 col-md-3">
+                        <label class="form-label small fw-semibold mb-1"> <span class="text-orange">*</span> Select Company</label>
+                        <select class="form-select form-select-sm" id="CompanyID" name="CompanyID">
+                            <option value="">Select Company</option>
+                        </select>
+                    </div>
+                    <div class="col-12 col-md-3">
+                        <label for="Status" class="form-label small fw-semibold mb-1">Compliance Status</label>
+                        <select class="form-select form-select-sm" id="EPayrollType" name="EPayrollType">
+                            <option value="">Select Status</option>
+                            <option value="C">Compliance</option>
+                            <option value="NC">Non-Compliance</option>
+                        </select>
+                    </div>
+                    <div class="col-12 col-md-3">
+                        <label class="form-label small fw-semibold mb-1">&nbsp;</label>
+                        <button id="importMasterExcelBtn" class="btn btn-orange w-100 py-2">
+                            <i class="bi bi-file-earmark-excel me-2"></i>Import Excel
+                        </button>
+                    </div>
+                    <div class="col-12 col-md-3">
+                        <span id="masterFileNameDisplay" class="small text-muted align-self-center d-block text-center pt-2">No file loaded</span>
+                    </div>
+                </div>
+                <div class="mt-4 pt-3 border-top">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h6 class="mb-0 fw-bold"><i class="bi bi-database-fill-up me-2"></i>📦 Bulk Data Insert (Departments, Users, Linked Users, Bank Master)</h6>
+                        <button id="sendToAPIBtn" class="btn btn-success btn-sm"><i class="bi bi-cloud-upload me-1"></i> Save Data </button>
+                    </div>
+                    <div id="bulkResultContainer" style="display: none;">
+                        <div id="bulkPayloadDisplay" class="mt-2"></div>
+                    </div>
+                </div>
+
+                <!-- Tab Buttons -->
+                <div class="mb-3">
+                    <label class="form-label small fw-semibold">Select Sheet</label>
+                    <select id="sheetDropdown" class=" former form-select form-select-sm">
+                        <option value="">Select Sheet</option>
+                    </select>
+                </div>
+
+                <!-- Filter Bar -->
+                <!-- GENERAL MASTER Pane -->
+                <div id="generalMasterPane" class="master-pane active-pane">
+                    <div class="master-table-container">
+                        <table class="master-table" id="generalMasterTable">
+                            <thead id="generalTableHeader">
+                                <tr><th>EMP CODE</th><th>EMP NAME</th><th>DOJ</th><th>Contact</th><th>EMAIL ID</th><th>DOB</th><th>Gender</th><th>Department</th><th>Designation</th><th>Reporting Mgr</th><th>Current Address</th><th>Emergency Contact Number</th><th>ANNUAL CTC</th><th>Blood Group</th><th>STATUS</th><th>Bank</th><th>Branch</th><th>City</th><th>IFSC</th><th>Account No</th><th>Payroll</th><th>Workweek Rules</th><th>Blood Group</th><th>PAN</th><th>AADHAR</th><th>Gender</th><th>TERMINATION DATE</th><th>ESIC NO</th><th>UAN</th></tr>
+                            </thead>
+                            <tbody id="generalTableBody">
+                                <tr><td colspan="15" class="text-center text-muted">No data loaded. Import Excel file.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- SALARY MASTER Pane -->
+                <div id="salaryMasterPane" class="master-pane">
+                    <div class="master-table-container">
+                        <table class="master-table" id="salaryMasterTable">
+                            <thead id="salaryTableHeader">
+                                <tr><th>Worker No.</th><th>Name</th><th>UAN</th><th>PF No</th><th>ESIC Number</th><th>PANNO</th><th>Date of Joining</th><th>Department</th><th>Designation</th><th>REVISED DATE</th><th>Monthly Gross REVISED</th><th>Monthly Gross</th><th>Monthly Days</th><th>Basic</th><th>Dearnes Allow</th><th>Basic + DA</th><th>HRA</th><th>Conv.</th><th>statutory Bonus</th><th>Leave Encashment</th><th>Payslip Gross </th><th>P.F. 13%</th><th>ESIC 3.25%</th><th>Total B</th><th>CTC</th><th>Bank Acc No</th><th>IFSC</th></tr>
+                            </thead>
+                            <tbody id="salaryTableBody">
+                                <tr><td colspan="16" class="text-center text-muted">No data loaded. Import Excel file.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div id="masterStatusMsg" class="alert alert-info mt-3 mb-0 py-2 small">
+                    <i class="bi bi-info-circle-fill"></i> Import Excel containing "GENERAL MASTER" and "SALARY MASTER" sheets. Supports filter and export.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Daily Attendance Modal -->
+    <div class="modal fade" id="dailyModal" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false">
+        <div class="modal-dialog modal-xl modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header bg-gradient-primary text-white">
+                    <h5 class="modal-title"><i class="bi bi-calendar-day me-2"></i>Daily Attendance Records</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="dailyModalBody" style="max-height: 70vh; overflow-y: auto;"></div>
+                <div class="modal-footer">
+                    <button type="button" id="saveDailyBtn" class="btn btn-orange"><i class="bi bi-cloud-upload me-1"></i> Save to API</button>
+                    <button type="button" id="exportDailyBtn" class="btn btn-outline-secondary"><i class="bi bi-download me-1"></i> Export as Excel</button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="api-status"></div>
+</section>
+
+<script>
+    (function () {
+
+        // First form section - ALL VARIABLES DECLARED AT TOP
+        let currentExcelData = [];
+        let selectedFileObj = null;
+        let savedRecords = [];
+        let employeeCache = new Map();
+        let currentEmployeeData = null;
+        let allExcelSheets = {};        // Store all sheets data - THIS WAS MISSING
+        let currentSheetData = [];      // Currently displayed sheet data
+        let currentSheetName = '';      // Currently selected sheet name
+
+        // First declare the DOM element variables
+        const yearSelectElem = document.getElementById('yearSelect');
+        const monthSelectElem = document.getElementById('monthSelect');
+
+        // Then initialize the variables using them
+        let selectedMonth = monthSelectElem ? parseInt(monthSelectElem.value) - 1 : new Date().getMonth();
+        let selectedYear = yearSelectElem ? parseInt(yearSelectElem.value) : new Date().getFullYear();
+
+        init();
+
+        /* ================= INIT ================= */
+        function init() {
+            const yearSelectElem = document.getElementById('yearSelect');
+            const monthSelectElem = document.getElementById('monthSelect');
+
+            if (yearSelectElem) {
+                selectedYear = parseInt(yearSelectElem.value);
+            }
+            if (monthSelectElem) {
+                // Month dropdown gives 1-12, convert to 0-11 for internal use
+                selectedMonth = parseInt(monthSelectElem.value) - 1;
+            }
+
+            // Make sure the variables are accessible globally
+            window.selectedMonth = selectedMonth;
+            window.selectedYear = selectedYear;
+
+            loadCompaniesAndUsers();
+        }
+
+        const API_URL = '/Masters/ImportBulkAttendance';
+
+        const importBtn = document.getElementById('importBtn');
+        const readBtn = document.getElementById('readBtn');
+        const modalViewBtn = document.getElementById('modalViewBtn');
+        const monthSelect = document.getElementById('monthSelect');
+        const yearSelect = document.getElementById('yearSelect');
+        const statusDiv = document.getElementById('statusMsg');
+        const containerDiv = document.getElementById('excelTableContainer');
+        const fileNameSpan = document.getElementById('fileNameDisplay');
+        const rowCountBadge = document.getElementById('rowCountBadge');
+        const savedContainer = document.getElementById('savedContainer');
+        const savedBody = document.getElementById('savedRecordsBody');
+        const fileInput = document.createElement('input');
+        fileInput.type = 'file';
+        fileInput.accept = '.xlsx, .xls, .xlsm';
+        fileInput.style.display = 'none';
+        document.body.appendChild(fileInput);
+
+        function escapeHtml(str) {
+            if (str === undefined || str === null) return '';
+            return String(str).replace(/[&<>]/g, function (m) {
+                if (m === '&') return '&amp;';
+                if (m === '<') return '&lt;';
+                if (m === '>') return '&gt;';
+                return m;
+            });
+        }
+
+        function showToast(msg, type = 'success') {
+            const toastHtml = `<div class="toast align-items-center text-white bg-${type === 'success' ? 'success' : 'danger'} border-0 show" role="alert" style="margin-bottom: 10px;"><div class="d-flex"><div class="toast-body">${msg}</div><button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button></div></div>`;
+            const container = document.querySelector('.api-status');
+            container.insertAdjacentHTML('beforeend', toastHtml);
+            const toastEl = container.querySelector('.toast:last-child');
+            setTimeout(() => toastEl?.remove(), 5000);
+        }
+
+        // Function to read all sheets from Excel
+        function readAllSheetsFromExcel(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    try {
+                        const data = new Uint8Array(e.target.result);
+                        const workbook = XLSX.read(data, { type: 'array', cellFormula: true, cellText: true, sheetStubs: true });
+                        const allSheets = {};
+
+                        for (let sheetName of workbook.SheetNames) {
+                            const sheet = workbook.Sheets[sheetName];
+                            const rows = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: "", raw: false, blankrows: false });
+                            if (rows && rows.length > 0) {
+                                const processed = rows.map(row => {
+                                    if (!Array.isArray(row)) return [];
+                                    return row.map(cell => (cell === undefined || cell === null) ? "" : String(cell).trim());
+                                }).filter(row => row.length > 0 && row.some(cell => cell !== ""));
+                                allSheets[sheetName] = processed;
+                            }
+                        }
+                        resolve(allSheets);
+                    } catch (err) {
+                        reject(new Error("Failed to parse Excel file: " + err.message));
+                    }
+                };
+                reader.onerror = () => reject(new Error("File read error"));
+                reader.readAsArrayBuffer(file);
+            });
+        }
+
+        // File input change event - reads all sheets
+        fileInput.addEventListener('change', async (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const fileExt = file.name.split('.').pop().toLowerCase();
+            if (!['xlsx', 'xls', 'xlsm'].includes(fileExt)) {
+                showToast("Invalid format. Use .xlsx, .xls, or .xlsm", "danger");
+                return;
+            }
+            selectedFileObj = file;
+            fileNameSpan.innerHTML = `<i class="bi bi-check-circle-fill text-success"></i> ${file.name}`;
+            readBtn.disabled = false;
+            modalViewBtn.disabled = false;
+            monthSelect.disabled = false;
+            yearSelect.disabled = false;
+
+            try {
+                allExcelSheets = await readAllSheetsFromExcel(file);
+                const sheetNames = Object.keys(allExcelSheets);
+
+                const sheetSelect = document.getElementById('sheetSelect');
+                if (sheetSelect) {
+                    sheetSelect.innerHTML = '<option value="">-- Select Sheet --</option>';
+                    sheetNames.forEach(name => {
+                        sheetSelect.innerHTML += `<option value="${escapeHtml(name)}">📄 ${escapeHtml(name)} (${allExcelSheets[name].length} rows)</option>`;
+                    });
+                    sheetSelect.disabled = false;
+                    sheetSelect.value = sheetNames[0] || '';
+                    if (sheetNames[0]) {
+                        currentSheetName = sheetNames[0];
+                        currentSheetData = allExcelSheets[sheetNames[0]];
+                        renderSheetTable();
+                    }
+                }
+
+                statusDiv.innerHTML = `✅ File loaded: ${sheetNames.length} sheets found. Select a sheet from dropdown.`;
+                showToast(`Loaded ${sheetNames.length} sheets successfully`, 'success');
+            } catch (err) {
+                console.error("Error reading all sheets:", err);
+                showToast(`❌ ${err.message}`, 'danger');
+            }
+        });
+
+        // Read button click - uses already loaded sheets
+        readBtn.addEventListener('click', async () => {
+            if (!selectedFileObj) {
+                showToast("Please select an Excel file first", "warning");
+                return;
+            }
+            readBtn.disabled = true;
+            readBtn.innerHTML = '<i class="bi bi-hourglass-split"></i> Loading...';
+            statusDiv.innerHTML = '<i class="bi bi-hourglass-split"></i> Reading Excel file...';
+
+            try {
+                if (Object.keys(allExcelSheets).length === 0) {
+                    allExcelSheets = await readAllSheetsFromExcel(selectedFileObj);
+                }
+
+                const sheetNames = Object.keys(allExcelSheets);
+                if (sheetNames.length === 0) throw new Error("No sheets found in Excel file");
+
+                currentSheetName = sheetNames[0];
+                currentSheetData = allExcelSheets[sheetNames[0]];
+
+                const sheetSelect = document.getElementById('sheetSelect');
+                if (sheetSelect) {
+                    sheetSelect.innerHTML = '<option value="">-- Select Sheet --</option>';
+                    sheetNames.forEach(name => {
+                        sheetSelect.innerHTML += `<option value="${escapeHtml(name)}">📄 ${escapeHtml(name)} (${allExcelSheets[name].length} rows)</option>`;
+                    });
+                    sheetSelect.disabled = false;
+                    sheetSelect.value = currentSheetName;
+                }
+
+                renderSheetTable();
+                showToast(`✅ Loaded ${sheetNames.length} sheets, ${currentSheetData.length} rows in "${currentSheetName}"`, 'success');
+                statusDiv.innerHTML = `<i class="bi bi-check-circle-fill text-success"></i> Loaded ${sheetNames.length} sheets. Select sheet and click "Edit Records".`;
+            } catch (err) {
+                console.error("Read error:", err);
+                showToast(`❌ ${err.message}`, 'danger');
+                statusDiv.innerHTML = `<i class="bi bi-exclamation-triangle-fill text-danger"></i> Error: ${err.message}`;
+                containerDiv.innerHTML = `<div class="alert alert-danger m-3">${err.message}</div>`;
+            } finally {
+                readBtn.disabled = false;
+                readBtn.innerHTML = '<i class="bi bi-eye me-1"></i> Load & Preview';
+            }
+        });
+
+        // Sheet selection change handler
+        const sheetSelectElem = document.getElementById('sheetSelect');
+        if (sheetSelectElem) {
+            sheetSelectElem.addEventListener('change', () => {
+                const selectedSheet = sheetSelectElem.value;
+                if (selectedSheet && allExcelSheets[selectedSheet]) {
+                    currentSheetName = selectedSheet;
+                    currentSheetData = allExcelSheets[selectedSheet];
+                    renderSheetTable();
+                    statusDiv.innerHTML = `<i class="bi bi-check-circle-fill text-success"></i> Showing sheet: ${selectedSheet} (${currentSheetData.length} rows). Click "Edit Records" for any employee.`;
+                }
+            });
+        }
+
+        // Render sheet table
+        function renderSheetTable() {
+            if (!currentSheetData || !currentSheetData.length) {
+                containerDiv.innerHTML = '<div class="text-center p-5 text-muted">No data in this sheet.</div>';
+                rowCountBadge.innerText = "0 rows";
+                return;
+            }
+
+            rowCountBadge.innerText = `${currentSheetData.length} rows - Sheet: ${currentSheetName}`;
+            const allEmployees = findAllEmployeeRows(currentSheetData);
+            const maxCols = currentSheetData.reduce((max, r) => Math.max(max, r.length), 0);
+
+            let headerHtml = '<thead><tr>';
+            headerHtml += `<th style="min-width:160px; background:#f15e8c; color:white;">Action</th>`;
+            for (let i = 0; i < maxCols; i++) {
+                let colLetter = String.fromCharCode(65 + (i % 26));
+                if (i >= 26) colLetter = String.fromCharCode(65 + Math.floor(i / 26) - 1) + colLetter;
+                headerHtml += `<th>${colLetter}</th>`;
+            }
+            headerHtml += '</thead><tbody>';
+
+            for (let i = 0; i < currentSheetData.length; i++) {
+                const row = currentSheetData[i];
+                const employeeInfo = allEmployees.find(emp => emp.rowIdx === i);
+                const isEmployeeRow = !!employeeInfo;
+
+                headerHtml += '<tr>';
+
+                if (isEmployeeRow && employeeInfo && employeeInfo.employeeName) {
+                    headerHtml += `<td class="text-center align-middle">
+                    <button class="edit-attendance-btn"
+                            data-employee-name="${escapeHtml(employeeInfo.employeeName)}"
+                            data-employee-row="${employeeInfo.rowIdx}"
+                            data-sheet-name="${escapeHtml(currentSheetName)}">
+                        <i class="bi bi-pencil-square"></i> Save
+                    </button>
+                 </td>`;
+                } else {
+                    headerHtml += `<td class="text-muted text-center">—</td>`;
+                }
+
+                for (let c = 0; c < maxCols; c++) {
+                    let val = (c < row.length && row[c] !== undefined) ? row[c] : "";
+                    let displayVal = val.length > 50 ? val.substr(0, 47) + '…' : val;
+                    headerHtml += `<td><small>${escapeHtml(displayVal)}</small></td>`;
+                }
+                headerHtml += '</tr>';
+            }
+            headerHtml += '</tbody>';
+
+            containerDiv.innerHTML = `<table class="exact-excel-table w-100">${headerHtml}</table>`;
+
+            document.querySelectorAll('.edit-attendance-btn').forEach(btn => {
+                btn.addEventListener('click', async (e) => {
+                    const empName = btn.getAttribute('data-employee-name');
+                    const empRow = parseInt(btn.getAttribute('data-employee-row'), 10);
+                    const sheetName = btn.getAttribute('data-sheet-name') || currentSheetName;
+                    await openDailyViewWithSheet(empName, empRow, sheetName);
+                });
+            });
+
+            if (allEmployees.length > 0) {
+                statusDiv.innerHTML = `<i class="bi bi-check-circle-fill text-success"></i> Found ${allEmployees.length} employee(s) in sheet "${currentSheetName}". Select Month/Year and click "Edit Records".`;
+            }
+        }
+
+        // Find ALL employees
+        function findAllEmployeeRows(data2D) {
+            const employees = [];
+            const usedRowIndices = new Set();
+
+            for (let i = 0; i < data2D.length; i++) {
+                const row = data2D[i];
+                if (!row || usedRowIndices.has(i)) continue;
+
+                for (let j = 0; j < row.length; j++) {
+                    const cellValue = (row[j] || "").toString().trim();
+                    if (cellValue.match(/^\d+\s*:\s*[A-Za-z]/)) {
+                        let cleanName = cellValue.replace(/^\d+\s*:\s*/, "").trim();
+                        const nextRow = data2D[i + 1];
+                        let isEmployeeHeader = false;
+
+                        if (nextRow) {
+                            for (let k = 1; k < Math.min(nextRow.length, 5); k++) {
+                                const val = (nextRow[k] || "").toString().trim();
+                                if (val.match(/^[PAWOHLpawohl]+$/) || val.match(/^\d{1,2}:\d{2}/)) {
+                                    isEmployeeHeader = true;
+                                    break;
+                                }
+                            }
+                        }
+
+                        if (isEmployeeHeader && !usedRowIndices.has(i)) {
+                            usedRowIndices.add(i);
+                            employees.push({
+                                rowIdx: i,
+                                colIdx: j,
+                                employeeName: cleanName,
+                                originalName: cellValue
+                            });
+                        }
+                        break;
+                    }
+                }
+            }
+            return employees;
+        }
+        // Extract date columns from the Days row
+        function extractDateColumns(data2D) {
+            const dateColumns = [];
+            const daysRow = data2D[0];
+            if (!daysRow) return dateColumns;
+
+            for (let j = 1; j < daysRow.length; j++) {
+                const dateValue = (daysRow[j] || "").toString().trim();
+                if (dateValue && dateValue.match(/^\d+\s*[A-Za-z]/)) {
+                    const dayNum = parseInt(dateValue.match(/^(\d+)/)[1]);
+                    if (dayNum >= 1 && dayNum <= 31) {
+                        dateColumns.push({
+                            colIndex: j,
+                            dateValue: dateValue,
+                            day: dayNum
+                        });
+                    }
+                }
+            }
+            return dateColumns;
+        }
+
+        function extractEmployeeAttendance(data2D, employeeRowIdx, dateColumns, month, year) {
+            const dailyRecords = [];
+
+            const statusRowIdx = employeeRowIdx + 1;
+            const inTimeRowIdx = employeeRowIdx + 2;
+            const outTimeRowIdx = employeeRowIdx + 3;
+
+            // month is 0-indexed (0=Jan, 11=Dec), so add 1 for display
+            const displayMonth = month + 1;
+
+            for (let dateInfo of dateColumns) {
+                const colIdx = dateInfo.colIndex;
+                let inTime = "";
+                let outTime = "";
+
+                let status = "";
+                if (data2D[statusRowIdx] && colIdx < data2D[statusRowIdx].length) {
+                    status = (data2D[statusRowIdx][colIdx] || "").toString().trim();
+                }
+
+                if (data2D[inTimeRowIdx] && colIdx < data2D[inTimeRowIdx].length) {
+                    const timeVal = data2D[inTimeRowIdx][colIdx];
+                    if (timeVal && timeVal.toString().trim() && timeVal !== "") {
+                        inTime = timeVal.toString().trim();
+                    }
+                }
+
+                if (data2D[outTimeRowIdx] && colIdx < data2D[outTimeRowIdx].length) {
+                    const timeVal = data2D[outTimeRowIdx][colIdx];
+                    if (timeVal && timeVal.toString().trim() && timeVal !== "") {
+                        outTime = timeVal.toString().trim();
+                    }
+                }
+
+                const dayNum = dateInfo.day;
+                const dateObj = new Date(year, month, dayNum);
+                const formattedDate = UniversalDate.formatForAPI(dateObj);
+
+                dailyRecords.push({
+                    postingDate: formattedDate,
+                    originalDate: dateInfo.dateValue,
+                    day: dayNum,
+                    status: status,
+                    inTime: inTime,
+                    outTime: outTime
+                });
+            }
+
+            dailyRecords.sort((a, b) => a.day - b.day);
+            return dailyRecords;
+        }
+
+        async function fetchEmployeeFromAPI(employeeName) {
+            const normalizedName = employeeName.toLowerCase().trim();
+            if (employeeCache.has(normalizedName)) return employeeCache.get(normalizedName);
+            try {
+                const response = await fetch(`/Payroll/GetByName?name=${encodeURIComponent(employeeName)}`);
+                if (response.ok) {
+                    const data = await response.json();
+                    let result = null;
+                    if (data && data.employeeId && data.companyId) {
+                        result = {
+                            userId: parseInt(data.employeeId),
+                            companyId: parseInt(data.companyId),
+                            userName: employeeName,
+                            username: data.username || ''
+                        };
+                    } else if (data && data.userId && data.companyId) {
+                        result = {
+                            userId: parseInt(data.userId),
+                            companyId: parseInt(data.companyId),
+                            userName: employeeName,
+                            username: data.username || ''
+                        };
+                    }
+                    if (result) {
+                        employeeCache.set(normalizedName, result);
+                        return result;
+                    }
+                    return null;
+                }
+                return null;
+            } catch (err) {
+                console.error("API error:", err);
+                return null;
+            }
+        }
+
+        // Open daily view with specific sheet data - FIXED to use selected month/year
+        async function openDailyViewWithSheet(employeeName, employeeRowIdx, sheetName) {
+            // FORCE READ CURRENT VALUES FROM DROPDOWNS
+            const currentMonth = parseInt(monthSelect.value) - 1;
+            const currentYear = parseInt(yearSelect.value);
+
+            // Update global variables
+            selectedMonth = currentMonth;
+            selectedYear = currentYear;
+
+            const modalBody = document.getElementById('dailyModalBody');
+            modalBody.innerHTML = `<div class="text-center p-5"><div class="loading-spinner mb-3" style="width: 2rem; height: 2rem;"></div><p>Loading records for <strong>${escapeHtml(employeeName)}</strong> from sheet <strong>${escapeHtml(sheetName)}</strong>...</p></div>`;
+
+            const modal = new bootstrap.Modal(document.getElementById('dailyModal'));
+            modal.show();
+
+            const empDetails = await fetchEmployeeFromAPI(employeeName);
+            const sheetData = allExcelSheets[sheetName] || currentSheetData;
+            const dateColumns = extractDateColumns(sheetData);
+            const dailyRecords = extractEmployeeAttendance(sheetData, employeeRowIdx, dateColumns, selectedMonth, selectedYear);
+
+            if (dailyRecords.length === 0) {
+                modalBody.innerHTML = `<div class="alert alert-warning m-3"><i class="bi bi-exclamation-triangle"></i> No attendance records found for this employee in sheet "${escapeHtml(sheetName)}" for ${monthSelect.options[monthSelect.selectedIndex].text} ${selectedYear}.</div>`;
+                return;
+            }
+
+            const monthNames = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+
+            let html = `
+            <div class="alert alert-info mb-3">
+                <div class="row">
+                    <div class="col-md-4">
+                        <i class="bi bi-person-badge"></i> <strong>Employee:</strong> ${escapeHtml(employeeName)}
+                    </div>
+                    <div class="col-md-3">
+                        <i class="bi bi-sheet"></i> <strong>Sheet:</strong> ${escapeHtml(sheetName)}
+                    </div>
+                    <div class="col-md-2">
+                        <i class="bi bi-person"></i> <strong>Username:</strong> ${escapeHtml(empDetails?.username || 'N/A')}
+                    </div>
+                    <div class="col-md-3 d-none">
+                        <i class="bi bi-building"></i> <strong>Company ID:</strong> ${empDetails?.companyId || 'N/A'}
+                    </div>
+                </div>
+                <div class="row mt-2">
+                    <div class="col-md-12">
+                        <i class="bi bi-calendar-month"></i> <strong>Selected Month/Year:</strong> ${monthNames[selectedMonth]} ${selectedYear}
+                    </div>
+                </div>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-bordered attendance-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 120px;">Posting Date</th>
+                            <th style="width: 120px;">Username</th>
+                           <th class="d-none" style="width: 120px;">User ID</th>
+                           <th class="d-none" style="width: 120px;">Company ID</th>
+                            <th style="width: 150px;">In Time</th>
+                            <th style="width: 150px;">Out Time</th>
+                        </tr>
+                    </thead>
+                    <tbody>`;
+
+            dailyRecords.forEach((record, idx) => {
+                const inTimeValue = record.inTime || "";
+                const outTimeValue = record.outTime || "";
+                html += `
+                <tr>
+                    <td><strong>${escapeHtml(record.postingDate)}</strong></td>
+                    <td><input type="text" class="form-control form-control-sm username-input" data-idx="${idx}" value="${escapeHtml(empDetails?.username || '')}" placeholder="Username" readonly></td>
+                    <td class="d-none"><input type="text" class="form-control form-control-sm user-id-input" data-idx="${idx}" value="${escapeHtml(empDetails?.userId || '')}" placeholder="User ID" readonly hidden></td>
+                    <td class="d-none"><input type="text" class="form-control form-control-sm company-id-input" data-idx="${idx}" value="${escapeHtml(empDetails?.companyId || '')}" placeholder="Company ID" readonly hidden></td>
+                    <td><input type="text" class="form-control form-control-sm in-time-input" data-idx="${idx}" value="${escapeHtml(inTimeValue)}" placeholder="No Punch"></td>
+                    <td><input type="text" class="form-control form-control-sm out-time-input" data-idx="${idx}" value="${escapeHtml(outTimeValue)}" placeholder="No Punch"></td>
+                <tr>`;
+            });
+
+            html += `
+                    </tbody>
+                </table>
+            </div>
+            <div class="alert alert-info mt-3 small">
+                <i class="bi bi-info-circle"></i> Total records: ${dailyRecords.length} days for ${monthNames[selectedMonth]} ${selectedYear}
+            </div>
+        `;
+
+            modalBody.innerHTML = html;
+
+            currentEmployeeData = {
+                employeeName: employeeName,
+                employeeRowIdx: employeeRowIdx,
+                dailyRecords: dailyRecords,
+                userId: empDetails?.userId || 0,
+                companyId: empDetails?.companyId || 0,
+                userName: employeeName,
+                month: selectedMonth,
+                year: selectedYear,
+                sheetName: sheetName
+            };
+        }
+
+        // Save to API
+        async function saveToAPI() {
+            const usernameInputs = document.querySelectorAll('.username-input');
+            const userInputs = document.querySelectorAll('.user-id-input');
+            const companyInputs = document.querySelectorAll('.company-id-input');
+            const inTimeInputs = document.querySelectorAll('.in-time-input');
+            const outTimeInputs = document.querySelectorAll('.out-time-input');
+
+            const attendanceData = [];
+
+            for (let i = 0; i < userInputs.length; i++) {
+                const userId = parseInt(userInputs[i]?.value) || currentEmployeeData.userId || 0;
+                const companyId = parseInt(companyInputs[i]?.value) || currentEmployeeData.companyId || 0;
+                const username = usernameInputs[i]?.value || "";
+                const inTime = inTimeInputs[i]?.value?.trim() === "" ? null : inTimeInputs[i].value;
+                const outTime = outTimeInputs[i]?.value?.trim() === "" ? null : outTimeInputs[i].value;
+                const postingDate = currentEmployeeData.dailyRecords[i]?.postingDate || "";
+
+                if (userId > 0) {
+                    attendanceData.push({
+                        postingDate: postingDate,
+                        userName: username,
+                        inTime: inTime,
+                        outTime: outTime,
+                        userID: userId,
+                        companyID: companyId
+                    });
+                }
+            }
+
+            if (attendanceData.length === 0) {
+                showToast("No valid attendance data to save", "danger");
+                return;
+            }
+
+            const saveBtn = document.getElementById('saveDailyBtn');
+            const originalBtnText = saveBtn.innerHTML;
+            saveBtn.disabled = true;
+            saveBtn.innerHTML = '<i class="bi bi-hourglass-split me-1"></i> Saving...';
+
+            try {
+                const requestBody = { attendanceData: attendanceData };
+                const response = await fetch(API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(requestBody)
+                });
+
+                if (!response.ok) {
+                    const errorText = await response.text();
+                    throw new Error(`Server error ${response.status}: ${errorText || response.statusText}`);
+                }
+
+                const result = await response.json();
+
+                if (result && result.success) {
+                    showToast(`✅ Success: ${result.message || `Saved ${attendanceData.length} records`}`, "success");
+                    setTimeout(() => {
+                        bootstrap.Modal.getInstance(document.getElementById('dailyModal')).hide();
+                    }, 1500);
+                } else {
+                    throw new Error(result?.message || "Failed to save attendance");
+                }
+            } catch (error) {
+                console.error("API Error:", error);
+                showToast(`❌ Error: ${error.message}`, "danger");
+            } finally {
+                saveBtn.disabled = false;
+                saveBtn.innerHTML = originalBtnText;
+            }
+        }
+
+        function exportDailyRecords() {
+            const empName = currentEmployeeData?.employeeName || "Unknown";
+            let sheetName = `${empName}_Attendance`.substring(0, 31);
+            sheetName = sheetName.replace(/[*?:/\\[\]]/g, '');
+            const exportData = [["Posting Date", "Username", "User ID", "Company ID", "In Time", "Out Time"]];
+
+            const usernameInputs = document.querySelectorAll('.username-input');
+            const userInputs = document.querySelectorAll('.user-id-input');
+            const companyInputs = document.querySelectorAll('.company-id-input');
+            const inTimeInputs = document.querySelectorAll('.in-time-input');
+            const outTimeInputs = document.querySelectorAll('.out-time-input');
+            const dateCells = document.querySelectorAll('.attendance-table tbody tr td:first-child strong');
+
+            for (let i = 0; i < userInputs.length; i++) {
+                exportData.push([
+                    dateCells[i]?.innerText || "",
+                    usernameInputs[i]?.value || "",
+                    userInputs[i]?.value || "",
+                    companyInputs[i]?.value || "",
+                    inTimeInputs[i]?.value || "",
+                    outTimeInputs[i]?.value || ""
+                ]);
+            }
+
+            const ws = XLSX.utils.aoa_to_sheet(exportData);
+            const wb = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(wb, ws, sheetName);
+            XLSX.writeFile(wb, `${empName.replace(/\s/g, '_')}_Attendance_${Date.now()}.xlsx`);
+            showToast("Exported successfully", "success");
+        }
+
+        function openModalView() {
+            if (!currentSheetData || !currentSheetData.length) {
+                showToast("Load data first", "warning");
+                return;
+            }
+
+            const modalHtml = `
+            <div class="modal fade" id="dataModal" tabindex="-1">
+                <div class="modal-dialog modal-xl modal-dialog-scrollable">
+                    <div class="modal-content">
+                        <div class="modal-header bg-gradient-primary text-white">
+                            <h5 class="modal-title">Excel Data View - Sheet: ${escapeHtml(currentSheetName)}</h5>
+                            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                        </div>
+                        <div class="modal-body p-0">
+                            <div style="max-height: 70vh; overflow: auto;">
+                                ${containerDiv.innerHTML}
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+
+            const existing = document.getElementById('dataModal');
+            if (existing) existing.remove();
+            document.body.insertAdjacentHTML('beforeend', modalHtml);
+            new bootstrap.Modal(document.getElementById('dataModal')).show();
+        }
+
+        // Month/Year selection handlers - FIXED to properly update the variables
+        monthSelect.addEventListener('change', () => {
+            // Month from dropdown is 1-12, convert to 0-11 for internal use
+            selectedMonth = parseInt(monthSelect.value) - 1;
+            selectedYear = parseInt(yearSelect.value);
+            statusDiv.innerHTML = `<i class="bi bi-calendar-check"></i> Selected: ${monthSelect.options[monthSelect.selectedIndex].text} ${selectedYear}. Click "Edit Records" for any employee.`;
+        });
+
+        yearSelect.addEventListener('change', () => {
+            selectedMonth = parseInt(monthSelect.value) - 1;
+            selectedYear = parseInt(yearSelect.value);
+            statusDiv.innerHTML = `<i class="bi bi-calendar-check"></i> Selected: ${monthSelect.options[monthSelect.selectedIndex].text} ${selectedYear}. Click "Edit Records" for any employee.`;
+        });
+
+        importBtn.addEventListener('click', () => fileInput.click());
+        modalViewBtn.addEventListener('click', openModalView);
+        document.getElementById('saveDailyBtn')?.addEventListener('click', saveToAPI);
+        document.getElementById('exportDailyBtn')?.addEventListener('click', exportDailyRecords);
+        // Minimize/Maximize functionality
+        const attendanceCard = document.getElementById('attendanceManagerCard');
+        const excelDataCard = document.getElementById('excelDataCard');
+        const toggleBtn = document.getElementById('toggleMinimizeBtn');
+        let isMinimized = false;
+        attendanceCard.classList.add('card-collapsible');
+        toggleBtn.addEventListener('click', () => {
+            isMinimized = !isMinimized;
+            if (isMinimized) {
+                attendanceCard.classList.add('collapsed');
+                if (excelDataCard) {
+                    excelDataCard.classList.add('collapsed-by-main');
+                    excelDataCard.style.display = 'none';
+                }
+                toggleBtn.innerHTML = '<i class="bi bi-plus-lg"></i>';
+                toggleBtn.title = 'Maximize';
+            } else {
+                attendanceCard.classList.remove('collapsed');
+                if (excelDataCard) {
+                    excelDataCard.classList.remove('collapsed-by-main');
+                    excelDataCard.style.display = '';
+                }
+                toggleBtn.innerHTML = '<i class="bi bi-dash-lg"></i>';
+                toggleBtn.title = 'Minimize';
+            }
+        });
+
+        // End First from section.
+
+        // ==================== EMPLOYEE MASTER PTPL MODULE (DYNAMIC FIELDS) ====================
+        // Fully dynamic module - detects column headers automatically, no hardcoded field names
+        // Add these with the other variable declarations at the top
+        let generalMasterData = [];    // Store GENERAL MASTER sheet data
+        let salaryMasterData = [];     // Store SALARY MASTER sheet data
+        let companiesData = [];        // Store companies data
+        let allSheetsData = {};   // { sheetName: { data: [], headers: [] } }
+        let currentSheet = "";
+
+        // DOM Elements for Master module
+        const importMasterBtn = document.getElementById('importMasterExcelBtn');
+        const masterBloodFilter = document.getElementById('masterBloodFilter');
+        const masterFileNameSpan = document.getElementById('masterFileNameDisplay');
+        const masterStatsBadge = document.getElementById('masterStatsBadge');
+
+        // Tab switching
+        const tabBtns = document.querySelectorAll('.master-tab-btn');
+        const generalPane = document.getElementById('generalMasterPane');
+        const salaryPane = document.getElementById('salaryMasterPane');
+
+        function loadCompaniesAndUsers() {
+            fetch('/Masters/GETCOMPANY')
+                .then(response => response.json())
+                .then(companies => {
+                    companiesData = companies || [];
+                    populateCompanyDropdowns();
+                })
+                .catch(error => {
+                    console.error('Error loading companies:', error);
+                    companiesData = [];
+                    populateCompanyDropdowns();
+                });
+        }
+
+        function populateCompanyDropdowns() {
+            const companySelect = document.getElementById('CompanyID');
+            if (!companySelect) return;
+
+            companySelect.innerHTML = '<option value="">-- Select Company --</option>';
+            companiesData.forEach(c => {
+                if (c.IsActive == 1 || c.IsActive == 'Y' || c.IsActive === true) {
+                    companySelect.innerHTML += `<option value="${c.CompanyID}">${c.CompanyName}</option>`;
+                }
+            });
+        }
+
+        // Helper: Parse Excel and extract all sheets
+        async function readMasterExcel(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    try {
+                        const data = new Uint8Array(e.target.result);
+                        const workbook = XLSX.read(data, { type: 'array', cellFormula: true, cellText: true });
+                        const sheets = {};
+
+                        for (let sheetName of workbook.SheetNames) {
+                            const sheet = workbook.Sheets[sheetName];
+                            const rows = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: "", raw: false });
+                            if (rows && rows.length > 0) {
+                                sheets[sheetName] = rows;
+                            }
+                        }
+                        resolve(sheets);
+                    } catch (err) {
+                        reject(new Error("Parse error: " + err.message));
+                    }
+                };
+                reader.onerror = () => reject(new Error("File read error"));
+                reader.readAsArrayBuffer(file);
+            });
+        }
+
+        // DYNAMIC: Find header row automatically (looks for first row with meaningful text)
+        function findHeaderRow(rows, minCols = 2) {
+            for (let i = 0; i < Math.min(rows.length, 30); i++) {
+                const row = rows[i];
+                if (!row || row.length < minCols) continue;
+
+                let hasTextHeaders = 0;
+                for (let j = 0; j < Math.min(row.length, 5); j++) {
+                    const cell = String(row[j] || "").trim();
+                    if (cell.length > 0 && /[A-Za-z]/i.test(cell)) {
+                        hasTextHeaders++;
+                    }
+                }
+                if (hasTextHeaders >= 2) {
+                    return { headerIndex: i, headers: row.map(c => String(c || "").trim()) };
+                }
+            }
+            return { headerIndex: 0, headers: rows[0]?.map(c => String(c || "").trim()) || [] };
+        }
+
+        // DYNAMIC: Parse any sheet into array of objects using detected headers
+        function parseDynamicSheet(rows) {
+            if (!rows || rows.length < 2) return { data: [], headers: [] };
+
+            const { headerIndex, headers } = findHeaderRow(rows);
+            if (!headers || headers.length === 0) return { data: [], headers: [] };
+
+            // Clean headers: remove empty, make valid keys
+            const validHeaders = headers.map((h, idx) => ({
+                original: h,
+                key: h ? h.replace(/[^a-zA-Z0-9_]/g, '_').toLowerCase() : `col_${idx}`,
+                index: idx
+            })).filter(h => h.original && h.original.trim() !== "");
+
+            const data = [];
+            for (let i = headerIndex + 1; i < rows.length; i++) {
+                const row = rows[i];
+                if (!row || row.length === 0) continue;
+
+                const rowObj = {};
+                let hasData = false;
+
+                for (const header of validHeaders) {
+                    const value = row[header.index] !== undefined && row[header.index] !== null
+                        ? String(row[header.index]).trim()
+                        : "";
+                    rowObj[header.key] = value;
+                    if (value !== "") hasData = true;
+                }
+
+                if (hasData) {
+                    data.push(rowObj);
+                }
+            }
+
+            return { data, headers: validHeaders.map(h => ({ key: h.key, label: h.original })) };
+        }
+        // Main load function
+        // Replace the existing loadMasterDataFromSheets function with this updated version
+        function loadMasterDataFromSheets(sheets) {
+            allSheetsData = {};
+
+            // Reset master data arrays
+            generalMasterData = [];
+            salaryMasterData = [];
+
+            // Get all sheet names
+            const sheetNames = Object.keys(sheets);
+
+            // If there's only one sheet or no matching sheets, use the first sheet as GENERAL MASTER
+            if (sheetNames.length === 1) {
+                const sheetName = sheetNames[0];
+                const rows = sheets[sheetName];
+                const { data, headers } = parseDynamicSheet(rows);
+
+                if (data.length > 0) {
+                    allSheetsData[sheetName] = { data, headers };
+                    generalMasterData = data;  // Treat as general master
+                    console.log(`Using sheet "${sheetName}" as GENERAL MASTER with ${data.length} rows`);
+                }
+            } else {
+                // Try to find matching sheets
+                for (const [sheetName, rows] of Object.entries(sheets)) {
+                    const { data, headers } = parseDynamicSheet(rows);
+
+                    if (data.length > 0) {
+                        allSheetsData[sheetName] = { data, headers };
+
+                        // Check if this is GENERAL MASTER sheet
+                        if (sheetName.toLowerCase().includes('general') ||
+                            sheetName.toLowerCase().includes('employee') ||
+                            sheetName.toLowerCase().includes('master')) {
+                            generalMasterData = data;
+                            console.log(`Found GENERAL MASTER sheet: ${sheetName} with ${data.length} rows`);
+                        }
+
+                        // Check if this is SALARY MASTER sheet
+                        if (sheetName.toLowerCase().includes('salary') ||
+                            sheetName.toLowerCase().includes('payroll')) {
+                            salaryMasterData = data;
+                            console.log(`Found SALARY MASTER sheet: ${sheetName} with ${data.length} rows`);
+                        }
+                    }
+                }
+
+                // If still no general master, use the first sheet with most data
+                if (generalMasterData.length === 0 && sheetNames.length > 0) {
+                    const firstSheetName = sheetNames[0];
+                    const { data } = allSheetsData[firstSheetName];
+                    if (data && data.length > 0) {
+                        generalMasterData = data;
+                        console.log(`No GENERAL MASTER found. Using "${firstSheetName}" as GENERAL MASTER`);
+                    }
+                }
+            }
+
+            populateSheetDropdown();
+
+            // Update stats badge
+            const statsBadge = document.getElementById('masterStatsBadge');
+            if (statsBadge) {
+                statsBadge.innerHTML = `📊 Gen: ${generalMasterData.length} | Sal: ${salaryMasterData.length}`;
+            }
+
+            const msg = `Loaded ${Object.keys(allSheetsData).length} sheets. General: ${generalMasterData.length}, Salary: ${salaryMasterData.length}`;
+            showToast(msg, "success");
+
+            // Auto-select the first sheet for display
+            if (Object.keys(allSheetsData).length > 0) {
+                currentSheet = Object.keys(allSheetsData)[0];
+                renderSelectedSheet();
+            }
+        }
+        function populateSheetDropdown() {
+            const ddl = document.getElementById("sheetDropdown");
+            ddl.innerHTML = '<option value="">Select Sheet</option>';
+
+            Object.keys(allSheetsData).forEach(sheet => {
+                ddl.innerHTML += `<option value="${sheet}">${sheet}</option>`;
+            });
+        }
+        document.getElementById("sheetDropdown").addEventListener("change", function () {
+            currentSheet = this.value;
+            renderSelectedSheet();
+        });
+        function renderSelectedSheet() {
+            const tableHead = document.getElementById("generalTableHeader");
+            const tableBody = document.getElementById("generalTableBody");
+
+            if (!currentSheet || !allSheetsData[currentSheet]) {
+                tableBody.innerHTML = `<tr><td class="text-center text-muted">No data</td></tr>`;
+                return;
+            }
+
+            const { data, headers } = allSheetsData[currentSheet];
+
+            // Header
+            tableHead.innerHTML = "<tr>" +
+                headers.map(h => `<th>${escapeHtml(h.label)}</th>`).join("") +
+                "</tr>";
+
+            // Body
+            tableBody.innerHTML = data.map(row => {
+                return "<tr>" +
+                    headers.map(h => `<td>${escapeHtml(row[h.key] || '')}</td>`).join("") +
+                    "</tr>";
+            }).join("");
+        }
+        // Event listener for Import button
+        importMasterBtn.addEventListener('click', () => {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = '.xlsx, .xls, .xlsm';
+            input.onchange = async (e) => {
+                const file = e.target.files[0];
+                if (!file) return;
+                masterFileNameSpan.innerHTML = `<i class="bi bi-file-excel text-success"></i> ${escapeHtml(file.name)}`;
+                try {
+                    const sheets = await readMasterExcel(file);
+                    loadMasterDataFromSheets(sheets);
+                } catch (err) {
+                    showToast("Error reading file: " + err.message, "danger");
+                    masterFileNameSpan.innerHTML = "Load failed";
+                    console.error(err);
+                }
+            };
+            input.click();
+        });
+
+
+
+
+
+        // Tab switching
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                tabBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const tabId = btn.getAttribute('data-master-tab');
+                if (tabId === 'general') {
+                    generalPane.classList.add('active-pane');
+                    salaryPane.classList.remove('active-pane');
+
+                } else {
+                    generalPane.classList.remove('active-pane');
+                    salaryPane.classList.add('active-pane');
+
+                }
+            });
+        });
+        // ==================== BULK DATA INSERT MODULE (Complete Payload) ====================
+        let bulkPayloads = {
+            departments: [],
+            users: [],
+            linkedUserIds: [],
+            bankMaster: []
+        };
+
+        // DOM Elements for Bulk Data section
+        const sendToAPIBtn = document.getElementById('sendToAPIBtn');
+        const bulkResultContainer = document.getElementById('bulkResultContainer');
+        const bulkPayloadDisplay = document.getElementById('bulkPayloadDisplay');
+        const companySelect = document.getElementById('CompanyID');
+
+        // Helper: Get selected Company ID from dropdown (DYNAMIC)
+        function getSelectedCompanyID() {
+            const companyId = companySelect ? companySelect.value : '';
+            return companyId && companyId !== '' ? parseInt(companyId) : null;
+        }
+        // Helper: Extract value from row object
+        function getValue(row, possibleKeys, defaultValue = '') {
+            if (!row) return defaultValue;
+            for (const key of possibleKeys) {
+                if (row[key] && row[key].toString().trim() !== '') {
+                    return row[key].toString().trim();
+                }
+                for (const [rowKey, rowValue] of Object.entries(row)) {
+                    if (rowKey.toLowerCase().includes(key.toLowerCase()) && rowValue && rowValue.toString().trim() !== '') {
+                        return rowValue.toString().trim();
+                    }
+                }
+            }
+            return defaultValue;
+        }
+        // Helper: Get first name from full name
+        function getFirstName(fullName) {
+            if (!fullName) return '';
+            const parts = fullName.trim().split(/\s+/);
+            return parts[0] || '';
+        }
+        // Helper: Get last 4 digits of mobile number
+        function getMobileLast4(mobile) {
+            if (!mobile) return '';
+            const digits = mobile.toString().replace(/\D/g, '');
+            return digits.slice(-4);
+        }
+        // Helper: Generate password (first name + last 4 digits of mobile)
+        function generatePassword(fullName, mobile) {
+            const firstName = getFirstName(fullName);
+            const last4 = getMobileLast4(mobile);
+            if (firstName && last4) {
+                return (firstName + last4).toLowerCase();
+            }
+            if (firstName) return firstName.toLowerCase();
+            if (last4) return last4;
+            return 'password123';
+        }
+        // Build Departments Payload - always returns array
+        function buildDepartmentsPayload(generalData) {
+            const departmentsMap = new Map();
+            const companyId = getSelectedCompanyID();
+
+            if (!companyId) {
+                return [];
+            }
+
+            // Helper function to generate ShortName dynamically from DepartmentName
+            function getShortName(deptName) {
+                if (!deptName) return '';
+
+                // Remove common words and take meaningful part
+                let shortName = deptName.trim();
+
+                // Remove common suffixes/prefixes
+                const removeWords = ['department', 'dept', 'operations', 'management', 'services'];
+                for (const word of removeWords) {
+                    shortName = shortName.replace(new RegExp(`\\s*${word}\\s*`, 'gi'), ' ');
+                }
+
+                // Take first word if multiple words exist
+                const words = shortName.trim().split(/\s+/);
+                if (words.length > 1) {
+                    // For 2+ words, take first letter of each word (max 3 letters)
+                    if (words.length <= 3) {
+                        shortName = words.map(w => w.charAt(0).toUpperCase()).join('');
+                    } else {
+                        // For more than 3 words, take first word only
+                        shortName = words[0];
+                    }
+                } else {
+                    // Single word - take first 10 characters
+                    shortName = words[0];
+                }
+
+                // Ensure shortName is not empty and has reasonable length
+                if (!shortName || shortName.length === 0) {
+                    shortName = deptName.substring(0, 10);
+                }
+
+                // Limit to 10 characters
+                if (shortName.length > 10) {
+                    shortName = shortName.substring(0, 10);
+                }
+
+                return shortName;
+            }
+
+            for (const emp of generalData) {
+                let deptName = getValue(emp, ['department', 'dept', 'Department', 'DEPT'], '');
+                if (deptName && !departmentsMap.has(deptName)) {
+                    const shortName = getShortName(deptName);
+                    const description = `${deptName} Department`;
+
+                    const deptObj = {
+                        CompanyID: companyId,
+                        DepartmentName: deptName,
+                        ShortName: shortName,
+                        Description: description,
+                        IsActive: 'Y'
+                    };
+                    departmentsMap.set(deptName, deptObj);
+                }
+            }
+            return Array.from(departmentsMap.values());
+        }
+        // Build Users Payload
+        function buildUsersPayload(generalData, salaryData, departmentsList) {
+            const users = [];
+            const companyId = getSelectedCompanyID();
+
+            if (!companyId) {
+                console.warn("No Company selected. Please select a company.");
+                return [];
+            }
+
+            // Get selected EPayrollType from dropdown
+            const ePayrollTypeSelect = document.getElementById('EPayrollType');
+            const selectedEPayrollType = ePayrollTypeSelect ? ePayrollTypeSelect.value : 'C';
+
+            // Create mapping for reporting manager names to UserCode
+            const reportingManagerMap = new Map();
+
+            for (let i = 0; i < generalData.length; i++) {
+                const emp = generalData[i];
+
+                const empCode = getValue(emp, ['UserCode', 'emp_code', 'empCode', 'EMP CODE/ID', 'EMP CODE'], '');
+                const empName = getValue(emp, ['FullName', 'emp_name', 'empName', 'EMP NAME', 'EMPLOYEE NAME'], '');
+                const email = getValue(emp, ['email', 'emailid', 'EMAIL ID', 'EMAIL'], '');
+                let mobile = getValue(emp, ['contact', 'contactnumber', 'mobileno', 'CONTACT NUMBER'], '');
+
+                // Remove +91 prefix from mobile number
+                if (mobile) {
+                    mobile = mobile.replace(/^\+91\s*/, '').replace(/^91\s*/, '');
+                }
+
+                const aadhar = getValue(emp, ['aadhar', 'aadharno', 'AADHAR'], '');
+                const pan = getValue(emp, ['pan', 'panno', 'PAN'], '');
+                const uan = getValue(emp, ['uan', 'uanno', 'UAN'], '');
+                let gender = getValue(emp, ['gender', 'GENDER'], '');
+                const designation = getValue(emp, ['designation', 'DESIGNATION'], '');
+                const department = getValue(emp, ['department', 'DEPT', 'Department'], '');
+
+                const dojRaw = getValue(emp, ['new_date_of_joining', 'DOJ', 'newdateofjoining', 'New Date of Joining'], '');
+                const doj = dojRaw ? UniversalDate.formatForAPI(UniversalDate.parse(dojRaw)) : null;
+
+                const dobRaw = getValue(emp, ['dob', 'DOB'], '');
+                const dob = dobRaw ? UniversalDate.formatForAPI(UniversalDate.parse(dobRaw)) : null;
+                let status = getValue(emp, ['status', 'STATUS'], '');
+
+                // Location = Current Address
+                const location = getValue(emp, ['current_address', 'current address', 'Current Address', 'Location', 'location'], '');
+
+                const inTime = getValue(emp, ['intime', 'in_time', 'InTime'], '');
+                const outTime = getValue(emp, ['outtime', 'out_time', 'OutTime'], '');
+                const workHrs = getValue(emp, ['workhrs', 'work_hrs', 'WorkHrs'], '');
+
+                // MonthlyPayAmt from NEW MONTHLY GROSS PAYROLL W.E.F APRIL 2023 column
+                const monthlyPayAmt = parseFloat(getValue(emp, [
+                    'new_monthly_gross_payroll_w_e_f_april_2023',
+                    'NEW MONTHLY GROSS PAYROLL W.E.F APRIL 2023',
+                    'new monthly gross payroll',
+                    'MonthlyPayAmt',
+                    'monthly gross'
+                ], '0')) || 0;
+
+                // Reporting Manager name for LinkedUserID
+                const reportingManagerName = getValue(emp, [
+                    'reporting_manager', 'reportingmanager', 'LinkedUserID',
+                    'Reporting Manager', 'REPORTING MANAGER', 'Reporting Mgr', 'reporting'
+                ], '');
+
+                // Store reporting manager mapping for later resolution
+                if (empCode && reportingManagerName) {
+                    reportingManagerMap.set(empCode, reportingManagerName);
+                }
+                function normalizeBloodGroup(value) {
+                    if (!value) return '';
+                    // Remove all spaces and convert to standard format
+                    let normalized = value.trim().replace(/\s+/g, '');
+
+                    // Ensure proper capitalization (e.g., "ab+" -> "AB+")
+                    if (normalized.toLowerCase() === 'ab+') return 'AB+';
+                    if (normalized.toLowerCase() === 'ab-') return 'AB-';
+                    if (normalized.toLowerCase() === 'a+') return 'A+';
+                    if (normalized.toLowerCase() === 'a-') return 'A-';
+                    if (normalized.toLowerCase() === 'b+') return 'B+';
+                    if (normalized.toLowerCase() === 'b-') return 'B-';
+                    if (normalized.toLowerCase() === 'o+') return 'O+';
+                    if (normalized.toLowerCase() === 'o-') return 'O-';
+
+                    return normalized.toUpperCase();
+                }
+                // Blood Group
+                const bloodGroup = normalizeBloodGroup(getValue(emp, ['blood_group', 'bloodgroup', 'Blood Group', 'BLOOD GROUP'], ''));
+
+                const firstName = getFirstName(empName);
+                const username = firstName ? firstName.toLowerCase() : (empCode ? empCode.toLowerCase() : '');
+                const passwordHash = generatePassword(empName, mobile);
+
+                // Map Role: Admin -> A, Employee -> E
+                let roleValue = '';
+                if (designation === 'Director') {
+                    roleValue = 'A';  // Admin
+                } else if (designation) {
+                    roleValue = 'E';  // Employee
+                }
+
+                // Map Gender: Male -> M, Female -> F
+                let genderValue = '';
+                if (gender && gender.toUpperCase() === 'MALE') {
+                    genderValue = 'M';
+                } else if (gender && gender.toUpperCase() === 'FEMALE') {
+                    genderValue = 'F';
+                } else if (gender) {
+                    genderValue = gender.toUpperCase().charAt(0);
+                }
+
+                const userObj = { CompanyID: companyId };
+
+                if (empCode) userObj.UserCode = empCode;
+                if (username) userObj.Username = username;
+                if (passwordHash) userObj.PasswordHash = passwordHash;
+                if (roleValue) userObj.Role = roleValue;
+                if (empName) userObj.FullName = empName;
+                if (email) userObj.Email = email;
+                if (doj) userObj.DOJ = doj;  // Now using New Date of Joining
+                if (dob) userObj.DOB = dob;
+                if (department) userObj.Department = department;
+                if (mobile) userObj.MobileNo = mobile;
+                if (aadhar) userObj.AdharNo = aadhar;
+                if (pan) userObj.PanNo = pan;
+                if (uan) userObj.UANNo = uan;
+                if (designation) userObj.Designation = designation;
+                if (inTime) userObj.InTime = inTime;
+                if (outTime) userObj.OutTime = outTime;
+                if (genderValue) userObj.Gender = genderValue;
+                if (bloodGroup) userObj.BloodGroup = bloodGroup;
+                if (location) userObj.Location = location;
+                if (workHrs) userObj.WorkHrs = parseInt(workHrs);
+                if (monthlyPayAmt > 0) userObj.MonthlyPayAmt = monthlyPayAmt;
+                // EPayrollType - Use selected value from dropdown instead of static 'C'
+                userObj.EPayrollType = selectedEPayrollType ? selectedEPayrollType.trim() : 'C';
+                // EmploymentType = 'FullTime'
+                userObj.EmploymentType = 'FullTime';
+                // IsPerDay = 'N' (Not per day, monthly salary)
+                userObj.IsPerDay = 'N';
+                userObj.Status = 'W';
+                userObj.IsActive = '1';
+
+
+                users.push(userObj);
+            }
+
+            // Second pass: Set LinkedUserCode for each user based on reporting manager
+            for (const user of users) {
+                const reportingManagerName = reportingManagerMap.get(user.UserCode);
+                if (reportingManagerName) {
+                    // Find the reporting manager's UserCode by matching name
+                    const manager = users.find(u =>
+                        u.FullName && u.FullName.toLowerCase() === reportingManagerName.toLowerCase()
+                    );
+                    if (manager && manager.UserCode !== user.UserCode) {
+                        // Set LinkedUserCode (not LinkedUserID) - this will be sent to the stored procedure
+                        user.LinkedUserCode = manager.UserCode;
+                    }
+                }
+            }
+
+            return users;
+        }
+        // Build Linked User IDs Payload - Format: { CompanyID, EmployeeName, ReportingManagerName }
+        function buildLinkedUserIdsPayload(generalData, usersList) {
+            const linkedUsers = [];
+            const companyId = getSelectedCompanyID();
+
+            if (!companyId) {
+                return [];
+            }
+
+            // Check if usersList exists and is an array
+            if (!usersList || !Array.isArray(usersList)) {
+                console.warn("usersList is not available or not an array");
+                return [];
+            }
+
+            // Create mapping from employee name to UserCode
+            const nameToUserCode = new Map();
+            for (const user of usersList) {
+                if (user.FullName) {
+                    nameToUserCode.set(user.FullName.toLowerCase(), user.UserCode);
+                }
+                if (user.UserCode) {
+                    nameToUserCode.set(user.UserCode.toLowerCase(), user.UserCode);
+                }
+                if (user.Username) {
+                    nameToUserCode.set(user.Username.toLowerCase(), user.UserCode);
+                }
+            }
+
+            for (let i = 0; i < generalData.length; i++) {
+                const emp = generalData[i];
+
+                const empName = getValue(emp, ['emp_name', 'empname', 'empName', 'EMP NAME', 'EMPLOYEE NAME', 'emp name'], '');
+                const reportingManager = getValue(emp, [
+                    'reporting_manager',
+                    'reportingmanager',
+                    'reporting mgr',
+                    'Reporting Manager',
+                    'REPORTING MANAGER',
+                    'Reporting Mgr',
+                    'reporting'
+                ], '');
+
+                if (!empName || !reportingManager) {
+                    continue;
+                }
+
+                // Get the employee code from the name
+                const employeeCode = nameToUserCode.get(empName.toLowerCase());
+                // Get the manager code from the manager name
+                const managerCode = nameToUserCode.get(reportingManager.toLowerCase());
+
+                // Only add if both codes are found and they are different
+                if (employeeCode && managerCode && employeeCode !== managerCode) {
+                    // Check if already exists (avoid duplicates)
+                    const exists = linkedUsers.some(l =>
+                        l.EmployeeCode === employeeCode && l.ManagerCode === managerCode
+                    );
+
+                    if (!exists) {
+                        linkedUsers.push({
+                            CompanyID: companyId,
+                            EmployeeCode: employeeCode,
+                            ManagerCode: managerCode
+                        });
+                    }
+                }
+            }
+
+            return linkedUsers;
+        }
+        // Build Bank Master Payload - Complete with all fields from Master_EBankDetails
+        function buildBankMasterPayload(generalData, usersList) {
+            const bankDetails = [];
+            const companyId = getSelectedCompanyID();
+
+            if (!companyId) {
+                console.warn("No Company selected. Please select a company.");
+                return [];
+            }
+
+            const nameToUserCode = new Map();
+            const nameToUserName = new Map();
+
+            for (const user of usersList) {
+                if (user.FullName) {
+                    nameToUserCode.set(user.FullName.toLowerCase(), user.UserCode);
+                    nameToUserName.set(user.FullName.toLowerCase(), user.FullName);
+                }
+                if (user.UserCode) {
+                    nameToUserCode.set(user.UserCode.toLowerCase(), user.UserCode);
+                    nameToUserName.set(user.UserCode.toLowerCase(), user.FullName);
+                }
+                if (user.Username) {
+                    nameToUserName.set(user.Username.toLowerCase(), user.FullName);
+                }
+            }
+
+            for (const emp of generalData) {
+                const empName = getValue(emp, ['empname', 'emp_name', 'empName', 'EMP NAME', 'EMPLOYEE NAME'], '');
+                const bankName = getValue(emp, ['bank', 'BANK', 'bankname', 'BankName'], '');
+                const branchName = getValue(emp, ['branch', 'branchname', 'Branch', 'BranchName', 'BRANCH'], '');
+                const location = getValue(emp, ['city', 'location', 'Location', 'CITY', 'City'], '');
+
+                // SPECIFIC: Only look for exact account number field, not account_no_verified
+                // Try direct property access first
+                let accountNumber = '';
+
+                // Check direct properties that contain account number (not verification status)
+                if (emp.account_number && emp.account_number.toString().match(/^\d+$/)) {
+                    accountNumber = emp.account_number;
+                } else if (emp.accountno && emp.accountno.toString().match(/^\d+$/)) {
+                    accountNumber = emp.accountno;
+                } else if (emp['ACCOUNT NUMBER'] && emp['ACCOUNT NUMBER'].toString().match(/^\d+$/)) {
+                    accountNumber = emp['ACCOUNT NUMBER'];
+                } else if (emp['ACCOUNT NO'] && emp['ACCOUNT NO'].toString().match(/^\d+$/)) {
+                    accountNumber = emp['ACCOUNT NO'];
+                } else if (emp.AccountNumber && emp.AccountNumber.toString().match(/^\d+$/)) {
+                    accountNumber = emp.AccountNumber;
+                } else {
+                    // Fallback to getValue but exclude non-numeric values
+                    const possibleAccount = getValue(emp, [
+                        'account_number', 'accountno', 'accountnumber', 'ACCOUNT NUMBER', 'ACCOUNT NO',
+                        'AccountNumber', 'Account No', 'Account Number'
+                    ], '');
+                    // Only accept if it's numeric (bank account numbers are numeric)
+                    if (possibleAccount && possibleAccount.toString().match(/^\d+$/)) {
+                        accountNumber = possibleAccount;
+                    }
+                }
+
+                const ifsc = getValue(emp, ['ifsc', 'ifsccode', 'IFSC', 'ifsc_code', 'ifscCode', 'IFSCCode'], '');
+                const esiNumber = getValue(emp, ['esicno', 'esicnumber', 'ESIC NO', 'ESIC NUMBER'], '');
+
+                // Check if bank is active (default to 'Y' if not specified)
+                let isActive = getValue(emp, ['isactive', 'is_active', 'bank_active', 'active'], '');
+                let isActiveValue = 'Y';
+                if (isActive === 'false' || isActive === '0' || isActive === 'no' || isActive === 'N') {
+                    isActiveValue = 'N';
+                } else if (isActive === 'true' || isActive === '1' || isActive === 'yes' || isActive === 'Y') {
+                    isActiveValue = 'Y';
+                }
+
+                const userCode = nameToUserCode.get(empName.toLowerCase());
+                const userName = nameToUserName.get(empName.toLowerCase());
+
+                if (userCode && (bankName || accountNumber || ifsc)) {
+                    const bankObj = {
+                        CompanyID: companyId,
+                        UserCode: userCode
+                    };
+
+                    if (userName) bankObj.UserName = userName;
+                    if (bankName) bankObj.BankName = bankName;
+                    if (branchName) bankObj.BranchName = branchName;
+                    if (location) bankObj.Location = location;
+                    if (accountNumber) bankObj.AccountNumber = accountNumber;
+                    if (ifsc) bankObj.IFSCNumber = ifsc;
+                    if (esiNumber) bankObj.ESINumber = esiNumber;
+                    bankObj.IsActive = isActiveValue;
+
+                    bankDetails.push(bankObj);
+                }
+            }
+            return bankDetails;
+        }
+        // Main function to generate single combined payload
+        function generateSinglePayload() {
+            const companyId = getSelectedCompanyID();
+            console.log("Selected Company ID:", companyId);
+
+            if (!companyId) {
+                showToast("Please select a company first.", "warning");
+                return null;
+            }
+
+            console.log("General Master Data:", generalMasterData);
+            console.log("Salary Master Data:", salaryMasterData);
+
+            if (generalMasterData.length === 0 && salaryMasterData.length === 0) {
+                showToast("No data loaded. Please import Excel file first.", "warning");
+                return null;
+            }
+
+            try {
+                const departments = buildDepartmentsPayload(generalMasterData);
+                console.log("Departments Payload:", departments);
+
+                const users = buildUsersPayload(generalMasterData, salaryMasterData, departments);
+                console.log("Users Payload:", users);
+
+                const linkedUserIds = buildLinkedUserIdsPayload(generalMasterData, users);
+                console.log("Linked User IDs Payload:", linkedUserIds);
+
+                const bankMaster = buildBankMasterPayload(generalMasterData, users);
+                console.log("Bank Master Payload:", bankMaster);
+
+                const singlePayload = {
+                    departments: departments || [],
+                    users: users || [],
+                    linkedUserIds: linkedUserIds || [],
+                    bankMaster: bankMaster || []
+                };
+
+                console.log("Final Payload:", singlePayload);
+
+                return singlePayload;
+            } catch (error) {
+                console.error("Error generating payload:", error);
+                showToast("Error generating payload: " + error.message, "danger");
+                return null;
+            }
+        }
+        // Send to Database
+        async function sendAllToDatabase() {
+            const companyId = getSelectedCompanyID();
+
+            if (!companyId) {
+                showToast("Please select a company first.", "warning");
+                return;
+            }
+
+            if (generalMasterData.length === 0 && salaryMasterData.length === 0) {
+                showToast("No data loaded. Please import Excel file first.", "warning");
+                return;
+            }
+
+            const sendBtn = document.getElementById('sendToAPIBtn');
+            const originalText = sendBtn?.innerHTML;
+            if (sendBtn) {
+                sendBtn.disabled = true;
+                sendBtn.innerHTML = '<i class="bi bi-hourglass-split"></i> Generating & Sending...';
+            }
+
+            try {
+                const singlePayload = generateSinglePayload();
+
+                if (!singlePayload || Object.keys(singlePayload).length === 0) {
+                    throw new Error("No data to send");
+                }
+
+                // Display in UI
+                if (bulkResultContainer) {
+                    bulkResultContainer.style.display = 'block';
+                    bulkPayloadDisplay.innerHTML = `
+                <div class="alert alert-info mb-3">
+                    <strong>✅ Complete Inserted Data!</strong><br>
+                    <strong>Company ID:</strong> ${companyId}<br>
+                    • Departments: ${singlePayload.departments?.length || 0}<br>
+                    • Users: ${singlePayload.users?.length || 0}<br>
+                    • Linked User IDs: ${singlePayload.linkedUserIds?.length || 0}<br>
+                    • Bank Master: ${singlePayload.bankMaster?.length || 0}<br>
+
+                </div>
+
+            `;
+                }
+
+                // Send to API
+                const response = await fetch('/Masters/ImportBulkMasterData', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(singlePayload)
+                });
+
+                if (!response.ok) {
+                    const errorText = await response.text();
+                    throw new Error(`Server error ${response.status}: ${errorText || response.statusText}`);
+                }
+
+                const result = await response.json();
+
+                // Fix the response handling
+                if (result && result.success) {
+                    // Extract message properly - handle both string and object responses
+                    let successMessage = 'All data inserted successfully!';
+                    if (result.message) {
+                        successMessage = typeof result.message === 'string'
+                            ? result.message
+                            : JSON.stringify(result.message);
+                    }
+                    showToast(`✅ Success: ${successMessage}`, "success");
+
+
+                    // Clear the data after successful insertion
+                    clearMasterDataAfterSuccess();
+                } else {
+                    const errorMsg = result?.message ? (typeof result.message === 'string' ? result.message : JSON.stringify(result.message)) : "Failed to insert data";
+                    throw new Error(errorMsg);
+                }
+            } catch (error) {
+                console.error("API Error:", error);
+                showToast(`❌ Error: ${error.message}`, "danger");
+            } finally {
+                if (sendBtn) {
+                    sendBtn.disabled = false;
+                    sendBtn.innerHTML = originalText;
+                }
+            }
+        }
+        // Add this function to clear data after successful insertion
+        function clearMasterDataAfterSuccess() {
+            // Clear the data arrays
+            generalMasterData = [];
+            salaryMasterData = [];
+            allSheetsData = {};
+
+            // Clear the sheet dropdown
+            const sheetDropdown = document.getElementById('sheetDropdown');
+            if (sheetDropdown) {
+                sheetDropdown.innerHTML = '<option value="">Select Sheet</option>';
+            }
+
+            // Clear the table displays
+            const generalTableBody = document.getElementById('generalTableBody');
+            if (generalTableBody) {
+                generalTableBody.innerHTML = '<tr><td colspan="15" class="text-center text-muted">No data loaded. Import Excel file.</td></tr>';
+            }
+
+            const salaryTableBody = document.getElementById('salaryTableBody');
+            if (salaryTableBody) {
+                salaryTableBody.innerHTML = '<tr><td colspan="16" class="text-center text-muted">No data loaded. Import Excel file.</td></tr>';
+            }
+
+            // Reset file name display
+            const masterFileNameSpan = document.getElementById('masterFileNameDisplay');
+            if (masterFileNameSpan) {
+                masterFileNameSpan.innerHTML = 'No file loaded';
+            }
+
+            // Reset stats badge
+            const masterStatsBadge = document.getElementById('masterStatsBadge');
+            if (masterStatsBadge) {
+                masterStatsBadge.innerHTML = 'Ready';
+            }
+
+            // Reset company dropdown to default
+            const companySelect = document.getElementById('CompanyID');
+            if (companySelect) {
+                companySelect.value = '';
+            }
+
+            // Reset EPayrollType dropdown
+            const ePayrollType = document.getElementById('EPayrollType');
+            if (ePayrollType) {
+                ePayrollType.value = '';
+            }
+
+            // Clear the file input by creating a new one (optional - if you want to allow re-import of same file)
+            const importMasterBtn = document.getElementById('importMasterExcelBtn');
+            if (importMasterBtn) {
+                // Just reset a flag, don't clear the actual file input as it's dynamically created
+                console.log('Data cleared after successful insertion');
+            }
+
+            // Show success message with clear indication
+            showToast('✅ Data inserted successfully! All forms have been reset. You can now import a new Excel file.', 'success');
+        }
+        // Event listener
+        if (sendToAPIBtn) {
+            sendToAPIBtn.addEventListener('click', sendAllToDatabase);
+        }
+    })();
+    (function () {
+        document.addEventListener('DOMContentLoaded', function () {
+            function makeGrabScroll(container) {
+                if (!container) return;
+
+                let isDragging = false;
+                let startX;
+                let scrollLeft;
+                let startTime;
+                let startScrollLeft;
+
+                container.style.cursor = 'grab';
+                container.style.userSelect = 'none';
+
+                container.addEventListener('mousedown', (e) => {
+                    const targetTag = e.target.tagName.toLowerCase();
+                    if (targetTag === 'input' || targetTag === 'button' || targetTag === 'textarea' || targetTag === 'select') {
+                        return;
+                    }
+
+                    isDragging = true;
+                    startX = e.pageX - container.offsetLeft;
+                    scrollLeft = container.scrollLeft;
+                    startScrollLeft = scrollLeft;
+                    startTime = Date.now();
+                    container.style.cursor = 'grabbing';
+                    container.style.userSelect = 'none';
+                    e.preventDefault();
+                });
+
+                container.addEventListener('mousemove', (e) => {
+                    if (!isDragging) return;
+                    e.preventDefault();
+                    const x = e.pageX - container.offsetLeft;
+                    const walk = (x - startX) * 1.2;
+                    container.scrollLeft = scrollLeft - walk;
+                });
+
+                container.addEventListener('mouseup', (e) => {
+                    if (!isDragging) {
+                        container.style.cursor = 'grab';
+                        return;
+                    }
+                    isDragging = false;
+                    container.style.cursor = 'grab';
+                    container.style.userSelect = '';
+
+                    const dragDistance = Math.abs(container.scrollLeft - startScrollLeft);
+                    const dragTime = Date.now() - startTime;
+                    if (dragDistance < 5 && dragTime < 200) {
+                        const clickEvent = new MouseEvent('click', {
+                            view: window,
+                            bubbles: true,
+                            cancelable: true,
+                            clientX: e.clientX,
+                            clientY: e.clientY
+                        });
+                        e.target.dispatchEvent(clickEvent);
+                    }
+                });
+
+                container.addEventListener('mouseleave', () => {
+                    if (isDragging) {
+                        isDragging = false;
+                        container.style.cursor = 'grab';
+                        container.style.userSelect = '';
+                    }
+                });
+
+                container.addEventListener('dragstart', (e) => {
+                    if (isDragging) {
+                        e.preventDefault();
+                        return false;
+                    }
+                });
+            }
+
+            function initGrabScrollForExcelTables() {
+                const excelContainer = document.querySelector('.excel-scroll-container');
+                if (excelContainer && !excelContainer.hasAttribute('data-grab-scroll')) {
+                    makeGrabScroll(excelContainer);
+                    excelContainer.setAttribute('data-grab-scroll', 'true');
+                }
+
+                const masterContainers = document.querySelectorAll('.master-table-container');
+                masterContainers.forEach(container => {
+                    if (!container.hasAttribute('data-grab-scroll')) {
+                        makeGrabScroll(container);
+                        container.setAttribute('data-grab-scroll', 'true');
+                    }
+                });
+            }
+
+            initGrabScrollForExcelTables();
+
+            const observer = new MutationObserver(function (mutations) {
+                mutations.forEach(function (mutation) {
+                    if (mutation.type === 'childList' && mutation.addedNodes.length > 0) {
+                        const excelContainer = document.querySelector('.excel-scroll-container');
+                        if (excelContainer && !excelContainer.hasAttribute('data-grab-scroll')) {
+                            makeGrabScroll(excelContainer);
+                            excelContainer.setAttribute('data-grab-scroll', 'true');
+                        }
+
+                        const masterContainers = document.querySelectorAll('.master-table-container');
+                        masterContainers.forEach(container => {
+                            if (!container.hasAttribute('data-grab-scroll')) {
+                                makeGrabScroll(container);
+                                container.setAttribute('data-grab-scroll', 'true');
+                            }
+                        });
+                    }
+                });
+            });
+
+            observer.observe(document.body, {
+                childList: true,
+                subtree: true
+            });
+
+            window.enableGrabScroll = function () {
+                initGrabScrollForExcelTables();
+            };
+        });
+    })();
+</script>
+

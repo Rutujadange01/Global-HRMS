@@ -1,0 +1,1317 @@
+﻿<section id="MasterSection"class="m-3" >
+    <div class="container-fluid py-2 py-md-2 ">
+        <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+            <!-- Card Header with Shift Master Gradient -->
+            <div class="card-header bg-gradient-primary text-white py-2" style="background: linear-gradient(135deg, #f15e8c 0%, #fdac64 100%);">
+                <div class="d-flex align-items-center justify-content-between">
+                    <div class="d-flex align-items-center">
+                        <div class="icon-container bg-white bg-opacity-25 rounded-circle p-2 me-2">
+                            <i class="bi bi-diagram-3 fs-5"></i>
+                        </div>
+                        <div>
+                            <h2 class="h5 mb-0 fw-bold">Menu Management</h2>
+                            <p class="mb-0 opacity-85 small">Manage application menu structure and permissions</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-body p-2 p-md-3">
+                <div class="row g-2 mb-3">
+                    <div class="col-12 col-md-6">
+                        <div class="input-group input-group-sm">
+                            <span class="input-group-text bg-light border-end-0">
+                                <i class="bi bi-search text-muted"></i>
+                            </span>
+                            <input type="text" id="menuSearch" class="form-control form-control-sm border-start-0"
+                                   placeholder="Search menus...">
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="d-flex justify-content-end gap-1">
+                            <button id="resetMenuBtn" class="btn btn-outline-secondary btn-sm px-3">
+                                <i class="bi bi-arrow-clockwise me-1"></i> Reset
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <div class="card border-primary h-100">
+                            <div class="card-header" style="background: linear-gradient(135deg, #f15e8c 0%, #fdac64 100%); color: white;">
+                                <i class="bi bi-diagram-3"></i> Menu Structure
+                            </div>
+                            <div class="card-body p-2">
+                                <div id="menuTree" class="tree">
+                                    <!-- Tree structure will be generated here -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-8">
+                        <div class="card border-primary h-100">
+                            <div class="card-header d-flex justify-content-between align-items-center" style="background: linear-gradient(135deg, #f15e8c 0%, #fdac64 100%); color: white;">
+                                <span><i class="bi bi-list-ul"></i> Menu Details</span>
+                                <span id="formModeBadge" class="badge bg-light text-dark">Add Mode</span>
+                            </div>
+                            <div class="card-body p-2" id="menuDetailsForm">
+                                <form id="menuForm">
+                                    <input type="hidden" id="menuID">
+
+                                    <div class="row g-2 mb-2">
+                                        <div class="col-md-4">
+                                            <label for="menuName" class="form-label small fw-semibold">Module Name *</label>
+                                            <input type="text" class="form-control form-control-sm" id="menuName" required>
+                                            <div class="invalid-feedback small">Please provide a Module Name.</div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <label for="parentMenu" class="form-label small fw-semibold">Parent Menu</label>
+                                            <select class="form-select form-select-sm" id="parentMenu">
+                                                <option value="0">-- Root Menu --</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <label for="Role" class="form-label small fw-semibold">Role</label>
+                                            <select class="form-select form-select-sm" id="Role">
+                                                <option value="A">Admin</option>
+                                                <option value="E">Employee</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <div class="row g-2 mb-2">
+                                        <div class="col-md-4">
+                                            <label for="controller" class="form-label small fw-semibold">Controller</label>
+                                            <input type="text" class="form-control form-control-sm" id="controller">
+                                        </div>
+                                        <div class="col-md-4">
+                                            <label for="action" class="form-label small fw-semibold">Action</label>
+                                            <input type="text" class="form-control form-control-sm" id="action">
+                                        </div>
+                                        <div class="col-md-4">
+                                            <label for="ObjType" class="form-label small fw-semibold">Obj Type</label>
+                                            <input type="text" class="form-control form-control-sm" id="ObjType">
+                                        </div>
+                                    </div>
+
+                                    <div class="row g-2 mb-2">
+                                        <div class="col-md-4">
+                                            <label for="icon" class="form-label small fw-semibold">Icon</label>
+                                            <div class="input-group input-group-sm">
+                                                <span class="input-group-text bg-light"><i id="iconPreview" class="bi bi-menu-button"></i></span>
+                                                <input type="text" class="form-control form-control-sm" id="icon" placeholder="bi bi-house">
+                                                <button class="btn btn-outline-primary btn-sm" type="button" id="iconPickerBtn">
+                                                    <i class="bi bi-card-image"></i>
+                                                </button>
+                                            </div>
+                                            <small class="text-muted small">Use Bootstrap Icons class names</small>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <label class="form-label small fw-semibold">Is Active</label>
+                                            <div class="form-check form-switch mt-1">
+                                                <input class="form-check-input" type="checkbox" id="authCheck" checked>
+                                                <label class="form-check-label small" for="authCheck"></label>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="row g-2">
+                                        <div class="col-md-12 text-end">
+                                            <button type="button" id="cancelBtn" class="btn btn-outline-primary btn-sm me-2">Cancel</button>
+                                            <button type="submit" id="saveBtn" class="btn btn-primary btn-sm">
+                                                <span id="saveBtnText">Save Menu</span>
+                                                <span id="saveBtnSpinner" class="spinner-border spinner-border-sm d-none" role="status" aria-hidden="true"></span>
+                                            </button>
+                                            <button type="button" id="deleteBtn" class="btn btn-danger btn-sm ms-2" style="display:none;">
+                                                <i class="bi bi-trash"></i> Delete
+                                            </button>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Icon Picker Modal -->
+<div class="modal fade" id="iconPickerModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header" style="background: linear-gradient(135deg, #f15e8c 0%, #fdac64 100%); color: white;">
+                <h5 class="modal-title">Select an Icon</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-2">
+                <div class="input-group input-group-sm mb-2">
+                    <span class="input-group-text bg-light"><i class="bi bi-search"></i></span>
+                    <input type="text" id="iconSearch" class="form-control form-control-sm" placeholder="Search icons...">
+                </div>
+                <div class="icon-grid" id="iconGrid">
+                    <!-- Icons will be loaded here -->
+                </div>
+            </div>
+            <div class="modal-footer py-2">
+                <button type="button" class="btn btn-outline-primary btn-sm" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary btn-sm" id="selectIconBtn" disabled>Select Icon</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+
+    #MasterSection .container-fluid {
+        height: 100%;
+        padding: 0 !important;
+        overflow: hidden !important; /* scroll hide */
+    }
+
+    #MasterSection .card {
+        height: auto;
+        display: flex;
+        flex-direction: column;
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow-lg);
+        transition: var(--transition-normal);
+        overflow: hidden !important; /* scroll hide */
+    }
+
+    #MasterSection .card:hover {
+        box-shadow: var(--shadow-lg), 0 12px 32px rgba(0, 0, 0, 0.1);
+    }
+
+    #MasterSection .card-body {
+        flex: 1;
+        overflow-y: visible;
+        display: flex;
+        flex-direction: column;
+        height: auto;
+        background: var(--background);
+        padding: 1rem;
+    }
+
+    /* Card Header */
+    #MasterSection .card-header {
+        background: var(--gradient-primary) !important;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        box-shadow: 0 4px 12px rgba(253, 172, 100, 0.2);
+        transition: var(--transition-normal);
+        padding: 0.75rem 1rem !important;
+    }
+
+    #MasterSection .card-header:hover {
+        background: var(--gradient-accent) !important;
+    }
+
+    .icon-container {
+        background: rgba(255, 255, 255, 0.2) !important;
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        transition: var(--transition-fast);
+    }
+
+    .icon-container:hover {
+        background: rgba(255, 255, 255, 0.3) !important;
+        transform: translateY(-1px);
+    }
+
+    /* Border Colors */
+    .border-primary {
+        border-color: var(--primary) !important;
+    }
+
+    /* Button Styles */
+    #MasterSection .btn-primary {
+        background: var(--primary) !important;
+        border: 1px solid var(--primary) !important;
+        color: white !important;
+        font-weight: 600;
+        padding: 0.375rem 1rem;
+        border-radius: 0.5rem;
+        transition: var(--transition-fast);
+        box-shadow: var(--shadow-sm);
+    }
+
+    #MasterSection .btn-primary:hover {
+        background: var(--hover) !important;
+        border-color: var(--hover) !important;
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-md);
+    }
+
+    #MasterSection .btn-outline-primary {
+        color: var(--primary) !important;
+        border: 2px solid var(--primary) !important;
+        background: transparent;
+        font-weight: 600;
+        padding: 0.375rem 1rem;
+        border-radius: 0.5rem;
+        transition: var(--transition-fast);
+    }
+
+    #MasterSection .btn-outline-primary:hover {
+        background: var(--primary) !important;
+        color: white !important;
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-sm);
+    }
+
+    #MasterSection .btn-outline-secondary {
+        color: var(--text-secondary) !important;
+        border: 2px solid var(--border) !important;
+        background: transparent;
+        font-weight: 600;
+        transition: var(--transition-fast);
+    }
+
+    #MasterSection .btn-outline-secondary:hover {
+        background: var(--border) !important;
+        color: var(--text-primary) !important;
+        transform: translateY(-2px);
+    }
+
+    #MasterSection .btn-danger {
+        background: linear-gradient(135deg, #ff6b6b 0%, #ff5252 100%);
+        border: none;
+        color: white;
+        font-weight: 600;
+        transition: var(--transition-fast);
+    }
+
+    #MasterSection .btn-danger:hover {
+        background: linear-gradient(135deg, #ff5252 0%, #ff3838 100%);
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-sm);
+    }
+
+    /* Form Controls */
+    #MasterSection .form-control,
+    #MasterSection .form-select {
+        border: 2px solid var(--border);
+        border-radius: 0.5rem;
+        padding: 0.5rem 0.75rem;
+        font-size: 0.875rem;
+        transition: var(--transition-fast);
+        background: var(--card-bg);
+        color: var(--text-primary);
+    }
+
+    #MasterSection .form-control:focus,
+    #MasterSection .form-select:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(241, 94, 140, 0.2);
+        outline: none;
+        transform: translateY(-1px);
+    }
+
+    #MasterSection .form-label {
+        color: var(--text-primary);
+        font-weight: 600;
+        font-size: 0.875rem;
+        margin-bottom: 0.25rem !important;
+    }
+
+    #MasterSection .form-control-sm {
+        height: calc(1.8rem + 2px) !important;
+        padding: 0.25rem 0.5rem !important;
+        font-size: 0.8rem !important;
+        line-height: 1.3 !important;
+    }
+
+    #MasterSection .form-select-sm {
+        height: calc(1.8rem + 2px) !important;
+        padding: 0.25rem 0.5rem 0.25rem 0.5rem !important;
+        font-size: 0.8rem !important;
+        line-height: 1.3 !important;
+    }
+
+    /* Form Switch */
+    #MasterSection .form-check-input:checked {
+        background-color: var(--primary);
+        border-color: var(--primary);
+    }
+
+    #MasterSection .form-check-input:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 0.2rem rgba(241, 94, 140, 0.25);
+    }
+
+    /* Tree Container - SCROLLABLE */
+    .tree {
+        max-height: 500px;
+        overflow-y: auto;
+        overflow-x: auto;
+        padding-right: 5px;
+    }
+
+    /* Custom Scrollbar for Tree */
+    .tree::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+    }
+
+    .tree::-webkit-scrollbar-track {
+        background: var(--background);
+        border-radius: 10px;
+    }
+
+    .tree::-webkit-scrollbar-thumb {
+        background: linear-gradient(to bottom, var(--primary), var(--secondary));
+        border-radius: 10px;
+    }
+
+    .tree::-webkit-scrollbar-thumb:hover {
+        background: linear-gradient(to bottom, var(--secondary), var(--accent));
+    }
+
+    /* Hide scrollbar on mobile but keep functionality */
+    @@media (max-width: 768px) {
+        .tree::-webkit-scrollbar {
+            width: 0px;
+            height: 0px;
+            margin-top:15px;
+        }
+
+        /* For Firefox */
+        .tree {
+            scrollbar-width: none;
+        }
+    }
+
+    /* Tree Styling */
+    .tree ul {
+        list-style: none;
+        padding-left: 0;
+        margin-bottom: 0;
+    }
+
+    .tree li {
+        cursor: pointer;
+        margin-bottom: 2px;
+        position: relative;
+    }
+
+    .tree .list-group-item {
+        padding: 0.5rem 1rem;
+        border-radius: 0.25rem;
+        border: 1px solid var(--border);
+        background: var(--card-bg);
+    }
+
+    .drag-handle {
+        cursor: move;
+        opacity: 0.5;
+        transition: opacity 0.2s;
+        color: var(--primary);
+    }
+
+    .drag-handle:hover {
+        opacity: 1;
+    }
+
+    .tree-item > ul {
+        display: none;
+    }
+
+    .tree-item.expanded > ul {
+        display: block;
+    }
+
+    .toggle-children {
+        cursor: pointer;
+        font-size: 0.8rem;
+        margin-right: 0.25rem;
+        color: var(--primary);
+        transition: var(--transition-fast);
+    }
+
+    .toggle-children:hover {
+        color: var(--secondary);
+    }
+
+    .edit-item {
+        opacity: 0;
+        transition: opacity 0.2s;
+    }
+
+    .tree-item:hover .edit-item {
+        opacity: 1;
+    }
+
+    .menu-name {
+        font-size: 0.875rem;
+        color: var(--text-primary);
+    }
+
+    /* Icon Preview */
+    #iconPreview {
+        min-width: 20px;
+        text-align: center;
+        color: var(--primary);
+    }
+
+    /* Form Mode Badge */
+    #formModeBadge {
+        font-size: 0.8rem;
+        padding: 0.35em 0.65em;
+    }
+
+    /* Icon Picker */
+    .icon-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+        gap: 10px;
+        max-height: 60vh;
+        overflow-y: auto;
+    }
+
+    /* Icon Grid Scrollbar */
+    .icon-grid::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+    }
+
+    .icon-grid::-webkit-scrollbar-track {
+        background: var(--background);
+        border-radius: 10px;
+    }
+
+    .icon-grid::-webkit-scrollbar-thumb {
+        background: linear-gradient(to bottom, var(--primary), var(--secondary));
+        border-radius: 10px;
+    }
+
+    @@media (max-width: 768px) {
+        .icon-grid::-webkit-scrollbar {
+            width: 0px;
+            height: 0px;
+            margin-top: 5px;
+        }
+        .icon-grid {
+            scrollbar-width: none;
+        }
+    }
+
+    .icon-item {
+        padding: 15px;
+        text-align: center;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: all 0.2s;
+        border: 1px solid transparent;
+    }
+
+    .icon-item:hover {
+        background-color: var(--gradient-light);
+        border-color: var(--border);
+    }
+
+    .icon-item.selected {
+        background: var(--gradient-light);
+        border: 1px solid var(--primary);
+    }
+
+    .icon-item i {
+        font-size: 1.5rem;
+        display: block;
+        margin-bottom: 5px;
+        color: var(--text-primary);
+    }
+
+    .icon-item.selected i {
+        color: var(--primary);
+    }
+
+    .icon-item small {
+        display: block;
+        font-size: 0.7rem;
+        color: var(--text-secondary);
+        word-break: break-word;
+    }
+
+    /* Card Height Consistency */
+    .h-100 {
+        height: 100% !important;
+        min-height: 400px;
+    }
+
+    /* ===== RESPONSIVE STYLES ===== */
+    @@media (max-width: 992px) {
+        #MasterSection {
+            width: 100%;
+            margin-top: 15px !important;
+        }
+
+        .tree {
+            max-height: 400px;
+        }
+    }
+
+    @@media (max-width: 768px) {
+      
+
+        #MasterSection .card-body {
+            padding: 0.75rem !important;
+            overflow-y: visible !important;
+        }
+
+        #MasterSection .container-fluid {
+            padding: 0 !important;
+        }
+
+        /* Make columns stack vertically */
+        .row.g-3 > [class*="col-"] {
+            margin-bottom: 1rem;
+        }
+
+        .col-md-4, .col-md-8 {
+            width: 100%;
+        }
+
+        /* Tree container mobile height */
+        .tree {
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        /* Form fields stack properly */
+        .row.g-2 > [class*="col-"] {
+            margin-bottom: 0.75rem;
+        }
+
+        /* Buttons full width on mobile */
+        .text-end {
+            text-align: center !important;
+        }
+
+        .text-end .btn {
+            width: auto;
+            min-width: 100px;
+            margin: 0.25rem;
+        }
+
+        /* Compact form controls on mobile */
+        .form-control-sm, .form-select-sm {
+            font-size: 0.75rem !important;
+            padding: 0.375rem 0.5rem !important;
+        }
+
+        .form-label.small {
+            font-size: 0.75rem !important;
+        }
+
+        /* Adjust card headers */
+        .card-header {
+            padding: 0.6rem !important;
+        }
+
+        .card-header h2, .card-header .h5 {
+            font-size: 0.9rem !important;
+        }
+
+        .card-header p {
+            font-size: 0.7rem !important;
+        }
+
+        /* Icon grid adjustments */
+        .icon-grid {
+            grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+            gap: 8px;
+        }
+
+        .icon-item {
+            padding: 10px;
+        }
+
+        .icon-item i {
+            font-size: 1.2rem;
+        }
+
+        .icon-item small {
+            font-size: 0.6rem;
+        }
+    }
+
+    @@media (max-width: 576px) {
+        #MasterSection {
+            padding: 0 5px !important;
+        }
+
+        #MasterSection .card-body {
+            padding: 0.5rem !important;
+        }
+
+        .tree {
+            max-height: 250px;
+        }
+
+        .h-100 {
+            min-height: 350px;
+        }
+
+        /* Button group adjustments */
+        .d-flex.justify-content-end {
+            flex-wrap: wrap;
+            gap: 0.5rem !important;
+        }
+
+        .d-flex.justify-content-end .btn {
+            flex: 1;
+            min-width: auto;
+            font-size: 0.7rem !important;
+            padding: 0.25rem 0.5rem !important;
+        }
+
+        /* Input group adjustments */
+        .input-group-sm .form-control,
+        .input-group-sm .input-group-text,
+        .input-group-sm .btn {
+            font-size: 0.7rem !important;
+        }
+
+        /* Form row spacing */
+        .row.g-2 {
+            margin-bottom: 0.5rem !important;
+        }
+
+        /* Hide some text on very small screens */
+        .btn .d-sm-inline {
+            display: none !important;
+        }
+
+        .btn i {
+            margin-right: 0 !important;
+        }
+    }
+
+    @@media (min-width: 577px) and (max-width: 768px) {
+        .btn .d-sm-inline {
+            display: inline !important;
+        }
+
+        .text-end .btn {
+            width: auto;
+            min-width: 80px;
+        }
+    }
+
+    @@media (min-width: 769px) {
+        #MasterSection {
+            margin-left: 1rem !important;
+        }
+    }
+
+    /* Smooth transitions */
+    .tree-item,
+    .btn,
+    .form-control,
+    .form-select,
+    .icon-item {
+        transition: var(--transition-fast);
+    }
+
+    /* Validation styles */
+    .is-invalid {
+        border-color: #dc3545 !important;
+    }
+
+    .invalid-feedback {
+        color: #dc3545;
+        font-size: 0.7rem;
+        margin-top: 0.25rem;
+    }
+
+    /* Toast styles */
+    .toast {
+        z-index: 9999;
+    }
+</style>
+
+<script>
+    $(document).ready(function () {
+        // Initialize with sample data
+        let menuData = [];
+         $.ajax({
+                type: "GET",
+                url: '@Url.Action("GETMENU", "DevUtility")',
+                contentType: "application/json; charset=utf-8",
+                cache: true,
+             success: function (data) {
+                    console.log(data)
+                    if(data.length){
+                     menuData=data;
+                      initApplication();
+                    }
+                },
+                error: function(xhr, status, error) {
+                    // handle error here
+                    var errorMessage = xhr.responseJSON.error;
+                    $("#error").text(errorMessage);
+                }
+         });
+        // Save data to localStorage
+        function saveData() {
+            if(menuData.length){
+                $.ajax({
+                    type: "POST",
+                    url: '@Url.Action("UPDATEMENU", "DevUtility")',
+                    contentType: "application/json; charset=utf-8",
+                    cache: true,
+                    data: JSON.stringify({ Menus: menuData }), // menuData is an array of Menu objects
+                    success: function (data) {
+                        if (data.success) {
+                            showToast(data.message, 'success');
+                        } else {
+                            $("#error").text(data.message);
+                            showToast(data.message, 'error');
+                        }
+                    },
+                    error: function(xhr, status, error) {
+                        var errorMessage = xhr.responseJSON?.message || "Unknown error";
+                        $("#error").text(errorMessage);
+                    }
+                });
+            }
+        }
+
+        // Current selected menu
+        let currentMenu = null;
+
+        // Form mode (add/edit)
+        let formMode = 'add';
+
+        // Selected icon in picker
+        let selectedIcon = null;
+
+        // Initialize the application
+
+
+        function initApplication() {
+            renderMenuTree();
+            populateParentMenuOptions();
+            resetForm();
+            bindEvents();
+            loadIconPicker();
+        }
+
+        // Render the menu tree
+        function renderMenuTree() {
+            let $tree = $('#menuTree');
+            $tree.empty();
+            // Get root menus (ParentID = 0)
+            let rootMenus = menuData.filter(menu => menu.ParentID === "0")
+                                     .sort((a, b) => a.MenuOrderID - b.MenuOrderID);
+
+            if (rootMenus.length === 0) {
+                $tree.append('<div class="text-muted">No menus found. Click "Add Menu" to create one.</div>');
+                return;
+            }
+
+            let $ul = $('<ul class="list-group list-group-flush"></ul>');
+
+            rootMenus.forEach(menu => {
+                $ul.append(createMenuItem(menu));
+            });
+
+            $tree.append($ul);
+
+            // Initialize Sortable for drag and drop
+            initSortable();
+        }
+
+        // Create a menu item for the tree
+        function createMenuItem(menu) {
+            let hasChildren = menuData.some(m => m.ParentID === menu.MenuID);
+            let $li = $(`
+                <li class="list-group-item tree-item" data-id="${menu.MenuID}">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div class="d-flex align-items-center">
+                            <i class="bi bi-grip-vertical drag-handle me-2 text-muted"></i>
+                            <i class="${menu.Icon || 'bi bi-menu-button'} me-2"></i>
+                            <span class="menu-name">${menu.MenuName}</span>
+                        </div>
+                        <div>
+                            <button class="btn btn-sm btn-outline-orange edit-item" data-id="${menu.MenuID}" title="Edit">
+                                <i class="bi bi-pencil"></i>
+                            </button>
+                        </div>
+                    </div>
+                </li>
+            `);
+
+            // Find children
+            let children = menuData.filter(m => m.ParentID === menu.MenuID)
+                                  .sort((a, b) => a.MenuOrderID - b.MenuOrderID);
+
+            if (children.length > 0) {
+                let $childrenUl = $('<ul class="list-group list-group-flush ms-4"></ul>');
+
+                children.forEach(child => {
+                    $childrenUl.append(createMenuItem(child));
+                });
+
+                $li.append($childrenUl);
+
+                // Add expand/collapse icon if has children
+                $li.find('> div > div:first-child').prepend(
+                    `<i class="bi bi-caret-down-fill me-1 toggle-children" style="font-size:0.8rem;"></i>`
+                );
+            } else if (hasChildren) {
+                // Placeholder for potential children (for drag and drop)
+                $li.append('<ul class="list-group list-group-flush ms-4" style="display:none;"></ul>');
+            }
+
+            return $li;
+        }
+
+        // Initialize Sortable for drag and drop
+        function initSortable() {
+            new Sortable(document.getElementById('menuTree'), {
+                animation: 150,
+                handle: '.drag-handle',
+                draggable: '.tree-item',
+                group: 'menu',
+                onEnd: function(evt) {
+                    updateMenuMenuOrderID();
+                }
+            });
+
+            // Make child lists sortable too
+            $('#menuTree ul').each(function() {
+                new Sortable(this, {
+                    animation: 150,
+                    handle: '.drag-handle',
+                    draggable: '.tree-item',
+                    group: 'menu',
+                    onEnd: function(evt) {
+                        updateMenuMenuOrderID();
+                    }
+                });
+            });
+        }
+
+        // Update menu order after drag and drop
+        function updateMenuMenuOrderID() {
+            // Clear existing order IDs to prevent conflicts
+            menuData.forEach(menu => {
+                menu.MenuOrderID = 0;
+            });
+
+            // Process root level items first
+            let orderCounter = 1;
+            $('#menuTree > ul > li[data-id]').each(function () {
+                let menuID = $(this).data('id').toString();
+                let menu = menuData.find(m => m.MenuID === menuID);
+                if (menu) {
+                    menu.MenuOrderID = orderCounter++;
+                    updateChildMenuOrder($(this), menuID);
+                }
+            });
+
+            saveData();
+        }
+
+        function updateChildMenuOrder($parentElement, parentID) {
+            let childOrderCounter = 1;
+            $parentElement.find('> ul > li[data-id]').each(function () {
+                let menuID = $(this).data('id').toString();
+                let menu = menuData.find(m => m.MenuID === menuID);
+                if (menu) {
+                    menu.MenuOrderID = childOrderCounter++;
+                    menu.ParentID = parentID; // Set the correct parent ID
+                    updateChildMenuOrder($(this), menuID);
+                }
+            });
+        }
+        // Populate parent menu dropdown
+        function populateParentMenuOptions() {
+            let $parentMenu = $('#parentMenu');
+            $parentMenu.empty();
+            $parentMenu.append('<option value="0">-- Root Menu --</option>');
+
+            // Add all menus except the current one (in edit mode) and its children
+            menuData.forEach(menu => {
+                if (formMode !== 'edit' || menu.MenuID !== currentMenu?.MenuID) {
+                    // Check if this menu is not a child of the current menu (to prevent circular references)
+                    if (!isChildOf(menu.MenuID, currentMenu?.MenuID)) {
+                        $parentMenu.append(`<option value="${menu.MenuID}">${menu.MenuName}</option>`);
+                    }
+                }
+            });
+        }
+
+        // Check if a menu is a child of another menu
+        function isChildOf(menuID, potentialParentID) {
+            if (!potentialParentID) return false;
+
+            let menu = menuData.find(m => m.MenuID === menuID);
+            if (!menu) return false;
+
+            // Check direct parent
+            if (menu.ParentID === potentialParentID) return true;
+
+            // Recursively check ancestors
+            if (menu.ParentID !== "0") {
+                return isChildOf(menu.ParentID, potentialParentID);
+            }
+
+            return false;
+        }
+
+        // Reset form to add mode
+        function resetForm() {
+            formMode = 'add';
+            currentMenu = null;
+            $('#menuForm')[0].reset();
+            $('#Role').val('');
+            $('#menuID').val('');
+            $('#authCheck').prop('checked', true);
+            $('#parentMenu').val('0');
+            $('#deleteBtn').hide();
+            $('#iconPreview').removeClass().addClass('bi bi-menu-button');
+            $('#menuName').removeClass('is-invalid');
+            $('#formModeBadge').text('Add Mode').removeClass('bg-warning').addClass('bg-light text-dark');
+            $('#saveBtnText').text('Save Menu');
+
+            // Clear all validation
+            $('.is-invalid').removeClass('is-invalid');
+        }
+
+        // Load menu into form for editing
+        function loadMenuIntoForm(menu) {
+        formMode = 'edit';
+        currentMenu = menu;
+
+        $('#menuID').val(menu.MenuID);
+        $('#menuName').val(menu.MenuName);
+        $('#controller').val(menu.Controller || '');
+        $('#ObjType').val(menu.ObjType || '');
+        $('#action').val(menu.Action || '');
+        $('#icon').val(menu.Icon || '');
+        $('#authCheck').prop('checked', menu.IsActive === 'Y');
+        $('#Role').val(menu.Role || '');
+        $('#deleteBtn').show();
+        $('#formModeBadge').text('Edit Mode').removeClass('bg-light text-dark').addClass('bg-warning');
+        $('#saveBtnText').text('Update Menu');
+
+        // Update icon preview
+        if (menu.Icon) {
+            $('#iconPreview').removeClass().addClass(menu.Icon);
+        } else {
+            $('#iconPreview').removeClass().addClass('bi bi-menu-button');
+        }
+
+        // Re-populate parent options (excluding current menu and its children)
+        populateParentMenuOptions();
+        $('#parentMenu').val(menu.ParentID || '0');
+
+        // Scroll to form
+        $('html, body').animate({
+            scrollTop: $('#menuDetailsForm').offset().top - 20
+        }, 300);
+    }
+
+        // Save menu (add or update)
+        function saveMenu() {
+            let menuName = $('#menuName').val().trim();
+            if (!menuName) {
+                $('#menuName').addClass('is-invalid');
+                return false;
+            }
+
+            // Show loading state
+            $('#saveBtn').prop('disabled', true);
+            $('#saveBtnSpinner').removeClass('d-none');
+
+            // Simulate async operation
+            setTimeout(() => {
+                let menu = {
+                    MenuID: $('#menuID').val() || "",
+                    MenuName: menuName,
+                    ParentID: $('#parentMenu').val(),
+                    Controller: $('#controller').val().trim(),
+                    ObjType: $('#ObjType').val().trim(),
+                    Action: $('#action').val().trim(),
+                    Role: $('#Role').val().trim(),
+                    Icon: $('#icon').val().trim(),
+                    IsActive: $('#authCheck').is(':checked') ? 'Y' : 'N',
+                    MenuOrderID: formMode === 'add'
+                    ? (menuData.length + 1).toString()
+                    : currentMenu.MenuOrderID.toString()
+                };
+                console.log(menu)
+                if (formMode === 'add') {
+                    menuData.push(menu);
+                    showToast('Menu added successfully!', 'success');
+                } else {
+                    let index = menuData.findIndex(m => m.MenuID === menu.MenuID);
+                    if (index !== -1) {
+                        menuData[index] = menu;
+                        showToast('Menu updated successfully!', 'success');
+                    }
+                }
+                saveData();
+                renderMenuTree();
+                resetForm();
+
+                // Restore button state
+                $('#saveBtn').prop('disabled', false);
+                $('#saveBtnSpinner').addClass('d-none');
+
+            }, 500);
+
+            return true;
+        }
+
+        // Generate a new unique ID
+        function generateNewID() {
+            let maxID = 0;
+            menuData.forEach(menu => {
+                let idNum = parseInt(menu.MenuID);
+                if (idNum > maxID) maxID = idNum;
+            });
+            return (maxID + 1).toString();
+        }
+
+        // Delete menu
+        function deleteMenu() {
+            if (!currentMenu) return;
+                $.ajax({
+                    type: "POST",
+                    url: '@Url.Action("DeleteMenu", "Auth")',
+                    contentType: "application/json; charset=utf-8",
+                    data: JSON.stringify({ MenuID: currentMenu.MenuID }),
+                    success: function (data) {
+                        if (data.success) {
+                            Notify('success', 'Deleted', data.message);
+                            renderMenuTree();
+                            resetForm();
+                        } else {
+                            Notify('error', 'Error', data.message);
+                        }
+                    },
+                    error: function (xhr) {
+                        const errorMessage = xhr.responseJSON?.message || "Unknown error";
+                        Notify('error', 'Error', errorMessage);
+                    }
+                });
+                showToast('Menu deleted successfully!', 'success');
+            
+         }
+
+        // Load icons for the icon picker
+        function loadIconPicker() {
+            const icons = [
+                // Dashboard
+                'bi bi-speedometer2', 'bi bi-grid', 'bi bi-kanban',
+
+                // Employee / HR
+                'bi bi-people', 'bi bi-person', 'bi bi-person-badge', 'bi bi-person-lines-fill',
+                'bi bi-person-check', 'bi bi-person-x', 'bi bi-person-plus',
+
+                // Attendance
+                'bi bi-calendar', 'bi bi-calendar-check', 'bi bi-calendar-x',
+                'bi bi-clock', 'bi bi-clock-history', 'bi bi-alarm',
+
+                // Leave Management
+                'bi bi-calendar-event', 'bi bi-calendar-minus', 'bi bi-clipboard-check',
+
+                // Payroll / Salary
+                'bi bi-cash', 'bi bi-wallet', 'bi bi-credit-card', 'bi bi-receipt',
+                'bi bi-currency-rupee', 'bi bi-bank',
+
+                // Performance / Reports
+                'bi bi-graph-up', 'bi bi-bar-chart', 'bi bi-pie-chart',
+                'bi bi-clipboard-data', 'bi bi-file-earmark-text',
+
+                // Recruitment
+                'bi bi-person-plus-fill', 'bi bi-briefcase', 'bi bi-search',
+
+                // Documents
+                'bi bi-file-text', 'bi bi-folder', 'bi bi-archive',
+
+                // Notifications / Communication
+                'bi bi-bell', 'bi bi-envelope', 'bi bi-chat-dots',
+
+                // Settings / System
+                'bi bi-gear', 'bi bi-sliders', 'bi bi-tools', 'bi bi-lock',
+
+                // Actions
+                'bi bi-pencil-square', 'bi bi-trash', 'bi bi-eye',
+                'bi bi-download', 'bi bi-upload', 'bi bi-check-circle', 'bi bi-x-circle',
+
+                // Organization
+                'bi bi-building', 'bi bi-diagram-3', 'bi bi-globe'
+            ];
+
+
+            let $iconGrid = $('#iconGrid');
+            $iconGrid.empty();
+
+            icons.forEach(icon => {
+                $iconGrid.append(`
+                    <div class="icon-item" data-icon="${icon}">
+                        <i class="${icon}"></i>
+                        <small>${icon.replace('bi bi-', '')}</small>
+                    </div>
+                `);
+            });
+        }
+
+        // Bind all event handlers
+        function bindEvents() {
+            // Add new menu
+            $('#addMenuBtn').click(function() {
+                resetForm();
+            });
+
+            // Cancel editing
+            $('#cancelBtn').click(function() {
+                resetForm();
+            });
+
+            // Save menu
+            $('#menuForm').submit(function(e) {
+                e.preventDefault();
+                saveMenu();
+            });
+
+            // Delete menu
+            $('#deleteBtn').click(function() {
+                deleteMenu();
+            });
+
+            // Icon preview
+            $('#icon').on('input', function() {
+                $('#iconPreview').removeClass().addClass($(this).val() || 'bi bi-menu-button');
+            });
+
+            // Open icon picker
+            $('#iconPickerBtn').click(function() {
+                selectedIcon = null;
+                $('#iconSearch').val('');
+                $('#iconGrid .icon-item').removeClass('selected');
+                $('#selectIconBtn').prop('disabled', true);
+                $('#iconPickerModal').modal('show');
+            });
+
+            // Select icon in picker
+            $(document).on('click', '.icon-item', function() {
+                $('.icon-item').removeClass('selected');
+                $(this).addClass('selected');
+                selectedIcon = $(this).data('icon');
+                $('#selectIconBtn').prop('disabled', false);
+            });
+
+            // Confirm icon selection
+            $('#selectIconBtn').click(function() {
+                if (selectedIcon) {
+                    $('#icon').val(selectedIcon);
+                    $('#iconPreview').removeClass().addClass(selectedIcon);
+                    $('#iconPickerModal').modal('hide');
+                }
+            });
+
+            // Search icons
+            $('#iconSearch').on('input', function() {
+                let searchTerm = $(this).val().toLowerCase();
+                $('.icon-item').each(function() {
+                    let iconText = $(this).data('icon').toLowerCase();
+                    if (iconText.includes(searchTerm)) {
+                        $(this).show();
+                    } else {
+                        $(this).hide();
+                    }
+                });
+            });
+
+            // Edit menu when clicked in tree
+              $(document).on('click', '.edit-item', function(e) {
+                e.stopPropagation();
+                let menuID = $(this).data('id');
+                let menu = menuData.find(m => m.MenuID === menuID.toString()); // Added toString()
+                if (menu) {
+                    loadMenuIntoForm(menu);
+                }
+            });
+            // Toggle children visibility when clicking on menu item
+            $(document).on('click', '.tree-item > div:first-child', function(e) {
+                if (!$(e.target).is('button') && !$(e.target).is('i.bi-grip-vertical') && !$(e.target).is('i.toggle-children')) {
+                    $(this).parent().find('> ul').toggle();
+                }
+            });
+
+            // Toggle children with the caret icon
+            $(document).on('click', '.toggle-children', function(e) {
+                e.stopPropagation();
+                $(this).parent().parent().find('> ul').toggle();
+                $(this).toggleClass('bi-caret-down-fill ');
+            });
+
+            // Search functionality
+            $('#menuSearch').on('input', function() {
+                let searchTerm = $(this).val().toLowerCase();
+
+                if (searchTerm === '') {
+                    $('#menuTree li').show();
+                    return;
+                }
+
+                $('#menuTree li').each(function() {
+                    let menuName = $(this).find('.menu-name').text().toLowerCase();
+                    if (menuName.includes(searchTerm)) {
+                        $(this).show();
+                        // Show all ancestors
+                        $(this).parents('li').show();
+                        // Show all children
+                        $(this).find('li').show();
+                        // Expand parent menus
+                        $(this).parents('li').find('> div > .toggle-children')
+                            //.removeClass('').addClass('');
+                        $(this).parents('ul').show();
+                    } else {
+                        $(this).hide();
+                    }
+                });
+            });
+        }
+
+        // Show toast notification
+        function showToast(message, type = 'info') {
+            // Remove any existing toasts
+            $('.toast').remove();
+
+            let toastClass = 'bg-primary';
+            if (type === 'success') toastClass = 'bg-success';
+            else if (type === 'error') toastClass = 'bg-danger';
+
+            let toast = $(`
+                <div class="toast align-items-center text-white ${toastClass} border-0 position-fixed bottom-0 end-0 m-3" role="alert" aria-live="assertive" aria-atomic="true">
+                    <div class="d-flex">
+                        <div class="toast-body">
+                            ${message}
+                        </div>
+                        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+                    </div>
+                </div>
+            `);
+
+            $('body').append(toast);
+
+            // Show the toast
+            toast.toast({ autohide: true, delay: 3000 }).toast('show');
+
+            // Remove toast after it's hidden
+            toast.on('hidden.bs.toast', function () {
+                $(this).remove();
+            });
+        }
+    });
+</script>

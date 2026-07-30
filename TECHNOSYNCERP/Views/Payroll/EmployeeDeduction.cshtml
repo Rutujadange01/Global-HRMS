@@ -1,0 +1,884 @@
+﻿<section id="MasterSection" >
+    <div class="container-fluid py-2 py-md-2">
+        <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+            <!-- HEADER -->
+            <div class="card-header bg-gradient-primary text-white py-2">
+                <div class="row g-2 align-items-center">
+                    <div class="col-12">
+                        <div class="d-flex align-items-center">
+                            <div class="icon-container bg-white bg-opacity-25 rounded-circle p-2 me-2">
+                                <i class="bi bi-calculator fs-5"></i>
+                            </div>
+                            <div class="d-flex flex-column">
+                                <h2 class="h5 mb-0 fw-bold">Deductions Management</h2>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- LIST VIEW -->
+            <div id="listView" class="card-body p-2 p-md-3">
+                <div class="row g-2 mb-3 align-items-center">
+                    <div class="col-12 col-md-4">
+                        <div class="input-group input-group-sm">
+                            <span class="input-group-text bg-light border-end-0">
+                                <i class="bi bi-search text-muted"></i>
+                            </span>
+                            <input type="text" id="deductionSearch" class="form-control form-control-sm border-start-0"
+                                   placeholder="Search by employee, reason...">
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <select id="companyFilter" class="form-select form-select-sm">
+                            <option value="All">All Companies</option>
+                        </select>
+                    </div>
+                    <div class="col-12 col-md-4 d-flex justify-content-md-end">
+                        <button id="btnAddDeduction" class="btn btn-orange btn-sm">
+                            <i class="bi bi-plus-circle me-1"></i> New Deduction
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Deductions Table -->
+                <div class="table-responsive deduction-table-scroll">
+                    <table class="table table-hover table-sm align-middle mb-0" id="deductionTable">
+                        <thead class="table-light sticky-top">
+                            <tr>
+                                <th>SrNo.</th>
+                                <th>Actions</th>
+                                <th>Employee Name</th>
+                                <th>Company</th>
+                                <th>Deduction Amount</th>
+                                <th>Reason</th>
+                                <th>Deduction Date</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="deductionTableBody">
+                            <!-- Data will be populated here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- FORM VIEW -->
+            <div id="formView" class="card-body p-2 p-md-3 d-none">
+                <form id="deductionForm">
+                    <input type="hidden" id="ID" name="ID" value="0">
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-12 col-md-6">
+                            <label class="form-label small fw-semibold mb-1">
+                                <span class="text-orange">*</span> Company
+                            </label>
+                            <select id="CompanyID" class="form-select form-select-sm" required>
+                                <option value="">-- Select Company --</option>
+                            </select>
+                        </div>
+                        <div class="col-12 col-md-6">
+                            <label class="form-label small fw-semibold mb-1">
+                                <span class="text-orange">*</span> Employee
+                            </label>
+                            <select id="UserID" class="form-select form-select-sm" required>
+                                <option value="">-- Select Employee --</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-12 col-md-6">
+                            <label class="form-label small fw-semibold mb-1">
+                                <span class="text-orange">*</span> Deduction Amount
+                            </label>
+                            <input type="number" step="0.01" class="form-control form-control-sm" id="DeductAmount"
+                                   placeholder="Enter deduction amount" required>
+                        </div>
+                        <div class="col-12 col-md-6">
+                            <label class="form-label small fw-semibold mb-1">
+                                Deduction Date
+                            </label>
+                            <input type="date" class="form-control form-control-sm" id="DeductionDate">
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-12">
+                            <label class="form-label small fw-semibold mb-1">
+                                <span class="text-orange">*</span> Reason
+                            </label>
+                            <textarea class="form-control form-control-sm" id="Reason" rows="3"
+                                      placeholder="Enter reason for deduction" required></textarea>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-12">
+                            <div class="d-flex justify-content-end gap-2">
+                                <button type="button" id="btnCancel" class="btn btn-outline-orange btn-sm px-3">
+                                    <i class="bi bi-x-circle me-1"></i> Cancel
+                                </button>
+                                <button type="button" id="btnReset" class="btn btn-outline-secondary btn-sm px-3">
+                                    <i class="bi bi-arrow-clockwise me-1"></i> Reset
+                                </button>
+                                <button type="submit" id="btnSave" class="btn btn-orange btn-sm px-4">
+                                    <i class="bi bi-save me-1"></i> Save Deduction
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+        <div id="deductionToast" class="toast align-items-center border-0 shadow-lg" role="alert">
+            <div class="d-flex">
+                <div class="toast-body fw-semibold" id="deductionToastMsg"></div>
+                <button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast"></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirmation Modal -->
+
+</section>
+
+<style>
+    :root {
+        --primary: #f15e8c;
+        --secondary: #fdac64;
+        --border: #e2e8f0;
+    }
+
+    .bg-gradient-primary {
+        background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%) !important;
+    }
+
+    .btn-orange {
+        background: var(--primary) !important;
+        border: 1px solid var(--primary) !important;
+        color: white !important;
+    }
+
+    .btn-outline-orange {
+        color: var(--primary) !important;
+        border: 1px solid var(--primary) !important;
+    }
+
+        .btn-outline-orange:hover {
+            background: var(--primary) !important;
+            color: white !important;
+        }
+
+    .deduction-table-scroll {
+        overflow-x: auto;
+        overflow-y: auto;
+        max-height: calc(100vh - 350px);
+    }
+
+    #deductionTable th {
+        background: linear-gradient(to bottom, #f8fafc, #f1f5f9) !important;
+        color: #3f4752;
+        font-weight: 700;
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        white-space: nowrap;
+    }
+
+    .badge-active {
+        background: #d4edda;
+        color: #155724;
+        padding: 0.25rem 0.75rem;
+        border-radius: 2rem;
+        font-size: 0.7rem;
+        font-weight: 600;
+    }
+
+    .badge-inactive {
+        background: #f8d7da;
+        color: #721c24;
+        padding: 0.25rem 0.75rem;
+        border-radius: 2rem;
+        font-size: 0.7rem;
+        font-weight: 600;
+    }
+
+    .action-btn {
+        width: 32px;
+        height: 32px;
+        padding: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 2px;
+        border-radius: 0.5rem;
+        border: 1px solid #dee2e6;
+        background: white;
+        color: #6c757d;
+        transition: all 0.2s;
+    }
+
+        .action-btn:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+    .text-orange {
+        color: var(--primary);
+    }
+    /* ===== DEDUCTIONS MANAGEMENT - FULL RESPONSIVE CSS ===== */
+/* Tablet */
+@@media (min-width: 769px){
+    .deduction-table-scroll {
+        max-height: calc(100vh - 320px) !important;
+    }
+
+    #deductionTable {
+        min-width: 800px !important;
+    }
+}
+
+/* Mobile */
+@@media (max-width: 768px) {
+    .card-header {
+        padding: 10px 12px !important;
+    }
+
+    .card-header h2, .card-header .h5 {
+        font-size: 0.9rem !important;
+    }
+
+    .card-body {
+        padding: 10px !important;
+    }
+
+    /* Search, filter, add button row */
+    .row.g-2.mb-3.align-items-center {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 10px !important;
+    }
+
+    .row.g-2.mb-3.align-items-center .col-12.col-md-4 {
+        width: 100% !important;
+    }
+
+    .col-12.col-md-4.d-flex.justify-content-md-end {
+        justify-content: flex-start !important;
+    }
+
+    /* Form grid - 1 column */
+    #formView .row.g-3 {
+        display: grid !important;
+        grid-template-columns: 1fr !important;
+        gap: 12px !important;
+    }
+
+    #formView .row.g-3 .col-12.col-md-6 {
+        width: 100% !important;
+    }
+
+    /* Form action buttons - inline row */
+    #formView .d-flex.justify-content-end {
+        flex-direction: row !important;
+        flex-wrap: wrap !important;
+        justify-content: center !important;
+        gap: 8px !important;
+    }
+
+    #formView .d-flex.justify-content-end .btn {
+        flex: 0 0 auto !important;
+        width: auto !important;
+        white-space: nowrap !important;
+        padding: 5px 12px !important;
+        font-size: 0.7rem !important;
+    }
+
+    #formView .d-flex.justify-content-end .btn i {
+        font-size: 0.7rem !important;
+        margin-right: 3px !important;
+    }
+
+    /* Table scroll */
+    .deduction-table-scroll {
+        max-height: calc(100vh - 320px) !important;
+        overflow-x: auto !important;
+        overflow-y: auto !important;
+    }
+
+    #deductionTable {
+        min-width: 800px !important;
+    }
+
+    #deductionTable th,
+    #deductionTable td {
+        white-space: nowrap !important;
+        padding: 8px 6px !important;
+        font-size: 0.7rem !important;
+    }
+
+    /* Form labels and inputs */
+    .form-label {
+        font-size: 0.7rem !important;
+    }
+
+    .form-control-sm, .form-select-sm {
+        font-size: 0.7rem !important;
+        padding: 0.3rem 0.5rem !important;
+    }
+
+    /* Buttons */
+    .btn-sm {
+        font-size: 0.7rem !important;
+        padding: 0.35rem 0.7rem !important;
+    }
+
+    .btn-sm i {
+        font-size: 0.7rem !important;
+    }
+
+    /* Action buttons in table */
+    .action-btn {
+        width: 28px !important;
+        height: 28px !important;
+        font-size: 12px !important;
+    }
+}
+
+/* Small mobile */
+@@media (max-width: 576px) {
+    .card-header {
+        padding: 8px 10px !important;
+    }
+
+    .deduction-table-scroll {
+        max-height: calc(100vh - 350px) !important;
+    }
+
+    #deductionTable {
+        min-width: 650px !important;
+    }
+
+    #deductionTable th,
+    #deductionTable td {
+        padding: 6px 4px !important;
+        font-size: 0.65rem !important;
+    }
+
+    .btn-sm {
+        font-size: 0.65rem !important;
+        padding: 0.3rem 0.6rem !important;
+    }
+
+    .btn-sm i {
+        font-size: 0.65rem !important;
+    }
+
+    .action-btn {
+        width: 24px !important;
+        height: 24px !important;
+        font-size: 10px !important;
+    }
+
+    .badge-active, .badge-inactive {
+        padding: 0.15rem 0.5rem !important;
+        font-size: 0.6rem !important;
+    }
+
+    textarea.form-control-sm {
+        font-size: 0.65rem !important;
+    }
+}
+
+/* Toast responsive */
+.toast-container {
+    z-index: 9999 !important;
+}
+
+@@media (max-width: 576px) {
+    .toast-container {
+        left: 10px !important;
+        right: 10px !important;
+        bottom: 10px !important;
+    }
+
+    .toast {
+        width: calc(100% - 20px) !important;
+        max-width: none !important;
+        font-size: 0.75rem !important;
+    }
+}
+
+/* Ensure no body horizontal scroll */
+body {
+    overflow-x: hidden !important;
+    max-width: 100% !important;
+}
+
+/* Fix for table header sticky */
+#deductionTable thead th {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: linear-gradient(to bottom, #f8fafc, #f1f5f9) !important;
+}
+
+/* Icon container responsive */
+.icon-container {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+@@media (max-width: 576px) {
+    .icon-container {
+        width: 28px;
+        height: 28px;
+    }
+
+    .icon-container i {
+        font-size: 14px !important;
+    }
+}
+</style>
+
+<script>
+    $(document).ready(function () {
+        loadCompanies();
+        loadEmployees();
+        loadDeductions();
+        bindEvents();
+    });
+
+    let deductionData = [];
+    let currentCompanyFilter = 'All';
+    let deleteId = null;
+
+    function bindEvents() {
+        $('#btnAddDeduction').on('click', function () {
+            resetForm();
+            showFormView();
+        });
+
+        $('#deductionForm').on('submit', function (e) {
+            e.preventDefault();
+            saveDeduction();
+        });
+
+        $('#btnCancel').on('click', function () {
+            showListView();
+            resetForm();
+        });
+
+        $('#btnReset').on('click', function () {
+            resetForm();
+        });
+
+        $('#deductionSearch').on('keyup', function () {
+            filterTable();
+        });
+
+        $('#companyFilter').on('change', function () {
+            currentCompanyFilter = $(this).val();
+            filterTable();
+        });
+    }
+
+   function loadCompanies() {
+    $.ajax({
+        url: '@Url.Action("GETCOMPANYY", "Masters")',
+        type: 'GET',
+        success: function (response) {
+            console.log("Raw company response:", response);
+
+            const companySelect = $('#CompanyID');
+            const companyFilter = $('#companyFilter');
+
+            companySelect.empty().append('<option value="">-- Select Company --</option>');
+            companyFilter.empty().append('<option value="All">All Companies</option>');
+
+            // Handle different response structures
+            let companies = [];
+
+            if (Array.isArray(response)) {
+                companies = response;
+            } else if (response.success && Array.isArray(response.data)) {
+                companies = response.data;
+            } else if (response.data && Array.isArray(response.data)) {
+                companies = response.data;
+            } else if (response.$values) {  // For JSON serialized arrays from ASP.NET
+                companies = response.$values;
+            } else {
+                console.error('Unexpected response format:', response);
+                showToast('Error loading companies: Invalid data format', 'error');
+                return;
+            }
+
+            console.log("Processed companies:", companies);
+
+            // Since your data doesn't have IsActive property, remove that filter
+            // or add a check if the property exists
+            companies.forEach(company => {
+                // Check if IsActive property exists, if not, assume it's active
+                const isActive = company.IsActive !== undefined ? company.IsActive === 1 : true;
+
+                if (isActive) {
+                    companySelect.append(
+                        `<option value="${company.CompanyID}">${escapeHtml(company.CompanyName)}</option>`
+                    );
+
+                    companyFilter.append(
+                        `<option value="${company.CompanyID}">${escapeHtml(company.CompanyName)}</option>`
+                    );
+                }
+            });
+
+            if (companies.length === 0) {
+                showToast('No companies found', 'warning');
+            }
+        },
+        error: function (xhr, status, error) {
+            console.error('Error loading companies:', error);
+            console.error('Response text:', xhr.responseText);
+            showToast('Error loading companies: ' + error, 'error');
+        }
+    });
+}
+
+  function loadEmployees(companyId = null, callback = null) {
+    let url = '@Url.Action("GETUSERBYCOMPANYY", "Masters")';
+    if (companyId) {
+        url += '?companyId=' + companyId;
+    }
+
+    $.ajax({
+        url: url,
+        type: 'GET',
+        success: function (response) {
+            console.log("Raw employees response:", response);
+
+            const select = $('#UserID');
+            select.empty().append('<option value="">-- Select Employee --</option>');
+
+            let employees = [];
+
+            // Handle different response structures
+            if (Array.isArray(response)) {
+                employees = response;
+            } else if (response.success && Array.isArray(response.data)) {
+                employees = response.data;
+            } else if (response.data && Array.isArray(response.data)) {
+                employees = response.data;
+            } else if (response.$values) {
+                employees = response.$values;
+            }
+
+            console.log("Processed employees:", employees);
+
+            // Filter active employees (if IsActive property exists)
+            const activeEmployees = employees.filter(emp => {
+                if (emp.IsActive !== undefined) {
+                    return emp.IsActive === 1;
+                }
+                return true; // If no IsActive property, include all
+            });
+
+            activeEmployees.forEach(emp => {
+                const displayName = emp.FullName || emp.EmployeeName || emp.Username || 'Unknown';
+                const userCode = emp.UserCode || emp.Username || '';
+
+                select.append(`
+                    <option value="${emp.UserID}">
+                        ${escapeHtml(displayName)} ${userCode ? '(' + escapeHtml(userCode) + ')' : ''}
+                    </option>
+                `);
+            });
+
+            if (activeEmployees.length === 0) {
+                select.append('<option value="" disabled>No active employees found</option>');
+            }
+
+            if (callback) callback();
+        },
+        error: function (xhr, status, error) {
+            console.error('AJAX Error:', error);
+            console.error('Response text:', xhr.responseText);
+            const select = $('#UserID');
+            select.empty().append('<option value="">-- Select Employee --</option>');
+            select.append('<option value="" disabled>Error loading employees</option>');
+            showToast('Error loading employees', 'error');
+        }
+    });
+}
+
+    function loadDeductions() {
+        $.ajax({
+            url: '@Url.Action("GETDEDUCTIONS", "Payroll")',
+            type: 'GET',
+            success: function (response) {
+                console.log(response)
+                if (response.success && Array.isArray(response.data)) {
+                    deductionData = response.data;
+                    filterTable();
+                } else if (Array.isArray(response)) {
+                    deductionData = response;
+                    filterTable();
+                } else {
+                    showToast('Error loading deductions: Invalid data format', 'error');
+                    console.error('Unexpected response format:', response);
+                }
+            },
+            error: function (xhr, status, error) {
+                console.error('AJAX Error:', error);
+                showToast('Error loading deductions', 'error');
+            }
+        });
+    }
+
+    function renderTable(data) {
+        const tbody = $('#deductionTableBody');
+        tbody.empty();
+
+        if (!data || data.length === 0) {
+            tbody.html('彻<td colspan="8" class="text-center py-4">No deduction records found</td>');
+            return;
+        }
+
+        data.forEach((item, index) => {
+            const row = `
+                <tr>
+                    <td>${index + 1}</td>
+                    <td>
+                        <button class="action-btn edit-deduction" title="Edit" data-id="${item.ID}">
+                            <i class="bi bi-pencil"></i>
+                        </button>
+                        <button class="action-btn delete-deduction" title="Delete" data-id="${item.ID}">
+                            <i class="bi bi-trash"></i>
+                        </button>
+                    </td>
+                    <td>${escapeHtml(item.EmployeeName || item.FullName || '-')}</td>
+                    <td>${escapeHtml(item.CompanyName || '-')}</td>
+                    <td >₹${formatNumber(item.DeductAmount)}</td>
+                    <td>${escapeHtml(item.Reason || '-')}</td>
+                    <td>${item.DeductionDate ? UniversalDate.formatDisplay(item.DeductionDate) : '-'}</td>
+                    <td><span class="badge-active">Active</span></td>
+                </tr>
+            `;
+            tbody.append(row);
+        });
+
+        $('.edit-deduction').on('click', function () {
+            const id = $(this).data('id');
+            editDeduction(id);
+        });
+
+        $('.delete-deduction').on('click', function () {
+            const id = $(this).data('id');
+            if (confirm('Are you sure you want to delete this deduction?')) {
+                deleteDeduction(id);
+            }
+        });
+    }
+
+    function editDeduction(id) {
+        const deduction = deductionData.find(d => d.ID === id);
+        if (deduction) {
+            $('#ID').val(deduction.ID);
+            $('#CompanyID').val(deduction.CompanyID);
+            // Option 1: Simple setTimeout
+            setTimeout(function () {
+                $('#UserID').val(deduction.UserID);
+            }, 1000); // 100 milliseconds del
+            $('#DeductAmount').val(deduction.DeductAmount);
+            $('#Reason').val(deduction.Reason);
+            $('#DeductionDate').val(deduction.DeductionDate ? UniversalDate.formatForInput(deduction.DeductionDate) : UniversalDate.getToday());
+
+            showFormView();
+        }
+    }
+
+    function saveDeduction() {
+        // Validation
+        if (!$('#CompanyID').val()) {
+            showToast('Please select a company', 'error');
+            return;
+        }
+
+        if (!$('#UserID').val()) {
+            showToast('Please select an employee', 'error');
+            return;
+        }
+
+        const deductAmount = parseFloat($('#DeductAmount').val());
+        if (!deductAmount || deductAmount <= 0) {
+            showToast('Please enter a valid deduction amount', 'error');
+            return;
+        }
+
+        if (!$('#Reason').val()) {
+            showToast('Please enter a reason for deduction', 'error');
+            return;
+        }
+
+        const data = {
+            ID: parseInt($('#ID').val()) || 0,
+            CompanyID: parseInt($('#CompanyID').val()),
+            UserID: parseInt($('#UserID').val()),
+            DeductAmount: deductAmount,
+            Reason: $('#Reason').val(),
+            DeductionDate: $('#DeductionDate').val() ? UniversalDate.formatForServer($('#DeductionDate').val()) : UniversalDate.getToday()
+        };
+
+        $('#btnSave').prop('disabled', true).html('<span class="spinner-border spinner-border-sm me-1"></span>Saving...');
+
+        $.ajax({
+            url: '@Url.Action("INSERTDeduction", "Payroll")',
+            type: 'POST',
+            contentType: 'application/json',
+            data: JSON.stringify(data),
+            success: function (response) {
+                $('#btnSave').prop('disabled', false).html('<i class="bi bi-save me-1"></i> Save Deduction');
+
+                if (response.success) {
+                    showToast(response.message || 'Deduction saved successfully', 'success');
+                    setTimeout(() => {
+                        showListView();
+                        loadDeductions();
+                        resetForm();
+                    }, 1000);
+                } else {
+                    showToast(response.message || 'Error saving deduction', 'error');
+                }
+            },
+            error: function (xhr, status, error) {
+                $('#btnSave').prop('disabled', false).html('<i class="bi bi-save me-1"></i> Save Deduction');
+                showToast('Error saving deduction: ' + error, 'error');
+                console.error('Save error:', xhr.responseText);
+            }
+        });
+    }
+
+     function deleteDeduction(id) {
+    if (!id) {
+        console.error('No ID provided for deletion');
+        return;
+    }
+
+    $.ajax({
+        url: '@Url.Action("DELETEDeduction", "Payroll")',
+        type: 'POST',
+        data: { id: id },
+        dataType: 'json',
+        success: function (response) {
+            if (response.success) {
+                // Remove from local data
+                deductionData = deductionData.filter(d => d.ID !== id);
+                // Refresh the table
+                filterTable();
+                // Simple alert for success
+                alert(response.message || 'Deduction deleted successfully');
+            } else {
+                alert(response.message || 'Error deleting deduction');
+            }
+        },
+        error: function (xhr, status, error) {
+            console.error('Delete error:', error);
+            alert('Error deleting deduction. Please try again.');
+        }
+    });
+}
+
+    function filterTable() {
+        const searchTerm = $('#deductionSearch').val().toLowerCase();
+        let filtered = [...deductionData];
+
+        // Apply search filter
+        if (searchTerm) {
+            filtered = filtered.filter(d =>
+                (d.EmployeeName && d.EmployeeName.toLowerCase().includes(searchTerm)) ||
+                (d.FullName && d.FullName.toLowerCase().includes(searchTerm)) ||
+                (d.Reason && d.Reason.toLowerCase().includes(searchTerm))
+            );
+        }
+
+        // Apply company filter
+        if (currentCompanyFilter !== 'All') {
+            filtered = filtered.filter(d => d.CompanyID == currentCompanyFilter);
+        }
+
+        renderTable(filtered);
+    }
+
+    function showFormView() {
+        $('#listView').addClass('d-none');
+        $('#formView').removeClass('d-none');
+    }
+
+    function showListView() {
+        $('#formView').addClass('d-none');
+        $('#listView').removeClass('d-none');
+    }
+
+    function resetForm() {
+        $('#ID').val('0');
+        $('#CompanyID').val('');
+        $('#UserID').empty().append('<option value="">-- Select Employee --</option>');
+        $('#DeductAmount').val('');
+        $('#Reason').val('');
+    }
+
+    function formatNumber(num) {
+        if (!num && num !== 0) return '0.00';
+        return parseFloat(num).toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,');
+    }
+
+    function showToast(message, type) {
+        const toast = $('#deductionToast');
+        toast.removeClass('text-bg-success text-bg-danger')
+             .addClass(type === 'success' ? 'text-bg-success' : 'text-bg-danger');
+        $('#deductionToastMsg').text(message);
+        const bsToast = new bootstrap.Toast(toast[0]);
+        bsToast.show();
+    }
+
+    function escapeHtml(text) {
+        if (!text) return text;
+        const map = {
+            '&': '&amp;',
+            '<': '&lt;',
+            '>': '&gt;',
+            '"': '&quot;',
+            "'": '&#039;'
+        };
+        return text.toString().replace(/[&<>"']/g, m => map[m]);
+    }
+
+    // Confirm delete button click handler
+    $('#confirmDeleteBtn').on('click', function () {
+        if (deleteId) {
+            deleteDeduction(deleteId);
+            $('#deleteConfirmModal').modal('hide');
+            deleteId = null;
+        }
+    });
+
+    // Load employees when company is selected
+    $('#CompanyID').on('change', function() {
+        const companyId = $(this).val();
+        if (companyId) {
+            // Load employees for the selected company only
+            loadEmployees(companyId);
+        } else {
+            // Clear employee dropdown when no company is selected
+            $('#UserID').empty().append('<option value="">-- Select Employee --</option>');
+        }
+    });
+</script>

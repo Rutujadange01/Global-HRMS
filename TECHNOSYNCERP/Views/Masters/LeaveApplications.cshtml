@@ -1,0 +1,1160 @@
+﻿<section class="MasterSection">
+    <div class="leave-card">
+        <!-- Fixed header -->
+        <div class="leave-header">
+            <span>Leave Application</span>
+        </div>
+
+        <!-- Form Container -->
+        <div class="leave-body d-none" id="formContainer">
+            <form id="LeaveApplication">
+                <input type="hidden" name="ID">
+
+                <div class="row g-2">
+                    <!-- Company Dropdown -->
+                    <div class="col-12 col-sm-6 col-md-4 col-lg-4">
+                        <div class="field-card">
+                            <label class="form-label">Company</label>
+                            <select id="CompanyID" class="form-select" name="CompanyID" required>
+                                <option value="">Select Company</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- User Dropdown -->
+                    <div class="col-12 col-sm-6 col-md-4 col-lg-4">
+                        <div class="field-card">
+                            <label class="form-label">User</label>
+                            <select id="UserID" class="form-select" name="UserID" required>
+                                <option value="">Select User</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- From Date -->
+                    <div class="col-12 col-sm-6 col-md-4 col-lg-4">
+                        <div class="field-card">
+                            <label class="form-label">From Date</label>
+                            <input type="date" class="form-control" name="FromDate" id="FromDate" required>
+                        </div>
+                    </div>
+
+                    <!-- To Date -->
+                    <div class="col-12 col-sm-6 col-md-4 col-lg-4">
+                        <div class="field-card">
+                            <label class="form-label">To Date</label>
+                            <input type="date" class="form-control" name="Todate" id="Todate" required>
+                        </div>
+                    </div>
+
+                    <!-- Leave Days -->
+                    <div class="col-12 col-sm-6 col-md-4 col-lg-4">
+                        <div class="field-card">
+                            <label class="form-label">Leave Days</label>
+                            <input type="number" step="0.5" class="form-control" name="LeaveDays" id="LeaveDays">
+                        </div>
+                    </div>
+
+                    <!-- Leave Type -->
+                    <div class="col-12 col-sm-6 col-md-4 col-lg-4">
+                        <div class="field-card">
+                            <label class="form-label">Leave Type</label>
+                            <select id="LeaveID" class="form-select" name="LeaveID" required>
+                                <option value="">Select Leave</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Reason -->
+                    <div class="col-12 col-md-4">
+                        <div class="field-card h-100">
+                            <label class="form-label">Reason</label>
+                            <textarea class="form-control" name="Reason" id="Reason" maxlength="250" rows="2"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Status -->
+                    <div class="col-12 col-sm-4 col-md-4 col-lg-3">
+                        <div class="field-card">
+                            <label class="form-label">Status</label>
+                            <select id="Status" class="form-select" name="Status">
+                                <option value="P">Pending</option>
+                                <option value="A">Approved</option>
+                                <option value="R">Rejected</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Approved By -->
+                    <div class="col-12 col-sm-4 approval-field">
+                        <div class="field-card">
+                            <label class="form-label">Approved By</label>
+                            <input type="text" class="form-control" name="ApprovedBy" id="ApprovedBy">
+                        </div>
+                    </div>
+
+                    <!-- Remark -->
+                    <div class="col-12 col-md-4 approval-field">
+                        <div class="field-card h-100">
+                            <label class="form-label">Remark</label>
+                            <textarea class="form-control" id="Remark" name="Remark" maxlength="250" rows="2"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Approved Date -->
+                    <div class="col-12 col-sm-4 approval-field">
+                        <div class="field-card">
+                            <label class="form-label">Approved Date</label>
+                            <input type="date" class="form-control" name="Approveddate" id="Approveddate">
+                        </div>
+                    </div>
+
+                    <!-- Rejected Date -->
+                    <div class="col-12 col-sm-4 approval-field">
+                        <div class="field-card">
+                            <label class="form-label">Rejected Date</label>
+                            <input type="date" class="form-control" name="Rejecteddate" id="Rejecteddate">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Buttons -->
+                <div class="d-flex justify-content-end gap-3 mt-3 flex-wrap">
+                    <button type="button" id="btnCancel" class="btn btn-outline-secondary custom-btn flex-fill flex-sm-grow-0">
+                        <i class="bi bi-arrow-left me-1"></i> Cancel
+                    </button>
+                    <button type="reset" class="btn btn-outline-secondary custom-btn flex-fill flex-sm-grow-0">
+                        Clear
+                    </button>
+                    <button type="submit" class="btn btn-submit flex-fill flex-sm-grow-0">
+                        Submit
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Data Container -->
+        <div id="dataContainer" class="leave-body">
+            <div class="row mb-3 align-items-center">
+                <div class="col-12 d-flex justify-content-end">
+                    <button id="btnAddNew" class="btn btn-orange btn-sm">
+                        <i class="bi bi-plus-circle me-1"></i> <span class="d-none d-sm-inline">Add New</span>
+                        <span class="d-inline d-sm-none">Add</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <div class="table-scroll-wrapper">
+                    <table class="table table-bordered table-hover" id="submittedDataTable">
+                        <thead>
+                            <tr>
+                                <th class="d-none">ID</th>
+                                <th class="text-nowrap">Sr No</th>
+                                <th class="text-nowrap">Actions</th>
+                                <th class="text-nowrap">Company</th>
+                                <th class="text-nowrap">User</th>
+                                <th class="text-nowrap">Leave Type</th>
+                                <th class="text-nowrap">From Date</th>
+                                <th class="text-nowrap">To Date</th>
+                                <th class="text-nowrap">Days</th>
+                                <th class="text-nowrap">Reason</th>
+                                <th class="text-nowrap">Status</th>
+                                <th class="text-nowrap">Remark</th>
+                                <th class="text-nowrap">Approved By</th>
+                                <th class="text-nowrap">Approved Date</th>
+                                <th class="text-nowrap">Rejected Date</th>
+                            </tr>
+                        </thead>
+                        <tbody id="submittedDataBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    /* Reset and Base Styles */
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        background: linear-gradient(135deg, #fff1f4, #fff7f1);
+         min-height: 100vh;
+        overflow-x: hidden;
+    }
+    /* Full Width Card */
+    .leave-card {
+        width: 100%;
+        min-height: 100vh;
+        background: #ffffff;
+        border-radius: 0;
+        box-shadow: none;
+        overflow: hidden;
+        margin: 0;
+        padding: 0;
+    }
+
+    /* Header - Full Width */
+    .leave-header {
+        background: linear-gradient(135deg, #ff5f8f, #ff8f6b);
+        color: #fff;
+        padding: 16px;
+        font-weight: 600;
+        font-size: 1.2rem;
+        text-align: center;
+        width: 100%;
+        border-bottom: 1px solid rgba(255,255,255,0.2);
+    }
+
+    /* Body - Full Width with Minimal Padding */
+    .leave-body {
+        padding: 16px;
+        width: 100%;
+        min-height: calc(100vh - 60px);
+    }
+
+    /* Button Styles */
+    #btnAddNew {
+        background: linear-gradient(130deg, deeppink, pink);
+        border: none;
+        border-radius: 8px;
+        padding: 8px 16px;
+        font-size: 0.9rem;
+    }
+
+    .btn-submit {
+        background: linear-gradient(130deg, deeppink, pink);
+        border: none;
+        color: #fff;
+        border-radius: 8px;
+        padding: 10px 20px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        width: 100%;
+    }
+
+    @@media (min-width: 576px) {
+        .btn-submit {
+            width: auto;
+            min-width: 120px;
+        }
+    }
+
+    .btn-submit:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(255, 20, 147, 0.3);
+    }
+
+    .custom-btn {
+        border-radius: 8px;
+        padding: 10px 20px;
+        width: 100%;
+        margin-bottom: 8px;
+    }
+
+    @@media (min-width: 576px) {
+        .custom-btn {
+            width: auto;
+            min-width: 100px;
+            margin-bottom: 0;
+        }
+    }
+
+    /* Field Cards */
+    .field-card {
+        background: linear-gradient(145deg, #ffe6f0, #fff0f6);
+        border-radius: 10px;
+        padding: 12px;
+        margin-bottom: 10px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+    }
+
+        .field-card:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(255, 20, 147, 0.15);
+        }
+
+        .field-card .form-label {
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: #d63384;
+            margin-bottom: 6px;
+            display: block;
+        }
+
+        .field-card .form-control,
+        .field-card .form-select,
+        .field-card textarea {
+            border-radius: 8px;
+            border: 1px solid #f0c0d0;
+            padding: 10px;
+            background: #fff0f6;
+            font-size: 0.95rem;
+            width: 100%;
+            flex: 1;
+        }
+
+            .field-card .form-control:focus,
+            .field-card .form-select:focus,
+            .field-card textarea:focus {
+                border-color: #ff5f8f;
+                box-shadow: 0 0 0 0.2rem rgba(255, 95, 143, 0.25);
+            }
+
+    /* Approval fields */
+    .approval-field {
+        display: none;
+    }
+
+    /* Table Container */
+    .table-container {
+        width: 100%;
+        height: calc(100vh - 180px);
+        overflow: hidden;
+        border-radius: 10px;
+        position: relative;
+        margin-top: 10px;
+    }
+
+    .table-scroll-wrapper {
+        width: 100%;
+        height: 100%;
+        overflow: auto;
+        border: 1px solid #e9ecef;
+        border-radius: 10px;
+        background: #fff;
+    }
+
+        .table-scroll-wrapper::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+
+        .table-scroll-wrapper::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 3px;
+        }
+
+        .table-scroll-wrapper::-webkit-scrollbar-thumb {
+            background: #ccc;
+            border-radius: 3px;
+        }
+
+            .table-scroll-wrapper::-webkit-scrollbar-thumb:hover {
+                background: #aaa;
+            }
+
+    /* Table Styles */
+    #submittedDataTable {
+        width: 100%;
+        margin: 0;
+        border-collapse: collapse;
+        font-size: 0.85rem;
+        min-width: 1200px;
+    }
+
+        #submittedDataTable thead {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+            #submittedDataTable thead th {
+                background: linear-gradient(135deg, #ff5f8f, #ff8f6b);
+                color: #fff;
+                padding: 12px 8px;
+                font-weight: 600;
+                font-size: 0.85rem;
+                white-space: nowrap;
+                text-align: center;
+                vertical-align: middle;
+                border: none;
+                position: sticky;
+                top: 0;
+            }
+
+        #submittedDataTable tbody td {
+            padding: 10px 8px;
+            border-bottom: 1px solid #f0f0f0;
+            background: #fff;
+            vertical-align: middle;
+            word-break: break-word;
+            line-height: 1.4;
+            border: none;
+        }
+
+        #submittedDataTable tbody tr:hover td {
+            background-color: #fff9fb;
+        }
+
+    /* Badge Styles */
+    .badge {
+        padding: 4px 8px;
+        font-size: 0.75rem;
+        border-radius: 6px;
+        font-weight: 600;
+        display: inline-block;
+        min-width: 70px;
+        text-align: center;
+    }
+
+    .status-approved {
+        background: linear-gradient(135deg, #28a745, #20c997);
+        color: white;
+    }
+
+    .status-rejected {
+        background: linear-gradient(135deg, #dc3545, #fd7e14);
+        color: white;
+    }
+
+    .status-pending {
+        background: linear-gradient(135deg, #ffc107, #fd7e14);
+        color: white;
+    }
+
+    /* Action Buttons */
+    .action-btns {
+        display: flex;
+        gap: 4px;
+        justify-content: center;
+        flex-wrap: nowrap;
+    }
+
+    .btn-action {
+        padding: 4px 8px;
+        font-size: 0.75rem;
+        border-radius: 4px;
+        min-width: 28px;
+        height: 28px;
+        border: none;
+        color: white;
+        transition: all 0.2s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .btn-edit {
+        background: linear-gradient(135deg, #17a2b8, #20c997);
+    }
+
+    .btn-delete {
+        background: linear-gradient(135deg, #dc3545, #fd7e14);
+    }
+
+    .btn-action:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    /* Responsive Design */
+    @@media (max-width: 575.98px) {
+        .leave-card {
+            width: 100%;
+            border-radius: 0;
+        }
+
+        .leave-header {
+            padding: 14px;
+            font-size: 1.1rem;
+        }
+
+        .leave-body {
+            padding: 12px;
+        }
+
+        .row.g-2 > [class*="col-"] {
+            width: 100%;
+            margin-bottom: 8px;
+        }
+
+        .field-card {
+            padding: 10px;
+            margin-bottom: 8px;
+        }
+
+        .custom-btn,
+        .btn-submit {
+            width: 100%;
+            margin: 4px 0;
+            padding: 10px;
+        }
+
+        .table-container {
+            height: calc(100vh - 200px);
+        }
+
+        .badge {
+            padding: 3px 6px;
+            font-size: 0.7rem;
+            min-width: 60px;
+        }
+    }
+
+    @@media (prefers-color-scheme: dark) {
+        body {
+            background: #121212;
+        }
+
+        .leave-card {
+            background: #1e1e1e;
+        }
+
+        .field-card {
+            background: linear-gradient(145deg, #2a1a1f, #3a2a2f);
+        }
+
+            .field-card .form-control,
+            .field-card .form-select,
+            .field-card textarea {
+                background: #3a2a2f;
+                border-color: #4a3a3f;
+                color: #fff;
+            }
+
+            .field-card .form-label {
+                color: #ff8f6b;
+            }
+
+        #submittedDataTable tbody td {
+            background: #1e1e1e;
+            color: #fff;
+            border-bottom: 1px solid #333;
+        }
+
+        #submittedDataTable tbody tr:hover td {
+            background-color: #2a2a2a;
+        }
+    }
+</style>
+
+<script>
+    // ================= LEAVE APPLICATION MANAGER =================
+    class LeaveApplicationManager {
+        constructor() {
+            this.initializeProperties();
+            this.bindEvents();
+            this.init();
+        }
+
+        // ================= PROPERTIES =================
+        initializeProperties() {
+            // Data storage
+            this.companiesData = [];
+            this.usersData = [];
+            this.leavesData = [];
+            this.allLeaveData = [];
+
+            // UI State
+            this.isEditMode = false;
+
+            // Cache selectors
+            this.selectors = {
+                form: '#LeaveApplication',
+                formContainer: '#formContainer',
+                dataContainer: '#dataContainer',
+                tableBody: '#submittedDataBody',
+                btnAddNew: '#btnAddNew',
+                btnCancel: '#btnCancel'
+            };
+        }
+
+        // ================= INITIALIZATION =================
+        async init() {
+            try {
+                await Promise.all([
+                    this.loadCompanies(),
+                    this.loadUsers(),
+                    this.loadLeaves()
+                ]);
+                await this.loadLeaveData();
+                this.setupDateValidation();
+            } catch (error) {
+                this.showError('Failed to initialize application');
+            }
+        }
+
+        // ================= EVENT BINDING =================
+        bindEvents() {
+            // Form events
+            $(this.selectors.form).on('submit', (e) => this.handleFormSubmit(e));
+            $(this.selectors.btnAddNew).on('click', () => {
+                this.isEditMode = false;
+                this.resetForm();
+                this.showFormView();
+            });
+
+            $(this.selectors.btnCancel).on('click', () => {
+                this.resetForm();
+                this.showTableView();
+            });
+
+            // Form field events
+            $(this.selectors.form).on('reset', () => this.handleFormReset());
+            $(this.selectors.form).on('blur', 'input, select, textarea', (e) => this.validateField(e.target));
+            $('input[name="FromDate"], input[name="Todate"]').on('change', () => this.calculateLeaveDays());
+            $('#Status').on('change', () => this.handleStatusChange());
+        }
+
+        // ================= API INTEGRATION =================
+        async fetchData(url, method = 'GET', data = null) {
+            try {
+                const config = {
+                    type: method,
+                    url: url,
+                    dataType: 'json'
+                };
+
+                if (data && method === 'POST') {
+                    config.contentType = 'application/json; charset=utf-8';
+                    config.data = JSON.stringify(data);
+                } else if (data) {
+                    config.data = data;
+                }
+
+                return await $.ajax(config);
+            } catch (error) {
+                console.error(`API Error (${url}):`, error);
+                throw error;
+            }
+        }
+
+        // ================= DATA LOADING =================
+        async loadCompanies() {
+            try {
+                const data = await this.fetchData('@Url.Action("GETCOMPANY", "Masters")');
+                this.companiesData = data || [];
+                this.populateDropdown('#CompanyID', this.companiesData, 'CompanyID', 'CompanyName');
+            } catch (error) {
+                this.showError('Failed to load companies');
+            }
+        }
+
+        async loadUsers() {
+            try {
+                const data = await this.fetchData('@Url.Action("GETUSERS", "Masters")');
+                this.usersData = data || [];
+                this.populateDropdown('#UserID', this.usersData, 'UserID', 'FullName');
+            } catch (error) {
+                this.showError('Failed to load users');
+            }
+        }
+
+        async loadLeaves() {
+            try {
+                const data = await this.fetchData('@Url.Action("GETLEAVEMASTER", "Masters")');
+                this.leavesData = data || [];
+                this.populateDropdown('#LeaveID', this.leavesData, 'LeaveID', 'LeaveName');
+            } catch (error) {
+                this.showError('Failed to load leave types');
+            }
+        }
+
+        async loadLeaveData() {
+            try {
+                const response = await this.fetchData('@Url.Action("GETLEAVEV", "Employee")');
+                const data = this.extractDataFromResponse(response);
+
+                // Normalize status for all records
+                data.forEach(item => {
+                    item.Status = this.normalizeStatus(item.Status);
+                });
+
+                this.allLeaveData = data;
+                this.renderTable();
+            } catch (error) {
+                this.showError('Failed to load leave data');
+                this.allLeaveData = [];
+                this.renderTable();
+            }
+        }
+
+        extractDataFromResponse(response) {
+            if (Array.isArray(response)) return response;
+            if (response?.data && Array.isArray(response.data)) return response.data;
+            if (response?.records && Array.isArray(response.records)) return response.records;
+            return [];
+        }
+
+        // ================= STATUS HANDLING =================
+        normalizeStatus(status) {
+            if (status === null || status === undefined || status === '') return 'P';
+
+            const statusStr = status.toString().trim().toUpperCase();
+
+            if (['A', 'APPROVED', '1', 'TRUE', 'Y', 'YES'].includes(statusStr)) return 'A';
+            if (['R', 'REJECTED', '2', 'FALSE', 'N', 'NO'].includes(statusStr)) return 'R';
+            if (['P', 'PENDING', '0'].includes(statusStr)) return 'P';
+
+            return 'P';
+        }
+
+        getStatusText(status) {
+            const normalized = this.normalizeStatus(status);
+            switch (normalized) {
+                case 'A': return 'Approved';
+                case 'R': return 'Rejected';
+                case 'P': return 'Pending';
+                default: return 'Pending';
+            }
+        }
+
+        getStatusBadge(status) {
+            const normalized = this.normalizeStatus(status);
+            const text = this.getStatusText(normalized);
+            let cssClass = 'status-pending';
+
+            if (normalized === 'A') cssClass = 'status-approved';
+            else if (normalized === 'R') cssClass = 'status-rejected';
+
+            return `<span class="badge ${cssClass}">${text}</span>`;
+        }
+
+        handleStatusChange() {
+            const status = $('#Status').val();
+            this.toggleApprovalFields(status);
+        }
+
+        toggleApprovalFields(status) {
+            const isApprovedOrRejected = (status === 'A' || status === 'R');
+
+            $('.approval-field').each(function() {
+                const $field = $(this);
+                if (isApprovedOrRejected) {
+                    $field.show();
+
+                    // Set today's date for Approved/Rejected date fields if empty
+                    const fieldName = $field.find('input, textarea').attr('name');
+                    if ((fieldName === 'Approveddate' && status === 'A') ||
+                        (fieldName === 'Rejecteddate' && status === 'R')) {
+                        const $dateField = $field.find('input[type="date"]');
+                        if (!$dateField.val()) {
+                            $dateField.val(new Date().toISOString().split('T')[0]);
+                        }
+                    }
+                } else {
+                    $field.hide();
+                }
+            });
+        }
+
+        // ================= TABLE RENDERING =================
+        renderTable() {
+            const tbody = $(this.selectors.tableBody);
+            tbody.empty();
+
+            if (!this.allLeaveData.length) {
+                this.renderEmptyState();
+                return;
+            }
+
+            this.allLeaveData.forEach((item, index) => {
+                tbody.append(this.createTableRow(item, index));
+            });
+        }
+
+        createTableRow(item, index) {
+            console.log(item)
+            return `
+                <tr data-id="${item.ID}">
+                    <td class="d-none">${item.ID}</td>
+                    <td class="text-nowrap text-center">${index + 1}</td>
+                    <td class="text-nowrap">
+                        <div class="action-btns">
+                            <button class="btn-action btn-edit" data-id="${item.ID}" title="Edit">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn-action btn-delete" data-id="${item.ID}" title="Delete">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </td>
+                    <td class="text-nowrap">${this.getCompanyName(item.CompanyID)}</td>
+                    <td class="text-nowrap">${item.UserFullName || '-'}</td>
+                    <td class="text-nowrap">${this.getLitem.LeaveID)}</td>
+                    <td class="text-nowrap">${item.FromDate || '-'}</td>
+                    <td class="text-nowrap">${item.Todate || '-'}</td>
+                    <td class="text-nowrap">${item.LeaveDays || '0'}</td>
+                    <td class="text-nowrap" title="${item.Reason || ''}">${this.truncateText(item.Reason, 25)}</td>
+                    <td class="text-nowrap">${this.getStatusBadge(item.Status)}</td>
+                    <td class="text-nowrap">${item.Remark || '-'}</td>
+                    <td class="text-nowrap">${item.ApprovedBy || '-'}</td>
+                    <td class="text-nowrap">${item.Approveddate || '-'}</td>
+                    <td class="text-nowrap">${item.Rejecteddate || '-'}</td>
+                    <td class="text-nowrap" hidden>${item.UserID || '-'}</td>
+                </tr>
+            `;
+        }
+
+        renderEmptyState() {
+            $(this.selectors.tableBody).html(`
+                <tr>
+                    <td colspan="15" class="text-center text-muted py-4">
+                        <div class="empty-state">
+                            <i class="fas fa-inbox"></i>
+                            <div class="mt-2">No leave records found</div>
+                        </div>
+                    </td>
+                </tr>
+            `);
+        }
+
+        // ================= FORM HANDLING =================
+        handleFormSubmit(e) {
+            e.preventDefault();
+            if (!this.validateForm()) {
+                this.showError('Please fill all required fields correctly');
+                return;
+            }
+            this.saveLeaveApplication();
+        }
+
+        validateForm() {
+            let isValid = true;
+            $(this.selectors.form).find('.is-invalid').removeClass('is-invalid');
+
+            // Required fields validation
+            $(this.selectors.form).find('[required]').each((_, field) => {
+                if (!$(field).val()?.trim()) {
+                    $(field).addClass('is-invalid');
+                    isValid = false;
+                }
+            });
+
+            // Date validation
+            const fromDate = $('input[name="FromDate"]').val();
+            const toDate = $('input[name="Todate"]').val();
+
+            if (fromDate && toDate && new Date(fromDate) > new Date(toDate)) {
+                $('input[name="Todate"]').addClass('is-invalid');
+                isValid = false;
+            }
+
+            return isValid;
+        }
+
+        validateField(field) {
+            const $field = $(field);
+            const value = $field.val()?.trim();
+            const isRequired = $field.attr('required');
+
+            if (isRequired && !value) {
+                $field.addClass('is-invalid');
+            } else if (value) {
+                $field.removeClass('is-invalid');
+            }
+        }
+
+        prepareFormData() {
+            const formData = $(this.selectors.form).serializeArray();
+            const data = {};
+
+            formData.forEach(item => {
+                if (item.value) data[item.name] = item.value;
+            });
+
+            // Convert numeric fields
+            data.ID = parseInt(data.ID || 0, 10);
+            data.CompanyID = parseInt(data.CompanyID || 0, 10);
+            data.UserID = parseInt(data.UserID || 0, 10);
+            data.LeaveID = parseInt(data.LeaveID || 0, 10);
+
+            // Ensure Status is set (default to Pending)
+            data.Status = data.Status || 'P';
+
+            // Handle dates based on status
+            if (data.Status === 'A') {
+                data.Approveddate = data.Approveddate || new Date().toISOString().split('T')[0];
+                data.Rejecteddate = '';
+            } else if (data.Status === 'R') {
+                data.Rejecteddate = data.Rejecteddate || new Date().toISOString().split('T')[0];
+                data.Approveddate = '';
+            } else {
+                data.Approveddate = '';
+                data.Rejecteddate = '';
+            }
+
+            return data;
+        }
+
+        async saveLeaveApplication() {
+            const data = this.prepareFormData();
+            const isEdit = data.ID > 0;
+
+            this.showLoading(isEdit ? 'Updating...' : 'Saving...');
+
+            try {
+                const response = await this.fetchData('@Url.Action("CREATELEAVEAPP", "Employee")', 'POST', data);
+
+                if (response?.success) {
+                    this.showSuccess(isEdit ? 'Leave updated successfully!' : 'Leave saved successfully!');
+                    this.resetForm();
+                    await this.loadLeaveData();
+                    this.showTableView();
+                } else {
+                    throw new Error(response?.message || 'Save failed');
+                }
+            } catch (error) {
+                this.showError(error.message || 'Failed to save leave application');
+            } finally {
+                this.hideLoading();
+            }
+        }
+
+        // ================= EDIT FUNCTIONALITY =================
+        async handleEdit(e) {
+            const id = $(e.currentTarget).data('id');
+            const item = this.allLeaveData.find(record => record.ID == id);
+
+            if (!item) {
+                this.showError('Record not found');
+                return;
+            }
+
+            this.isEditMode = true;
+            this.populateForm(item);
+            this.showFormView();
+        }
+
+        populateForm(item) {
+            this.resetForm();
+            console.log(item)
+            // Fill basic fields
+            $('input[name="ID"]').val(item.ID || 0);
+            $('#CompanyID').val(item.CompanyID || '');
+            $('#UserID').val(item.UserID || '');
+            $('#LeaveID').val(item.LeaveID || '');
+            $('#FromDate').val(this.formatDateForInput(item.FromDate));
+            $('#Todate').val(this.formatDateForInput(item.Todate));
+            $('#LeaveDays').val(item.LeaveDays || '');
+            $('#Reason').val(item.Reason || '');
+
+            // Set status and handle UI
+            const status = this.normalizeStatus(item.Status);
+            $('#Status').val(status);
+            this.toggleApprovalFields(status);
+
+            // Fill approval fields
+            $('#ApprovedBy').val(item.ApprovedBy || '');
+            $('#Remark').val(item.Remark || '');
+            $('input[name="Approveddate"]').val(this.formatDateForInput(item.Approveddate));
+            $('input[name="Rejecteddate"]').val(this.formatDateForInput(item.Rejecteddate));
+        }
+
+        // ================= DELETE FUNCTIONALITY =================
+        async handleDelete(e) {
+            const id = $(e.currentTarget).data('id');
+            const item = this.allLeaveData.find(record => record.ID == id);
+
+            if (!item) {
+                this.showError('Record not found');
+                return;
+            }
+
+            const result = await Swal.fire({
+                title: 'Delete Leave Application?',
+                html: `
+                    <div class="text-center">
+                        <p>This action <b>cannot be undone</b>.</p>
+                        <div class="alert alert-info mt-2">
+                            <strong>User:</strong> ${this.getUserName(item.UserID)}<br>
+                            <strong>From:</strong> ${item.FromDate || '-'}<br>
+                            <strong>To:</strong> ${item.Todate || '-'}
+                        </div>
+                    </div>
+                `,
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#f15e8c',
+                cancelButtonColor: '#6c757d',
+                confirmButtonText: 'Yes, delete it!',
+                cancelButtonText: 'Cancel',
+                reverseButtons: true
+            });
+
+            if (!result.isConfirmed) return;
+
+            try {
+                const response = await this.fetchData('@Url.Action("DeleteLeave", "Employee")', 'POST', { id });
+
+                if (response?.success) {
+                    this.showSuccess('Leave application deleted successfully');
+                    await this.loadLeaveData();
+                } else {
+                    throw new Error(response?.message || 'Delete failed');
+                }
+            } catch (error) {
+                this.showError(error.message || 'Failed to delete leave application');
+            }
+        }
+
+        // ================= VIEW MANAGEMENT =================
+        showFormView() {
+            $(this.selectors.formContainer).removeClass('d-none');
+            $(this.selectors.dataContainer).addClass('d-none');
+            window.scrollTo(0, 0);
+        }
+
+        showTableView() {
+            $(this.selectors.dataContainer).removeClass('d-none');
+            $(this.selectors.formContainer).addClass('d-none');
+            window.scrollTo(0, 0);
+        }
+
+        // ================= UTILITY FUNCTIONS =================
+        populateDropdown(selector, data, valueField, textField) {
+            const $dropdown = $(selector);
+            $dropdown.empty().append('<option value="">Select...</option>');
+
+            data.forEach(item => {
+                $dropdown.append(`<option value="${item[valueField]}">${item[textField]}</option>`);
+            });
+        }
+
+      formatDateForInput(dateString) {
+            if (!dateString) return '';
+
+            // Handle default invalid SQL date
+            if (dateString === '01-01-1900') return '';
+
+            try {
+                // If already ISO or YYYY-MM-DD
+                if (/^\d{4}-\d{2}-\d{2}/.test(dateString)) {
+                    return dateString.substring(0, 10);
+                }
+
+                // Handle DD-MM-YYYY or DD/MM/YYYY
+                if (/^\d{2}[-/]\d{2}[-/]\d{4}$/.test(dateString)) {
+                    const parts = dateString.split(/[-/]/);
+                    const day = parts[0];
+                    const month = parts[1];
+                    const year = parts[2];
+                    return `${year}-${month}-${day}`;
+                }
+
+                // Try normal Date parsing (fallback)
+                const date = new Date(dateString);
+                if (!isNaN(date.getTime())) {
+                    return date.toISOString().split('T')[0];
+                }
+
+                return '';
+            } catch (error) {
+                return '';
+            }
+      }
+
+        truncateText(text, maxLength) {
+            if (!text || text.length <= maxLength) return text || '-';
+            return text.substring(0, maxLength - 3) + '...';
+        }
+
+        getCompanyName(id) {
+            const company = this.companiesData.find(c => c.CompanyID == id);
+            return company?.CompanyName || id || '-';
+        }
+
+        getUserName(id) {
+            const user = this.usersData.find(u => u.UserID == id);
+            return user?.FullName || id || '-';
+        }
+
+        getLeaveName(id) {
+            const leave = this.leavesData.find(l => l.LeaveID == id);
+            return leave?.LeaveName || id || '-';
+        }
+
+        setupDateValidation() {
+            $('input[name="FromDate"]').on('change', () => {
+                const toDate = $('input[name="Todate"]');
+                const fromDate = $('input[name="FromDate"]').val();
+
+                if (fromDate && toDate.val() && new Date(fromDate) > new Date(toDate.val())) {
+                    toDate.val('');
+                }
+            });
+        }
+
+        calculateLeaveDays() {
+            const from = $('input[name="FromDate"]').val();
+            const to = $('input[name="Todate"]').val();
+
+            if (!from || !to) return;
+
+            const fromDate = new Date(from);
+            const toDate = new Date(to);
+            const diff = Math.ceil((toDate - fromDate) / (1000 * 60 * 60 * 24)) + 1;
+
+            const $leaveDays = $('input[name="LeaveDays"]');
+            if (!$leaveDays.data('user-modified')) {
+                $leaveDays.val(diff);
+            }
+        }
+
+        handleFormReset() {
+            this.resetForm();
+        }
+
+        resetForm() {
+            $(this.selectors.form)[0].reset();
+            $(this.selectors.form).find('.is-invalid').removeClass('is-invalid');
+            $('input[name="ID"]').val(0);
+            $('input[name="LeaveDays"]').data('user-modified', false);
+            $('.approval-field').hide();
+        }
+
+        // ================= UI UTILITIES =================
+        showLoading(message = 'Loading...') {
+            Swal.fire({
+                title: message,
+                allowOutsideClick: false,
+                didOpen: () => Swal.showLoading()
+            });
+        }
+
+        hideLoading() {
+            Swal.close();
+        }
+
+        showSuccess(message) {
+            Swal.fire({
+                icon: 'success',
+                title: message,
+                toast: true,
+                position: 'top-end',
+                showConfirmButton: false,
+                timer: 3000
+            });
+        }
+
+        showError(message) {
+            Swal.fire({
+                icon: 'error',
+                title: 'Error',
+                text: message,
+                toast: true,
+                position: 'top-end',
+                showConfirmButton: false,
+                timer: 3000
+            });
+        }
+    }
+
+    // ================= INITIALIZE APPLICATION =================
+    $(document).ready(function () {
+        window.leaveAppManager = new LeaveApplicationManager();
+
+        // Add table action handlers
+        $(document).on('click', '.btn-edit', (e) => window.leaveAppManager.handleEdit(e));
+        $(document).on('click', '.btn-delete', (e) => window.leaveAppManager.handleDelete(e));
+    });
+</script>

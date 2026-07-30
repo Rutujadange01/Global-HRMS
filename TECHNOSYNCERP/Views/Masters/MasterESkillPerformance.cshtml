@@ -1,0 +1,2251 @@
+﻿<section id="MasterSection">
+    <div class="container-fluid py-2 py-md-2">
+        <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+            <!-- Header with gradient (same as Shift Roster) -->
+            <div class="card-header bg-gradient-primary text-white py-2" style="background: linear-gradient(135deg, #f15e8c 0%, #fdac64 100%);">
+                <div class="row g-2 align-items-center">
+                    <div class="col-12 col-md-6">
+                        <div class="d-flex align-items-center">
+                            <div class="icon-container bg-white bg-opacity-25 rounded-circle p-2 me-2">
+                                <i class="bi bi-bar-chart-steps fs-5"></i>
+                            </div>
+                            <div class="d-flex flex-column">
+                                <h2 class="h5 mb-0 fw-bold text-truncate">Skill Performance Master</h2>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- List View (Default) -->
+            <div id="listView" class="card-body p-2 p-md-3">
+                <!-- Search Bar and Add Button -->
+                <div class="row g-2 mb-3 align-items-center">
+                    <div class="col-12 col-md-6">
+                        <div class="input-group input-group-sm">
+                            <span class="input-group-text bg-light border-end-0">
+                                <i class="bi bi-search text-muted"></i>
+                            </span>
+                            <input type="text" id="searchSkill" class="form-control form-control-sm border-start-0" placeholder="Search in current data...">
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6 d-flex justify-content-md-end">
+                        <button id="btnAddSkill" class="btn btn-orange btn-sm">
+                            <i class="bi bi-plus-circle me-1"></i> <span class="d-none d-sm-inline">Add</span>
+                            <span class="d-inline d-sm-none">Add New</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Skill Performance Grid with horizontal scroll -->
+                <div class="table-responsive skillperformance-table-scroll">
+                    <table class="table table-hover table-sm align-middle mb-0" id="skillMainTable">
+                        <thead class="table-light sticky-top">
+                            <tr>
+                                <th class="text-center">SR NO</th>
+                                <th class="text-center">ACTIONS</th>
+                                <th>Company</th>
+                                <th>Branch</th>
+                                <th>Employee</th>
+                                <th>Skill Name</th>
+                                <th>Category</th>
+                                <th>Level</th>
+                                <th>Experiance (yrs)</th>
+                                <th>Performance Score</th>
+                                <th>Quality Rating</th>
+                                <th>Productivity</th>
+                                <th>Completion Rate</th>
+                                <th>Efficiency</th>
+                                <th>Timeliness</th>
+                                <th>Assessment Date</th>
+                                <th>Review Period</th>
+                                <th hidden>Review Period</th>
+                                <th>Review Year</th>
+                                <th>Certifications</th>
+                                <th>Projects</th>
+                                <th>Approved</th>
+                                <th>Status</th>
+                                <th>Manager Remarks</th>
+                                <th>Self Remarks</th>
+                                <th>Improvement Areas</th>
+                            </tr>
+                        </thead>
+                        <tbody id="skillTableBody">
+                            <!-- Data will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- No Data Message -->
+                <div id="noSkillDataMessage" class="text-center py-5 d-none">
+                    <i class="bi bi-bar-chart-steps text-muted" style="font-size: 3rem;"></i>
+                    <h5 class="text-muted mt-3">No skill performance records found</h5>
+                    <p class="text-muted">Click "Add" to create a new skill performance entry</p>
+                </div>
+            </div>
+
+            <!-- Form View (Hidden by default) -->
+            <div id="skillFormView" class="card-body p-2 p-md-3 mb-5 d-none">
+                <form id="skillPerformanceForm">
+                    <!-- Hidden Fields -->
+                    <input type="hidden" id="SkillPID" name="SkillPID" value="">
+                    <!-- Row 1 -->
+                    <div class="row g-3 mb-2">
+                        <div class="col-12 col-md-3">
+                            <label class="form-label small fw-semibold mb-1">
+                                <span class="text-danger">*</span> Company
+                            </label>
+                            <select id="CompanyID" class="form-select form-select-sm" required>
+                                <option value="">-- Select Company --</option>
+                            </select>
+                        </div>
+                        <div class="col-12 col-md-3">
+                            <label class="form-label small fw-semibold mb-1">
+                                <span class="text-danger">*</span> Branch
+                            </label>
+                            <select id="BranchID" class="form-select form-select-sm">
+                                <option value="">-- Select Branch --</option>
+                            </select>
+                        </div>
+
+                        <div class="col-12 col-md-3">
+                            <label class="form-label small fw-semibold mb-1">
+                                <span class="text-danger">*</span> Employee
+                            </label>
+                            <select id="Username" class="form-select form-select-sm" required>
+                                <option value="">-- Select Employee --</option>
+                            </select>
+                            <input type="hidden" id="UserID">
+                        </div>
+                        <div class="col-12 col-md-3">
+                            <label class="form-label small fw-semibold mb-1">
+                                <span class="text-danger">*</span> Review Year
+                            </label>
+                            <select id="ReviewYear" class="form-select form-select-sm" required>
+                                <option value="">-- Select Year --</option>
+                            </select>
+                        </div>
+
+                        <div class="col-12 col-md-3">
+                            <label class="form-label small fw-semibold mb-1">
+                                <span class="text-danger">*</span> Review Period
+                            </label>
+                            <select id="ReviewPeriod" class="form-select form-select-sm" required>
+                                <option value="">-- Select Period --</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Row 2 -->
+                    <div class="row g-3 mb-2">
+                        <div class="col-12 col-md-3">
+                            <label class="form-label small fw-semibold mb-1">
+                                <span class="text-danger">*</span> Skill Name
+                            </label>
+                            <input type="text" class="form-control form-control-sm" id="SkillName" maxlength="100" placeholder="Enter skill name" required>
+                        </div>
+
+                        <div class="col-12 col-md-3">
+                            <label class="form-label small fw-semibold mb-1">Skill Category</label>
+                            <select id="SkillCategoryName" class="form-select form-select-sm">
+                                <option value="">-- Select Category --</option>
+                                <option value="Frontend">Frontend</option>
+                                <option value="Backend">Backend</option>
+                                <option value="Database">Database</option>
+                                <option value="Leadership">Leadership</option>
+                                <option value="Soft Skills">Soft Skills</option>
+                            </select>
+                        </div>
+
+                        <div class="col-12 col-md-3">
+                            <label class="form-label small fw-semibold mb-1">Skill Level</label>
+                            <select id="SkillLevelName" class="form-select form-select-sm">
+                                <option value="">-- Select Level --</option>
+                                <option value="Beginner">Beginner</option>
+                                <option value="Intermediate">Intermediate</option>
+                                <option value="Advanced">Advanced</option>
+                                <option value="Expert">Expert</option>
+                            </select>
+                        </div>
+                        <div class="col-12 col-md-3">
+                            <label class="form-label small fw-semibold mb-1">Experiance (years)</label>
+                            <input type="number" step="0.5" min="0" class="form-control form-control-sm" id="SkillProficiencyYears" placeholder="Years of experience">
+                        </div>
+                    </div>
+
+                    <!-- Row 3 -->
+                    <div class="row g-3 mb-2">
+                        <div class="col-12 col-md-3">
+                            <label class="form-label small fw-semibold mb-1">Certifications</label>
+                            <input type="text" class="form-control form-control-sm" id="Certifications" maxlength="200" placeholder="e.g., AWS, PMP">
+                        </div>
+                        <div class="col-12 col-md-3">
+                            <label class="form-label small fw-semibold mb-1">Projects Worked</label>
+                            <input type="text" class="form-control form-control-sm" id="ProjectsWorked" placeholder="Project names">
+                        </div>
+                    </div>
+
+                    <!-- Row 4 -->
+                    <div class="row g-3 mb-2">
+                        <div class="col-12 col-md-3">
+                            <input type="number" step="0.01" min="0" max="100" class="form-control form-control-sm" id="PerformanceScore" placeholder="0-100">
+                        </div>
+                        <div class="col-12 col-md-3">
+                            <input type="number" step="0.1" min="0" max="5" class="form-control form-control-sm" id="QualityRating" placeholder="1-5">
+                        </div>
+                        <div class="col-12 col-md-3">
+                            <input type="number" step="0.1" class="form-control form-control-sm" id="ProductivityScore" placeholder="0-100">
+                        </div>
+                        <div class="col-12 col-md-3">
+                            <input type="number" step="0.1" class="form-control form-control-sm" id="ProjectCompletionRate" placeholder="0-100">
+                        </div>
+                    </div>
+
+                    <!-- Row 6 -->
+                    <div class="row g-3 mb-2">
+                        <div class="col-12 col-md-3">
+                            <input type="number" step="0.1" class="form-control form-control-sm" id="EfficiencyRating" placeholder="0-5">
+                        </div>
+                        <div class="col-12 col-md-3">
+                            <input type="number" step="0.1" class="form-control form-control-sm" id="TimelinessScore" placeholder="0-100">
+                        </div>
+                        <div class="col-12 col-md-3">
+                            <label class="form-label small fw-semibold mb-1">Approval Status</label>
+                            <div class="form-check form-switch mt-2">
+                                <input class="form-check-input" type="checkbox" role="switch" id="IsApproved" checked>
+                                <label class="form-check-label small ms-2" for="IsApproved">
+                                    <span class="switch-label-off"></span>
+                                    <span class="switch-label-on"></span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-md-3">
+                            <label class="form-label small fw-semibold mb-1">Record Status</label>
+                            <div class="form-check form-switch mt-2">
+                                <input class="form-check-input" type="checkbox" role="switch" id="IsActive" checked>
+                                <label class="form-check-label small ms-2" for="IsActive">
+                                    <span class="switch-label-off"></span>
+                                    <span class="switch-label-on"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Row 8 - Status switches -->
+                    <div class="row g-3 mb-3">
+                        <div class="col-12 col-md-3">
+                            <label class="form-label small fw-semibold mb-1">Improvement Areas</label>
+                            <input type="text" class="form-control form-control-sm" id="ImprovementAreas" maxlength="200" placeholder="Areas to improve">
+                        </div>
+                        <div class="col-12 col-md-4">
+                            <label class="form-label small fw-semibold mb-1">Manager Remarks</label>
+                            <textarea class="form-control form-control-sm" id="ManagerRemarks" rows="1" maxlength="250" placeholder="Manager's feedback"></textarea>
+                        </div>
+                        <div class="col-12 col-md-4">
+                            <label class="form-label small fw-semibold mb-1">Self Remarks</label>
+                            <textarea class="form-control form-control-sm" id="SelfRemarks" rows="1" maxlength="250" placeholder="Self assessment"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Buttons -->
+                    <div class="d-flex justify-content-end gap-2  border-top">
+                        <button type="button" id="btnCancelSkill" class="btn btn-outline-orange px-4">
+                            <i class="bi bi-x-circle me-1"></i> Cancel
+                        </button>
+                        <button type="button" id="btnResetSkill" class="btn btn-orange px-4">
+                            <i class="bi bi-arrow-counterclockwise me-1"></i> Reset
+                        </button>
+                        <button type="submit" id="btnSaveSkill" class="btn btn-orange px-4">
+                            <i class="bi bi-save me-1"></i> Save
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Toast -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index:9999">
+        <div id="skillSuccessToast" class="toast align-items-center text-bg-success border-0 shadow-lg" role="alert">
+            <div class="d-flex">
+                <div class="toast-body fw-semibold" id="skillToastMsg">✅ Skill performance saved successfully</div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    /* ===== EXACT SHIFT ROSTER STYLING FOR SKILL PERFORMANCE ===== */
+    /* ===== SKILL PERFORMANCE - STARS & SWITCHES 2 PER ROW ON MOBILE ===== */
+    @@media (max-width: 768px) {
+        /* Star ratings - 2 per row */
+        #MasterSection .row.g-3.mb-2 {
+            display: flex !important;
+            flex-direction: row !important;
+            flex-wrap: wrap !important;
+            gap: 10px !important;
+        }
+
+            #MasterSection .row.g-3.mb-2 .col-12.col-md-3 {
+                flex: 0 0 calc(50% - 10px) !important;
+                width: calc(50% - 10px) !important;
+                min-width: 0 !important;
+            }
+        /* Switches row - 2 per row */
+        #MasterSection .row.g-3.mb-3 {
+            display: flex !important;
+            flex-direction: row !important;
+            flex-wrap: wrap !important;
+            gap: 10px !important;
+            align-items: center !important;
+        }
+
+            #MasterSection .row.g-3.mb-3 .col-12.col-md-3 {
+                flex: 0 0 calc(50% - 10px) !important;
+                width: calc(50% - 10px) !important;
+                min-width: 0 !important;
+            }
+        /* Form switch inline */
+        #MasterSection .form-switch {
+            display: flex !important;
+            align-items: center !important;
+            white-space: nowrap !important;
+        }
+        /* Star rating container */
+        .star-rating-wrapper {
+            width: 100% !important;
+        }
+
+        .star-rating {
+            display: inline-flex !important;
+            flex-wrap: nowrap !important;
+        }
+    }
+
+    @@media (max-width: 480px) {
+        #MasterSection .row.g-3.mb-2 .col-12.col-md-3 {
+            flex: 0 0 calc(50% - 5px) !important;
+            width: calc(50% - 5px) !important;
+        }
+
+        #MasterSection .row.g-3.mb-3 .col-12.col-md-3 {
+            flex: 0 0 calc(50% - 5px) !important;
+            width: calc(50% - 5px) !important;
+        }
+
+        .star-rating .bi {
+            font-size: 11px !important;
+        }
+
+        .form-check-label {
+            font-size: 10px !important;
+        }
+
+        .rating-value {
+            font-size: 9px !important;
+        }
+    }
+
+    :root {
+        /* Color Theme - EXACT same as Shift Roster */
+        --primary: #f15e8c;
+        --secondary: #fdac64;
+        --accent: #f15e8c;
+        --background: #FEFEFE;
+        --card-bg: #FFFFFF;
+        --text-primary: #3f4752;
+        --text-secondary: #6c757d;
+        --border: #e2e8f0;
+        --shadow: rgba(63, 71, 82, 0.08);
+        --hover: #f15e8c;
+        /* Gradients - EXACT same */
+        --gradient-primary: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+        --gradient-accent: linear-gradient(135deg, var(--accent) 0%, var(--secondary) 100%);
+        --gradient-light: linear-gradient(135deg, rgba(253, 172, 100, 0.1) 0%, rgba(252, 144, 110, 0.1) 100%);
+        /* Shadows - EXACT same */
+        --shadow-sm: 0 2px 8px var(--shadow);
+        --shadow-md: 0 4px 12px var(--shadow);
+        --shadow-lg: 0 8px 24px var(--shadow);
+        --shadow-inner: inset 0 2px 4px rgba(0, 0, 0, 0.06);
+        /* Transitions - EXACT same */
+        --transition-fast: all 0.2s ease;
+        --transition-normal: all 0.3s ease;
+        --transition-slow: all 0.4s ease;
+        /* Border Radius - EXACT same */
+        --radius-sm: 0.375rem;
+        --radius-md: 0.5rem;
+        --radius-lg: 0.75rem;
+        --radius-xl: 1rem;
+    }
+
+    #MasterSection .card {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow-lg);
+        transition: var(--transition-normal);
+    }
+
+    #MasterSection .list-body {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+    }
+
+        #MasterSection .list-body .table-wrapper {
+            flex: 1;
+            min-height: 0;
+        }
+
+        #MasterSection .list-body .table-responsive {
+            height: 100%;
+            overflow-y: auto;
+            overflow-x: auto;
+        }
+
+    #MasterSection .form-body {
+        flex: 1;
+        overflow: visible;
+        max-height: none;
+    }
+
+    #MasterSection .container-fluid {
+        height: 100%;
+    }
+
+    #MasterSection .card:hover {
+        box-shadow: var(--shadow-lg), 0 12px 32px rgba(0, 0, 0, 0.1);
+    }
+
+    #MasterSection .card-body {
+        flex: 1;
+        background: var(--background);
+    }
+
+    /* ===== HEADER STYLES - EXACT same ===== */
+    .card-header.bg-gradient-primary {
+        background: var(--gradient-primary) !important;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        box-shadow: 0 4px 12px rgba(253, 172, 100, 0.2);
+        transition: var(--transition-normal);
+    }
+
+    .card-header:hover {
+        background: var(--gradient-accent) !important;
+    }
+
+    .icon-container {
+        background: rgba(255, 255, 255, 0.2) !important;
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        transition: var(--transition-fast);
+    }
+
+        .icon-container:hover {
+            background: rgba(255, 255, 255, 0.3) !important;
+            transform: translateY(-1px);
+        }
+
+    /* ===== BUTTON STYLES - EXACT same as Shift Roster ===== */
+    .btn-orange {
+        background: var(--primary) !important;
+        border: 1px solid var(--primary) !important;
+        color: white !important;
+        font-weight: 600;
+        padding: 0.375rem 1rem;
+        border-radius: var(--radius-md);
+        transition: var(--transition-fast);
+        box-shadow: var(--shadow-sm);
+    }
+
+        .btn-orange:hover {
+            background: var(--hover) !important;
+            border-color: var(--hover) !important;
+            color: white !important;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+    .btn-outline-orange {
+        color: var(--primary) !important;
+        border: 2px solid var(--primary) !important;
+        background: transparent;
+        font-weight: 600;
+        padding: 0.375rem 1rem;
+        border-radius: var(--radius-md);
+        transition: var(--transition-fast);
+    }
+
+        .btn-outline-orange:hover {
+            background: var(--primary) !important;
+            color: white !important;
+            border-color: var(--primary) !important;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-sm);
+        }
+
+    /* ===== TABLE STYLES - EXACT same structure as Shift Roster ===== */
+    .table-responsive {
+        overflow-x: auto !important;
+        overflow-y: auto !important;
+        -webkit-overflow-scrolling: touch;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        margin-top: 10px;
+        max-height: 700px;
+    }
+
+    #skillMainTable {
+        width: 100%;
+        table-layout: auto;
+        min-width: 2800px;
+        border-collapse: separate;
+        border-spacing: 0;
+    }
+
+        #skillMainTable th {
+            background: linear-gradient(to bottom, #f8fafc, #f1f5f9) !important;
+            color: var(--text-primary);
+            font-weight: 700;
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border-bottom: 2px solid var(--border);
+            padding: 0.6rem 0.4rem !important;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            backdrop-filter: blur(10px);
+            white-space: nowrap !important;
+            overflow: hidden !important;
+            text-overflow: ellipsis !important;
+            text-align: center;
+        }
+
+        #skillMainTable td {
+            padding: 1.2rem 0.9rem !important;
+            border-bottom: 1px solid var(--border);
+            vertical-align: middle;
+            transition: var(--transition-fast);
+            white-space: nowrap !important;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            text-align: center;
+            font-size: 1.0rem;
+        }
+
+            /* Column widths for Skill Performance - optimized for content */
+            #skillMainTable th:nth-child(1), #skillMainTable td:nth-child(1) {
+                width: 70px;
+                min-width: 70px;
+                max-width: 70px;
+            }
+            /* SR NO */
+            #skillMainTable th:nth-child(2), #skillMainTable td:nth-child(2) {
+                width: 100px;
+                min-width: 100px;
+                max-width: 100px;
+            }
+            /* ACTIONS */
+            #skillMainTable th:nth-child(3), #skillMainTable td:nth-child(3) {
+                width: 150px;
+                min-width: 200px;
+                max-width: 200px;
+            }
+            /* Employee */
+            #skillMainTable th:nth-child(4), #skillMainTable td:nth-child(4) {
+                width: 130px;
+                min-width: 130px;
+                max-width: 130px;
+            }
+            #skillMainTable th:nth-child(5), #skillMainTable td:nth-child(5) {
+                width: 130px;
+                min-width: 200px;
+                max-width: 200px;
+            }
+            /* Skill Name */
+            #skillMainTable th:nth-child(6), #skillMainTable td:nth-child(6) {
+                width: 120px;
+                min-width: 120px;
+                max-width: 120px;
+            }
+            /* Category */
+            #skillMainTable th:nth-child(7), #skillMainTable td:nth-child(7) {
+                width: 100px;
+                min-width: 100px;
+                max-width: 100px;
+            }
+            /* Level */
+            #skillMainTable th:nth-child(8), #skillMainTable td:nth-child(8) {
+                width: 120px;
+                min-width: 120px;
+                max-width: 120px;
+            }
+            /* Proficiency */
+            #skillMainTable th:nth-child(9), #skillMainTable td:nth-child(9) {
+                width: 130px;
+                min-width: 130px;
+                max-width: 130px;
+            }
+            /* Performance Score */
+            #skillMainTable th:nth-child(10), #skillMainTable td:nth-child(10) {
+                width: 120px;
+                min-width: 120px;
+                max-width: 120px;
+            }
+            /* Quality Rating */
+            #skillMainTable th:nth-child(11), #skillMainTable td:nth-child(11) {
+                width: 120px;
+                min-width: 120px;
+                max-width: 120px;
+            }
+            /* Productivity */
+            #skillMainTable th:nth-child(12), #skillMainTable td:nth-child(12) {
+                width: 130px;
+                min-width: 130px;
+                max-width: 130px;
+            }
+            /* Completion Rate */
+            #skillMainTable th:nth-child(13), #skillMainTable td:nth-child(13) {
+                width: 120px;
+                min-width: 120px;
+                max-width: 120px;
+            }
+            /* Efficiency */
+            #skillMainTable th:nth-child(14), #skillMainTable td:nth-child(14) {
+                width: 120px;
+                min-width: 120px;
+                max-width: 120px;
+            }
+            /* Timeliness */
+            #skillMainTable th:nth-child(15), #skillMainTable td:nth-child(15) {
+                width: 130px;
+                min-width: 130px;
+                max-width: 130px;
+            }
+            /* Assessment Date */
+            #skillMainTable th:nth-child(16), #skillMainTable td:nth-child(16) {
+                width: 120px;
+                min-width: 120px;
+                max-width: 120px;
+            }
+            /* Review Period */
+            #skillMainTable th:nth-child(17), #skillMainTable td:nth-child(17) {
+                width: 100px;
+                min-width: 120px;
+                max-width: 100px;
+            }
+            /* Review Year */
+            #skillMainTable th:nth-child(18), #skillMainTable td:nth-child(18) {
+                width: 130px;
+                min-width: 130px;
+                max-width: 130px;
+            }
+            /* Certifications */
+            #skillMainTable th:nth-child(19), #skillMainTable td:nth-child(19) {
+                width: 120px;
+                min-width: 120px;
+                max-width: 120px;
+            }
+            /* Projects */
+            #skillMainTable th:nth-child(20), #skillMainTable td:nth-child(20) {
+                width: 100px;
+                min-width: 100px;
+                max-width: 100px;
+            }
+            /* Approved */
+            #skillMainTable th:nth-child(21), #skillMainTable td:nth-child(21) {
+                width: 100px;
+                min-width: 100px;
+                max-width: 100px;
+            }
+            /* Status */
+            #skillMainTable th:nth-child(22), #skillMainTable td:nth-child(22) {
+                width: 180px;
+                min-width: 180px;
+                max-width: 180px;
+                white-space: normal;
+                word-break: break-word;
+            }
+            /* Manager Remarks */
+            #skillMainTable th:nth-child(23), #skillMainTable td:nth-child(23) {
+                width: 150px;
+                min-width: 150px;
+                max-width: 150px;
+                white-space: normal;
+                word-break: break-word;
+            }
+            /* Self Remarks */
+            #skillMainTable th:nth-child(24), #skillMainTable td:nth-child(24) {
+                width: 180px;
+                min-width: 180px;
+                max-width: 180px;
+                white-space: normal;
+                word-break: break-word;
+            }
+    /* Improvement Areas */
+
+    /* Hover effects */
+    .table-hover tbody tr {
+        transition: var(--transition-fast);
+    }
+
+        .table-hover tbody tr:hover {
+            background: var(--gradient-light) !important;
+            transform: translateX(2px);
+            box-shadow: inset 4px 0 0 var(--primary);
+        }
+
+    /* Action buttons container */
+    .action-btn-container {
+        display: flex;
+        gap: 5px;
+        justify-content: center;
+        white-space: nowrap;
+    }
+
+    .action-btn {
+        width: 28px;
+        height: 28px;
+        padding: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 2px;
+        border-radius: var(--radius-md);
+        border: 1px solid var(--border);
+        background: var(--background);
+        color: var(--text-secondary);
+        transition: var(--transition-fast);
+        flex-shrink: 0;
+    }
+
+        .action-btn:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-sm);
+        }
+
+    /* Status badges for Skill Performance */
+    .status-badge {
+        display: inline-block !important;
+        padding: 4px 10px;
+        font-size: 12px;
+        font-weight: 700;
+        border-radius: 20px;
+        min-width: 80px;
+        text-align: center;
+        letter-spacing: 0.5px;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        white-space: nowrap !important;
+    }
+
+    .status-active {
+        background: linear-gradient(135deg, #4ade80, #22c55e);
+        color: #064e3b;
+    }
+
+    .status-inactive {
+        background: linear-gradient(135deg, #fca5a5, #f87171);
+        color: #7f1d1d;
+    }
+
+    .status-approved {
+        background: linear-gradient(135deg, #4ade80, #22c55e);
+        color: #064e3b;
+        padding: 4px 10px;
+        border-radius: 20px;
+        font-weight: 700;
+        font-size: 12px;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    .status-pending {
+        background: linear-gradient(135deg, #fca5a5, #f87171);
+        color: #7f1d1d;
+        padding: 4px 10px;
+        border-radius: 20px;
+        font-weight: 700;
+        font-size: 12px;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    .level-badge {
+        background: var(--gradient-light);
+        color: var(--text-primary);
+        font-weight: 600;
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        display: inline-block;
+        min-width: 80px;
+        text-align: center;
+        border: 1px solid var(--border);
+    }
+
+    /* ===== FORM STYLES - EXACT same as Shift Roster ===== */
+    .form-control, .form-select {
+        border: 2px solid var(--border);
+        border-radius: var(--radius-md);
+        padding: 0.5rem 0.75rem;
+        font-size: 0.875rem;
+        transition: var(--transition-fast);
+        background: var(--card-bg);
+        color: var(--text-primary);
+    }
+
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(253, 172, 100, 0.2);
+            outline: none;
+            transform: translateY(-1px);
+        }
+
+    .form-label {
+        color: var(--text-primary);
+        font-weight: 600;
+        font-size: 0.875rem;
+    }
+
+    /* ===== SWITCH STYLES - EXACT same as Shift Roster ===== */
+    .form-switch .form-check-input {
+        height: 1.5rem;
+        width: 3rem;
+        background-color: var(--border);
+        border: 2px solid var(--border);
+        cursor: pointer;
+        transition: var(--transition-normal);
+    }
+
+        .form-switch .form-check-input:checked {
+            background-color: var(--primary);
+            border-color: var(--primary);
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='white'/%3e%3c/svg%3e");
+        }
+
+    .switch-label-off {
+        color: var(--text-secondary);
+        font-weight: 500;
+    }
+
+    .switch-label-on {
+        color: var(--primary);
+        font-weight: 600;
+        display: none;
+    }
+
+    .form-check-input:checked ~ .form-check-label .switch-label-off {
+        display: none;
+    }
+
+    .form-check-input:checked ~ .form-check-label .switch-label-on {
+        display: inline;
+    }
+
+    /* ===== CUSTOM SCROLLBAR - EXACT same ===== */
+    .table-responsive::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+    }
+
+    .table-responsive::-webkit-scrollbar-track {
+        background: var(--background);
+        border-radius: 10px;
+    }
+
+    .table-responsive::-webkit-scrollbar-thumb {
+        background: linear-gradient(to bottom, var(--primary), var(--secondary));
+        border-radius: 10px;
+        border: 2px solid var(--background);
+    }
+
+        .table-responsive::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(to bottom, var(--secondary), var(--accent));
+        }
+
+    /* ===== NO DATA MESSAGE ===== */
+    #noSkillDataMessage i {
+        color: var(--border);
+        font-size: 4rem;
+        opacity: 0.7;
+    }
+
+    #noSkillDataMessage h5 {
+        color: var(--text-secondary);
+        font-weight: 600;
+    }
+
+    #noSkillDataMessage p {
+        color: var(--text-secondary);
+        font-size: 0.875rem;
+    }
+
+    /* ===== SEARCH INPUT - EXACT same ===== */
+    .input-group {
+        border-radius: var(--radius-md);
+        overflow: hidden;
+        box-shadow: var(--shadow-sm);
+        transition: var(--transition-fast);
+    }
+
+        .input-group:focus-within {
+            box-shadow: var(--shadow-md);
+            transform: translateY(-1px);
+        }
+
+    .input-group-text {
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        color: var(--text-secondary);
+        padding: 0.375rem 0.75rem;
+    }
+
+    /* ===== FORM VALIDATION ===== */
+    .form-control.is-invalid,
+    .form-select.is-invalid {
+        border-color: #dc3545;
+        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' width='12' height='12' fill='none' stroke='%23dc3545'%3e%3ccircle cx='6' cy='6' r='4.5'/%3e%3cpath stroke-linejoin='round' d='M5.8 3.6h.4L6 6.5z'/%3e%3ccircle cx='6' cy='8.2' r='.6' fill='%23dc3545' stroke='none'/%3e%3c/svg%3e");
+        background-repeat: no-repeat;
+        background-position: right calc(0.375em + 0.125rem) center;
+        background-size: calc(0.75em + 0.25rem) calc(0.75em + 0.25rem);
+    }
+
+    .invalid-feedback {
+        color: #dc3545;
+        font-size: 0.75rem;
+        margin-top: 0.25rem;
+    }
+
+    /* ===== ANIMATIONS ===== */
+    @@keyframes highlightPulse {
+        0% {
+            background-color: rgba(253, 172, 100, 0.1);
+        }
+
+        50% {
+            background-color: rgba(253, 172, 100, 0.2);
+        }
+
+        100% {
+            background-color: rgba(253, 172, 100, 0.1);
+        }
+    }
+
+    .highlight {
+        background-color: rgba(253, 172, 100, 0.3);
+        color: var(--text-primary);
+        font-weight: 700;
+        border-radius: 2px;
+        padding: 0 2px;
+    }
+
+    .search-match-row {
+        background-color: rgba(253, 172, 100, 0.1);
+        border-left: 4px solid var(--primary) !important;
+        animation: highlightPulse 1.5s ease-in-out;
+    }
+
+    /* ===== LOADING ANIMATION ===== */
+    .btn-loading {
+        position: relative;
+        color: transparent !important;
+    }
+
+        .btn-loading::after {
+            content: '';
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            top: 50%;
+            left: 50%;
+            margin-left: -8px;
+            margin-top: -8px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s linear infinite;
+        }
+
+    @@keyframes spin {
+        to {
+            transform: rotate(360deg);
+        }
+    }
+
+    /* ===== SMOOTH TRANSITIONS ===== */
+    .table-responsive,
+    .btn,
+    .form-control,
+    .form-select,
+    .action-btn,
+    .table-hover tbody tr,
+    .time-badge {
+        transition: var(--transition-fast);
+    }
+
+    /* ===== RESPONSIVE DESIGN - EXACT same as Shift Roster ===== */
+    @@media (max-width: 768px) {
+
+        #MasterSection .card-body {
+            max-height: none;
+        }
+
+        .container-fluid {
+            padding-left: 5px !important;
+            padding-right: 5px !important;
+        }
+
+        .table-responsive {
+            overflow-x: auto !important;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        #skillMainTable {
+            min-width: 2800px;
+        }
+
+            #skillMainTable th,
+            #skillMainTable td {
+                padding: 0.5rem 0.3rem !important;
+                font-size: 0.7rem;
+            }
+
+        .card-header {
+            padding: 0.75rem !important;
+        }
+
+            .card-header h2 {
+                font-size: 1rem !important;
+            }
+
+        .action-btn {
+            width: 26px;
+            height: 26px;
+        }
+
+        .status-badge,
+        .badge,
+        .level-badge {
+            font-size: 10px;
+            padding: 3px 8px;
+            min-width: 60px;
+        }
+    }
+
+    @@media (max-width: 576px) {
+
+        .d-flex.justify-content-end.gap-2 {
+            justify-content: center !important;
+            flex-wrap: wrap !important;
+        }
+
+            .d-flex.justify-content-end.gap-2 .btn {
+                padding: 0.5rem 1.4rem !important;
+                font-size: 0.65rem !important;
+            }
+    }
+    /* Badge styles for skill table */
+    .badge-active {
+        background: linear-gradient(135deg, #4ade80, #22c55e);
+        color: #064e3b;
+        padding: 4px 10px;
+        border-radius: 20px;
+        font-weight: 700;
+        font-size: 12px;
+        display: inline-block;
+        min-width: 80px;
+        text-align: center;
+        box-shadow: 0 2px 6px rgba(34, 197, 94, 0.35);
+    }
+
+    .badge-inactive {
+        background: linear-gradient(135deg, #fca5a5, #f87171);
+        color: #7f1d1d;
+        padding: 4px 10px;
+        border-radius: 20px;
+        font-weight: 700;
+        font-size: 12px;
+        display: inline-block;
+        min-width: 80px;
+        text-align: center;
+        box-shadow: 0 2px 6px rgba(248, 113, 113, 0.35);
+    }
+
+    .badge-approved {
+        background: linear-gradient(135deg, #4ade80, #22c55e);
+        color: #064e3b;
+        padding: 4px 10px;
+        border-radius: 20px;
+        font-weight: 700;
+        font-size: 12px;
+        display: inline-block;
+        min-width: 80px;
+        text-align: center;
+        box-shadow: 0 2px 6px rgba(34, 197, 94, 0.35);
+    }
+
+    .badge-pending {
+        background: linear-gradient(135deg, #fca5a5, #f87171);
+        color: #7f1d1d;
+        padding: 4px 10px;
+        border-radius: 20px;
+        font-weight: 700;
+        font-size: 12px;
+        display: inline-block;
+        min-width: 80px;
+        text-align: center;
+        box-shadow: 0 2px 6px rgba(248, 113, 113, 0.35);
+    }
+
+    .badge-level {
+        background: var(--gradient-light);
+        color: var(--text-primary);
+        font-weight: 600;
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        display: inline-block;
+        min-width: 80px;
+        text-align: center;
+        border: 1px solid var(--border);
+    }
+
+    /* Mouse hover tooltip for truncated text */
+    .table td[title] {
+        cursor: help;
+    }
+
+    /* Pink highlight for search terms */
+    .search-highlight {
+        background-color: rgba(253, 172, 100, 0.3);
+        color: var(--text-primary);
+        font-weight: 700;
+        border-radius: 2px;
+        padding: 0 2px;
+    }
+
+    /* Textarea styling */
+    textarea.form-control {
+        min-height: 60px;
+        resize: vertical;
+    }
+    /* ===== THEMED STAR RATINGS ===== */
+    .star-rating {
+        display: inline-flex;
+        gap: 2px;
+        align-items: center;
+    }
+
+    .themed-star {
+        background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        font-size: 1.2rem;
+        transition: var(--transition-fast);
+    }
+
+        .themed-star.hover {
+            transform: scale(1.1);
+            filter: brightness(1.2);
+        }
+
+    .star-rating .bi-star-fill.themed-star,
+    .star-rating .bi-star-half.themed-star,
+    .star-rating .bi-star.themed-star {
+        background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    /* For table star displays */
+    .table .themed-star {
+        font-size: 1rem;
+        margin: 0 1px;
+    }
+
+    .rating-value {
+        color: var(--text-secondary);
+        font-size: 0.85rem;
+        font-weight: 500;
+    }
+
+    /* Active state for stars */
+    .star.active {
+        filter: drop-shadow(0 2px 4px rgba(253, 172, 100, 0.4));
+    }
+
+    /* Hover effect for stars */
+    .star-rating .star {
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+        .star-rating .star:hover {
+            transform: scale(1.15);
+            filter: drop-shadow(0 0 6px rgba(241, 94, 140, 0.6));
+        }
+
+    /* Star rating container */
+    .star-rating-container {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    /* Animation for stars */
+    @@keyframes starPulse {
+        0% {
+            transform: scale(1);
+            filter: drop-shadow(0 0 2px rgba(241, 94, 140, 0.3));
+        }
+
+        50% {
+            transform: scale(1.1);
+            filter: drop-shadow(0 0 8px rgba(253, 172, 100, 0.6));
+        }
+
+        100% {
+            transform: scale(1);
+            filter: drop-shadow(0 0 2px rgba(241, 94, 140, 0.3));
+        }
+    }
+
+    .star-rating .star.active:last-child {
+        animation: starPulse 2s infinite;
+    }
+
+    @@media (max-width: 480px) {
+
+        .d-flex.justify-content-end.gap-2 {
+            justify-content: center !important;
+            flex-wrap: wrap !important;
+        }
+
+            .d-flex.justify-content-end.gap-2 .btn {
+                padding: 0.5rem 1.4rem !important;
+                font-size: 0.65rem !important;
+            }
+    }
+    .search-highlight {
+        background-color: rgba(253, 172, 100, 0.4);
+        color: #3f4752;
+        font-weight: 700;
+        border-radius: 3px;
+        padding: 0 2px;
+        transition: all 0.2s ease;
+    }
+
+    .search-match-row {
+        background-color: rgba(253, 172, 100, 0.08);
+        border-left: 3px solid #f15e8c !important;
+    }
+</style>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+    $(document).ready(function () {
+        if (typeof $.fn.select2 === 'undefined') {
+            $.fn.select2 = function () {
+                console.warn('Select2 is not loaded. This is a mock function.');
+                return this;
+            };
+        }
+        /* ================= GLOBAL VARIABLES ================= */
+        let skillData = [];
+        let currentSkillId = 0;
+        let usersData = [];
+        let branchData = [];
+        let allUsersData = []; // Store all users for assessor dropdown
+        let reviewYearCache = {};
+        let currentCompanyId = 0;
+        let companiesData = [];
+
+        /* ================= INITIALIZATION ================= */
+        loadCompanies();
+        loadReviewYears();
+        loadAllUsers(); // Load all users for assessor dropdown
+        bindSkillEvents();
+
+        setTimeout(function() {
+            initializeStarRatings();
+        }, 500);
+
+        /* ================= LOAD ALL USERS FOR ASSESSOR ================= */
+        function loadAllUsers() {
+            $.ajax({
+                type: "GET",
+                url: '@Url.Action("GETEMPLOYEES", "Masters")',
+                contentType: "application/json; charset=utf-8",
+                success: function (data) {
+                    if (data && Array.isArray(data)) {
+                        allUsersData = data;
+                    }
+                },
+                error: function (xhr, status, error) {
+                    console.error("Error loading all users:", error);
+                }
+            });
+        }
+
+        /* ================= LOAD COMPANIES ================= */
+        function loadCompanies() {
+            $.ajax({
+                type: "GET",
+                url: '@Url.Action("GETCOMPANYY", "Masters")',
+                success: function (companies) {
+                    console.log("companies:",companies)
+                    companiesData = companies || [];
+                    populateCompanyDropdowns();
+                    // Load users when company is selected
+                    $('#CompanyID').off('change').on('change', function () {
+                        const companyId = $(this).val();
+                        currentCompanyId = companyId;
+
+                        if (companyId) {
+                            loadBranchByCompany(companyId);
+                            loadUsersByCompany(companyId);
+                            loadReviewYears(companyId);
+                        } else {
+                            usersData = [];
+                            populateUserDropdown();
+                            populateBranchDropdown();
+                            loadReviewYears(null);
+                        }
+                    });
+
+                    // Load skill data after companies are loaded
+                    loadSkillPerformanceData();
+                },
+                error: function(xhr) {
+                    console.error('Failed to load companies:', xhr);
+                    companiesData = [];
+                    populateCompanyDropdowns();
+                    loadSkillPerformanceData();
+                }
+            });
+        }
+
+        function populateCompanyDropdowns() {
+            const $ddl = $('#CompanyID');
+            $ddl.empty().append('<option value="">-- Select Company --</option>');
+            if (companiesData && companiesData.length > 0) {
+                companiesData.forEach(c => {
+                    
+                        $ddl.append(`<option value="${c.CompanyID}">${c.CompanyName}</option>`);
+                    
+                });
+            }
+        }
+
+        /* ================= LOAD USERS BY COMPANY ================= */
+        function loadUsersByCompany(companyId, callback) {
+            if (!companyId) {
+                usersData = [];
+                populateUserDropdown();
+                if (callback) callback();
+                return;
+            }
+
+            $.ajax({
+                url: '@Url.Action("GETUSERBYCOMPANYY", "Masters")',
+                type: 'GET',
+                data: { companyId: companyId },
+                dataType: 'json',
+                success: function (users) {
+                    usersData = users || [];
+                    console.log('Users loaded for company', companyId, ':', usersData.length, 'users');
+                    populateUserDropdown();
+                    if (callback) callback();
+                },
+                error: function(xhr) {
+                    console.error('Failed to load users:', xhr.responseText);
+                    usersData = [];
+                    populateUserDropdown();
+                    if (callback) callback();
+                }
+            });
+        }
+
+        /* ================= POPULATE USER DROPDOWN ================= */
+        function populateUserDropdown() {
+            const $select = $('#Username');
+            $select.empty().append('<option value="">-- Select Employee --</option>');
+
+            if (usersData && usersData.length > 0) {
+                usersData.forEach(user => {
+                    const displayName = user.FullName ||
+                        (user.FirstName && user.LastName ? `${user.FirstName} ${user.LastName}` : null) ||
+                        user.FirstName ||
+                        user.LastName ||
+                        user.Username ||
+                        `User-${user.UserID}`;
+
+                    $select.append(`<option value="${user.UserID}">${displayName}</option>`);
+                });
+            }
+
+            $select.off('change').on('change', function () {
+                $('#UserID').val($(this).val());
+            });
+        }
+        /* ================= LOAD REVIEW YEARS ================= */
+        function loadReviewYears(companyId, callback) {
+            $.ajax({
+                type: "GET",
+                url: '@Url.Action("GetReviewYearsC", "Masters")',
+                data: { companyId: companyId },
+                contentType: "application/json; charset=utf-8",
+                success: function (data) {
+                    let options = '<option value="">-- Select Year --</option>';
+
+                    if (data && data.length > 0) {
+                        data.forEach(function (item) {
+                            const yearValue = item.Year || item.year;
+                            options += `<option value="${yearValue}">${yearValue}</option>`;
+                        });
+                    }
+                    $('#ReviewYear').html(options);
+
+                    // Reset review period when year changes
+                    $('#ReviewPeriod').html('<option value="">-- Select Period --</option>');
+
+                    // Call callback after populating
+                    if (callback && typeof callback === 'function') {
+                        callback();
+                    }
+                },
+                error: function (err) {
+                    console.error("Error loading years:", err);
+                    const currentYear = new Date().getFullYear();
+                    let options = '<option value="">-- Select Year --</option>';
+                    for (let y = currentYear; y >= currentYear - 5; y--) {
+                        options += `<option value="${y}">${y}</option>`;
+                    }
+                    $('#ReviewYear').html(options);
+                    $('#ReviewPeriod').html('<option value="">-- Select Period --</option>');
+
+                    if (callback && typeof callback === 'function') {
+                        callback();
+                    }
+                }
+            });
+        }
+
+        /* ================= LOAD QUARTERS BY YEAR ================= */
+        function loadQuartersByYear(year, selectedQuarterId = null, callback) {
+            if (!year) {
+                $('#ReviewPeriod').html('<option value="">-- Select Period --</option>');
+                if (callback) callback();
+                return;
+            }
+
+            // Check cache first
+            if (reviewYearCache[year]) {
+                $('#ReviewPeriod').html(reviewYearCache[year]);
+                if (selectedQuarterId) {
+                    console.log('Setting ReviewPeriod from cache to:', selectedQuarterId);
+                    $('#ReviewPeriod').val(selectedQuarterId);
+                }
+                if (callback) callback();
+                return;
+            }
+
+            $('#ReviewPeriod').html('<option value="">Loading...</option>');
+
+            $.ajax({
+                url: '/Masters/GetQuartersByYear',
+                type: 'GET',
+                data: { year: year },
+                dataType: 'json',
+                success: function (data) {
+                    let options = '<option value="">-- Select Period --</option>';
+
+                    if (data && data.length > 0) {
+                        data.forEach(function (item) {
+                            const FYID = item.FYID;
+                            const FYCode = item.FYCode;
+                            options += `<option value="${FYID}">${FYCode}</option>`;
+                        });
+                    }
+
+                    $('#ReviewPeriod').html(options);
+                    reviewYearCache[year] = options;
+
+                    if (selectedQuarterId) {
+                        console.log('Setting ReviewPeriod to:', selectedQuarterId);
+                        $('#ReviewPeriod').val(selectedQuarterId);
+
+                        // Verify if it was set correctly
+                        setTimeout(() => {
+                            if ($('#ReviewPeriod').val() != selectedQuarterId) {
+                                console.warn('Failed to set ReviewPeriod to:', selectedQuarterId);
+                                console.log('Available options:', $('#ReviewPeriod').html());
+                            }
+                        }, 100);
+                    }
+
+                    if (callback) callback();
+                },
+                error: function (xhr) {
+                    console.error('Error loading quarters:', xhr);
+                    $('#ReviewPeriod').html('<option value="">-- Select Period --</option>');
+                    if (callback) callback();
+                }
+            });
+        }
+
+         function loadBranchByCompany(companyId, callback) {
+             if (!companyId) {
+                 branchData = [];
+                 populateBranchDropdown();
+                 if (callback) callback();
+                 return;
+             }
+
+             $.get('@Url.Action("GETBRANCHFORCOMPANY", "Masters")', { companyId: companyId })
+                 .done(function (branch) {
+                     branchData = branch || [];
+
+                     // Populate the user dropdown
+                     populateBranchDropdown();
+
+                     if (callback) callback();
+                 })
+                 .fail(function(xhr) {
+                     console.error('Failed to load users:', xhr.responseText);
+                     branchData = [];
+                     populateBranchDropdown();
+                     if (callback) callback();
+                 });
+         }
+         function populateBranchDropdown() {
+             const $ddl = $('#BranchID');
+             $ddl.empty().append('<option value="">-- Select Branch --</option>');
+
+             if (!branchData || branchData.length === 0) {
+                 $ddl.append('<option value="" disabled>-- No branches available --</option>');
+                 return;
+             }
+
+             const sortedBranches = [...branchData].sort((a, b) => {
+                 const nameA = (a.BranchName || a.Name || '').toLowerCase();
+                 const nameB = (b.BranchName || b.Name || '').toLowerCase();
+                 return nameA.localeCompare(nameB);
+             });
+
+             sortedBranches.forEach(b => {
+                 const branchName = b.BranchName || b.Name || `Branch ${b.BranchID}`;
+                 $ddl.append(`<option value="${b.BranchID}">${escapeHtml(branchName)}</option>`);
+             });
+         }
+        /* ================= STAR RATING FUNCTIONS ================= */
+        function initializeStarRatings() {
+            replaceWithStarRating('QualityRating', 'Quality Rating', 5);
+            replaceWithStarRating('EfficiencyRating', 'Efficiency Rating', 5);
+            replaceWithStarRating('TimelinessScore', 'Timeliness Score', 5);
+            replaceWithStarRating('ProductivityScore', 'Productivity Score', 5);
+            replaceWithStarRating('ProjectCompletionRate', 'Completion Rate', 5);
+            replaceWithStarRating('PerformanceScore', 'Performance Score', 100);
+        }
+
+        function replaceWithStarRating(inputId, labelText, maxValue = 5) {
+            const $input = $(`#${inputId}`);
+            if (!$input.length) return;
+
+            const currentValue = $input.val() || 0;
+            const isPerformanceScore = (inputId === 'PerformanceScore');
+
+            let starValue = isPerformanceScore ? (parseFloat(currentValue) / 20) : parseFloat(currentValue);
+            starValue = isNaN(starValue) ? 0 : starValue;
+
+            const starHtml = `
+                <div class="star-rating-wrapper" id="${inputId}-stars">
+                    <input type="hidden" id="${inputId}" name="${inputId}" value="${currentValue}">
+                    <div class="star-rating-container">
+                        <label class="form-label small fw-semibold mb-1">${labelText}</label>
+                        <div class="star-rating">
+                            <i class="bi bi-star star" data-value="1"></i>
+                            <i class="bi bi-star star" data-value="2"></i>
+                            <i class="bi bi-star star" data-value="3"></i>
+                            <i class="bi bi-star star" data-value="4"></i>
+                            <i class="bi bi-star star" data-value="5"></i>
+                        </div>
+                        <small class="rating-value text-muted ms-2">
+                            ${currentValue > 0 ? (isPerformanceScore ? currentValue + '/100' : starValue.toFixed(1) + '/5') : ''}
+                        </small>
+                    </div>
+                </div>
+            `;
+
+            $input.replaceWith(starHtml);
+            setupStarRating(inputId, isPerformanceScore);
+        }
+
+        function setupStarRating(inputId, isPerformanceScore = false) {
+            const wrapper = $(`#${inputId}-stars`);
+            if (!wrapper.length) return;
+
+            const stars = wrapper.find('.star');
+            const hiddenInput = wrapper.find(`#${inputId}`);
+            const ratingValue = wrapper.find('.rating-value');
+
+            const currentValue = parseFloat(hiddenInput.val()) || 0;
+            const starInitialValue = isPerformanceScore ? (currentValue / 20) : currentValue;
+
+            updateStars(stars, starInitialValue, isPerformanceScore);
+            if (currentValue > 0) {
+                ratingValue.text(isPerformanceScore ? currentValue.toFixed(1) + '/100' : currentValue.toFixed(1) + '/5');
+            }
+
+            stars.off('mouseenter').on('mouseenter', function () {
+                const value = $(this).data('value');
+                highlightStars(stars, value);
+            });
+
+            wrapper.find('.star-rating-container').off('mouseleave').on('mouseleave', function () {
+                const currentValue = parseFloat(hiddenInput.val()) || 0;
+                const starValue = isPerformanceScore ? (currentValue / 20) : currentValue;
+                updateStars(stars, starValue, isPerformanceScore);
+            });
+
+            stars.off('click').on('click', function () {
+                const starValue = $(this).data('value');
+                let actualValue = isPerformanceScore ? starValue * 20 : starValue;
+
+                hiddenInput.val(actualValue);
+                updateStars(stars, starValue, isPerformanceScore);
+                ratingValue.text(isPerformanceScore ? actualValue.toFixed(1) + '/100' : actualValue.toFixed(1) + '/5');
+                hiddenInput.trigger('change');
+            });
+
+            stars.off('dblclick').on('dblclick', function () {
+                const currentValue = parseFloat(hiddenInput.val()) || 0;
+                const currentStarValue = isPerformanceScore ? (currentValue / 20) : currentValue;
+                const clickedStarValue = $(this).data('value');
+                let newStarValue;
+
+                if (currentStarValue === clickedStarValue) {
+                    newStarValue = clickedStarValue - 0.5;
+                } else if (currentStarValue === clickedStarValue - 0.5) {
+                    newStarValue = clickedStarValue;
+                } else {
+                    newStarValue = clickedStarValue;
+                }
+
+                if (newStarValue >= 0.5 && newStarValue <= 5) {
+                    let newActualValue = isPerformanceScore ? newStarValue * 20 : newStarValue;
+                    hiddenInput.val(newActualValue);
+                    updateStars(stars, newStarValue, isPerformanceScore);
+                    ratingValue.text(isPerformanceScore ? newActualValue.toFixed(1) + '/100' : newActualValue.toFixed(1) + '/5');
+                    hiddenInput.trigger('change');
+                }
+            });
+        }
+
+        function updateStars(stars, value, isPerformanceScore = false) {
+            stars.each(function () {
+                const starValue = $(this).data('value');
+                $(this).removeClass('bi-star bi-star-half bi-star-fill active hover');
+
+                if (value >= starValue) {
+                    $(this).addClass('bi-star-fill active themed-star');
+                } else if (value > starValue - 1 && value < starValue) {
+                    $(this).addClass('bi-star-half active themed-star');
+                } else {
+                    $(this).addClass('bi-star themed-star');
+                }
+            });
+        }
+
+        function highlightStars(stars, value) {
+            stars.each(function () {
+                const starValue = $(this).data('value');
+                if (value >= starValue) {
+                    $(this).addClass('hover');
+                } else {
+                    $(this).removeClass('hover');
+                }
+            });
+        }
+
+        function updateStarRatingValue(inputId, value) {
+            const wrapper = $(`#${inputId}-stars`);
+            if (wrapper.length) {
+                const hiddenInput = wrapper.find(`#${inputId}`);
+                const stars = wrapper.find('.star');
+                const numValue = parseFloat(value) || 0;
+                hiddenInput.val(numValue);
+                updateStars(stars, numValue);
+            }
+        }
+
+        function getStarDisplay(rating, isPerformanceScore = false) {
+            if (!rating && rating !== 0) return '-';
+            rating = parseFloat(rating);
+            let starRating = isPerformanceScore ? rating / 20 : rating;
+            let stars = '';
+
+            for (let i = 1; i <= 5; i++) {
+                if (i <= starRating) {
+                    stars += '<i class="bi bi-star-fill themed-star" style="font-size: 0.9rem;"></i>';
+                } else if (i - 0.5 <= starRating) {
+                    stars += '<i class="bi bi-star-half themed-star" style="font-size: 0.9rem;"></i>';
+                } else {
+                    stars += '<i class="bi bi-star themed-star" style="font-size: 0.9rem;"></i>';
+                }
+            }
+
+            return stars + ` <small class="text-muted">(${rating.toFixed(1)}/${isPerformanceScore ? '100' : '5'})</small>`;
+        }
+
+        /* ================= LOAD SKILL PERFORMANCE DATA ================= */
+        function loadSkillPerformanceData() {
+            $.ajax({
+                url: '/Masters/GETSkillPerformance',
+                type: 'GET',
+                dataType: 'json',
+                beforeSend: function () {
+                    $('#skillTableBody').html('<tr><td colspan="23" class="text-center py-4"><div class="spinner-border text-orange" role="status"><span class="visually-hidden">Loading...</span></div></td></tr>');
+                },
+                success: function (data) {
+                    console.log(data)
+                    if (data && !data.error && Array.isArray(data)) {
+                        skillData = data;
+                        renderMainTable(data);
+                        $('#noSkillDataMessage').addClass('d-none');
+                        $('#skillMainTable').removeClass('d-none');
+                    } else {
+                        skillData = [];
+                        renderMainTable([]);
+                        $('#noSkillDataMessage').removeClass('d-none');
+                        $('#skillMainTable').addClass('d-none');
+                    }
+                },
+                error: function (xhr, status, error) {
+                    console.error("Error loading data:", error);
+                    skillData = [];
+                    renderMainTable([]);
+                    $('#noSkillDataMessage').removeClass('d-none');
+                    $('#skillMainTable').addClass('d-none');
+                    showToast('Error loading skill performance data', 'error');
+                }
+            });
+        }
+
+        /* ================= RENDER SKILL TABLE ================= */
+        function renderMainTable(data) {
+            const $tbody = $('#skillTableBody');
+            $tbody.empty();
+
+            if (!data || data.length === 0) {
+                $('#noSkillDataMessage').removeClass('d-none');
+                $('#skillMainTable').addClass('d-none');
+                return;
+            }
+
+            $('#noSkillDataMessage').addClass('d-none');
+            $('#skillMainTable').removeClass('d-none');
+
+            data.forEach((item, index) => {
+                const employeeName = getEmployeeName(item.UserID);
+                const isActive = item.IsActive === "1" || item.IsActive === 1 || item.IsActive === true;
+                const isApproved = item.IsApproved === true || item.IsApproved === 1 || item.IsApproved === "true";
+                const statusBadge = isActive ? '<span class="badge-active">Active</span>' : '<span class="badge-inactive">Inactive</span>';
+                const approvedBadge = isApproved ? '<span class="badge-approved">Approved</span>' : '<span class="badge-pending">Pending</span>';
+
+                const performanceScoreStars = item.PerformanceScore ? getStarDisplay(item.PerformanceScore, true) : '-';
+                const qualityRatingStars = item.QualityRating ? getStarDisplay(item.QualityRating) : '-';
+                const efficiencyRatingStars = item.EfficiencyRating ? getStarDisplay(item.EfficiencyRating) : '-';
+                const timelinessScoreStars = item.TimelinessScore ? getStarDisplay(item.TimelinessScore) : '-';
+                const productivityScoreStars = item.ProductivityScore ? getStarDisplay(item.ProductivityScore) : '-';
+                const completionRateStars = item.ProjectCompletionRate ? getStarDisplay(item.ProjectCompletionRate) : '-';
+                const proficiencyYears = item.SkillProficiencyYears ? Number(item.SkillProficiencyYears).toFixed(1) + ' yrs' : '-';
+
+                let assessmentDate = '-';
+                if (item.AssessmentDate) {
+                    try {
+                        assessmentDate = UniversalDate.formatDisplay(item.AssessmentDate);
+                    } catch (e) {
+                        assessmentDate = '-';
+                    }
+                }
+
+                const row = `
+                    <tr data-skillpid="${item.SkillPID}">
+                        <td class="text-center">${index + 1}</td>
+                        <td class="text-center">
+                            <button class="action-btn edit-skill" title="Edit" data-id="${item.SkillPID}">
+                                <i class="bi bi-pencil"></i>
+                            </button>
+                            <button class="action-btn delete-skill" title="Delete" data-id="${item.SkillPID}">
+                                <i class="bi bi-trash"></i>
+                            </button>
+                        </td>
+                        <td>${item.Company || '-'}</td>
+                        <td>${item.BranchName || '-'}</td>
+                        <td>${item.FullName || '-'}</td>
+                        <td>${escapeHtml(item.SkillName || '-')}</td>
+                        <td>${escapeHtml(item.SkillCategoryName || '-')}</td>
+                        <td><span class="badge-level">${escapeHtml(item.SkillLevelName || '-')}</span></td>
+                        <td>${proficiencyYears}</td>
+                        <td class="star-display text-nowrap">${performanceScoreStars}</td>
+                        <td class="star-display text-nowrap">${qualityRatingStars}</td>
+                        <td class="star-display text-nowrap">${productivityScoreStars}</td>
+                        <td class="star-display text-nowrap">${completionRateStars}</td>
+                        <td class="star-display text-nowrap">${efficiencyRatingStars}</td>
+                        <td class="star-display text-nowrap">${timelinessScoreStars}</td>
+                        <td>${assessmentDate}</td>
+                        <td>${escapeHtml(item.FYCode || '-')}</td>
+                        <td>${item.ReviewYear || '-'}</td>
+                        <td>${escapeHtml(item.Certifications || '-')}</td>
+                        <td>${escapeHtml(item.ProjectsWorked || '-')}</td>
+                        <td class="text-center">${approvedBadge}</td>
+                        <td class="text-center">${statusBadge}</td>
+                        <td>${escapeHtml(item.ManagerRemarks || '-')}</td>
+                        <td>${escapeHtml(item.SelfRemarks || '-')}</td>
+                        <td>${escapeHtml(item.ImprovementAreas || '-')}</td>
+                    </tr>
+                `;
+                $tbody.append(row);
+            });
+
+            bindTableActions();
+        }
+
+        function bindTableActions() {
+            $('.edit-skill').off('click').on('click', function () {
+                const id = $(this).data('id');
+                editSkillPerformance(id);
+            });
+
+            $('.delete-skill').off('click').on('click', function () {
+                const id = $(this).data('id');
+                deleteSkillPerformance(id);
+            });
+        }
+
+        function editSkillPerformance(id) {
+            const skill = skillData.find(s => s.SkillPID == id);
+            if (skill) {
+                currentSkillId = id;
+                populateFormForEdit(skill);
+                showFormView();
+            }
+        }
+
+        function populateFormForEdit(skill) {
+            $('.is-invalid').removeClass('is-invalid');
+
+            $('#SkillPID').val(skill.SkillPID);
+            $('#SkillName').val(skill.SkillName || '');
+            $('#SkillCategoryName').val(skill.SkillCategoryName || '');
+            $('#SkillLevelName').val(skill.SkillLevelName || '');
+            $('#SkillProficiencyYears').val(skill.SkillProficiencyYears || '');
+            $('#PerformanceScore').val(skill.PerformanceScore || '');
+            $('#Certifications').val(skill.Certifications || '');
+            $('#ProjectsWorked').val(skill.ProjectsWorked || '');
+            $('#ManagerRemarks').val(skill.ManagerRemarks || '');
+            $('#SelfRemarks').val(skill.SelfRemarks || '');
+            $('#ImprovementAreas').val(skill.ImprovementAreas || '');
+
+            // Update star ratings
+            updateStarRatingValue('QualityRating', skill.QualityRating);
+            updateStarRatingValue('ProductivityScore', skill.ProductivityScore);
+            updateStarRatingValue('ProjectCompletionRate', skill.ProjectCompletionRate);
+            updateStarRatingValue('EfficiencyRating', skill.EfficiencyRating);
+            updateStarRatingValue('TimelinessScore', skill.TimelinessScore);
+
+            // Handle status checkboxes
+            const isApproved = skill.IsApproved === true ||
+                skill.IsApproved === 1 || skill.IsApproved === "1" ||
+                skill.IsApproved === "true" || skill.IsApproved === "True";
+            $('#IsApproved').prop('checked', isApproved);
+
+            const isActive = skill.IsActive === true ||
+                skill.IsActive === 1 || skill.IsActive === "1" ||
+                skill.IsActive === "true" || skill.IsActive === "True";
+            $('#IsActive').prop('checked', isActive);
+
+            $('#btnSaveSkill').html('<i class="bi bi-pencil me-1"></i> Update');
+
+            // FIRST: Set Company (this triggers branch and user loading)
+            $('#CompanyID').val(skill.CompanyID);
+
+            // Store the review period value (could be FYID)
+            const reviewPeriodValue = skill.ReviewPeriod;
+
+            console.log('ReviewPeriod value to set:', reviewPeriodValue);
+            console.log('ReviewYear value to set:', skill.ReviewYear);
+
+            // SECOND: Wait for company change to complete
+            setTimeout(() => {
+                // Load branches for the company
+                if (skill.CompanyID) {
+                    loadBranchByCompany(skill.CompanyID, function () {
+                        $('#BranchID').val(skill.BranchID);
+                    });
+
+                    // Load users for the company
+                    loadUsersByCompany(skill.CompanyID, function () {
+                        $('#Username').val(skill.UserID);
+                        $('#UserID').val(skill.UserID);
+                    });
+
+                    // Load review years for the company
+                    loadReviewYears(skill.CompanyID, function () {
+                        // After years are loaded, set the year
+                        $('#ReviewYear').val(skill.ReviewYear);
+
+                        // Trigger change event on ReviewYear to load quarters
+                        $('#ReviewYear').trigger('change');
+
+                        // Then load quarters for that year with the selected value
+                        if (skill.ReviewYear) {
+                            loadQuartersByYear(skill.ReviewYear, reviewPeriodValue, function () {
+                                console.log('Quarters loaded, trying to set ReviewPeriod to:', reviewPeriodValue);
+                                // Double-check the value is set
+                                if ($('#ReviewPeriod').val() != reviewPeriodValue) {
+                                    $('#ReviewPeriod').val(reviewPeriodValue);
+                                }
+                            });
+                        }
+                    });
+                }
+            }, 100);
+        }
+
+        function getEmployeeName(userId) {
+            if (!userId) return 'Unknown Employee';
+            // First try to find in company-specific users
+            let user = usersData?.find(u => u.UserID == userId);
+            // If not found, try in all users
+            if (!user && allUsersData) {
+                user = allUsersData.find(u => u.UserID == userId);
+            }
+            if (!user) return 'Unknown Employee';
+            return user.FullName ||
+                (user.FirstName && user.LastName ? `${user.FirstName} ${user.LastName}` : null) ||
+                user.FirstName ||
+                user.LastName ||
+                user.Username ||
+                'Unknown Employee';
+        }
+
+        function bindSkillEvents() {
+            $('#btnAddSkill').on('click', function () {
+                resetSkillForm();
+                showFormView();
+            });
+
+            $('#skillPerformanceForm').off('submit').on('submit', function (e) {
+                e.preventDefault();
+                if (validateSkillForm()) saveSkillPerformance();
+            });
+
+            $('#btnCancelSkill').off('click').on('click', function () {
+                showListView();
+                resetSkillForm();
+            });
+
+            $('#btnResetSkill').off('click').on('click', function () {
+                resetSkillForm();
+            });
+
+            $('#searchSkill').off('keyup').on('keyup', function () {
+                filterMainTable($(this).val().toLowerCase());
+            });
+            $('#CompanyID').on('change', function () {
+                const companyId = $(this).val();
+
+                // Load branches for this company
+                if (companyId) {
+                    loadBranchByCompany(companyId, function () {
+                        $('#BranchID').val('');
+                    });
+                } else {
+                    branchData = [];
+                    populateBranchDropdown();
+                    $('#BranchID').val('');
+                }
+            });
+            $('#ReviewYear').off('change').on('change', function () {
+                loadQuartersByYear($(this).val());
+            });
+        }
+
+        function saveSkillPerformance() {
+            const payload = createSkillPayload();
+            if (!payload) return;
+
+            $('#btnSaveSkill').prop('disabled', true).addClass('btn-loading');
+
+            $.ajax({
+                url: '@Url.Action("INSERTSKILLPERFORMANCE", "Masters")',
+                type: 'POST',
+                contentType: 'application/json',
+                data: JSON.stringify(payload),
+                success: function (response) {
+                    $('#btnSaveSkill').prop('disabled', false).removeClass('btn-loading');
+                    if (response.Success || response.success) {
+                        showToast(response.Message || 'Skill performance saved successfully', 'success');
+                        loadSkillPerformanceData();
+                        showListView();
+                        resetSkillForm();
+                    } else {
+                        showToast(response.Message || 'Error occurred while saving', 'error');
+                    }
+                },
+                error: function (xhr) {
+                    $('#btnSaveSkill').prop('disabled', false).removeClass('btn-loading');
+                    let errorMsg = 'Server error occurred.';
+                    try {
+                        const response = JSON.parse(xhr.responseText);
+                        errorMsg = response.Message || response.error || errorMsg;
+                    } catch (e) { }
+                    showToast(errorMsg, 'error');
+                }
+            });
+        }
+
+        function createSkillPayload() {
+            const userId = parseInt($('#UserID').val()) || 0;
+            const skillName = ($('#SkillName').val() || '').trim();
+            const companyId = parseInt($('#CompanyID').val()) || currentCompanyId || 0;
+
+            if (companyId === 0) {
+                showToast('Please select Company.', 'error');
+                $('#CompanyID').addClass('is-invalid');
+                return null;
+            }
+
+            if (userId === 0) {
+                showToast('Please select Employee.', 'error');
+                $('#Username').addClass('is-invalid');
+                return null;
+            }
+
+            if (!skillName) {
+                showToast('Please enter Skill Name.', 'error');
+                $('#SkillName').addClass('is-invalid');
+                return null;
+            }
+            const parseDecimal = (val) => {
+                if (!val || val === '') return null;
+                const num = parseFloat(val);
+                return isNaN(num) ? null : num;
+            };
+
+            const parseIntValue = (val) => {
+                if (!val || val === '') return null;
+                const num = parseInt(val);
+                return isNaN(num) ? null : num;
+            };
+
+            return {
+                "SkillPID": parseIntValue($('#SkillPID').val()) || 0,
+                "BranchID": parseIntValue($('#BranchID').val()) || 0,
+                "UserID": userId,
+                "CompanyID": companyId,
+                "SkillName": skillName,
+                "SkillCategoryName": ($('#SkillCategoryName').val() || '').trim() || null,
+                "SkillLevelName": ($('#SkillLevelName').val() || '').trim() || null,
+                "IsApproved": $('#IsApproved').is(':checked'),
+                "IsActive": $('#IsActive').is(':checked') ? "1" : "0",
+                "PerformanceScore": parseDecimal($('#PerformanceScore').val()),
+                "ProjectCompletionRate": parseDecimal($('#ProjectCompletionRate').val()),
+                "QualityRating": parseDecimal($('#QualityRating').val()),
+                "ProductivityScore": parseDecimal($('#ProductivityScore').val()),
+                "EfficiencyRating": parseDecimal($('#EfficiencyRating').val()),
+                "TimelinessScore": parseDecimal($('#TimelinessScore').val()),
+                "ReviewPeriod": ($('#ReviewPeriod').val() || '').trim() || null,
+                "ReviewYear": parseIntValue($('#ReviewYear').val()),
+                "SkillProficiencyYears": parseDecimal($('#SkillProficiencyYears').val()),
+                "Certifications": ($('#Certifications').val() || '').trim() || null,
+                "ProjectsWorked": ($('#ProjectsWorked').val() || '').trim() || null,
+                "ManagerRemarks": ($('#ManagerRemarks').val() || '').trim() || null,
+                "SelfRemarks": ($('#SelfRemarks').val() || '').trim() || null,
+                "ImprovementAreas": ($('#ImprovementAreas').val() || '').trim() || null
+            };
+        }
+
+        function deleteSkillPerformance(id) {
+            Swal.fire({
+                title: 'Delete Skill Performance?',
+                text: `Are you sure you want to delete this record?`,
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'Delete',
+                cancelButtonText: 'Cancel',
+                confirmButtonColor: '#f15e8c',
+                cancelButtonColor: '#6c757d',
+                reverseButtons: true
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    $.ajax({
+                        url: '/Masters/DELETESKILLPERFORMANCE',
+                        type: 'GET',  // Changed to GET
+                        data: { id: id },  // Query string parameter
+                        success: function (response) {
+                            if (response.success || response.Success) {
+                                Swal.fire({ title: 'Deleted!', text: 'Skill performance has been deleted.', icon: 'success', confirmButtonColor: '#f15e8c', timer: 1500, showConfirmButton: false });
+                                loadSkillPerformanceData();
+                                if (currentSkillId == id) { showListView(); resetSkillForm(); }
+                            } else {
+                                Swal.fire({ title: 'Error!', text: response.message || 'Failed to delete.', icon: 'error', confirmButtonColor: '#f15e8c' });
+                            }
+                        },
+                        error: function (xhr) {
+                            Swal.fire({ title: 'Error!', text: 'Failed to delete skill performance.', icon: 'error', confirmButtonColor: '#f15e8c' });
+                        }
+                    });
+                }
+            });
+        }
+
+        function filterMainTable(searchTerm) {
+            const $tbody = $('#skillTableBody');
+            const $rows = $tbody.find('tr');
+
+            if (!searchTerm) {
+                // Show all rows and remove highlights
+                $rows.show().removeClass('search-match-row');
+                $rows.find('.search-highlight').each(function () {
+                    $(this).replaceWith($(this).text());
+                });
+                return;
+            }
+
+            let hasVisibleRows = false;
+
+            $rows.each(function () {
+                const $row = $(this);
+                let rowText = $row.text().toLowerCase();
+                const matches = rowText.includes(searchTerm);
+
+                if (matches) {
+                    $row.show().addClass('search-match-row');
+                    hasVisibleRows = true;
+                    // Highlight the search term in the row
+                    highlightSearchTerms($row, searchTerm);
+                } else {
+                    $row.hide().removeClass('search-match-row');
+                }
+            });
+
+            // Show/hide no data message
+            if (!hasVisibleRows && skillData.length > 0) {
+                $('#noSkillDataMessage').removeClass('d-none').find('h5').text('No matching records found');
+                $('#skillMainTable').addClass('d-none');
+            } else if (hasVisibleRows) {
+                $('#noSkillDataMessage').addClass('d-none');
+                $('#skillMainTable').removeClass('d-none');
+            } else if (skillData.length === 0) {
+                $('#noSkillDataMessage').removeClass('d-none').find('h5').text('No skill performance records found');
+                $('#skillMainTable').addClass('d-none');
+            }
+        }
+        function highlightSearchTerms($row, searchTerm) {
+            // Remove existing highlights first
+            $row.find('.search-highlight').each(function () {
+                $(this).replaceWith($(this).text());
+            });
+
+            // Highlight in each cell
+            $row.find('td').each(function () {
+                const $cell = $(this);
+                const cellText = $cell.html();
+                const regex = new RegExp(`(${escapeRegExp(searchTerm)})`, 'gi');
+
+                if (regex.test(cellText) && !$cell.find('.action-btn').length) {
+                    const highlightedText = cellText.replace(regex, '<span class="search-highlight">$1</span>');
+                    $cell.html(highlightedText);
+                }
+            });
+        }
+
+        // Helper function to escape special regex characters
+        function escapeRegExp(string) {
+            return string.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        }
+        function showFormView() {
+            $('#listView').addClass('d-none');
+            $('#skillFormView').removeClass('d-none');
+        }
+
+        function showListView() {
+            $('#skillFormView').addClass('d-none');
+            $('#listView').removeClass('d-none');
+            currentSkillId = 0;
+        }
+
+        function resetSkillForm() {
+            currentSkillId = 0;
+            $('#skillPerformanceForm')[0].reset();
+            $('#SkillPID').val(0);
+            $('#UserID').val('');
+            $('#Username').val('');
+            $('#IsApproved').prop('checked', true);
+            $('#IsActive').prop('checked', true);
+            $('#btnSaveSkill').html('<i class="bi bi-save me-1"></i> Save');
+            $('.is-invalid').removeClass('is-invalid');
+            $('#ReviewPeriod').html('<option value="">-- Select Period --</option>');
+            $('#CompanyID').val('');
+            usersData = [];
+            populateUserDropdown();
+            updateStarRatingValue('QualityRating', 0);
+            updateStarRatingValue('EfficiencyRating', 0);
+            updateStarRatingValue('TimelinessScore', 0);
+            updateStarRatingValue('ProductivityScore', 0);
+            updateStarRatingValue('ProjectCompletionRate', 0);
+            updateStarRatingValue('PerformanceScore', 0);
+        }
+
+        function validateSkillForm() {
+            let isValid = true;
+            $('.is-invalid').removeClass('is-invalid');
+
+            if (!$('#CompanyID').val() || parseInt($('#CompanyID').val()) === 0) {
+                $('#CompanyID').addClass('is-invalid');
+                isValid = false;
+            }
+
+            if (!$('#UserID').val() || parseInt($('#UserID').val()) === 0) {
+                $('#Username').addClass('is-invalid');
+                isValid = false;
+            }
+
+            if (!$('#SkillName').val() || $('#SkillName').val().trim() === '') {
+                $('#SkillName').addClass('is-invalid');
+                isValid = false;
+            }
+            return isValid;
+        }
+
+        function showToast(message, type = 'success') {
+            const toast = $('#skillSuccessToast');
+            const toastBody = $('#skillToastMsg');
+            toast.removeClass('text-bg-success text-bg-danger text-bg-warning')
+                .addClass(type === 'success' ? 'text-bg-success' : type === 'error' ? 'text-bg-danger' : 'text-bg-warning');
+            toastBody.text(message);
+            const bsToast = new bootstrap.Toast(toast[0], { autohide: true, delay: 3000 });
+            bsToast.show();
+        }
+
+        function escapeHtml(text) {
+            if (!text) return text;
+            const map = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' };
+            return text.toString().replace(/[&<>"']/g, function (m) { return map[m]; });
+        }
+    });
+</script>

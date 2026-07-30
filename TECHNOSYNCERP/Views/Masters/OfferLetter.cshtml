@@ -1,0 +1,479 @@
+﻿<section>
+
+    <div class="container">
+        <div class="header">
+            <h1>HRMS · Dynamic Offer Letter Suite</h1>
+            <div class="badge">Live Preview | No Database | Pure UI</div>
+        </div>
+
+        <div class="layout">
+            <!-- Form Panel -->
+            <div class="form-panel">
+                <div class="panel-header">
+                    <h2>Offer Details</h2>
+                    <p>Fill the form → Live preview updates automatically</p>
+                </div>
+                <div class="form-body">
+                    <div class="double-row">
+                        <div class="input-group">
+                            <label>Company</label>
+                            <select id="company">
+                                <option>Select company</option>
+
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label>Candidate Name</label>
+                            <select id="candidateName">
+                                <option>Select user</option>
+
+                            </select>
+                        </div>
+
+                    </div>
+                    <div class="double-row">
+
+                        <div class="input-group">
+                            <label>Email</label>
+                            <input type="email" id="candidateEmail" placeholder="Email">
+                        </div>
+                        <div class="input-group">
+                            <label>Job Title</label>
+                            <input type="text" id="jobTitle">
+                        </div>
+
+                    </div>
+                    <div class="double-row">
+                        <div class="input-group">
+                            <label>Department</label>
+                            <input type="text" id="department">
+                        </div>
+                        <div class="input-group">
+                            <label>Annual CTC (Rs)</label>
+                            <input type="text" id="salary">
+                        </div>
+
+                    </div>
+                    <div class="double-row">
+                        <div class="input-group">
+                            <label>Joining Date</label>
+                            <input type="date" id="joiningDate">
+                        </div>
+
+                    </div>
+                    <div class="input-group">
+
+                        <div class="input-group">
+                            <label>Work Location</label>
+                            <textarea id="location" rows="2"></textarea>
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label>Perks & Clause</label>
+                        <textarea id="perksClause" rows="2"></textarea>
+                    </div>
+                    <div class="double-row">
+                        <div class="input-group">
+                            <label>Validity (days)</label>
+                            <input type="number" id="validityDays">
+                        </div>
+                        <div class="input-group">
+                            <label>Reporting Manager</label>
+                            <input type="text" id="manager">
+                        </div>
+                    </div>
+                    <button class="btn-primary" id="resetBtn">RESET TO DEFAULT</button>
+                    <button class="btn-secondary" id="clearBtn">CLEAR ALL FIELDS</button>
+                </div>
+            </div>
+
+            <!-- Preview Panel -->
+            <div class="preview-panel">
+                <div class="preview-header">
+                    <h3>OFFER LETTER PREVIEW</h3>
+                    <button class="pdf-btn" id="pdfBtn">PDF EXPORT</button>
+                </div>
+                <div class="letter-container">
+                    <div id="offerPreview" class="offer-letter"></div>
+                </div>
+                <div class="status-bar">Live Preview Mode | Changes reflect instantly</div>
+                <div class="info-panel">
+                    <div class="info-text">This is a demo UI. No data is stored in any database. All changes are temporary.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        background: linear-gradient(145deg, #eef2f7 0%, #e0e8f0 100%);
+        font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        padding: 2rem 1.5rem;
+        color: #1a2c3e;
+    }
+
+    .container {
+        max-width: 1500px;
+        margin: 0 auto;
+    }
+
+    .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        margin-bottom: 2rem;
+        border-bottom: 3px solid #2c7da0;
+        padding-bottom: 0.75rem;
+    }
+
+        .header h1 {
+            font-size: 1.9rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #1f5068, #2c7da0);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+    .badge {
+        background: #ffffffcc;
+        backdrop-filter: blur(4px);
+        padding: 0.4rem 1rem;
+        border-radius: 40px;
+        font-size: 0.85rem;
+        font-weight: 500;
+        color: #1f5068;
+    }
+
+    .layout {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 2rem;
+    }
+
+    .form-panel {
+        flex: 1.2;
+        min-width: 320px;
+        background: white;
+        border-radius: 28px;
+        box-shadow: 0 20px 35px -12px rgba(0,0,0,0.15);
+        overflow: hidden;
+    }
+
+    .preview-panel {
+        flex: 1.4;
+        min-width: 380px;
+        background: #fefefe;
+        border-radius: 28px;
+        box-shadow: 0 20px 35px -12px rgba(0,0,0,0.12);
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+    }
+
+    .panel-header {
+        background: #f8fafd;
+        padding: 1.2rem 1.8rem;
+        border-bottom: 1px solid #e2edf2;
+    }
+
+        .panel-header h2 {
+            font-size: 1.4rem;
+            font-weight: 600;
+        }
+
+        .panel-header p {
+            font-size: 0.8rem;
+            color: #4a6f86;
+            margin-top: 5px;
+        }
+
+    .form-body {
+        padding: 1.8rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1.2rem;
+    }
+
+    .input-group {
+        display: flex;
+        flex-direction: column;
+        gap: 0.4rem;
+    }
+
+        .input-group label {
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #2c5a74;
+        }
+
+        .input-group input, .input-group select, .input-group textarea {
+            padding: 0.8rem 1rem;
+            border: 1.5px solid #dce5ec;
+            border-radius: 18px;
+            font-size: 0.95rem;
+            font-family: inherit;
+            transition: 0.2s;
+            background: white;
+        }
+
+            .input-group input:focus, .input-group select:focus, .input-group textarea:focus {
+                outline: none;
+                border-color: #2c7da0;
+                box-shadow: 0 0 0 3px rgba(44,125,160,0.2);
+            }
+
+    .double-row {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+    }
+
+        .double-row .input-group {
+            flex: 1;
+        }
+
+    .btn-primary {
+        background: #1f6e8c;
+        border: none;
+        padding: 0.9rem;
+        border-radius: 40px;
+        font-weight: 700;
+        font-size: 1rem;
+        color: white;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+
+        .btn-primary:hover {
+            background: #0e556f;
+            transform: translateY(-2px);
+        }
+
+    .btn-secondary {
+        background: #eef2f6;
+        color: #2c5a74;
+        border: none;
+        padding: 0.7rem;
+        border-radius: 40px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+
+        .btn-secondary:hover {
+            background: #e2e8f0;
+        }
+
+    .preview-header {
+        background: #f4f9fe;
+        padding: 1rem 1.8rem;
+        border-bottom: 1px solid #d4e2ec;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+
+        .preview-header h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+    .pdf-btn {
+        background: #2c7da0;
+        color: white;
+        border: none;
+        padding: 6px 20px;
+        border-radius: 30px;
+        cursor: pointer;
+        font-weight: 500;
+    }
+
+        .pdf-btn:hover {
+            background: #1f5e7a;
+        }
+
+    .letter-container {
+        padding: 2rem;
+        background: white;
+        overflow-y: auto;
+        max-height: 55vh;
+    }
+
+    .offer-letter {
+        background: #fffcf7;
+        border-radius: 28px;
+        padding: 2rem;
+        border: 1px solid #f0e2cf;
+        font-family: 'Times New Roman', Georgia, serif;
+    }
+
+    .letter-title {
+        font-size: 1.8rem;
+        font-weight: bold;
+        text-align: center;
+        margin-bottom: 1.5rem;
+        border-bottom: 2px solid #c0cfd9;
+        padding-bottom: 8px;
+        color: #2c3e2f;
+    }
+
+    .signature {
+        margin-top: 2rem;
+        padding-top: 1rem;
+        border-top: 1px dashed #b9cddc;
+    }
+
+    .status-bar {
+        background: #eaf6e3;
+        border-radius: 20px;
+        padding: 0.6rem 1rem;
+        font-size: 0.75rem;
+        font-family: monospace;
+        text-align: center;
+        color: #2b6e3c;
+    }
+
+    .info-panel {
+        background: #f1f3f5;
+        border-top: 1px solid #d4e2ec;
+        padding: 1rem;
+        text-align: center;
+    }
+
+    .info-text {
+        color: #6b8ba0;
+        font-size: 0.75rem;
+    }
+</style>
+
+<script>
+    function escapeHtml(str) {
+        if (!str) return '';
+        return str.replace(/[&<>]/g, function (m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        });
+    }
+
+    function generateOfferLetter() {
+        const name = document.getElementById('candidateName').value.trim() || "";
+        const email = document.getElementById('candidateEmail').value.trim() || "";
+        const job = document.getElementById('jobTitle').value.trim() || "";
+        const dept = document.getElementById('department').value.trim() || "";
+        let salaryRaw = document.getElementById('salary').value.trim() || "";
+        const joining = document.getElementById('joiningDate').value || "";
+        const location = document.getElementById('location').value;
+        const perks = document.getElementById('perksClause').value.trim() || "";
+        const validity = document.getElementById('validityDays').value || "";
+        const manager = document.getElementById('manager').value.trim() || "";
+
+        let salaryFormatted = salaryRaw;
+        const numValue = parseFloat(salaryRaw.replace(/,/g, ''));
+        if (!isNaN(numValue)) {
+            salaryFormatted = new Intl.NumberFormat('en-IN').format(numValue);
+        }
+
+        const today = new Date().toLocaleDateString('en-IN', { year: 'numeric', month: 'long', day: 'numeric' });
+
+        let locationMsg = "";
+        if (location.includes("Bangalore")) {
+            locationMsg = "Access to state-of-the-art recreation zone & daily meals.";
+        } else if (location.includes("Remote")) {
+            locationMsg = "Home office setup reimbursement up to Rs 15,000.";
+        } else if (location.includes("Mumbai")) {
+            locationMsg = "Cab facility for late hours & subsidized cafeteria.";
+        } else {
+            locationMsg = "Standard office amenities as per company policy.";
+        }
+
+        return `
+            <div style="font-family: 'Times New Roman', Georgia, serif;">
+                <div class="letter-title">EMPLOYMENT OFFER LETTER</div>
+                <div style="line-height: 1.5;">
+                    <p><strong>Date:</strong> ${today}</p>
+                    <p><strong>To:</strong> <span style="color:#1f6e8c;">${escapeHtml(name)}</span> (${escapeHtml(email)})</p>
+                    <p><strong>Subject:</strong> Offer of Employment for <strong>${escapeHtml(job)}</strong></p>
+                    <p>Dear <strong>${escapeHtml(name)}</strong>,</p>
+                    <p>We are delighted to extend this formal offer for the role of <strong>${escapeHtml(job)}</strong> in the <strong>${escapeHtml(dept)}</strong> department, based at <strong>${escapeHtml(location)}</strong>.</p>
+                    <p><strong>Compensation & Benefits:</strong><br>
+                    Annual CTC: <strong>Rs ${salaryFormatted}</strong><br>
+                    ${locationMsg}<br>
+                    <strong>Perks:</strong> ${escapeHtml(perks)}</p>
+                    <p><strong>Joining & Reporting:</strong><br>
+                    Expected joining: <strong>${joining}</strong>. Reporting to <strong>${escapeHtml(manager)}</strong>.<br>
+                    <strong>Offer Validity:</strong> ${validity} days from letter date.</p>
+                    <p>We look forward to welcoming you to the team!</p>
+                    <div class="signature">
+                        <p>Warm Regards,<br>
+                        <strong>HRMS - Talent Acquisition</strong><br>
+                        For [Organization]</p>
+                        <p style="font-size:0.8rem;">System generated dynamic offer letter</p>
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+
+    function refreshPreview() {
+        const previewDiv = document.getElementById('offerPreview');
+        if (previewDiv) {
+            previewDiv.innerHTML = generateOfferLetter();
+        }
+    }
+
+    function resetToDefault() {
+        document.getElementById('candidateName').value = 'Riya Mehta';
+        document.getElementById('candidateEmail').value = 'riya.mehta@example.com';
+        document.getElementById('jobTitle').value = 'Frontend Lead';
+        document.getElementById('department').value = 'Product Engineering';
+        document.getElementById('salary').value = '16,50,000';
+        document.getElementById('joiningDate').value = '2026-06-15';
+        document.getElementById('location').value = 'Bangalore - Tech Hub';
+        document.getElementById('perksClause').value = 'Performance bonus up to 15% • Medical cover for family • Annual learning budget';
+        document.getElementById('validityDays').value = '10';
+        document.getElementById('manager').value = 'Anjali Krishnamurthy';
+        refreshPreview();
+    }
+
+    function clearAllFields() {
+        document.getElementById('candidateName').value = '';
+        document.getElementById('candidateEmail').value = '';
+        document.getElementById('jobTitle').value = '';
+        document.getElementById('department').value = '';
+        document.getElementById('salary').value = '';
+        document.getElementById('joiningDate').value = '';
+        document.getElementById('location').value = 'Bangalore - Tech Hub';
+        document.getElementById('perksClause').value = '';
+        document.getElementById('validityDays').value = '10';
+        document.getElementById('manager').value = '';
+        refreshPreview();
+    }
+
+    function exportToPDF() {
+        const content = document.getElementById('offerPreview').innerHTML;
+        if (!content) return;
+        const candidate = document.getElementById('candidateName').value.trim() || "candidate";
+        const win = window.open('', '_blank', 'width=900,height=700');
+        if (!win) {
+            alert("Please allow pop-ups to generate PDF");
+            return;
+        }
+        const styles = document.querySelector('style').innerHTML;
+    }
+
+
+</script>

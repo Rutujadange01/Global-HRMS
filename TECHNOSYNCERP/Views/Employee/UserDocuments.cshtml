@@ -1,0 +1,1436 @@
+﻿@{
+    string userFullName = ViewBag.UserFullName as string;
+}
+
+<style>
+    :root {
+        --vivid-crimson: #f15e8c;
+        --orange: #fdac64;
+        --pastel-orange: #fc906e;
+        --text-greyblue: #3f4752;
+        --white: #FEFEFE;
+        --off-white: #F8F9FA;
+        --primary-gradient: linear-gradient(135deg, var(--vivid-crimson) 0%, var(--orange) 100%);
+        --secondary-gradient: linear-gradient(135deg, var(--pastel-orange) 0%, var(--vivid-crimson) 100%);
+        --light-gradient: linear-gradient(135deg, var(--off-white) 0%, var(--white) 100%);
+        --light-bg: #FFF8F6;
+        --medium-bg: #FFEFEB;
+        --border-color: #FFD8CE;
+        --text-dark: var(--text-greyblue);
+        --text-medium: #6B7A8F;
+        --text-light: #8E9BAE;
+        --pending: #FFB74D;
+        --approved: #4CAF50;
+        --rejected: #F44336;
+        --cancelled: #9C27B0;
+        --pending-light: #FFF3E0;
+        --approved-light: #E8F5E9;
+        --rejected-light: #FFEBEE;
+        --cancelled-light: #F3E5F5;
+        --card-shadow: 0 10px 30px rgba(241, 94, 140, 0.08);
+        --card-shadow-hover: 0 20px 40px rgba(241, 94, 140, 0.12);
+        --border-radius: 12px;
+        --modal-overlay: rgba(0, 0, 0, 0.5);
+        --widget-bg: #ffffff;
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    .ud-dashboard-wrapper {
+        width: 100%;
+        min-height: 100vh;
+        background: var(--light-gradient);
+        padding: 20px;
+    }
+
+    .ud-main-card {
+        max-width: 1400px;
+        margin: 0 auto;
+        background: var(--white);
+        border-radius: var(--border-radius);
+        overflow: hidden;
+        box-shadow: var(--card-shadow);
+        border: 1px solid var(--border-color);
+        display: flex;
+        flex-direction: column;
+        height: calc(100vh - 40px);
+    }
+
+    .ud-header {
+        background: var(--primary-gradient);
+        padding: 20px 25px;
+        color: var(--white);
+        position: relative;
+        overflow: hidden;
+        flex-shrink: 0;
+    }
+
+        .ud-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 100%;
+            background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.15) 50%, transparent 70%);
+            animation: ud-shine 3s infinite linear;
+        }
+
+    @@keyframes ud-shine {
+        0% {
+            transform: translateX(-100%);
+        }
+
+        100% {
+            transform: translateX(100%);
+        }
+    }
+
+    .ud-header h1 {
+        font-size: 22px;
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        position: relative;
+        z-index: 1;
+    }
+
+        .ud-header h1 i {
+            font-size: 24px;
+        }
+
+    .ud-user-info {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 12px;
+        padding-top: 12px;
+        border-top: 1px solid rgba(255,255,255,0.2);
+        position: relative;
+        z-index: 1;
+    }
+
+    .ud-user-name {
+        font-size: 16px;
+        font-weight: 500;
+    }
+
+        .ud-user-name span {
+            font-weight: 700;
+        }
+
+    .ud-offer-btn {
+        background: rgba(255,255,255,0.2);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255,255,255,0.3);
+        color: var(--white);
+        padding: 8px 18px;
+        border-radius: 50px;
+        cursor: pointer;
+        transition: all 0.3s;
+        font-size: 13px;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-shrink: 0;
+    }
+
+        .ud-offer-btn:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateY(-2px);
+        }
+
+    .ud-cards-scroll {
+        flex: 1;
+        overflow-y: auto;
+        padding: 20px;
+    }
+
+        .ud-cards-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .ud-cards-scroll::-webkit-scrollbar-track {
+            background: var(--off-white);
+            border-radius: 4px;
+        }
+
+        .ud-cards-scroll::-webkit-scrollbar-thumb {
+            background: var(--vivid-crimson);
+            border-radius: 4px;
+        }
+
+    .ud-cards-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+    }
+
+    .ud-doc-card {
+        background: var(--white);
+        border-radius: var(--border-radius);
+        overflow: hidden;
+        box-shadow: var(--card-shadow);
+        transition: all 0.3s;
+        border: 1px solid var(--border-color);
+    }
+
+        .ud-doc-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--card-shadow-hover);
+            border-color: var(--vivid-crimson);
+        }
+
+    .ud-card-header {
+        background: var(--primary-gradient);
+        padding: 12px 16px;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        user-select: none;
+    }
+
+    .ud-card-title {
+        color: var(--white);
+        font-size: 14px;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .ud-toggle-icon {
+        color: var(--white);
+        font-size: 18px;
+        font-weight: bold;
+        width: 22px;
+        height: 22px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .ud-card-content {
+        padding: 15px;
+        transition: all 0.3s ease;
+        max-height: 400px;
+        overflow: hidden;
+    }
+
+        .ud-card-content.minimized {
+            max-height: 0;
+            padding: 0 15px;
+            overflow: hidden;
+        }
+
+    .ud-upload-area {
+        border: 2px dashed var(--border-color);
+        border-radius: 10px;
+        padding: 12px;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.3s;
+        background: var(--off-white);
+    }
+
+        .ud-upload-area:hover {
+            border-color: var(--vivid-crimson);
+            background: var(--light-bg);
+        }
+
+        .ud-upload-area.hidden {
+            display: none;
+        }
+
+    .ud-upload-icon {
+        font-size: 28px;
+        margin-bottom: 6px;
+    }
+
+    .ud-upload-text {
+        color: var(--text-medium);
+        font-size: 12px;
+        font-weight: 500;
+    }
+
+    .ud-upload-subtext {
+        color: var(--text-light);
+        font-size: 10px;
+        margin-top: 4px;
+    }
+
+    .ud-file-input {
+        display: none;
+    }
+
+    .ud-image-gallery {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        max-height: 350px;
+        overflow-y: auto;
+        padding: 3px;
+    }
+
+    .ud-image-item {
+        position: relative;
+        border-radius: 8px;
+        overflow: hidden;
+        background: var(--off-white);
+        border: 1px solid var(--border-color);
+        width: 100%;
+    }
+
+        .ud-image-item img {
+            width: 100%;
+            height: auto;
+            max-height: 200px;
+            object-fit: contain;
+            display: block;
+            background: #f5f5f5;
+        }
+
+    .ud-image-delete {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        background: var(--rejected);
+        color: white;
+        border: none;
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        z-index: 10;
+    }
+
+    .ud-add-more-btn {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        background: var(--off-white);
+        border: 2px dashed var(--border-color);
+        border-radius: 8px;
+        padding: 20px;
+        cursor: pointer;
+        gap: 8px;
+        width: 100%;
+    }
+
+        .ud-add-more-btn:hover {
+            border-color: var(--vivid-crimson);
+            background: var(--light-bg);
+        }
+
+        .ud-add-more-btn i {
+            font-size: 32px;
+            color: var(--vivid-crimson);
+        }
+
+        .ud-add-more-btn span {
+            font-size: 12px;
+            color: var(--text-medium);
+            font-weight: 500;
+        }
+
+    .ud-upload-all-container {
+        padding: 20px 0 0 0;
+        margin-top: 10px;
+    }
+
+    .ud-upload-all-btn {
+        width: 100%;
+        background: var(--primary-gradient);
+        color: var(--white);
+        border: none;
+        padding: 14px 24px;
+        border-radius: 50px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        box-shadow: 0 4px 15px rgba(241, 94, 140, 0.3);
+    }
+
+        .ud-upload-all-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(241, 94, 140, 0.4);
+        }
+
+    /* PROFILE SECTION */
+    .ud-profile-section {
+        margin-top: 30px;
+        background: var(--white);
+        border-radius: var(--border-radius);
+        box-shadow: var(--card-shadow);
+        border: 1px solid var(--border-color);
+        overflow: hidden;
+    }
+
+    .ud-profile-header {
+        background: var(--secondary-gradient);
+        padding: 15px 25px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        cursor: pointer;
+        user-select: none;
+    }
+
+        .ud-profile-header h2 {
+            color: var(--white);
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+    .ud-profile-toggle {
+        background: rgba(255,255,255,0.2);
+        border: none;
+        color: var(--white);
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s;
+    }
+
+        .ud-profile-toggle.collapsed i {
+            transform: rotate(180deg);
+        }
+
+    .ud-profile-loading {
+        padding: 40px;
+        text-align: center;
+        color: var(--text-medium);
+        display: none;
+    }
+
+    .ud-profile-spinner {
+        width: 40px;
+        height: 40px;
+        border: 3px solid var(--off-white);
+        border-top: 3px solid var(--vivid-crimson);
+        border-radius: 50%;
+        animation: ud-spin 1s linear infinite;
+        margin: 0 auto 15px;
+    }
+
+    .ud-profile-content {
+        padding: 25px;
+    }
+
+        .ud-profile-content.collapsed {
+            display: none;
+        }
+
+    .ud-form-section {
+        margin-bottom: 25px;
+        padding-bottom: 20px;
+        border-bottom: 1px solid var(--border-color);
+    }
+
+        .ud-form-section:last-of-type {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+
+    .ud-section-title {
+        color: var(--text-dark);
+        font-size: 16px;
+        font-weight: 600;
+        margin-bottom: 15px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+        .ud-section-title i {
+            color: var(--vivid-crimson);
+            font-size: 18px;
+        }
+
+    .ud-form-row {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+    }
+
+    .ud-form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+        .ud-form-group label {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-medium);
+        }
+
+            .ud-form-group label .required {
+                color: var(--rejected);
+            }
+
+    .ud-form-control {
+        padding: 10px 14px;
+        border: 1.5px solid var(--border-color);
+        border-radius: 8px;
+        font-size: 14px;
+        color: var(--text-dark);
+        background: var(--off-white);
+        width: 100%;
+        font-family: inherit;
+        transition: all 0.3s;
+    }
+
+        .ud-form-control:focus {
+            outline: none;
+            border-color: var(--vivid-crimson);
+            box-shadow: 0 0 0 3px rgba(241, 94, 140, 0.1);
+            background: var(--white);
+        }
+
+    textarea.ud-form-control {
+        resize: vertical;
+        min-height: 60px;
+    }
+
+    .ud-form-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 12px;
+        margin-top: 25px;
+        padding-top: 20px;
+        border-top: 2px solid var(--border-color);
+        flex-wrap: wrap;
+    }
+
+    .ud-btn-refresh {
+        background: var(--off-white);
+        color: var(--text-dark);
+        border: 1.5px solid var(--border-color);
+        padding: 10px 20px;
+        border-radius: 50px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        transition: all 0.3s;
+    }
+
+        .ud-btn-refresh:hover {
+            background: var(--light-bg);
+            border-color: var(--vivid-crimson);
+            color: var(--vivid-crimson);
+        }
+
+    .ud-btn-save {
+        background: var(--primary-gradient);
+        color: var(--white);
+        border: none;
+        padding: 12px 30px;
+        border-radius: 50px;
+        font-size: 15px;
+        font-weight: 600;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        box-shadow: 0 4px 15px rgba(241, 94, 140, 0.3);
+    }
+
+        .ud-btn-save:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(241, 94, 140, 0.4);
+        }
+
+        .ud-btn-save:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+    .ud-loading {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: var(--modal-overlay);
+        backdrop-filter: blur(5px);
+        display: none;
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+    }
+
+    .ud-spinner {
+        width: 50px;
+        height: 50px;
+        border: 4px solid var(--off-white);
+        border-top: 4px solid var(--vivid-crimson);
+        border-radius: 50%;
+        animation: ud-spin 1s linear infinite;
+    }
+
+    @@keyframes ud-spin {
+        0% {
+            transform: rotate(0deg);
+        }
+
+        100% {
+            transform: rotate(360deg);
+        }
+    }
+
+    .ud-toast {
+        position: fixed;
+        bottom: 90px;
+        right: 20px;
+        background: var(--text-dark);
+        color: var(--white);
+        padding: 10px 18px;
+        border-radius: var(--border-radius);
+        display: none;
+        z-index: 1000;
+        animation: ud-slideIn 0.3s ease;
+        font-weight: 500;
+        font-size: 13px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        max-width: 90%;
+    }
+
+        .ud-toast.success {
+            background: linear-gradient(135deg, var(--approved) 0%, #2E7D32 100%);
+        }
+
+        .ud-toast.error {
+            background: linear-gradient(135deg, var(--rejected) 0%, #D32F2F 100%);
+        }
+
+        .ud-toast.info {
+            background: linear-gradient(135deg, var(--pending) 0%, #F57C00 100%);
+        }
+
+    @@keyframes ud-slideIn {
+        from {
+            transform: translateX(100%);
+            opacity: 0;
+        }
+
+        to {
+            transform: translateX(0);
+            opacity: 1;
+        }
+    }
+
+    @@media (max-width: 1200px) {
+        .ud-cards-grid {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+    }
+
+    @@media (max-width: 768px) {
+        .ud-dashboard-wrapper {
+            padding: 10px;
+        }
+
+        .ud-main-card {
+            height: calc(100vh - 20px);
+        }
+
+        .ud-header {
+            padding: 15px 18px;
+        }
+
+            .ud-header h1 {
+                font-size: 18px;
+                margin-bottom: 8px;
+            }
+
+        .ud-cards-scroll {
+            padding: 15px;
+        }
+
+        .ud-cards-grid {
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        .ud-upload-all-btn {
+            padding: 12px 20px;
+            font-size: 14px;
+        }
+
+        .ud-toast {
+            bottom: 75px;
+            right: 15px;
+            left: 15px;
+            text-align: center;
+            font-size: 12px;
+        }
+
+        .ud-profile-content {
+            padding: 15px;
+        }
+
+        .ud-form-row {
+            grid-template-columns: 1fr;
+            gap: 15px;
+        }
+
+        .ud-form-actions {
+            flex-direction: column-reverse;
+            gap: 10px;
+        }
+
+        .ud-btn-refresh, .ud-btn-save {
+            width: 100%;
+            justify-content: center;
+        }
+    }
+    /* PROFILE PHOTO */
+    .up-photo-wrap {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        margin-bottom: 20px;
+    }
+
+    .up-avatar-box {
+        position: relative;
+        width: 90px;
+        height: 90px;
+        flex-shrink: 0;
+    }
+
+    .up-avatar-img {
+        width: 90px;
+        height: 90px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 3px solid var(--border-color);
+        background: var(--off-white);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 34px;
+        color: var(--text-light);
+    }
+
+    .up-avatar-edit-btn {
+        position: absolute;
+        bottom: 0;
+        right: 0;
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background: var(--primary-gradient);
+        color: #fff;
+        border: 2px solid var(--white);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        font-size: 12px;
+    }
+
+    .up-photo-actions {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .up-photo-btn {
+        background: var(--off-white);
+        border: 1.5px solid var(--border-color);
+        color: var(--text-dark);
+        padding: 8px 16px;
+        border-radius: 50px;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+        .up-photo-btn:hover {
+            border-color: var(--vivid-crimson);
+            color: var(--vivid-crimson);
+            background: var(--light-bg);
+        }
+
+    .up-camera-modal {
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,0.75);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        z-index: 10000;
+    }
+
+    .up-camera-box {
+        background: #000;
+        border-radius: 12px;
+        overflow: hidden;
+        max-width: 90vw;
+        width: 420px;
+    }
+
+    .up-camera-video, .up-camera-canvas {
+        width: 100%;
+        display: block;
+    }
+
+    .up-camera-controls {
+        display: flex;
+        justify-content: center;
+        gap: 14px;
+        padding: 14px;
+        background: #111;
+    }
+
+        .up-camera-controls button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+    .up-cam-capture {
+        background: var(--primary-gradient);
+        color: #fff;
+    }
+
+    .up-cam-cancel {
+        background: #444;
+        color: #fff;
+    }
+</style>
+<section class="la-dashboard-wrapper mt-3">
+    <div class="la-main-card ">
+        <div class="ud-header">
+            <h1><i class="fas fa-folder-open"></i>User Documents</h1>
+            <div class="ud-user-info">
+                <div class="ud-user-name">Welcome, <span>@ViewBag.UserFullName</span></div>
+                <button class="ud-offer-btn" onclick="checkOfferLetter()"><i class="fas fa-file-alt"></i> Check Offer Letter</button>
+            </div>
+        </div>
+
+        <div class="ud-cards-scroll">
+            <div class="ud-cards-grid mb-3">
+                <!-- Aadhar Card -->
+                <div class="ud-doc-card" data-doc-type="Aadhar">
+                    <div class="ud-card-header" onclick="toggleCard(this)">
+                        <div class="ud-card-title"><i class="fas fa-id-card"></i>Aadhar Card</div>
+                        <div class="ud-toggle-icon">−</div>
+                    </div>
+                    <div class="ud-card-content">
+                        <div class="ud-upload-area" id="uploadArea_Aadhar" onclick="triggerFileUpload('Aadhar')">
+                            <div class="ud-upload-icon">📁</div>
+                            <div class="ud-upload-text">Upload Aadhar Card</div>
+                            <div class="ud-upload-subtext">JPG, PNG (Max 5MB)</div>
+                        </div>
+                        <input type="file" class="ud-file-input" id="file_Aadhar" accept="image/jpeg,image/jpg,image/png" onchange="handleFileSelect(this, 'Aadhar')" />
+                        <div class="ud-image-gallery" id="gallery_Aadhar">
+                            @if (ViewBag.AadharImages != null)
+                            {
+                                foreach (var img in ViewBag.AadharImages as List<string>)
+                                {
+                                    <div class="ud-image-item" data-Id="@img">
+                                        <img src="@img" alt="Aadhar Card" />
+                                        <button class="ud-image-delete" onclick="removeImageFromUI('Aadhar', this, event)">×</button>
+                                    </div>
+                                }
+                            }
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PAN Card -->
+                <div class="ud-doc-card" data-doc-type="PAN">
+                    <div class="ud-card-header" onclick="toggleCard(this)">
+                        <div class="ud-card-title"><i class="fas fa-credit-card"></i>PAN Card</div>
+                        <div class="ud-toggle-icon">−</div>
+                    </div>
+                    <div class="ud-card-content">
+                        <div class="ud-upload-area" id="uploadArea_PAN" onclick="triggerFileUpload('PAN')">
+                            <div class="ud-upload-icon">📁</div>
+                            <div class="ud-upload-text">Upload PAN Card</div>
+                            <div class="ud-upload-subtext">JPG, PNG (Max 5MB)</div>
+                        </div>
+                        <input type="file" class="ud-file-input" id="file_PAN" accept="image/jpeg,image/jpg,image/png" onchange="handleFileSelect(this, 'PAN')" />
+                        <div class="ud-image-gallery" id="gallery_PAN">
+                            @if (ViewBag.PANImages != null)
+                            {
+                                foreach (var img in ViewBag.PANImages as List<string>)
+                                {
+                                    <div class="ud-image-item" data-Id="@img">
+                                        <img src="@img" alt="PAN Card" />
+                                        <button class="ud-image-delete" onclick="removeImageFromUI('PAN', this, event)">×</button>
+                                    </div>
+                                }
+                            }
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bank Passbook -->
+                <div class="ud-doc-card" data-doc-type="PassBook">
+                    <div class="ud-card-header" onclick="toggleCard(this)">
+                        <div class="ud-card-title"><i class="fas fa-book"></i>Bank Passbook</div>
+                        <div class="ud-toggle-icon">−</div>
+                    </div>
+                    <div class="ud-card-content">
+                        <div class="ud-upload-area" id="uploadArea_PassBook" onclick="triggerFileUpload('PassBook')">
+                            <div class="ud-upload-icon">📁</div>
+                            <div class="ud-upload-text">Upload Passbook</div>
+                            <div class="ud-upload-subtext">JPG, PNG (Max 5MB)</div>
+                        </div>
+                        <input type="file" class="ud-file-input" id="file_PassBook" accept="image/jpeg,image/jpg,image/png" onchange="handleFileSelect(this, 'PassBook')" />
+                        <div class="ud-image-gallery" id="gallery_PassBook">
+                            @if (ViewBag.PassBookImages != null)
+                            {
+                                foreach (var img in ViewBag.PassBookImages as List<string>)
+                                {
+                                    <div class="ud-image-item" data-Id="@img">
+                                        <img src="@img" alt="Bank Passbook" />
+                                        <button class="ud-image-delete" onclick="removeImageFromUI('PassBook', this, event)">×</button>
+                                    </div>
+                                }
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ud-upload-all-container">
+                <button class="ud-upload-all-btn" onclick="uploadAllDocuments()"><i class="fas fa-upload"></i> Upload All Documents</button>
+            </div>
+
+            <!-- ========== USER PROFILE SECTION (NO HIDDEN FIELDS) ========== -->
+            <div class="ud-profile-section mb-5">
+                <div class="ud-profile-header" onclick="toggleProfileSection()">
+                    <h2><i class="fas fa-user-edit"></i> Update Profile</h2>
+                    <button class="ud-profile-toggle"><i class="fas fa-chevron-down"></i></button>
+                </div>
+                <div class="ud-profile-loading" id="profileLoading">
+                    <div class="ud-profile-spinner"></div>
+                    <p>Loading profile...</p>
+                </div>
+                <div class="ud-profile-content" id="profileContent">
+                    <form id="userProfileForm">
+                        <div class="up-photo-wrap">
+                            <div class="up-avatar-box">
+                                <img id="Image" class="up-avatar-img" src="" alt="Profile" style="display:none;" />
+                                <div id="up_avatarPlaceholder" class="up-avatar-img"><i class="fas fa-user"></i></div>
+                                <div class="up-avatar-edit-btn" onclick="document.getElementById('up_fileInput').click()">
+                                    <i class="fas fa-camera"></i>
+                                </div>
+                            </div>
+                            <div class="up-photo-actions">
+                                <button type="button" class="up-photo-btn" onclick="upOpenCamera()">
+                                    <i class="fas fa-camera"></i> Take Live Photo
+                                </button>
+                                <button type="button" class="up-photo-btn" onclick="document.getElementById('up_fileInput').click()">
+                                    <i class="fas fa-upload"></i> Upload from Device
+                                </button>
+                            </div>
+                            <input type="file" id="up_fileInput" class="ud-file-input" accept="image/jpeg,image/jpg,image/png" onchange="upHandleFileSelect(this)" />
+                        </div>
+                        <div class="ud-form-section">
+                            <h3 class="ud-section-title"><i class="fas fa-user-circle"></i> Personal Information</h3>
+                            <div class="ud-form-row">
+                                <div class="ud-form-group">
+                                    <label>Full Name <span class="required">*</span></label>
+                                    <input type="text" id="FullName" name="FullName" class="ud-form-control" required>
+                                </div>
+                                <div class="ud-form-group">
+                                    <label>Email <span class="required">*</span></label>
+                                    <input type="email" id="Email" name="Email" class="ud-form-control" required>
+                                </div>
+                                <div class="ud-form-group">
+                                    <label>Mobile No <span class="required">*</span></label>
+                                    <input type="tel" id="MobileNo" name="MobileNo" class="ud-form-control" required maxlength="10">
+                                </div>
+                            </div>
+                            <div class="ud-form-row">
+                                <div class="ud-form-group">
+                                    <label>Date of Birth</label>
+                                    <input type="date" id="DOB" name="DOB" class="ud-form-control">
+                                </div>
+                                <div class="ud-form-group">
+                                    <label>Gender</label>
+                                    <select id="Gender" name="Gender" class="ud-form-control">
+                                        <option value="">Select Gender</option>
+                                        <option value="M">Male</option>
+                                        <option value="F">Female</option>
+                                        <option value="O">Other</option>
+                                    </select>
+                                </div>
+                                <div class="ud-form-group">
+                                    <label>Blood Group</label>
+                                    <select id="BloodGroup" name="BloodGroup" class="ud-form-control">
+                                        <option value="">Select Blood Group</option>
+                                        <option value="A+">A+</option>
+                                        <option value="A-">A-</option>
+                                        <option value="B+">B+</option>
+                                        <option value="B-">B-</option>
+                                        <option value="AB+">AB+</option>
+                                        <option value="AB-">AB-</option>
+                                        <option value="O+">O+</option>
+                                        <option value="O-">O-</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="ud-form-section">
+                            <h3 class="ud-section-title"><i class="fas fa-id-card"></i> Document Details</h3>
+                            <div class="ud-form-row">
+                                <div class="ud-form-group">
+                                    <label>Aadhar Number <span class="required">*</span></label>
+                                    <input type="text" id="AdharNo" name="AdharNo" class="ud-form-control" required maxlength="12">
+                                </div>
+                                <div class="ud-form-group">
+                                    <label>PAN Number <span class="required">*</span></label>
+                                    <input type="text" id="PanNo" name="PanNo" class="ud-form-control" required maxlength="10">
+                                </div>
+                                <div class="ud-form-group">
+                                    <label>UAN Number</label>
+                                    <input type="text" id="UANNo" name="UANNo" class="ud-form-control" maxlength="12">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="ud-form-section">
+                            <h3 class="ud-section-title"><i class="fas fa-map-marker-alt"></i> Location</h3>
+                            <div class="ud-form-row">
+                                <div class="ud-form-group" style="grid-column: 1 / -1;">
+                                    <label>Address / Location</label>
+                                    <textarea id="Location" name="Location" class="ud-form-control" rows="2" placeholder="Enter your full address/location"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="ud-form-actions mb-5">
+                            <button type="button" class="ud-btn-refresh" onclick="loadUserProfile()"><i class="fas fa-sync-alt"></i> Refresh</button>
+                            <button type="submit" class="ud-btn-save" id="btnUpdateProfile"><i class="fas fa-save"></i> Update Profile</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+    <div class="ud-loading" id="loading"><div class="ud-spinner"></div></div>
+    <div class="ud-toast" id="toast"></div>
+    <div class="up-camera-modal" id="up_cameraModal">
+        <div class="up-camera-box">
+            <video id="up_camVideo" class="up-camera-video" autoplay playsinline></video>
+            <canvas id="up_camCanvas" class="up-camera-canvas" style="display:none;"></canvas>
+            <div class="up-camera-controls">
+                <button type="button" class="up-cam-capture" id="up_camCaptureBtn" onclick="upCapturePhoto()"><i class="fas fa-camera"></i> Capture</button>
+                <button type="button" class="up-cam-cancel" onclick="upCloseCamera()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let selectedFiles = { Aadhar: null, PAN: null, PassBook: null };
+        let existingImages = { Aadhar: null, PAN: null, PassBook: null };
+        let cardStates = {};
+        let currentUserData = null; // Store full user data for update
+
+        function toggleCard(el) {
+            const card = el.closest('.ud-doc-card');
+            const content = card.querySelector('.ud-card-content');
+            const icon = el.querySelector('.ud-toggle-icon');
+            const dt = card.getAttribute('data-doc-type');
+            if (content.classList.contains('minimized')) {
+                content.classList.remove('minimized'); icon.textContent = '−'; cardStates[dt] = false;
+            } else {
+                content.classList.add('minimized'); icon.textContent = '+'; cardStates[dt] = true;
+            }
+        }
+
+        function updateUIForDocument(docType) {
+            const gallery = document.getElementById(`gallery_${docType}`);
+            const uploadArea = document.getElementById(`uploadArea_${docType}`);
+            const hasAny = existingImages[docType] !== null || selectedFiles[docType] !== null;
+            if (hasAny) uploadArea.classList.add('hidden');
+            else uploadArea.classList.remove('hidden');
+            const addMore = gallery.querySelector('.add-more-item');
+            if (hasAny && !addMore) {
+                const d = document.createElement('div'); d.className = 'add-more-item';
+                d.innerHTML = `<div class="ud-add-more-btn" onclick="triggerFileUpload('${docType}')"><i class="fas fa-plus-circle"></i><span>Change Image</span></div>`;
+                gallery.appendChild(d);
+            } else if (!hasAny && addMore) addMore.remove();
+        }
+
+        function triggerFileUpload(docType) { document.getElementById(`file_${docType}`).click(); }
+
+        function handleFileSelect(input, docType) {
+            const file = input.files[0];
+            if (!file) return;
+            if (!['image/jpeg', 'image/jpg', 'image/png'].includes(file.type)) { showToast('Only JPG, JPEG, PNG allowed', 'error'); input.value = ''; return; }
+            if (file.size > 5 * 1024 * 1024) { showToast('File size exceeds 5MB', 'error'); input.value = ''; return; }
+            selectedFiles[docType] = file;
+            updateSingleImagePreview(docType);
+            updateUIForDocument(docType);
+            showToast(`Image selected for ${docType}. Click Upload All to save.`, 'success');
+            input.value = '';
+        }
+
+        function updateSingleImagePreview(docType) {
+            const gallery = document.getElementById(`gallery_${docType}`);
+            gallery.querySelectorAll('.ud-image-item:not(.add-more-item)').forEach(i => i.remove());
+            const file = selectedFiles[docType];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    const item = document.createElement('div'); item.className = 'ud-image-item'; item.setAttribute('data-temp', 'true');
+                    item.innerHTML = `<img src="${e.target.result}" alt="Preview"/><button class="ud-image-delete" onclick="removeSelectedFile('${docType}',event)">×</button>`;
+                    gallery.appendChild(item); updateUIForDocument(docType);
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function removeSelectedFile(docType, event) {
+            event.stopPropagation(); selectedFiles[docType] = null;
+            document.getElementById(`gallery_${docType}`).querySelectorAll('[data-temp="true"]').forEach(i => i.remove());
+            updateUIForDocument(docType);
+        }
+
+        function removeImageFromUI(docType, btn, event) {
+            event.stopPropagation(); btn.closest('.ud-image-item').remove();
+            existingImages[docType] = null; if (selectedFiles[docType]) selectedFiles[docType] = null;
+            updateUIForDocument(docType);
+        }
+
+        async function uploadAllDocuments() {
+            if (!Object.values(selectedFiles).some(f => f !== null)) { showToast('Select at least one document', 'error'); return; }
+            showLoading(true);
+            try {
+                const fd = new FormData(); const types = [];
+                for (const [dt, f] of Object.entries(selectedFiles)) { if (f !== null) { fd.append(`files_${dt}`, f); types.push(dt); } }
+                fd.append('documentTypes', JSON.stringify(types));
+                const res = await fetch('/Employee/UploadBulkDocuments', { method: 'POST', body: fd });
+                const result = await res.json();
+                if (result.success) {
+                    showToast(`Uploaded ${result.uploadedCount} file(s)`, 'success');
+                    selectedFiles = { Aadhar: null, PAN: null, PassBook: null };
+                    await loadUserDocuments();
+                } else throw new Error(result.message || 'Upload failed');
+            } catch (e) { showToast(e.message, 'error'); } finally { showLoading(false); }
+        }
+        // ========== PROFILE PHOTO (independent, does not touch existing logic) ==========
+       
+        let upSelectedPhotoBase64 = null; // will be sent as part of the UpdateUser payload
+        let upCameraStream = null;
+
+        function upShowAvatar(url) {
+            const img = document.getElementById('Image');
+            const placeholder = document.getElementById('up_avatarPlaceholder');
+            img.src = url;
+            img.style.display = 'block';
+            placeholder.style.display = 'none';
+        }
+
+        function upHandleFileSelect(input) {
+            const file = input.files[0];
+            if (!file) return;
+            if (!['image/jpeg', 'image/jpg', 'image/png'].includes(file.type)) {
+                showToast('Only JPG, JPEG, PNG allowed', 'error'); input.value = ''; return;
+            }
+            if (file.size > 5 * 1024 * 1024) {
+                showToast('File size exceeds 5MB', 'error'); input.value = ''; return;
+            }
+            const reader = new FileReader();
+            reader.onload = e => {
+                upSelectedPhotoBase64 = e.target.result; // data:image/...;base64,....
+                upShowAvatar(upSelectedPhotoBase64);
+                showToast('Photo selected. Click Update Profile to save.', 'success');
+            };
+            reader.readAsDataURL(file);
+            input.value = '';
+        }
+
+        async function upOpenCamera() {
+            const modal = document.getElementById('up_cameraModal');
+            const video = document.getElementById('up_camVideo');
+            try {
+                upCameraStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' } });
+                video.srcObject = upCameraStream;
+                modal.style.display = 'flex';
+            } catch (e) {
+                showToast('Camera access denied or unavailable', 'error');
+            }
+        }
+
+        function upCloseCamera() {
+            const modal = document.getElementById('up_cameraModal');
+            if (upCameraStream) {
+                upCameraStream.getTracks().forEach(t => t.stop());
+                upCameraStream = null;
+            }
+            modal.style.display = 'none';
+        }
+
+        function upCapturePhoto() {
+            const video = document.getElementById('up_camVideo');
+            const canvas = document.getElementById('up_camCanvas');
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+            canvas.getContext('2d').drawImage(video, 0, 0, canvas.width, canvas.height);
+            upSelectedPhotoBase64 = canvas.toDataURL('image/jpeg', 0.9); // data:image/jpeg;base64,....
+            upShowAvatar(upSelectedPhotoBase64);
+            upCloseCamera();
+            showToast('Photo captured. Click Update Profile to save.', 'success');
+        }
+
+        // Load existing photo when profile loads
+        const upOriginalLoadUserProfile = loadUserProfile;
+        loadUserProfile = async function () {
+            await upOriginalLoadUserProfile();
+            upSelectedPhotoBase64 = null; // reset pending selection on reload
+            if (currentUserData && currentUserData.ProfileImageUrl) {
+                upShowAvatar(currentUserData.ProfileImageUrl);
+            }
+        };
+
+        // ==========END PROFILE PHOTO (now bundled into UpdateUser payload) ==========
+
+
+        async function loadUserDocuments() {
+            showLoading(true);
+            try {
+                const res = await fetch('/Employee/GetUserDocuments');
+                const result = await res.json();
+                if (result.success) {
+                    ['Aadhar', 'PAN', 'PassBook'].forEach(dt => {
+                        const imgs = result.data[dt] || [];
+                        existingImages[dt] = imgs.length > 0 ? imgs[0] : null;
+                        const g = document.getElementById(`gallery_${dt}`);
+                        g.querySelectorAll('.ud-image-item:not(.add-more-item)').forEach(i => i.remove());
+                        if (imgs.length > 0) {
+                            const img = imgs[0];
+                            const item = document.createElement('div'); item.className = 'ud-image-item'; item.setAttribute('data-id', img.id);
+                            item.innerHTML = `<img src="${img.imageUrl}" alt="${dt}"/><button class="ud-image-delete" onclick="removeImageFromUI('${dt}',this,event)">×</button>`;
+                            g.appendChild(item);
+                        }
+                        updateUIForDocument(dt);
+                    });
+                }
+            } catch (e) { showToast('Error loading documents', 'error'); } finally { showLoading(false); }
+        }
+
+        async function checkOfferLetter() {
+            showLoading(true);
+            try {
+                const res = await fetch('/UserDocuments/GetOfferLetter');
+                const result = await res.json();
+                if (result.success && result.fileUrl) window.open(result.fileUrl, '_blank');
+                else showToast('No offer letter available', 'error');
+            } catch (e) { showToast('Error checking offer letter', 'error'); } finally { showLoading(false); }
+        }
+
+        // ========== PROFILE FUNCTIONS ==========
+
+        function toggleProfileSection() {
+            const content = document.getElementById('profileContent');
+            const btn = document.querySelector('.ud-profile-toggle');
+            if (content.classList.contains('collapsed')) {
+                content.classList.remove('collapsed'); btn.classList.remove('collapsed'); loadUserProfile();
+            } else {
+                content.classList.add('collapsed'); btn.classList.add('collapsed');
+            }
+        }
+
+        function formatDateForInput(dateString) {
+            if (!dateString || dateString === 'NULL') return '';
+            const match = String(dateString).match(/(\d{4}-\d{2}-\d{2})/);
+            return match ? match[1] : '';
+        }
+
+        function formatTimeForInput(timeString) {
+            if (!timeString || timeString === 'NULL') return '';
+            const match = String(timeString).match(/(\d{2}):(\d{2})/);
+            return match ? match[1] + ':' + match[2] : '';
+        }
+
+        async function loadUserProfile() {
+            const loading = document.getElementById('profileLoading');
+            const content = document.getElementById('profileContent');
+            loading.style.display = 'block'; content.style.opacity = '0.5';
+            try {
+                const res = await fetch('/Employee/GetUserById');
+              
+                const result = await res.json();
+                const data = result.success ? result.data : result;
+                currentUserData = data;
+                console.log("data:",data)
+                // Store full data
+                // Populate only visible fields
+                document.getElementById('FullName').value = data.FullName || '';
+                document.getElementById('Email').value = data.Email || '';
+                document.getElementById('MobileNo').value = data.MobileNo || '';
+                document.getElementById('DOB').value = formatDateForInput(data.DOB);
+                document.getElementById('Gender').value = data.Gender || '';
+                document.getElementById('BloodGroup').value = data.BloodGroup || '';
+                document.getElementById('AdharNo').value = data.AdharNo || '';
+                document.getElementById('PanNo').value = data.PanNo || '';
+                document.getElementById('UANNo').value = data.UANNo || '';
+                document.getElementById('Location').value = data.Location || '';
+                // Display the profile image
+                const imgElement = document.getElementById('Image');
+                const placeholder = document.getElementById('up_avatarPlaceholder');
+                if (data.Image && data.Image.startsWith('data:image')) {
+                    imgElement.src = data.Image;
+                    imgElement.style.display = 'block';
+                    placeholder.style.display = 'none';
+                } else {
+                    imgElement.style.display = 'none';
+                    placeholder.style.display = 'flex';
+                }
+            } catch (e) {
+                console.error('Error:', e);
+                showToast('Error loading profile', 'error');
+            } finally {
+                loading.style.display = 'none'; content.style.opacity = '1';
+            }
+        }
+
+        document.getElementById('userProfileForm').addEventListener('submit', async function (e) {
+            e.preventDefault();
+
+            // Get values from visible fields only
+            const fn = document.getElementById('FullName').value.trim();
+            const em = document.getElementById('Email').value.trim();
+            const mob = document.getElementById('MobileNo').value.trim();
+            const adh = document.getElementById('AdharNo').value.trim();
+            const pan = document.getElementById('PanNo').value.trim();
+            const uan = document.getElementById('UANNo').value.trim();
+            const dob = document.getElementById('DOB').value;
+            const gender = document.getElementById('Gender').value;
+            const blood = document.getElementById('BloodGroup').value;
+            const loc = document.getElementById('Location').value.trim();
+
+            // Validate
+            if (!fn) { showToast('Full Name required', 'error'); return; }
+            if (!em) { showToast('Email required', 'error'); return; }
+            if (!mob || mob.length !== 10) { showToast('Valid 10-digit mobile required', 'error'); return; }
+            if (!adh || adh.length !== 12) { showToast('Valid 12-digit Aadhar required', 'error'); return; }
+            if (!pan || !/^[A-Z]{5}[0-9]{4}[A-Z]{1}$/.test(pan)) { showToast('Valid PAN required (ABCDE1234F)', 'error'); return; }
+
+            // Get UserID from loaded user data (hidden in JS variable, not form)
+            if (!currentUserData || !currentUserData.UserID) {
+                showToast('User data not loaded. Please refresh.', 'error');
+                return;
+            }
+
+            // Build payload - ONLY fields that user can edit + UserID for WHERE clause
+            const payload = {
+                UserID: currentUserData.UserID,
+                FullName: fn,
+                Email: em,
+                MobileNo: mob,
+                DOB: dob || null,
+                Gender: gender || null,
+                BloodGroup: blood || null,
+                AdharNo: adh,
+                PanNo: pan,
+                UANNo: uan || null,
+                Location: loc || null,
+                Image: upSelectedPhotoBase64 || null 
+            };
+
+            console.log('Update payload:', payload);
+
+            const btn = document.getElementById('btnUpdateProfile');
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Updating...';
+            showLoading(true);
+
+            try {
+                const res = await fetch('/Employee/UpdateUser', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const result = await res.json();
+                if (result.success) {
+                    showToast('Profile updated successfully!', 'success');
+                    upSelectedPhotoBase64 = null;
+                    await loadUserProfile();
+                } else {
+                    throw new Error(result.message || 'Update failed');
+                }
+            } catch (e) {
+                showToast(e.message, 'error');
+            } finally {
+                showLoading(false);
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fas fa-save"></i> Update Profile';
+            }
+        });
+
+        function showLoading(s) { document.getElementById('loading').style.display = s ? 'flex' : 'none'; }
+
+        function showToast(msg, type) {
+            const t = document.getElementById('toast');
+            t.textContent = msg; t.className = `ud-toast ${type}`; t.style.display = 'block';
+            setTimeout(() => { t.style.display = 'none'; }, 3000);
+        }
+
+        function initializeCards() {
+            if (window.innerWidth <= 768) {
+                document.querySelectorAll('.ud-doc-card').forEach(card => {
+                    const c = card.querySelector('.ud-card-content');
+                    const i = card.querySelector('.ud-toggle-icon');
+                    const dt = card.getAttribute('data-doc-type');
+                    if (c && i && !cardStates[dt]) { c.classList.add('minimized'); i.textContent = '+'; cardStates[dt] = true; }
+                });
+            }
+        }
+
+        let rt;
+        window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(initializeCards, 250); });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Auto-format inputs
+            document.getElementById('PanNo')?.addEventListener('input', function () { this.value = this.value.toUpperCase(); });
+            document.getElementById('AdharNo')?.addEventListener('input', function () { this.value = this.value.replace(/[^0-9]/g, ''); });
+            document.getElementById('MobileNo')?.addEventListener('input', function () { this.value = this.value.replace(/[^0-9]/g, ''); });
+            initializeCards();
+            loadUserDocuments();
+            setTimeout(() => loadUserProfile(), 500);
+        });
+    </script>

@@ -1,0 +1,1380 @@
+﻿<!-- Asset Deployment Master with all table fields -->
+<section id="MasterSection">
+    <div class="container-fluid h-100 py-2 py-md-2">
+        <div class="card border-0 shadow-lg rounded-4 overflow-hidden h-100 d-flex flex-column">
+            <!-- Updated header with Add button -->
+            <div class="card-header bg-gradient-primary text-white py-2" style="background: linear-gradient(135deg, #f15e8c 0%, #fdac64 100%);">
+                <div class="row g-2 align-items-center">
+                    <div class="col-12 col-md-6">
+                        <div class="d-flex align-items-center">
+                            <div class="icon-container bg-white bg-opacity-25 rounded-circle p-2 me-2">
+                                <i class="bi bi-laptop fs-5"></i>
+                            </div>
+                            <div class="d-flex flex-column">
+                                <h2 class="h5 mb-0 fw-bold text-truncate">Asset Deployment Master</h2>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- List View (Default) -->
+            <div id="listView" class="card-body p-2 p-md-3 flex-grow-1 d-flex flex-column overflow-hidden">
+                <!-- Search Bar and Add Button -->
+                <div class="row g-2 mb-3 align-items-center flex-shrink-0">
+                    <div class="col-12 col-md-6">
+                        <div class="input-group input-group-sm">
+                            <span class="input-group-text bg-light border-end-0">
+                                <i class="bi bi-search text-muted"></i>
+                            </span>
+                            <input type="text" id="searchDeployment" class="form-control form-control-sm border-start-0"
+                                   placeholder="Search in current data...">
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6 d-flex justify-content-md-end">
+                        <button id="btnAddNewDeploymentTop" class="btn btn-orange btn-sm">
+                            <i class="bi bi-plus-circle me-1"></i> <span class="d-none d-sm-inline">Add</span>
+                            <span class="d-inline d-sm-none">Add New</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Deployments Grid with all fields -->
+                <div class="table-responsive deployment-table-scroll flex-grow-1" style="overflow: auto !important; min-height: 0;">
+                    <table class="table table-hover table-sm align-middle mb-0" id="deploymentsTable">
+                        <thead class="table-light sticky-top">
+                            <tr>
+                                <th class="text-center">Sr No</th>
+                                <th class="text-center">Actions</th>
+                                <th>Company</th>
+                                <th>Branch</th>
+                                <th>Employee</th>
+                                <th>Asset Name</th>
+                                <th>Department</th>
+                                <th>Expected Return</th>
+                                <th>Actual Return</th>
+                                <th>Deployment Status</th>
+                                <th> Status</th>
+                                <th>Condition (Deploy)</th>
+                                <th>Condition (Return)</th>
+                                <th>Approved By</th>
+                                <th>Approval Date</th>
+                                <th>Remarks</th>
+                                <th>Return Reason</th>
+                                <th>Damage Remarks</th>
+                                <th>Created By</th>
+                                <th>Created Date</th>
+                            </tr>
+                        </thead>
+                        <tbody id="deploymentsTableBody">
+                            <!-- Data will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- No Data Message -->
+                <div id="noDataMessageDeployment" class="text-center py-5 d-none flex-shrink-0">
+                    <i class="bi bi-laptop text-muted" style="font-size: 48px;"></i>
+                    <h5 class="text-muted mt-3">No deployments found</h5>
+                    <p class="text-muted">Click "Add" to create your first deployment</p>
+                </div>
+            </div>
+
+            <!-- Form View (Hidden by default) -->
+            <div id="formViewDeployment" class="card-body p-2 p-md-3 d-none overflow-auto mb-5" style="max-height: 100%;">
+                <form id="DeploymentMasterForm">
+                    <input type="hidden" name="DeploymentID" id="DeploymentID">
+
+                    <div class="row g-3">
+                        <div class="col-12 col-md-4">
+                            <label class="form-label small fw-semibold mb-1"> <span class="text-orange">*</span> Select Company</label>
+                            <select class="form-select companydropdown" id="CompanyID" name="CompanyID">
+                                <option value="">Select Company</option>
+                            </select>
+                        </div>
+                        <div class="col-12 col-md-4">
+                            <label class="form-label small fw-semibold mb-1"> <span class="text-orange">*</span> Select Branch</label>
+                            <select class="form-select " id="BranchID" name="BranchID">
+                                <option value="">Select Branch</option>
+                            </select>
+                        </div>
+
+                        <!-- User Selection -->
+                        <div class="col-12 col-md-4">
+                            <label class="form-label">Select Employee <span class="text-danger">*</span></label>
+                            <select class="form-select" id="UserID" name="UserID" required>
+                                <option value="">Select Employee</option>
+                            </select>
+                        </div>
+
+                        <!-- Asset Selection -->
+                        <div class="col-12 col-md-4">
+                            <label class="form-label">Select Asset <span class="text-danger">*</span></label>
+                            <select class="form-select" id="AssetID" name="AssetID" required>
+                                <option value="">Select Asset</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mt-2">
+                        <!-- Department Dropdown -->
+                        <div class="col-12 col-md-4">
+                            <label class="form-label">Department <span class="text-danger">*</span></label>
+                            <select class="form-select" id="DepartmentID" name="DepartmentID" required>
+                                <option value="">Select Department</option>
+                            </select>
+                        </div>
+                        <!-- Expected Return Date -->
+                        <div class="col-12 col-md-4">
+                            <label class="form-label">Expected Return Date</label>
+                            <input type="date" class="form-control" id="ExpectedReturnDate">
+                        </div>
+
+                        <!-- Deployment Status -->
+                        <div class="col-12 col-md-4">
+                            <label class="form-label">Deployment Status <span class="text-danger">*</span></label>
+                            <select class="form-select" id="DeploymentStatus" required>
+                                <option value="">Select Status</option>
+                                <option value="Deployed">Deployed</option>
+                                <option value="Returned">Returned</option>
+                                <option value="Partial Return">Partial Return</option>
+                                <option value="Lost">Lost</option>
+                                <option value="Damaged">Damaged</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mt-2">
+                        <!-- Asset Condition at Deployment -->
+                        <div class="col-12 col-md-4">
+                            <label class="form-label">Asset Condition at Deployment <span class="text-danger">*</span></label>
+                            <select class="form-select" id="AssetConditionAtDeployment" required>
+                                <option value="">Select Condition</option>
+                                <option value="New">New</option>
+                                <option value="Good">Good</option>
+                                <option value="Fair">Fair</option>
+                                <option value="Poor">Poor</option>
+                                <option value="Repair">Under Repair</option>
+                            </select>
+                        </div>
+
+                        <!-- Actual Return Date -->
+                        <div class="col-12 col-md-4">
+                            <label class="form-label">Actual Return Date</label>
+                            <input type="date" class="form-control" id="ActualReturnDate">
+                        </div>
+
+                        <!-- Asset Condition at Return -->
+                        <div class="col-12 col-md-4">
+                            <label class="form-label">Asset Condition at Return</label>
+                            <select class="form-select" id="AssetConditionAtReturn">
+                                <option value="">Select Condition</option>
+                                <option value="New">New</option>
+                                <option value="Good">Good</option>
+                                <option value="Fair">Fair</option>
+                                <option value="Poor">Poor</option>
+                                <option value="Damaged">Damaged</option>
+                                <option value="Repair">Needs Repair</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mt-2">
+                        <!-- Approved By -->
+                        <div class="col-12 col-md-4">
+                            <label class="form-label">Approved By</label>
+                            <select class="form-select" id="ApprovedByID" disabled>
+                                <option value="">Select Approver</option>
+                            </select>
+                        </div>
+
+                        <!-- Approval Date -->
+                        <div class="col-12 col-md-4">
+                            <label class="form-label">Approval Date</label>
+                            <input type="date" class="form-control" id="ApprovalDate" disabled>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mt-2">
+                        <!-- Remarks -->
+                        <div class="col-12 col-md-4">
+                            <label class="form-label">Remarks</label>
+                            <textarea class="form-control" id="Remarks" rows="2" placeholder="Enter remarks"></textarea>
+                        </div>
+
+                        <!-- Return Reason -->
+                        <div class="col-12 col-md-4">
+                            <label class="form-label">Return Reason</label>
+                            <textarea class="form-control" id="ReturnReason" rows="2" placeholder="Enter return reason"></textarea>
+                        </div>
+
+                        <!-- Damage Remarks -->
+                        <div class="col-12 col-md-4">
+                            <label class="form-label">Damage Remarks</label>
+                            <textarea class="form-control" id="DamageRemarks" rows="2" placeholder="Enter damage remarks"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="d-flex justify-content-end gap-2 mt-4 pt-3 border-top">
+                        <button type="button" id="btnCancelDeployment" class="btn btn-outline-orange px-4">
+                            <i class="bi bi-x-circle me-1"></i> Cancel
+                        </button>
+                        <button type="button" id="btnClearDeployment" class="btn btn-orange px-4">
+                            <i class="bi bi-arrow-counterclockwise me-1"></i> Reset
+                        </button>
+                        <button type="submit" id="btnSaveDeployment" class="btn btn-orange px-4">
+                            <i class="bi bi-save me-1"></i> Save
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    /* ===== CSS VARIABLES ===== */
+    :root {
+        /* Color Theme */
+        --primary: #f15e8c;
+        --secondary: #fdac64;
+        --accent: #f15e8c;
+        --background: #FEFEFE;
+        --card-bg: #FFFFFF;
+        --text-primary: #3f4752;
+        --text-secondary: #6c757d;
+        --border: #e2e8f0;
+        --shadow: rgba(63, 71, 82, 0.08);
+        --hover: #f15e8c;
+        /* Gradients */
+        --gradient-primary: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+        --gradient-accent: linear-gradient(135deg, var(--accent) 0%, var(--secondary) 100%);
+        --gradient-light: linear-gradient(135deg, rgba(253, 172, 100, 0.1) 0%, rgba(252, 144, 110, 0.1) 100%);
+        /* Shadows */
+        --shadow-sm: 0 2px 8px var(--shadow);
+        --shadow-md: 0 4px 12px var(--shadow);
+        --shadow-lg: 0 8px 24px var(--shadow);
+        --shadow-inner: inset 0 2px 4px rgba(0, 0, 0, 0.06);
+        /* Transitions */
+        --transition-fast: all 0.2s ease;
+        --transition-normal: all 0.3s ease;
+        --transition-slow: all 0.4s ease;
+        /* Border Radius */
+        --radius-sm: 0.375rem;
+        --radius-md: 0.5rem;
+        --radius-lg: 0.75rem;
+        --radius-xl: 1rem;
+    }
+
+ 
+
+        #MasterSection .container-fluid {
+            height: 100%;
+            padding: 0 12px;
+        }
+
+        #MasterSection .card {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-lg);
+            transition: var(--transition-normal);
+        }
+
+        #MasterSection .card-body {
+            flex: 1;
+            background: var(--background);
+            overflow: hidden;
+        }
+
+    /* ===== HEADER STYLES ===== */
+    .card-header.bg-gradient-primary {
+        background: var(--gradient-primary) !important;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        box-shadow: 0 4px 12px rgba(253, 172, 100, 0.2);
+        transition: var(--transition-normal);
+        flex-shrink: 0;
+    }
+
+    .card-header:hover {
+        background: var(--gradient-accent) !important;
+    }
+
+    .icon-container {
+        background: rgba(255, 255, 255, 0.2) !important;
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        transition: var(--transition-fast);
+    }
+
+        .icon-container:hover {
+            background: rgba(255, 255, 255, 0.3) !important;
+            transform: translateY(-1px);
+        }
+
+    /* ===== BUTTON STYLES ===== */
+    .btn-orange {
+        background: var(--primary) !important;
+        border: 1px solid var(--primary) !important;
+        color: white !important;
+        font-weight: 600;
+        padding: 0.375rem 1rem;
+        border-radius: var(--radius-md);
+        transition: var(--transition-fast);
+        box-shadow: var(--shadow-sm);
+    }
+
+        .btn-orange:hover {
+            background: var(--hover) !important;
+            border-color: var(--hover) !important;
+            color: white !important;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+    .btn-outline-orange {
+        color: var(--primary) !important;
+        border: 2px solid var(--primary) !important;
+        background: transparent;
+        font-weight: 600;
+        padding: 0.375rem 1rem;
+        border-radius: var(--radius-md);
+        transition: var(--transition-fast);
+    }
+
+        .btn-outline-orange:hover {
+            background: var(--primary) !important;
+            color: white !important;
+            border-color: var(--primary) !important;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-sm);
+        }
+
+    /* ===== TABLE STYLES ===== */
+    .table-responsive {
+        overflow: auto !important;
+        -webkit-overflow-scrolling: touch;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        margin-top: 10px;
+        max-height: none !important;
+        height: auto !important;
+        flex: 1 1 auto !important;
+        min-height: 0 !important;
+    }
+
+    #deploymentsTable {
+        width: 100%;
+        table-layout: auto;
+        min-width: 2000px;
+        border-collapse: separate;
+        border-spacing: 0;
+    }
+
+        #deploymentsTable th {
+            background: linear-gradient(to bottom, #f8fafc, #f1f5f9) !important;
+            color: var(--text-primary);
+            font-weight: 700;
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border-bottom: 2px solid var(--border);
+            padding: 0.6rem 0.4rem !important;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            backdrop-filter: blur(10px);
+            white-space: nowrap !important;
+            text-align: center;
+        }
+
+        #deploymentsTable td {
+            padding: 0.8rem 0.4rem !important;
+            border-bottom: 1px solid var(--border);
+            vertical-align: middle;
+            transition: var(--transition-fast);
+            white-space: nowrap !important;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+            /* Column specific widths */
+            #deploymentsTable th:nth-child(1), #deploymentsTable td:nth-child(1) {
+                width: 50px;
+                min-width: 50px;
+            }
+
+            #deploymentsTable th:nth-child(2), #deploymentsTable td:nth-child(2) {
+                width: 90px;
+                min-width: 90px;
+            }
+
+            #deploymentsTable th:nth-child(3), #deploymentsTable td:nth-child(3) {
+                width: 150px;
+                min-width: 150px;
+            }
+
+            #deploymentsTable th:nth-child(4), #deploymentsTable td:nth-child(4) {
+                width: 150px;
+                min-width: 150px;
+            }
+
+            #deploymentsTable th:nth-child(5), #deploymentsTable td:nth-child(5) {
+                width: 150px;
+                min-width: 150px;
+            }
+
+            #deploymentsTable th:nth-child(6), #deploymentsTable td:nth-child(6) {
+                width: 130px;
+                min-width: 130px;
+            }
+
+            #deploymentsTable th:nth-child(7), #deploymentsTable td:nth-child(7) {
+                width: 150px;
+                min-width: 150px;
+            }
+
+            #deploymentsTable th:nth-child(8), #deploymentsTable td:nth-child(8) {
+                width: 130px;
+                min-width: 130px;
+            }
+
+            #deploymentsTable th:nth-child(9), #deploymentsTable td:nth-child(9) {
+                width: 120px;
+                min-width: 120px;
+            }
+
+            #deploymentsTable th:nth-child(10), #deploymentsTable td:nth-child(10) {
+                width: 120px;
+                min-width: 120px;
+            }
+
+            #deploymentsTable th:nth-child(11), #deploymentsTable td:nth-child(11) {
+                width: 130px;
+                min-width: 130px;
+            }
+
+            #deploymentsTable th:nth-child(12), #deploymentsTable td:nth-child(12) {
+                width: 130px;
+                min-width: 130px;
+            }
+
+            #deploymentsTable th:nth-child(13), #deploymentsTable td:nth-child(13) {
+                width: 150px;
+                min-width: 150px;
+            }
+
+            #deploymentsTable th:nth-child(14), #deploymentsTable td:nth-child(14) {
+                width: 130px;
+                min-width: 130px;
+            }
+
+            #deploymentsTable th:nth-child(15), #deploymentsTable td:nth-child(15) {
+                width: 200px;
+                min-width: 200px;
+            }
+
+            #deploymentsTable th:nth-child(16), #deploymentsTable td:nth-child(16) {
+                width: 200px;
+                min-width: 200px;
+            }
+
+            #deploymentsTable th:nth-child(17), #deploymentsTable td:nth-child(17) {
+                width: 200px;
+                min-width: 200px;
+            }
+
+            #deploymentsTable th:nth-child(18), #deploymentsTable td:nth-child(18) {
+                width: 150px;
+                min-width: 150px;
+            }
+
+            #deploymentsTable th:nth-child(19), #deploymentsTable td:nth-child(19) {
+                width: 130px;
+                min-width: 130px;
+            }
+
+    /* Hover effects */
+    .table-hover tbody tr:hover {
+        background: var(--gradient-light) !important;
+        transform: translateX(2px);
+        box-shadow: inset 4px 0 0 var(--primary);
+    }
+
+    /* Action buttons */
+    .action-btn-container {
+        display: flex;
+        gap: 5px;
+        justify-content: center;
+        white-space: nowrap;
+    }
+
+    .action-btn {
+        width: 28px;
+        height: 28px;
+        padding: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 2px;
+        border-radius: var(--radius-md);
+        border: 1px solid var(--border);
+        background: var(--background);
+        color: var(--text-secondary);
+        transition: var(--transition-fast);
+        flex-shrink: 0;
+    }
+
+        .action-btn:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-sm);
+        }
+
+    /* Status badges */
+    .status-badge {
+        display: inline-block !important;
+        padding: 4px 10px;
+        font-size: 12px;
+        font-weight: 700;
+        border-radius: 20px;
+        min-width: 80px;
+        text-align: center;
+        letter-spacing: 0.5px;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        white-space: nowrap !important;
+    }
+
+    .status-deployed {
+        background: linear-gradient(135deg, #4ade80, #22c55e);
+        color: #064e3b;
+    }
+
+    .status-returned {
+        background: linear-gradient(135deg, #60a5fa, #3b82f6);
+        color: #1e3a8a;
+    }
+
+    .status-partial {
+        background: linear-gradient(135deg, #fbbf24, #f59e0b);
+        color: #78350f;
+    }
+
+    .status-lost {
+        background: linear-gradient(135deg, #f87171, #ef4444);
+        color: #7f1d1d;
+    }
+
+    .status-damaged {
+        background: linear-gradient(135deg, #fca5a5, #f87171);
+        color: #7f1d1d;
+    }
+
+    /* Condition badges */
+    .badge-condition {
+        display: inline-block !important;
+        padding: 4px 10px;
+        font-size: 12px;
+        font-weight: 700;
+        border-radius: 20px;
+        min-width: 80px;
+        text-align: center;
+        letter-spacing: 0.5px;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        white-space: nowrap !important;
+    }
+
+    .condition-new {
+        background: #4ade80;
+        color: #064e3b;
+    }
+
+    .condition-good {
+        background: #60a5fa;
+        color: #1e3a8a;
+    }
+
+    .condition-fair {
+        background: #fbbf24;
+        color: #78350f;
+    }
+
+    .condition-poor {
+        background: #f87171;
+        color: #7f1d1d;
+    }
+
+    .condition-damaged {
+        background: #f87171;
+        color: #7f1d1d;
+    }
+
+    .condition-repair {
+        background: #fbbf24;
+        color: #78350f;
+    }
+
+    /* ===== FORM STYLES ===== */
+    .form-control, .form-select {
+        border: 2px solid var(--border);
+        border-radius: var(--radius-md);
+        padding: 0.5rem 0.75rem;
+        font-size: 0.875rem;
+        transition: var(--transition-fast);
+        background: var(--card-bg);
+        color: var(--text-primary);
+    }
+
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(253, 172, 100, 0.2);
+            outline: none;
+            transform: translateY(-1px);
+        }
+
+    .form-label {
+        color: var(--text-primary);
+        font-weight: 600;
+        font-size: 0.875rem;
+        margin-bottom: 0.25rem;
+    }
+
+    /* ===== CUSTOM SCROLLBAR ===== */
+    .table-responsive::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+    }
+
+    .table-responsive::-webkit-scrollbar-track {
+        background: var(--background);
+        border-radius: 10px;
+    }
+
+    .table-responsive::-webkit-scrollbar-thumb {
+        background: linear-gradient(to bottom, var(--primary), var(--secondary));
+        border-radius: 10px;
+        border: 2px solid var(--background);
+    }
+
+        .table-responsive::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(to bottom, var(--secondary), var(--accent));
+        }
+
+    /* ===== SEARCH HIGHLIGHT ===== */
+    .search-highlight {
+        background-color: rgba(253, 172, 100, 0.3);
+        color: var(--text-primary);
+        font-weight: 700;
+        border-radius: 2px;
+        padding: 0 2px;
+    }
+
+    /* ===== RESPONSIVE DESIGN ===== */
+    @@media (max-width: 768px) {
+       
+
+            #MasterSection .container-fluid {
+                padding: 0 8px;
+            }
+
+        #deploymentsTable {
+            min-width: 2000px;
+        }
+
+            #deploymentsTable td {
+                font-size: 0.8rem;
+                padding: 0.5rem 0.3rem !important;
+            }
+
+        .btn-orange, .btn-outline-orange {
+            padding: 0.25rem 0.75rem;
+            font-size: 0.875rem;
+        }
+
+        .table-responsive {
+            margin-top: 5px;
+        }
+
+        #formViewDeployment {
+            padding: 1rem !important;
+        }
+
+        .row.g-3 > [class*="col-"] {
+            margin-bottom: 0.5rem;
+        }
+    }
+
+    /* Fix for iOS scrolling */
+    @@supports (-webkit-overflow-scrolling: touch) {
+        .table-responsive {
+            -webkit-overflow-scrolling: touch;
+        }
+
+        #MasterSection {
+            -webkit-overflow-scrolling: touch;
+        }
+    }
+    /* Add these to your status badges section */
+    .status-return {
+        background: linear-gradient(135deg, #60a5fa, #3b82f6);
+        color: #1e3a8a;
+    }
+
+    .status-pending {
+        background: linear-gradient(135deg, #fbbf24, #f59e0b);
+        color: #78350f;
+    }
+
+    .status-cancelled {
+        background: linear-gradient(135deg, #f87171, #ef4444);
+        color: #7f1d1d;
+    }
+
+    .status-approved {
+        background: linear-gradient(135deg, #4ade80, #22c55e);
+        color: #064e3b;
+    }
+
+    @@media (max-width: 480px) {
+
+        .d-flex.justify-content-end.gap-2 {
+            justify-content: center !important;
+            flex-wrap: wrap !important;
+        }
+
+            .d-flex.justify-content-end.gap-2 .btn {
+                padding: 0.5rem 1.4rem !important;
+                font-size: 0.65rem !important;
+            }
+    }
+</style>
+
+<script>
+    $(document).ready(function () {
+        // State management
+        const state = {
+            deployments: [],
+            assets: [],
+            branchData: [],
+            users: [],
+            departments: [],
+            isEditMode: false,
+            currentId: null,
+            currentCompanyId: null,
+            maps: {
+                asset: {},
+                user: {},
+                department: {}
+            }
+        };
+
+        // Utility functions
+        const utils = {
+            getStatusClass: (status) => {
+                if (!status) return '';
+                const statusMap = {
+                    'A': 'approved',
+                    'R': 'return',      // Changed from 'rejected' to 'return'
+                    'P': 'pending',
+
+                };
+                return statusMap[status] || status.toLowerCase().replace(/\s/g, '-');
+            },
+            getConditionClass: (condition) => (condition || '').toLowerCase(),
+
+            highlightText: (text, searchTerm) => {
+                if (!searchTerm || !text) return text || '';
+                const regex = new RegExp(`(${searchTerm})`, 'gi');
+                return String(text).replace(regex, '<span class="search-highlight">$1</span>');
+            }
+        };
+
+        // Initialize module
+        async function init() {
+            try {
+                setupCompanyChangeHandler();
+                setupEventListeners();
+                setupConditionalFields();
+                setupUserDepartmentSync();
+                loadBranchByCompany();
+                await loadDeployments();
+            } catch (error) {
+                console.error('Initialization error:', error);
+            }
+        }
+
+        // API calls
+     // API calls with companyId parameter
+        function loadAssets(companyId) {
+            if (!companyId) return Promise.resolve([]);
+            return $.ajax({
+                url: '@Url.Action("GETASSETBYCOMPANY", "Masters")',
+                method: 'GET',
+                data: { companyId: companyId },
+                success: (data) => {
+                    state.assets = data || [];
+                    state.assets.forEach(a => state.maps.asset[a.AssetID] = a);
+                    populateAssetDropdown();
+                }
+            });
+        }
+
+        function loadUsers(companyId) {
+            if (!companyId) return Promise.resolve([]);
+            return $.ajax({
+                url: '@Url.Action("GETUSERBYCOMPANYY", "Masters")',
+                method: 'GET',
+                data: { companyId: companyId },
+                success: (data) => {
+                    state.users = data || [];
+                    state.users.forEach(u => state.maps.user[u.UserID] = u);
+                    populateUserDropdowns();
+                }
+            });
+        }
+
+        function loadDepartments(companyId) {
+            if (!companyId) return Promise.resolve([]);
+            return $.ajax({
+                url: '@Url.Action("GETDEPARTMENTBYC", "Masters")',
+                method: 'GET',
+                data: { companyId: companyId },
+                success: (data) => {
+                    state.departments = data || [];
+                    state.departments.forEach(d => state.maps.department[d.DepartmentID] = d);
+                    populateDepartmentDropdown();
+                }
+            });
+        }
+
+        function loadBranchByCompany(companyId, callback) {
+            if (!companyId) {
+                branchData = [];
+                populateBranchDropdown();
+                if (callback) callback();
+                return;
+            }
+
+            $.get('@Url.Action("GETBRANCHFORCOMPANY", "Masters")', { companyId: companyId })
+                .done(function (branch) {
+                    branchData = branch || [];
+
+                    // Populate the user dropdown
+                    populateBranchDropdown();
+
+                    if (callback) callback();
+                })
+                .fail(function(xhr) {
+                    console.error('Failed to load users:', xhr.responseText);
+                    branchData = [];
+                    populateBranchDropdown();
+                    if (callback) callback();
+                });
+        }
+
+         function populateBranchDropdown() {
+            const $ddl = $('#BranchID');
+            $ddl.empty().append('<option value="">-- Select Branch --</option>');
+
+            if (!branchData || branchData.length === 0) {
+                $ddl.append('<option value="" disabled>-- No branches available --</option>');
+                return;
+            }
+
+            const sortedBranches = [...branchData].sort((a, b) => {
+                const nameA = (a.BranchName || a.Name || '').toLowerCase();
+                const nameB = (b.BranchName || b.Name || '').toLowerCase();
+                return nameA.localeCompare(nameB);
+            });
+
+            sortedBranches.forEach(b => {
+                const branchName = b.BranchName || b.Name || `Branch ${b.BranchID}`;
+                $ddl.append(`<option value="${b.BranchID}">${escapeHtml(branchName)}</option>`);
+            });
+        }
+        // Populate functions
+        function populateAssetDropdown() {
+            const $asset = $('#AssetID').empty().append('<option value="">Select Asset</option>');
+            state.assets.forEach(a => $asset.append(`<option value="${a.AssetID}">${a.AssetName} (${a.AssetCode})</option>`));
+        }
+
+        function populateUserDropdowns() {
+            const $user = $('#UserID,  #ApprovedByID').empty().append('<option value="">Select</option>');
+            state.users.forEach(u => $user.append(`<option value="${u.UserID}" data-departmentid="${u.DepartmentID || ''}">${u.FullName}</option>`));
+        }
+
+        function populateDepartmentDropdown() {
+            const $dept = $('#DepartmentID').empty().append('<option value="">Select Department</option>');
+            state.departments.forEach(d => $dept.append(`<option value="${d.DepartmentID}">${d.DepartmentName}</option>`));
+        }
+
+        // Load all data for selected company
+        function loadDataForCompany(companyId) {
+            if (!companyId) return;
+            state.currentCompanyId = companyId;
+
+            loadAssets(companyId);
+            loadUsers(companyId);
+            loadDepartments(companyId);
+        }
+
+        // Company change handler
+        function setupCompanyChangeHandler() {
+            $(document).on('change', '.companydropdown', function() {
+                const companyId = $(this).val();
+                if (companyId) {
+                    loadDataForCompany(companyId);
+                } else {
+                    $('#AssetID, #UserID, #ApprovedByID, #DepartmentID')
+                        .empty()
+                        .append('<option value="">Select Company First</option>');
+                    state.assets = [];
+                    state.users = [];
+                    state.departments = [];
+                }
+            });
+
+            const initialCompanyId = $('.companydropdown').val();
+            if (initialCompanyId) {
+                loadDataForCompany(initialCompanyId);
+            }
+        }
+
+        function loadDeployments() {
+            return $.ajax({
+                url: '@Url.Action("GETASSETDEPLOYMENTS", "Employee")',
+                method: 'GET',
+                success: (data) => {
+                    state.deployments = data || [];
+                    renderTable(state.deployments);
+                }
+            });
+        }
+
+        // Populate dropdowns
+        function populateAllDropdowns() {
+            // Assets - Show Asset Name in dropdown
+            const $asset = $('#AssetID').empty().append('<option value="">Select Asset</option>');
+            state.assets.forEach(a => $asset.append(`<option value="${a.AssetID}">${a.AssetName} (${a.AssetCode})</option>`));
+
+            // Users/Employees
+            const $user = $('#UserID, #ApprovedByID').empty().append('<option value="">Select</option>');
+            state.users.forEach(u => $user.append(`<option value="${u.UserID}" data-departmentid="${u.DepartmentID || ''}">${u.FullName}</option>`));
+
+            // Departments
+            const $dept = $('#DepartmentID').empty().append('<option value="">Select Department</option>');
+            state.departments.forEach(d => $dept.append(`<option value="${d.DepartmentID}">${d.DepartmentName}</option>`));
+        }
+
+        // Render table
+        function renderTable(data, searchTerm = '') {
+            console.log(data)
+            const $tbody = $('#deploymentsTableBody');
+            const $noData = $('#noDataMessageDeployment');
+
+            $tbody.empty();
+
+            if (!data?.length) {
+                $noData.removeClass('d-none');
+                return;
+            }
+
+            $noData.addClass('d-none');
+
+            data.forEach((item, index) => {
+                const row = `
+                    <tr data-id="${item.DeploymentID}">
+                        <td class="text-center">${index + 1}</td>
+                        <td class="text-center">
+                            <button class="btn-edit action-btn"><i class="bi bi-pencil"></i></button>
+                            <button class="btn-delete action-btn"><i class="bi bi-trash"></i></button>
+                        </td>
+                        <td>${utils.highlightText(item.CompanyName || '-', searchTerm)}</td>
+                        <td>${utils.highlightText(item.BranchName || '-', searchTerm)}</td>
+                         <td>${utils.highlightText(item.FullName, searchTerm)}</td>
+                        <td>${utils.highlightText(item.AssetName||'-', searchTerm)}</td>
+                         <td>${utils.highlightText(item.DepartmentName || '-', searchTerm)}</td>
+                        <td>${UniversalDate.formatDisplay(item.ExpectedReturnDate||'-')}</td>
+                        <td>${UniversalDate.formatDisplay(item.ActualReturnDate||'-')}</td>
+                       <td>
+                        <span class="status-badge status-${utils.getStatusClass(item.DeploymentStatus)}">
+                            ${utils.highlightText(
+                                item.DeploymentStatus === 'R' ? 'Return' :
+                                    item.DeploymentStatus === 'Deployed' ? 'Deployed' :
+                                        item.DeploymentStatus === 'Returned' ? 'Returned' :
+                                            item.DeploymentStatus === 'Partial Return' ? 'Partial Return' :
+                                                item.DeploymentStatus === 'Lost' ? 'Lost' :
+                                                    item.DeploymentStatus === 'Damaged' ? 'Damaged' :
+                                                        item.DeploymentStatus,
+                                searchTerm
+                            )}
+                        </span>
+                    </td>
+                        <td>
+                            <span class="status-badge status-${utils.getStatusClass(item.Status)}">
+                                ${utils.highlightText(
+                                    item.Status === 'P' ? 'Pending' :
+                                    item.Status === 'A' ? 'Approved' :
+                                        item.Status === 'R' ? 'Return' :
+
+                                                    item.Status,
+                                    searchTerm
+                                )}
+                            </span>
+                        </td>
+                         <td><span class="badge-condition condition-${utils.getConditionClass(item.AssetConditionAtDeployment||'-')}">${utils.highlightText(item.AssetConditionAtDeployment, searchTerm)}</span></td>
+                        <td><span class="badge-condition condition-${utils.getConditionClass(item.AssetConditionAtReturn||'-')}">${utils.highlightText(item.AssetConditionAtReturn, searchTerm)}</span></td>
+                        <td>${utils.highlightText(state.maps.user[item.ApprovedByID]?.FullName, searchTerm)}</td>
+                        <td>${UniversalDate.formatDisplay(item.ApprovalDate||'-')}</td>
+                        <td>${utils.highlightText(item.Remarks||'-', searchTerm)}</td>
+                        <td>${utils.highlightText(item.ReturnReason||'-', searchTerm)}</td>
+                        <td>${utils.highlightText(item.DamageRemarks||'-', searchTerm)}</td>
+                        <td>${utils.highlightText(item.CreatedByUName||'-', searchTerm)}</td>
+                        <td>${UniversalDate.formatDisplay(item.CreatedDate||'-')}</td>
+                    </tr>
+                `;
+                $tbody.append(row);
+            });
+        }
+
+        // Filter function
+        function filterDeployments() {
+            const searchTerm = $('#searchDeployment').val().toLowerCase().trim();
+
+            if (!searchTerm) {
+                renderTable(state.deployments);
+                return;
+            }
+
+            const filtered = state.deployments.filter(item => {
+                const searchableFields = [
+                    item.CompanyName,
+                    item.AssetCode,
+                    item.AssetName,
+                    item.FullName,
+                    state.maps.department[item.DepartmentID]?.DepartmentName,
+                    item.DeploymentStatus,
+                    item.AssetConditionAtDeployment,
+                    item.AssetConditionAtReturn,
+                    item.Remarks,
+                    item.ReturnReason,
+                    item.DamageRemarks,
+                    item.CreatedByUName,
+                    item.Status
+                ];
+
+                return searchableFields.some(field =>
+                    field && String(field).toLowerCase().includes(searchTerm)
+                );
+            });
+
+            renderTable(filtered, searchTerm);
+        }
+
+        // Form handling
+        function showForm() {
+            $('#listView').addClass('d-none');
+            $('#formViewDeployment').removeClass('d-none');
+            // Scroll to top of form
+            $('#formViewDeployment').scrollTop(0);
+        }
+
+        function showList() {
+            $('#formViewDeployment').addClass('d-none');
+            $('#listView').removeClass('d-none');
+            resetForm();
+            $('#searchDeployment').val('');
+        }
+
+        function resetForm() {
+            state.isEditMode = false;
+            state.currentId = null;
+            $('#DeploymentMasterForm')[0].reset();
+            $('#DeploymentID').val('');
+            $('#btnSaveDeployment').html('<i class="bi bi-save me-1"></i> Save');
+            disableConditionalFields();
+        }
+
+        function disableConditionalFields() {
+            $('#ActualReturnDate, #AssetConditionAtReturn, #ReturnReason, #DamageRemarks').prop('disabled', true);
+        }
+
+        function setupConditionalFields() {
+            $('#DeploymentStatus').change(function() {
+                const status = $(this).val();
+                const isReturned = status === 'Returned' || status === 'Partial Return';
+                const isDamaged = status === 'Damaged' || status === 'Lost';
+
+                $('#ActualReturnDate, #AssetConditionAtReturn, #ReturnReason').prop('disabled', !isReturned);
+                $('#DamageRemarks').prop('disabled', !isDamaged);
+
+                if (!isReturned) $('#ActualReturnDate, #AssetConditionAtReturn, #ReturnReason').val('');
+                if (!isDamaged) $('#DamageRemarks').val('');
+            });
+        }
+
+        function setupUserDepartmentSync() {
+            $('#UserID').change(function() {
+                const deptId = $(this).find(':selected').data('departmentid');
+                if (deptId) $('#DepartmentID').val(deptId);
+            });
+        }
+
+        async function loadForEdit(id) {
+            const item = state.deployments.find(d => d.DeploymentID == id);
+            if (!item) return;
+
+            // First, set the company and load its data
+            const companyId = item.CompanyID;
+            if (companyId) {
+                // Set the company dropdown
+                $('.companydropdown').val(companyId);
+
+                // Load assets, users, and departments for this company
+                await loadDataForCompany(companyId);
+
+                // Give a small delay to ensure dropdowns are populated
+                setTimeout(() => {
+                    state.isEditMode = true;
+                    state.currentId = id;
+
+                    $('#DeploymentID').val(item.DeploymentID);
+
+                    // Now set the values after dropdowns are populated
+                    $('#AssetID').val(item.AssetID);
+                    $('#UserID').val(item.UserID).trigger('change');
+                    setTimeout(() => {
+                        $('#DepartmentID').val(item.DepartmentID);
+                        $('#BranchID').val(item.BranchID);
+                    },300)
+                    $('#ExpectedReturnDate').val(UniversalDate.formatForInput(item.ExpectedReturnDate));
+                    $('#ActualReturnDate').val(UniversalDate.formatForInput(item.ActualReturnDate));
+                    $('#DeploymentStatus').val(item.DeploymentStatus);
+                    $('#AssetConditionAtDeployment').val(item.AssetConditionAtDeployment);
+                    $('#AssetConditionAtReturn').val(item.AssetConditionAtReturn);
+                    $('#ApprovedByID').val(item.ApprovedByID || '');
+                    $('#ApprovalDate').val(UniversalDate.formatForInput(item.ApprovalDate));
+                    $('#Remarks').val(item.Remarks || '');
+                    $('#ReturnReason').val(item.ReturnReason || '');
+                    $('#DamageRemarks').val(item.DamageRemarks || '');
+
+                    $('#DeploymentStatus').trigger('change');
+                    $('#btnSaveDeployment').html('<i class="bi bi-save me-1"></i> Update');
+                    showForm();
+                }, 100);
+            } else {
+                Swal.fire('Error', 'Company not found for this deployment', 'error');
+            }
+        }
+
+        function validateForm() {
+            // Remove CompanyID from validation since it's pre-selected from global dropdown
+            const required = ['AssetID', 'UserID', 'DepartmentID', 'DeploymentStatus', 'AssetConditionAtDeployment'];
+            let isValid = true;
+
+            required.forEach(field => {
+                const $field = $(`#${field}`);
+                const value = $field.val();
+
+                if (!value || value === '') {
+                    $field.addClass('is-invalid');
+                    isValid = false;
+                } else {
+                    $field.removeClass('is-invalid');
+                }
+            });
+
+            // Also check if company is selected
+            const companyId = $('.companydropdown').val();
+            if (!companyId || companyId === '') {
+                Swal.fire('Validation Error', 'Please select a company first', 'warning');
+                return false;
+            }
+
+            return isValid;
+        }
+
+      function saveDeployment() {
+        if (!validateForm()) {
+            Swal.fire('Validation Error', 'Please fill all required fields', 'warning');
+            return;
+        }
+
+        // Get the selected asset name
+        const selectedAssetId = $('#AssetID').val();
+        const selectedAsset = state.assets.find(a => a.AssetID == selectedAssetId);
+              const assetName = selectedAsset ? selectedAsset.AssetName : '';
+
+
+        const data = {
+            DeploymentID: state.isEditMode ? parseInt($('#DeploymentID').val()) : 0,
+            AssetID: parseInt(selectedAssetId),
+            AssetName: assetName, // Added AssetName to the object
+            Status: "P", // Added AssetName to the object
+            CompanyID: parseInt($('.companydropdown').val()||0),
+            BranchID: parseInt($('#BranchID').val()||0),
+            UserID: parseInt($('#UserID').val()),
+            DepartmentID: parseInt($('#DepartmentID').val()),
+            ExpectedReturnDate: $('#ExpectedReturnDate').val() ? UniversalDate.formatForServer($('#ExpectedReturnDate').val()) : null,
+            ActualReturnDate: $('#ActualReturnDate').val() ? UniversalDate.formatForServer($('#ActualReturnDate').val()) : null,
+            DeploymentStatus: $('#DeploymentStatus').val(),
+            AssetConditionAtDeployment: $('#AssetConditionAtDeployment').val(),
+            AssetConditionAtReturn: $('#AssetConditionAtReturn').val() || null,
+            ApprovedByID: $('#ApprovedByID').val() ? parseInt($('#ApprovedByID').val()) : null,
+            ApprovalDate: $('#ApprovalDate').val() ? UniversalDate.formatForServer($('#ApprovalDate').val()) : null,
+            Remarks: $('#Remarks').val() || null,
+            ReturnReason: $('#ReturnReason').val() || null,
+            DamageRemarks: $('#DamageRemarks').val() || null
+        };
+
+        console.log('Sending data:', data);
+
+        const $btn = $('#btnSaveDeployment');
+        $btn.prop('disabled', true).html('<span class="spinner-border spinner-border-sm"></span> Saving...');
+
+        $.ajax({
+            url: '@Url.Action("UPDATEASSETDEPLOYMENT", "Employee")',
+            method: 'POST',
+            contentType: 'application/json',
+            data: JSON.stringify(data),
+            success: (response) => {
+                $btn.prop('disabled', false).html('<i class="bi bi-save me-1"></i> Save');
+
+                if (response?.success) {
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Success!',
+                        text: response.message || 'Deployment saved successfully',
+                        timer: 1500,
+                        showConfirmButton: false
+                    });
+                    showList();
+                    loadDeployments();
+                } else {
+                    Swal.fire('Error!', response?.message || 'Error saving deployment', 'error');
+                }
+            },
+            error: (xhr, status, error) => {
+                $btn.prop('disabled', false).html('<i class="bi bi-save me-1"></i> Save');
+                console.error('AJAX Error:', error);
+                console.error('Response:', xhr.responseText);
+                Swal.fire('Error!', 'Something went wrong: ' + error, 'error');
+            }
+        });
+    }
+
+        function deleteDeployment(id) {
+            Swal.fire({
+                title: 'Delete Deployment?',
+                text: 'This action cannot be undone!',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#f15e8c',
+                confirmButtonText: 'Delete'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    $.ajax({
+                    url: '@Url.Action("DELETEDEPLOYMENT", "Masters")?id=' + id,
+                    method: 'POST',
+                    success: (response) => {
+                            if (response?.success) {
+                                Swal.fire({
+                                    icon: 'success',
+                                    title: 'Deleted!',
+                                    text: 'Deployment deleted successfully',
+                                    timer: 1500,
+                                    showConfirmButton: false
+                                });
+                                loadDeployments();
+                            } else {
+                                Swal.fire('Error!', response?.message || 'Delete failed', 'error');
+                            }
+                        },
+                        error: () => Swal.fire('Error!', 'Something went wrong', 'error')
+                    });
+                }
+            });
+        }
+
+        // Event listeners
+        function setupEventListeners() {
+            // Add buttons
+            $('#btnAddNewDeploymentTop').click(() => {
+                resetForm();
+                showForm();
+            });
+            $('.companydropdown').on('change', function () {
+                const companyId = $(this).val();
+
+                if (companyId) {
+                    loadBranchByCompany(companyId, function () {
+                        $('#BranchID').val('');
+                    });
+                } else {
+                    branchData = [];
+                    populateBranchDropdown();
+                    $('#BranchID').val('');
+                }
+            });
+            // Cancel button
+            $('#btnCancelDeployment').click(showList);
+
+            // Clear button
+            $('#btnClearDeployment').click(() => {
+                $('#DeploymentMasterForm')[0].reset();;
+                if (!state.isEditMode) disableConditionalFields();
+            });
+
+            // Form submit
+            $('#DeploymentMasterForm').submit((e) => {
+                e.preventDefault();
+                saveDeployment();
+            });
+
+            // Edit/Delete buttons (delegation)
+            $(document).on('click', '.btn-edit', function() {
+                loadForEdit($(this).closest('tr').data('id'));
+            });
+
+            $(document).on('click', '.btn-delete', function() {
+                deleteDeployment($(this).closest('tr').data('id'));
+            });
+
+            // Search with debounce
+            let searchTimeout;
+            $('#searchDeployment').on('input', function() {
+                clearTimeout(searchTimeout);
+                searchTimeout = setTimeout(filterDeployments, 300);
+            });
+
+            // Reset search on Escape
+            $('#searchDeployment').keydown(function(e) {
+                if (e.keyCode === 27) {
+                    $(this).val('');
+                    filterDeployments();
+                }
+            });
+        }
+        function escapeHtml(text) {
+            if (!text) return text;
+            const map = {
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#039;'
+            };
+            return text.toString().replace(/[&<>"']/g, function (m) { return map[m]; });
+        }
+        // Start the application
+        init();
+    });
+</script>

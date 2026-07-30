@@ -1,0 +1,2023 @@
+﻿<section class="la-dashboard-wrapper mt-3">
+    <div class="la-main-card">
+        <!-- Fixed header -->
+        <div class="la-main-header">
+            <span>Approval Workflow</span>
+            <div class="la-header-actions">
+                <button id="btnViewAll" class="la-btn la-btn-view-all">
+                    <i class="fas fa-list"></i> View All
+                </button>
+                <button id="btnAddNew" class="la-btn la-btn-add-new">
+                    <i class="fas fa-plus-circle"></i> New Approval
+                </button>
+            </div>
+        </div>
+
+        <!-- Data Container - Card View -->
+        <div id="dataContainer" class="la-body">
+            <!-- Status Filter Section -->
+            <div class="la-status-filter">
+                <div class="la-filter-buttons">
+                    <button class="la-filter-btn active" data-status="all">All</button>
+                    <button class="la-filter-btn" data-status="approved">Approved</button>
+                    <button class="la-filter-btn" data-status="pending">Pending</button>
+                    <button class="la-filter-btn" data-status="rejected">Rejected</button>
+                </div>
+            </div>
+
+            <!-- Approval Cards Grid (Scrollable Area) -->
+            <div class="la-cards-scroll-container">
+                <div class="la-cards-grid" id="approval-list">
+                    <div class="la-loading-state">
+                        <div class="la-loading-spinner">
+                            <i class="fas fa-spinner fa-spin"></i>
+                        </div>
+                        <div class="la-loading-text">Loading approval workflows...</div>
+                    </div>
+                </div>
+
+                <!-- Empty State -->
+                <div class="la-empty-state" style="display: none;">
+                    <div class="la-empty-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h3>No Approval Records</h3>
+                    <p>There are no approval records to display.</p>
+                    <button class="la-btn la-btn-primary" id="btnEmptyAdd">
+                        <i class="fas fa-plus"></i> Create New Approval
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Form Container - Hidden by Default -->
+        <div id="formContainer" class="la-body la-form-view" style="display: none;">
+            <div class="la-form-scroll-container">
+                <div class="la-form-card">
+                    <form id="approvalForm">
+                        <!-- Hidden Fields for IDs -->
+                        <!-- Hidden Fields for IDs -->
+                        <input type="hidden" name="ApprovalFlowID" id="ApprovalFlowID" value="0">
+                        <input type="hidden" name="UserID" id="UserID">
+                        <input type="hidden" name="ApproverUID" id="ApproverUID">
+                        <input type="hidden" name="ApproverName" id="ApproverName">
+                        <input type="hidden" name="LoanId" id="LoanId">
+
+                        <!-- Form Tabs -->
+                        <div class="la-form-tabs">
+                            <button type="button" class="la-form-tab active" data-tab="basic">
+                                <i class="fas fa-info-circle"></i> Basic Details
+                            </button>
+                            <button type="button" class="la-form-tab" data-tab="approval">
+                                <i class="fas fa-check-circle"></i> Approval Details
+                            </button>
+                        </div>
+
+                        <div class="la-tab-content">
+                            <!-- Basic Details Tab -->
+                            <div class="la-tab-pane active" id="basicTab">
+                                <div class="la-form-grid">
+                                    <div class="la-form-group la-premium">
+                                        <div class="la-form-icon">
+                                            <i class="fas fa-user"></i>
+                                        </div>
+                                        <label class="la-form-label">Employee Name</label>
+                                        <input type="text" class="la-form-control" id="EmployeeNameDisplay" readonly placeholder="Auto filled from loan">
+                                    </div>
+                                    <div class="la-form-group la-premium">
+                                        <div class="la-form-icon">
+                                            <i class="fas fa-building"></i>
+                                        </div>
+                                        <label class="la-form-label">Company Name</label>
+                                        <input type="text" class="la-form-control" id="CompanyNameDisplay" readonly placeholder="Auto filled from loan">
+                                    </div>
+                                    <div class="la-form-group la-premium">
+                                        <div class="la-form-icon">
+                                            <i class="fas fa-dollar-sign"></i>
+                                        </div>
+                                        <label class="la-form-label">Loan Amount</label>
+                                        <input type="text" class="la-form-control" id="LoanAmountDisplay" readonly placeholder="Auto filled">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Approval Details Tab -->
+                            <div class="la-tab-pane" id="approvalTab">
+                                <div class="la-form-grid">
+                                    <div class="la-form-group la-premium">
+                                        <label class="la-form-label">Account approval Status *</label>
+                                        <select id="ApprovalStatus" name="ApprovalStatus" class="la-form-control darktheme" required>
+                                            <option value="">Select Status</option>
+                                            <option value="Pending">Pending</option>
+                                            <option value="Approved">Approved</option>
+                                            <option value="Rejected">Rejected</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="la-form-group la-premium">
+                                        <label class="la-form-label">Start Month *</label>
+                                        <select class="la-form-control darktheme" name="StartMonth" id="StartMonth" required>
+                                            <option value=""></option>
+                                            <option value="1">January</option>
+                                            <option value="2">February</option>
+                                            <option value="3">March</option>
+                                            <option value="4">April</option>
+                                            <option value="5">May</option>
+                                            <option value="6">June</option>
+                                            <option value="7">July</option>
+                                            <option value="8">August</option>
+                                            <option value="9">September</option>
+                                            <option value="10">October</option>
+                                            <option value="11">November</option>
+                                            <option value="12">December</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="la-form-group la-premium">
+                                        <label class="la-form-label">Start Year *</label>
+                                        <select class="la-form-control darktheme" name="StartYear" id="StartYear" required>
+                                            <option value=""></option>
+                                            @for (int y = DateTime.Now.Year; y <= DateTime.Now.Year + 5; y++)
+                                            {
+                                                <option value="@y">@y</option>
+                                            }
+                                        </select>
+                                    </div>
+                                    <div class="la-form-group la-premium">
+                                        <div class="la-form-icon">
+                                            <i class="fas fa-money-bill-wave"></i>
+                                        </div>
+                                        <label class="la-form-label">Account approved Amount</label>
+                                        <input type="number" step="0.01" class="la-form-control" id="ApprovedAmount" name="ApprovedAmount" placeholder="Leave empty if pending">
+                                    </div>
+                                    <div class="la-form-group la-premium">
+                                        <div class="la-form-icon">
+                                            <i class="fas fa-calculator"></i>
+                                        </div>
+                                        <label class="la-form-label">Number of Installments</label>
+                                        <input type="number" step="1" class="la-form-control" id="NoOfInstallments" name="NoOfInstallments" placeholder="Total installments">
+                                    </div>
+
+                                    <div class="la-form-group la-premium">
+                                        <div class="la-form-icon">
+                                            <i class="fas fa-rupee-sign"></i>
+                                        </div>
+                                        <label class="la-form-label">Installment Amount (₹)</label>
+                                        <input type="number" step="0.01" class="la-form-control" id="InstallmentAmount" name="InstallmentAmount" placeholder="Per installment amount">
+                                    </div>
+
+                                    <div class="la-form-group la-premium">
+                                        <div class="la-form-icon">
+                                            <i class="fas fa-chart-line"></i>
+                                        </div>
+                                        <label class="la-form-label">Total Payable Amount</label>
+                                        <input type="text" class="la-form-control" id="TotalPayableAmount" readonly placeholder="Auto calculated" style="background: var(--light-bg); font-weight: 600; color: var(--vivid-crimson);">
+                                    </div>
+
+                                    <div class="la-form-group la-premium" id="approvalDateGroup" style="display: none;">
+                                        <label class="la-form-label">Approval Date</label>
+                                        <input type="date" class="la-form-control" id="ApprovalDate" name="ApprovalDate" readonly>
+                                    </div>
+
+                                    <div class="la-form-group la-premium" id="approverNameDisplayGroup" style="display: none;" hidden>
+                                        <div class="la-form-icon">
+                                            <i class="fas fa-user-tie"></i>
+                                        </div>
+                                        <label class="la-form-label">Account approver Name</label>
+                                        <input type="text" class="la-form-control" id="ApproverNameDisplay" readonly placeholder="Auto filled from UID">
+                                    </div>
+                                    <div class="la-form-group la-full-width">
+                                        <div class="la-form-icon">
+                                            <i class="fas fa-sticky-note"></i>
+                                        </div>
+                                        <label class="la-form-label">Comments / Remarks</label>
+                                        <textarea class="la-form-control" id="Comments" name="Comments" rows="3" placeholder="Enter approval comments, conditions, or rejection reasons..."></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="la-form-actions">
+                            <button type="button" class="la-btn la-btn-secondary" id="btnCancel">
+                                <i class="fas fa-arrow-left"></i> Back
+                            </button>
+                            <button type="button" class="la-btn la-btn-secondary" id="btnReset">
+                                <i class="fas fa-redo"></i> Reset
+                            </button>
+                            <button type="submit" class="la-btn la-btn-primary">
+                                <i class="fas fa-save"></i> Save
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="la-toast-container">
+        <div id="approvalToast" class="la-toast" style="display: none;">
+            <div class="la-toast-content">
+                <i class="fas fa-check-circle"></i>
+                <span id="approvalToastMsg"></span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    /* ================= COLOR PALETTE ================= */
+    :root {
+        /* Primary Colors - New Theme */
+        --vivid-crimson: #f15e8c;
+        --orange: #fdac64;
+        --pastel-orange: #fc906e;
+        --text-greyblue: #3f4752;
+        --white: #FEFEFE;
+        --off-white: #F8F9FA;
+        /* Derived Colors */
+        --primary-gradient: linear-gradient(135deg, var(--vivid-crimson) 0%, var(--orange) 100%);
+        --secondary-gradient: linear-gradient(135deg, var(--pastel-orange) 0%, var(--vivid-crimson) 100%);
+        --light-gradient: linear-gradient(135deg, var(--off-white) 0%, var(--white) 100%);
+        /* Supporting Colors */
+        --light-bg: #FFF8F6;
+        --medium-bg: #FFEFEB;
+        --border-color: #FFD8CE;
+        --text-dark: var(--text-greyblue);
+        --text-medium: #6B7A8F;
+        --text-light: #8E9BAE;
+        /* Status Colors (Adjusted to match new theme) */
+        --pending: #FFB74D;
+        --approved: #4CAF50;
+        --rejected: #F44336;
+        --cancelled: #9C27B0;
+        --pending-light: #FFF3E0;
+        --approved-light: #E8F5E9;
+        --rejected-light: #FFEBEE;
+        --cancelled-light: #F3E5F5;
+        /* Card & Shadow Colors */
+        --card-shadow: 0 10px 30px rgba(241, 94, 140, 0.08);
+        --card-shadow-hover: 0 20px 40px rgba(241, 94, 140, 0.12);
+        --border-radius: 12px;
+        /* Modal & Widget Colors */
+        --modal-overlay: rgba(0, 0, 0, 0.5);
+        --widget-bg: #ffffff;
+    }
+
+    /* ================= BASE STYLES ================= */
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        background: var(--light-gradient);
+        font-family: 'Segoe UI', 'Roboto', sans-serif;
+        min-height: 100vh;
+        overflow-x: hidden;
+        color: var(--text-dark);
+    }
+
+    /* ================= DASHBOARD WRAPPER ================= */
+    .la-dashboard-wrapper {
+        width: 100vw;
+        min-height: 100vh;
+        background: transparent;
+    }
+
+    /* ================= MAIN CARD ================= */
+    .la-main-card {
+        width: 100%;
+        min-height: 100vh;
+        background: var(--white);
+        border-radius: 0;
+        box-shadow: 0 0 40px rgba(241, 94, 140, 0.08);
+        overflow: hidden;
+        position: relative;
+    }
+
+    /* ================= HEADER ================= */
+    .la-main-header {
+        background: var(--primary-gradient);
+        color: var(--white);
+        padding: 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        box-shadow: 0 4px 20px rgba(241, 94, 140, 0.2);
+        position: relative;
+        overflow: hidden;
+    }
+
+        .la-main-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 100%;
+            background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.15) 50%, transparent 70%);
+            animation: la-shine 3s infinite linear;
+        }
+
+        .la-main-header span {
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            position: relative;
+            z-index: 1;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+    .la-header-actions {
+        display: flex;
+        gap: 8px;
+        position: relative;
+        z-index: 1;
+    }
+
+    /* ================= BUTTONS ================= */
+    .la-btn {
+        padding: 4px 10px;
+        border: none;
+        border-radius: 10px;
+        font-size: 10px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        letter-spacing: 0.3px;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 4px 15px rgba(241, 94, 140, 0.1);
+    }
+
+        .la-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: 0.5s;
+        }
+
+        .la-btn:hover::before {
+            left: 100%;
+        }
+
+        .la-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(241, 94, 140, 0.15);
+        }
+
+        .la-btn:active {
+            transform: translateY(-1px);
+        }
+
+    .la-btn-view-all {
+        background: rgba(255, 255, 255, 0.2);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        color: var(--white);
+    }
+
+        .la-btn-view-all:hover {
+            background: rgba(255, 255, 255, 0.3);
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+
+    .la-btn-add-new {
+        background: var(--secondary-gradient);
+        color: var(--white);
+        border: none;
+    }
+
+        .la-btn-add-new:hover {
+            background: linear-gradient(135deg, var(--orange) 0%, var(--vivid-crimson) 100%);
+        }
+
+    .la-btn-primary {
+        background: var(--primary-gradient);
+        color: var(--white);
+        border: none;
+    }
+
+        .la-btn-primary:hover {
+            background: linear-gradient(135deg, #e04a7a 0%, #fd9a4a 100%);
+        }
+
+    .la-btn-secondary {
+        background: var(--white);
+        color: var(--vivid-crimson);
+        border: 2px solid var(--vivid-crimson);
+    }
+
+        .la-btn-secondary:hover {
+            background: var(--light-bg);
+            color: #e04a7a;
+        }
+
+    /* ================= SECTION DIVIDER STYLES ================= */
+    .la-section-divider {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 16px 8px 16px;
+        margin-top: 8px;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--vivid-crimson);
+        border-top: 1px solid var(--border-color);
+        background: var(--bg-light, #f9fafb);
+    }
+
+        .la-section-divider i {
+            font-size: 12px;
+        }
+
+    .la-hr-section,
+    .la-account-section {
+        background: var(--bg-light, #f9fafb);
+        border-radius: 8px;
+        margin: 0 12px 8px 12px;
+        padding: 8px 0;
+    }
+
+    .la-card-details {
+        padding: 0 16px;
+    }
+
+    .la-comment-preview {
+        margin-top: 8px;
+        padding: 8px;
+        font-size: 11px;
+        color: var(--text-medium);
+        background: var(--bg-hover, #f3f4f6);
+        border-radius: 6px;
+    }
+
+    /* ================= CARD ACTIONS ================= */
+    .la-card-actions {
+        display: flex;
+        gap: 8px;
+    }
+
+    .la-action-btn {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        border: none;
+        background: var(--off-white);
+        color: var(--text-medium);
+        cursor: pointer;
+        transition: all 0.3s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        overflow: hidden;
+    }
+
+        .la-action-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: 0.5s;
+        }
+
+        .la-action-btn:hover::before {
+            left: 100%;
+        }
+
+        .la-action-btn:hover {
+            transform: translateY(-3px) scale(1.1);
+            box-shadow: 0 5px 15px rgba(241, 94, 140, 0.1);
+        }
+
+    .la-btn-eye {
+        background: var(--primary-gradient);
+        color: var(--white);
+    }
+
+        .la-btn-eye:hover {
+            background: linear-gradient(135deg, #e04a7a 0%, #fd9a4a 100%);
+            box-shadow: 0 8px 20px rgba(241, 94, 140, 0.3);
+        }
+
+    .la-btn-cancel {
+        background: var(--rejected-light);
+        color: var(--rejected);
+    }
+
+        .la-btn-cancel:hover {
+            background: var(--rejected);
+            color: var(--white);
+            box-shadow: 0 8px 20px rgba(244, 67, 54, 0.3);
+        }
+
+    /* ================= BODY ================= */
+    .la-body {
+        padding: 0;
+        background: var(--off-white);
+        transition: all 0.3s ease;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        flex: 1;
+        min-height: 0;
+    }
+
+    .la-form-view {
+        background: var(--light-gradient);
+        padding: 0 !important;
+    }
+
+    /* ================= STATUS FILTER SECTION ================= */
+    .la-status-filter {
+        background: var(--white);
+        padding: 15px 20px;
+        box-shadow: 0 4px 15px rgba(241, 94, 140, 0.1);
+        border-bottom: 1px solid var(--border-color);
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        flex-shrink: 0;
+    }
+
+    .la-filter-buttons {
+        display: flex;
+        gap: 10px;
+        justify-content: center;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+
+    .la-filter-btn {
+        padding: 8px 15px;
+        border: 2px solid var(--border-color);
+        background: var(--white);
+        border-radius: 25px;
+        font-size: 11px;
+        font-weight: 600;
+        color: var(--text-medium);
+        cursor: pointer;
+        transition: all 0.3s;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        white-space: nowrap;
+    }
+
+        .la-filter-btn:hover {
+            border-color: var(--vivid-crimson);
+            color: var(--vivid-crimson);
+            transform: translateY(-2px);
+        }
+
+        .la-filter-btn.active {
+            background: var(--primary-gradient);
+            border-color: transparent;
+            color: var(--white);
+            box-shadow: 0 4px 15px rgba(241, 94, 140, 0.2);
+        }
+
+    /* ================= SCROLLABLE CARDS CONTAINER ================= */
+    .la-cards-scroll-container {
+        flex: 1;
+        overflow-y: auto;
+        padding: 15px;
+        position: relative;
+    }
+
+        .la-cards-scroll-container::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .la-cards-scroll-container::-webkit-scrollbar-track {
+            background: var(--off-white);
+            border-radius: 4px;
+        }
+
+        .la-cards-scroll-container::-webkit-scrollbar-thumb {
+            background: var(--vivid-crimson);
+            border-radius: 4px;
+        }
+
+            .la-cards-scroll-container::-webkit-scrollbar-thumb:hover {
+                background: var(--orange);
+            }
+
+    /* ================= CARDS GRID ================= */
+    .la-cards-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+        gap: 15px;
+        animation: la-fadeIn 0.6s ease-out;
+    }
+
+    /* ================= CARD ITEM ================= */
+    .la-card-item {
+        background: var(--white);
+        border-radius: 12px;
+        padding: 15px;
+        box-shadow: var(--card-shadow);
+        border: 1px solid var(--border-color);
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        position: relative;
+        overflow: hidden;
+        cursor: pointer;
+        animation: la-cardAppear 0.5s ease-out;
+        margin: 0;
+    }
+
+        .la-card-item:hover {
+            transform: translateY(-5px) scale(1.01);
+            box-shadow: var(--card-shadow-hover);
+            border-color: var(--vivid-crimson);
+        }
+
+        .la-card-item::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(241, 94, 140, 0.3), transparent);
+        }
+
+        .la-card-item.la-pending {
+            border-left: 4px solid var(--pending);
+        }
+
+        .la-card-item.la-approved {
+            border-left: 4px solid var(--approved);
+        }
+
+        .la-card-item.la-rejected {
+            border-left: 4px solid var(--rejected);
+        }
+
+    .la-card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 15px;
+    }
+
+    .la-user-info {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .la-user-avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: var(--primary-gradient);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--white);
+        font-size: 16px;
+        font-weight: 600;
+        box-shadow: 0 4px 15px rgba(241, 94, 140, 0.2);
+    }
+
+    .la-user-details h3 {
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--text-dark);
+        margin-bottom: 3px;
+    }
+
+    .la-user-details .la-company {
+        font-size: 9px;
+        color: var(--text-medium);
+        display: flex;
+        align-items: center;
+        gap: 4px;
+    }
+
+    .la-card-status {
+        padding: 4px 12px;
+        border-radius: 15px;
+        font-size: 9px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .la-status-pending {
+        background: var(--pending-light);
+        color: var(--pending);
+    }
+
+    .la-status-approved {
+        background: var(--approved-light);
+        color: var(--approved);
+    }
+
+    .la-status-rejected {
+        background: var(--rejected-light);
+        color: var(--rejected);
+    }
+
+    .la-detail-row {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 8px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    .la-detail-label {
+        font-size: 8px;
+        color: var(--text-medium);
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .la-detail-value {
+        font-size: 11px;
+        font-weight: 600;
+        color: var(--text-dark);
+    }
+
+    .la-card-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 12px;
+        border-top: 1px solid var(--border-color);
+        margin-top: 8px;
+    }
+
+    .la-loan-type {
+        font-size: 11px;
+        color: var(--vivid-crimson);
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    /* ================= FORM VIEW ================= */
+    .la-form-scroll-container {
+        flex: 1;
+        overflow-y: auto;
+        padding: 15px;
+    }
+
+    .la-form-card {
+        background: var(--white);
+        border-radius: var(--border-radius);
+        padding: 20px;
+        box-shadow: var(--card-shadow);
+        border: 1px solid var(--border-color);
+        animation: la-formAppear 0.6s ease-out;
+        max-width: 100%;
+        margin: 0 auto;
+    }
+
+    /* ================= FORM TABS ================= */
+    .la-form-tabs {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 20px;
+        border-bottom: 2px solid var(--border-color);
+        padding-bottom: 12px;
+        flex-wrap: wrap;
+    }
+
+    .la-form-tab {
+        padding: 12px 20px;
+        background: var(--off-white);
+        border: none;
+        border-radius: 8px;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--text-medium);
+        cursor: pointer;
+        transition: all 0.3s;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        position: relative;
+        overflow: hidden;
+        white-space: nowrap;
+    }
+
+        .la-form-tab::before {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--primary-gradient);
+            transition: width 0.3s;
+        }
+
+        .la-form-tab:hover {
+            background: var(--medium-bg);
+            color: var(--vivid-crimson);
+            transform: translateY(-2px);
+        }
+
+        .la-form-tab.active {
+            background: var(--primary-gradient);
+            color: var(--white);
+            box-shadow: 0 8px 20px rgba(241, 94, 140, 0.2);
+        }
+
+            .la-form-tab.active::before {
+                width: 100%;
+            }
+
+    /* ================= TAB CONTENT ================= */
+    .la-tab-content {
+        position: relative;
+    }
+
+    .la-tab-pane {
+        display: none;
+        animation: la-fadeIn 0.5s ease-out;
+    }
+
+        .la-tab-pane.active {
+            display: block;
+        }
+
+    /* ================= FORM GRID ================= */
+    .la-form-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 20px;
+        margin-bottom: 25px;
+    }
+
+    .la-form-group {
+        position: relative;
+    }
+
+        .la-form-group.la-premium {
+            background: var(--off-white);
+            padding: 8px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(241, 94, 140, 0.03);
+        }
+
+            .la-form-group.la-premium:hover {
+                border-color: var(--vivid-crimson);
+                transform: translateY(-3px);
+                box-shadow: 0 10px 25px rgba(241, 94, 140, 0.1);
+            }
+
+        .la-form-group.la-full-width {
+            grid-column: 1 / -1;
+        }
+
+    .la-form-icon {
+        position: absolute;
+        left: 20px;
+        top: 40px;
+        color: var(--vivid-crimson);
+        font-size: 16px;
+        z-index: 2;
+    }
+
+    .la-form-label {
+        display: block;
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--text-dark);
+        margin-bottom: 8px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        position: relative;
+        padding-left: 25px;
+    }
+
+        .la-form-label::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 5px;
+            height: 5px;
+            background: var(--vivid-crimson);
+            border-radius: 50%;
+            animation: la-pulse 2s infinite;
+        }
+
+    .la-form-control {
+        width: 100%;
+        padding: 10px 10px 10px 45px;
+        border: 2px solid var(--border-color);
+        border-radius: 8px;
+        font-size: 14px;
+        transition: all 0.3s;
+        background: var(--white);
+        color: var(--text-dark);
+        font-weight: 500;
+    }
+
+        .la-form-control:focus {
+            outline: none;
+            border-color: var(--vivid-crimson);
+            box-shadow: 0 0 0 3px rgba(241, 94, 140, 0.1);
+        }
+
+        .la-form-control::placeholder {
+            color: var(--text-light);
+        }
+
+    select.la-form-control {
+        appearance: none;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%23f15e8c' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 12px center;
+        background-size: 14px;
+        padding-right: 35px;
+    }
+
+    textarea.la-form-control {
+        min-height: 80px;
+        resize: vertical;
+        line-height: 1.4;
+    }
+
+    .la-form-hint {
+        display: block;
+        font-size: 11px;
+        color: var(--text-light);
+        margin-top: 5px;
+        font-style: italic;
+    }
+
+    /* ================= FORM ACTIONS ================= */
+    .la-form-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 12px;
+        padding: 20px 24px;
+        border-top: 1px solid var(--border-color);
+        margin-top: 15px;
+    }
+
+        .la-form-actions .la-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8px 24px;
+            min-width: 120px;
+            font-size: 14px;
+            font-weight: 600;
+            white-space: nowrap;
+            gap: 8px;
+        }
+    /* ===== TABLET & LARGER MOBILE (401px to 768px) - Center buttons ===== */
+    @@media (max-width: 768px) and (min-width: 401px) {
+        .la-form-actions {
+            justify-content: center !important;
+            gap: 16px !important;
+            padding: 16px 20px !important;
+        }
+
+            .la-form-actions .la-btn {
+                padding: 10px 18px !important;
+                min-width: 100px !important;
+                font-size: 13px !important;
+            }
+    }
+
+    /* ===== MOBILE (320px to 400px) - Center, slightly larger buttons ===== */
+    @@media (max-width: 400px) {
+        .la-form-actions {
+            justify-content: center !important; /* Center the buttons */
+            gap: 12px !important;
+            padding: 16px 16px !important;
+            flex-wrap: nowrap !important; /* Keep in single line */
+        }
+
+            .la-form-actions .la-btn {
+                padding: 6px 16px !important;
+                min-width: 85px !important;
+                font-size: 12px !important;
+                gap: 6px !important;
+            }
+
+                .la-form-actions .la-btn i {
+                    font-size: 12px !important;
+                }
+    }
+
+    /* ===== VERY SMALL (300px to 319px) - Still single line but tighter ===== */
+    @@media (max-width: 319px) {
+        .la-form-actions {
+            justify-content: center !important;
+            gap: 8px !important;
+            padding: 12px 12px !important;
+            flex-wrap: nowrap !important;
+        }
+
+            .la-form-actions .la-btn {
+                padding: 6px 10px !important;
+                min-width: 70px !important;
+                font-size: 10px !important;
+                gap: 4px !important;
+            }
+
+                .la-form-actions .la-btn i {
+                    font-size: 10px !important;
+                }
+    }
+
+    /* ===== BELOW 300px - STACK VERTICALLY (wrap to new lines) ===== */
+    @@media (max-width: 259px) {
+        .la-form-actions {
+            flex-direction: column !important; /* Stack vertically */
+            align-items: stretch !important; /* Full width buttons */
+            gap: 10px !important;
+            padding: 15px !important;
+        }
+
+            .la-form-actions .la-btn {
+                width: 100% !important; /* Full width */
+                justify-content: center !important;
+                padding: 6px 16px !important;
+                min-width: unset !important;
+                font-size: 13px !important;
+            }
+
+                .la-form-actions .la-btn i {
+                    font-size: 14px !important;
+                }
+    } 
+    /* ================= LOADING STATE ================= */
+    .la-loading-state {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 40px 15px;
+        text-align: center;
+        grid-column: 1 / -1;
+    }
+
+    .la-loading-spinner {
+        font-size: 36px;
+        color: var(--vivid-crimson);
+        margin-bottom: 12px;
+        animation: la-spin 1.5s linear infinite;
+    }
+
+    .la-loading-text {
+        font-size: 13px;
+        color: var(--text-medium);
+        font-weight: 500;
+    }
+
+    /* ================= EMPTY STATE ================= */
+    .la-empty-state {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 50px 15px;
+        text-align: center;
+        grid-column: 1 / -1;
+        animation: la-fadeIn 0.6s ease-out;
+    }
+
+    .la-empty-icon {
+        font-size: 50px;
+        color: var(--vivid-crimson);
+        margin-bottom: 15px;
+        opacity: 0.3;
+        animation: la-float 3s ease-in-out infinite;
+    }
+
+    .la-empty-state h3 {
+        font-size: 18px;
+        font-weight: 700;
+        color: var(--text-dark);
+        margin-bottom: 8px;
+    }
+
+    .la-empty-state p {
+        font-size: 13px;
+        color: var(--text-medium);
+        margin-bottom: 20px;
+        max-width: 300px;
+    }
+
+    /* ================= ANIMATIONS ================= */
+    @@keyframes la-shine {
+        0% {
+            transform: translateX(-100%);
+        }
+
+        100% {
+            transform: translateX(100%);
+        }
+    }
+
+    @@keyframes la-spin {
+        0% {
+            transform: rotate(0deg);
+        }
+
+        100% {
+            transform: rotate(360deg);
+        }
+    }
+
+    @@keyframes la-fadeIn {
+        from {
+            opacity: 0;
+        }
+
+        to {
+            opacity: 1;
+        }
+    }
+
+    @@keyframes la-slideDown {
+        from {
+            opacity: 0;
+            transform: translateY(-30px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @@keyframes la-slideIn {
+        from {
+            opacity: 0;
+            transform: translateX(-30px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+
+    @@keyframes la-formAppear {
+        from {
+            opacity: 0;
+            transform: translateY(30px) scale(0.95);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+    }
+
+    @@keyframes la-cardAppear {
+        from {
+            opacity: 0;
+            transform: translateY(20px) scale(0.98);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+    }
+
+    @@keyframes la-pulse {
+        0%, 100% {
+            opacity: 1;
+        }
+
+        50% {
+            opacity: 0.5;
+        }
+    }
+
+    @@keyframes la-float {
+        0%, 100% {
+            transform: translateY(0);
+        }
+
+        50% {
+            transform: translateY(-15px);
+        }
+    }
+
+    /* ================= RESPONSIVE DESIGN ================= */
+    @@media (max-width: 768px) {
+        .la-main-header {
+            padding: 12px 15px;
+            flex-direction: column;
+            gap: 12px;
+            text-align: center;
+        }
+
+        .la-header-actions {
+            width: 100%;
+            justify-content: center;
+        }
+
+        .la-cards-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .la-filter-buttons {
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            justify-content: flex-start;
+        }
+
+        .la-form-tabs {
+            flex-direction: column;
+        }
+
+        .la-form-tab {
+            width: 100%;
+            justify-content: center;
+        }
+    }
+
+    @@media (max-width: 480px) {
+        .la-cards-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .la-card-item {
+            padding: 12px;
+        }
+    }
+
+    /* ================= TOAST ================= */
+    .la-toast-container {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        z-index: 10000;
+    }
+
+    .la-toast {
+        background: #4caf50;
+        color: white;
+        padding: 12px 20px;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        margin-top: 10px;
+        animation: la-slideIn 0.3s ease-out;
+    }
+
+    .la-toast-content {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    /* For the multiple select container */
+    .select2-container--default .select2-selection--multiple .select2-selection__choice {
+        background-color: var(--orange);
+        color: var(--white) !important;
+        border: 1px solid var(--orange) !important;
+    }
+    /* ================= BASE STYLES ================= */
+    /* Style the Select2 dropdown arrow */
+    .select2-container .select2-selection--multiple {
+        padding-right: 35px !important;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%23f15e8c' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E") !important;
+        background-repeat: no-repeat !important;
+        background-position: right 12px center !important;
+        background-size: 14px !important;
+        /* Colors from your theme */
+        border: 2px solid var(--border-color) !important;
+        background-color: var(--white) !important;
+        color: var(--text-dark) !important;
+        /* Padding similar to User field */
+        padding-left: 30px !important;
+        padding-top: 10px !important;
+        padding-bottom: 10px !important;
+        min-height: 46px !important;
+        /* Other styling */
+        border-radius: 8px !important;
+        font-size: 14px !important;
+        font-weight: 500 !important;
+        transition: all 0.3s !important;
+    }
+
+        /* Hide Select2's default arrow */
+        .select2-container .select2-selection--multiple .select2-selection__arrow {
+            display: none !important;
+        }
+
+    /* Focus state matching User field */
+    .select2-container--focus .select2-selection--multiple {
+        border-color: var(--vivid-crimson) !important;
+        box-shadow: 0 0 0 3px rgba(241, 94, 140, 0.1) !important;
+    }
+
+    .select2-container--default .select2-selection--multiple .select2-selection__choice__remove:hover {
+        color: var(--off-white) !important;
+        background: transparent !important;
+    }
+    .darktheme + .select2-container--default .select2-selection--single, .select2-container--default .darktheme + .select2-selection--single {
+        color: #fff !important;
+        color: #fff !important;
+        background-color: #fff !important;
+        border-color: #fff !important;
+        border-color: #ffffff !important;
+        border-radius: 12px !important;
+        height: 55px;
+    }
+</style>
+
+<script>
+    $(document).ready(function () {
+        // ---------- GLOBALS ----------
+        let approvalData = [];
+        let currentFilter = 'all';
+        let isEditMode = false;
+        let currentUserID = null;
+        let selectedLoanId = null;
+
+        // ---------- INITIAL LOADS ----------
+        loadApprovals();
+        loadLoanData();
+        loadApproverDropdown();
+        bindEvents();
+        setDefaultDates();
+
+        function setDefaultDates() {
+            //$('#ApprovalDate').val(UniversalDate.getToday());
+        }
+        // ================= LOAD LOAN DATA =================
+        function loadLoanData() {
+            $.ajax({
+                url: '@Url.Action("GETLOAN", "Loan")',
+                type: 'GET',
+                success: function(response) {
+                    let loans = [];
+                    if (Array.isArray(response)) loans = response;
+                    else if (response && response.Data) loans = response.Data;
+                    else if (response && response.data) loans = response.data;
+
+                    if (loans && loans.length > 0) {
+                        const firstLoan = loans[0];
+                        selectedLoanId = firstLoan.LoanId;
+                        $('#LoanId').val(selectedLoanId);
+                        $('#EmployeeNameDisplay').val(firstLoan.FullName || firstLoan.EmployeeName || '');
+                        $('#CompanyNameDisplay').val(firstLoan.CompanyName || '');
+                        $('#LoanAmountDisplay').val(firstLoan.Amount || 0);
+                    }
+                },
+                error: function() {
+                    console.log('Error loading loan data');
+                }
+            });
+        }
+        // ================= LOAD APPROVALS =================
+        function loadApprovals() {
+            $.ajax({
+                url: '@Url.Action("GETLOANFLOW", "Loan")',
+                type: 'GET',
+                beforeSend: function () {
+                    $('#approval-list').html('<div class="la-loading-state"><div class="la-loading-spinner"><i class="fas fa-spinner fa-spin"></i></div><div class="la-loading-text">Loading approval workflows...</div></div>');
+                },
+                success: function (response) {
+                    console.log('API Response:', response);
+
+                    if (Array.isArray(response)) {
+                        approvalData = response;
+                    } else if (response && response.data && Array.isArray(response.data)) {
+                        approvalData = response.data;
+                    } else if (response && response.Data && Array.isArray(response.Data)) {
+                        approvalData = response.Data;
+                    } else {
+                        approvalData = [];
+                    }
+
+                    updateStats();
+                    renderApprovalList(approvalData);
+                },
+                error: function () {
+                    approvalData = [];
+                    renderApprovalList([]);
+                    showToast('Error loading approval workflows', 'error');
+                }
+            });
+        }
+        // Auto-calculate total payable amount
+        function calculateTotalPayable() {
+            const approvedAmount = parseFloat($('#ApprovedAmount').val()) || 0;
+            const noOfInstallments = parseInt($('#NoOfInstallments').val()) || 0;
+
+            if (approvedAmount > 0 && noOfInstallments > 0) {
+                // Calculate installment amount = approved amount / number of installments
+                const installmentAmount = approvedAmount / noOfInstallments;
+
+                // Set installment amount (rounded to 2 decimal places)
+                $('#InstallmentAmount').val(installmentAmount.toFixed(2));
+
+                // Total payable amount is the approved amount
+                $('#TotalPayableAmount').val('₹' + formatNumber(approvedAmount));
+            } else {
+                $('#InstallmentAmount').val('');
+                $('#TotalPayableAmount').val('');
+            }
+        }
+
+        // Bind calculation events
+        $('#ApprovedAmount, #NoOfInstallments').on('input', function () {
+            calculateTotalPayable();
+        });
+
+        // Also trigger calculation when ApprovedAmount or NoOfInstallments change via other methods
+        $('#ApprovedAmount, #NoOfInstallments').on('change', function () {
+            calculateTotalPayable();
+        });
+        // ================= RENDER CARDS WITH HR AND ACCOUNT SECTIONS =================
+        function renderApprovalList(data) {
+            console.log(data);
+            const container = $('#approval-list');
+            container.empty();
+
+            if (!data || data.length === 0) {
+                $('.la-cards-grid').hide();
+                $('.la-empty-state').show();
+                return;
+            }
+
+            $('.la-empty-state').hide();
+            $('.la-cards-grid').show();
+
+            data.forEach((item, index) => {
+                const approvalFlowId = item.ApprovalFlowID || item.ApprovalFlowId || item.id || 0;
+                const loanId = item.LoanId || item.LoanID || '—';
+                const userName = item.UserName || item.EmployeeName || item.FullName || '—';
+                const companyName = item.CompanyName || '—';
+                const accountApproverName = item.ApproverName || item.AccountApproverName || item.AApproverName || '—';
+                const accountApprovalStatus = item.ApprovalStatus || item.AccountApprovalStatus || item.AApprovalStatus || 'Pending';
+                const accountApprovedAmount = item.ApprovedAmount || item.AccountApprovedAmount || item.AApprovedAmount || null;
+                const accountApprovalDate = item.ApprovalDate || item.AccountApprovalDate || item.AApprovalDate || null;
+                const accountComments = item.Comments || '';
+                const hrApprovedAmount = item.HRApprovedAmount || item.HApprovedAmount || null;
+                const hrRequestDate = item.RequestDate || null;
+                const loanType = item.LoanType || '';
+                const requestAmount = item.RequestAmount || item.Amount || 0;
+
+                // Installment fields
+                const installmentAmount = item.InstallmentAmount || null;
+                const noOfInstallments = item.NoOfInstallments || null;
+                const totalInstallmentAmount = installmentAmount && noOfInstallments ? installmentAmount * noOfInstallments : null;
+
+                const statusClass = getStatusClass(accountApprovalStatus);
+                const formattedAccountAmount = accountApprovedAmount ? '₹' + formatNumber(accountApprovedAmount) : '—';
+                const formattedAccountDate = accountApprovalDate ? UniversalDate.formatDisplay(accountApprovalDate) : '—';
+                const formattedHRAmount = hrApprovedAmount ? '₹' + formatNumber(hrApprovedAmount) : '—';
+                const formattedHRDate = hrRequestDate ? UniversalDate.formatDisplay(hrRequestDate) : '—';
+                const formattedInstallmentAmount = installmentAmount ? '₹' + formatNumber(installmentAmount) : '—';
+                const formattedTotalInstallmentAmount = totalInstallmentAmount ? '₹' + formatNumber(totalInstallmentAmount) : '—';
+                const initials = getUserInitials(userName);
+
+                const showHRSection = hrApprovedAmount || (hrRequestDate && hrRequestDate !== '—');
+                const showAccountSection = accountApproverName !== '—' || accountApprovalStatus !== 'Pending' || accountApprovedAmount || accountApprovalDate || accountComments;
+                const showInstallmentSection = installmentAmount || noOfInstallments;
+
+                // Check if status is Approved - disable edit
+                const isApproved = accountApprovalStatus === 'Approved';
+                const cardClickClass = isApproved ? '' : 'la-card-clickable';
+                const editButtonDisplay = isApproved ? 'style="display:none;"' : '';
+
+                const card = `
+    <div class="la-card-item la-${statusClass} ${cardClickClass}" data-approval-id="${approvalFlowId}" data-loan-id="${loanId}" style="animation-delay: ${index * 0.05}s">
+        <div class="la-card-header">
+            <div class="la-user-info">
+                <div class="la-user-avatar">${initials}</div>
+                <div class="la-user-details">
+                    <h3>${escapeHtml(userName)}</h3>
+                    <div class="la-company"><i class="fas fa-building"></i> ${escapeHtml(companyName)}</div>
+                </div>
+            </div>
+            <div class="la-card-status la-status-${statusClass}">${accountApprovalStatus}</div>
+        </div>
+
+        <div class="la-card-details">
+            <div class="la-detail-row" style="display: none;">
+                <span class="la-detail-label">Loan ID</span>
+                <span class="la-detail-value">${loanId}</span>
+            </div>
+            <div class="la-detail-row">
+                <span class="la-detail-label">Loan Type</span>
+                <span class="la-detail-value">${escapeHtml(loanType)}</span>
+            </div>
+            <div class="la-detail-row">
+                <span class="la-detail-label">Request Amount</span>
+                <span class="la-detail-value">₹${formatNumber(requestAmount)}</span>
+            </div>
+                ${item.StartMonth ? `
+            <div class="la-detail-row">
+               <span class="la-detail-label">EMI Month</span>
+               <span class="la-detail-value">${item.StartMonth}-${item.StartYear}</span>
+            </div>` : ''}
+        </div>
+
+        ${showInstallmentSection ? `
+        <div class="la-section-divider">
+            <i class="fas fa-calendar-alt"></i> Installment Details
+        </div>
+        <div class="la-card-details la-installment-section">
+            ${installmentAmount ? `<div class="la-detail-row">
+                <span class="la-detail-label">Installment Amount</span>
+                <span class="la-detail-value">${formattedInstallmentAmount}</span>
+            </div>` : ''}
+            ${noOfInstallments ? `<div class="la-detail-row">
+                <span class="la-detail-label">Number of Installments</span>
+                <span class="la-detail-value">${noOfInstallments}</span>
+            </div>` : ''}
+            ${totalInstallmentAmount ? `<div class="la-detail-row">
+                <span class="la-detail-label">Total Payable Amount</span>
+                <span class="la-detail-value la-amount">${formattedTotalInstallmentAmount}</span>
+            </div>` : ''}
+        </div>
+        ` : ''}
+
+        ${showHRSection ? `
+        <div class="la-section-divider">
+            <i class="fas fa-users"></i> HR Approval
+        </div>
+        <div class="la-card-details la-hr-section">
+            ${hrApprovedAmount ? `<div class="la-detail-row">
+                <span class="la-detail-label">HR Approved Amount</span>
+                <span class="la-detail-value">${formattedHRAmount}</span>
+            </div>` : ''}
+            ${hrRequestDate ? `<div class="la-detail-row">
+                <span class="la-detail-label">Request Date</span>
+                <span class="la-detail-value">${formattedHRDate}</span>
+            </div>` : ''}
+        </div>
+        ` : ''}
+
+        ${showAccountSection ? `
+        <div class="la-section-divider">
+            <i class="fas fa-building"></i> Account Approval
+        </div>
+        <div class="la-card-details la-account-section">
+            ${accountApproverName !== '—' ? `<div class="la-detail-row">
+                <span class="la-detail-label">Account Approver</span>
+                <span class="la-detail-value">${escapeHtml(accountApproverName)}</span>
+            </div>` : ''}
+            ${accountApprovedAmount ? `<div class="la-detail-row">
+                <span class="la-detail-label">Approved Amount</span>
+                <span class="la-detail-value">${formattedAccountAmount}</span>
+            </div>` : ''}
+            ${accountApprovalDate ? `<div class="la-detail-row">
+                <span class="la-detail-label">Approval Date</span>
+                <span class="la-detail-value">${formattedAccountDate}</span>
+            </div>` : ''}
+            ${accountComments ? `<div class="la-comment-preview">
+                <i class="fas fa-comment"></i> ${escapeHtml(accountComments.substring(0, 60))}${accountComments.length > 60 ? '...' : ''}
+            </div>` : ''}
+        </div>
+        ` : ''}
+
+        <div class="la-card-footer">
+            <div class="la-loan-type"><i class="fas fa-check-circle"></i> Approval Workflow</div>
+            <div class="la-card-actions">
+                <button class="la-action-btn la-btn-eye edit-approval" data-id="${approvalFlowId}" data-loan-id="${loanId}" title="${isApproved ? 'Cannot edit approved records' : 'Edit'}" ${editButtonDisplay}><i class="fas fa-edit"></i></button>
+            </div>
+        </div>
+    </div>
+`;
+                container.append(card);
+            });
+
+            // Only bind click events for non-approved cards
+            $('.edit-approval').on('click', function (e) {
+                e.stopPropagation();
+                editApproval($(this).data('id'));
+            });
+
+            // Only make non-approved cards clickable
+            $('.la-card-clickable').on('click', function (e) {
+                if (!$(e.target).closest('.la-card-actions').length) {
+                    editApproval($(this).data('approval-id'));
+                }
+            });
+        }
+
+        function editApproval(id) {
+            let record = null;
+
+            if (id && id !== 0 && id !== '0' && id !== null && id !== undefined) {
+                record = approvalData.find(a => (a.ApprovalFlowID || a.ApprovalFlowId || a.id) == id);
+            }
+
+            if (!record) {
+                const $card = $(event.currentTarget).closest('.la-card-item');
+                const loanId = $card.data('loan-id');
+
+                if (loanId) {
+                    record = approvalData.find(a => (a.LoanId || a.LoanID) == loanId);
+                }
+
+                if (!record) {
+                    const buttonLoanId = $(event.currentTarget).data('loan-id');
+                    if (buttonLoanId) {
+                        record = approvalData.find(a => (a.LoanId || a.LoanID) == buttonLoanId);
+                    }
+                }
+            }
+
+            if (record) {
+                // Check if record is approved - block editing
+                const approvalStatus = record.ApprovalStatus || record.AccountApprovalStatus || record.AApprovalStatus || '';
+                if (approvalStatus === 'Approved') {
+                    showToast('Approved records cannot be edited', 'error');
+                    return;
+                }
+
+                isEditMode = true;
+
+                const approvalFlowId = record.ApprovalFlowID || record.ApprovalFlowId || record.id || 0;
+                const loanId = record.LoanId || record.LoanID || '';
+                const approverName = record.ApproverName || record.AccountApproverName || record.AApproverName || '';
+                const approverUID = record.ApproverUID || record.AccountApproverId || record.ApproverId || null;
+
+                // Get userId from the record
+                const userId = record.UserID || record.UserId || record.UserID;
+
+                let approvedAmount = record.AccountApprovedAmount || record.AApprovedAmount;
+
+                if (!approvedAmount || approvedAmount === 0 || approvedAmount === '0' || approvedAmount === '') {
+                    approvedAmount = record.HRApprovedAmount || record.HApprovedAmount || '';
+                } else {
+                    approvedAmount = approvedAmount;
+                }
+
+                $('#ApprovalFlowID').val(approvalFlowId);
+                $('#LoanId').val(loanId);
+                $('#UserID').val(userId);
+                $('#ApproverUID').val(approverUID);
+                $('#ApproverName').val(approverName);
+                $('#ApprovalStatus').val(approvalStatus).trigger('change');
+                $('#ApprovedAmount').val(approvedAmount);
+                $('#StartMonth').val(record.StartMonth).trigger('change');
+                $('#StartYear').val(record.StartYear).trigger('change');
+
+                // Handle approval date based on status
+                if (approvalStatus === 'Approved') {
+                    // If approved, show the date field and set to the stored date or today
+                    const storedDate = record.ApprovalDate || record.AccountApprovalDate || record.AApprovalDate || null;
+                    if (storedDate) {
+                        $('#ApprovalDate').val(UniversalDate.formatForInput(storedDate));
+                    } else {
+                        $('#ApprovalDate').val(UniversalDate.getToday());
+                    }
+                    $('#approvalDateGroup').show();
+                    $('#ApprovalDate').prop('readonly', true);
+                    $('#ApprovalDate').css('background', '#f0f0f0');
+                } else {
+                    // For non-approved statuses, hide the date field
+                    $('#approvalDateGroup').hide();
+                    $('#ApprovalDate').val('');
+                    $('#ApprovalDate').prop('readonly', false);
+                    $('#ApprovalDate').css('background', '');
+                }
+
+                $('#Comments').val(record.Comments || '');
+
+                // Load installment fields if they exist in the record
+                const noOfInstallments = record.NoOfInstallments || '';
+                const installmentAmount = record.InstallmentAmount || '';
+
+                $('#NoOfInstallments').val(noOfInstallments);
+                $('#InstallmentAmount').val(installmentAmount);
+
+                // Calculate total payable based on approved amount and no of installments
+                if (approvedAmount && noOfInstallments && noOfInstallments > 0) {
+                    const calculatedInstallment = approvedAmount / noOfInstallments;
+                    $('#InstallmentAmount').val(calculatedInstallment.toFixed(2));
+                    $('#TotalPayableAmount').val('₹' + formatNumber(approvedAmount));
+                } else if (installmentAmount && noOfInstallments) {
+                    // If coming from database with pre-calculated values
+                    const total = installmentAmount * noOfInstallments;
+                    $('#TotalPayableAmount').val('₹' + formatNumber(total));
+                } else {
+                    $('#TotalPayableAmount').val('');
+                }
+
+                $('#EmployeeNameDisplay').val(record.UserName || record.EmployeeName || '');
+                $('#CompanyNameDisplay').val(record.CompanyName || '');
+                $('#LoanAmountDisplay').val(record.RequestAmount || record.Amount || '');
+
+                if (approverName && approverName !== '') {
+                    $('#ApproverNameDisplay').val(approverName).closest('.la-form-group').show();
+                } else {
+                    $('#ApproverNameDisplay').val('').closest('.la-form-group').hide();
+                }
+
+                $('.la-card-item[data-approval-id="' + approvalFlowId + '"]').data('loan-id', loanId);
+
+                showFormView();
+            } else {
+                showToast('Record not found', 'error');
+            }
+        }
+      // Updated saveApproval function - single API call
+        // Updated saveApproval function - single API call
+function saveApproval() {
+    if (!validateForm()) return;
+
+    const loanIdValue = $('#LoanId').val();
+    if (!loanIdValue || loanIdValue === '') {
+        showToast('Loan ID is required', 'error');
+        return;
+    }
+
+    const userId = $('#UserID').val() || currentUserID;
+    const approvedAmount = $('#ApprovedAmount').val();
+    const StartMonth = $('#StartMonth').val();
+    const StartYear = $('#StartYear').val();
+    const noOfInstallments = $('#NoOfInstallments').val();
+    const installmentAmount = $('#InstallmentAmount').val();
+    const approvalStatus = $('#ApprovalStatus').val();
+
+    // Calculate installment amount if needed
+    let finalInstallmentAmount = installmentAmount;
+    if (approvalStatus === 'Approved' && approvedAmount && noOfInstallments > 0 && (!installmentAmount || installmentAmount === 0)) {
+        finalInstallmentAmount = parseFloat(approvedAmount) / parseInt(noOfInstallments);
+    }
+
+    // Set approval date based on status
+    let approvalDate = null;
+    if (approvalStatus === 'Approved') {
+        // If it's approved, use today's date
+        approvalDate = UniversalDate.getToday();
+    } else {
+        // For other statuses, don't send approval date
+        approvalDate = null;
+    }
+
+    const payload = {
+        ApprovalFlowID: parseInt($('#ApprovalFlowID').val()) || 0,
+        LoanId: parseInt(loanIdValue),
+        ApprovalLevel: null,
+        ApproverUID: $('#ApproverUID').val() ? parseInt($('#ApproverUID').val()) : null,
+        StartMonth: StartMonth ? parseInt($('#StartMonth').val()) : null,
+        StartYear: StartYear ? parseInt($('#StartYear').val()) : null,
+        ApprovalStatus: approvalStatus,
+        ApprovedAmount: approvedAmount ? parseFloat(approvedAmount) : null,
+        ApprovalDate: approvalDate, // Now controlled by status
+        Comments: $('#Comments').val() || null,
+        UserID: userId ? parseInt(userId) : 0,
+        NoOfInstallments: noOfInstallments ? parseInt(noOfInstallments) : null,
+        InstallmentAmount: finalInstallmentAmount ? parseFloat(finalInstallmentAmount) : null
+    };
+
+    console.log('Saving payload:', payload);
+    showLoading('Saving...');
+
+    $.ajax({
+        url: '@Url.Action("SaveApprovalWithInstallments", "Loan")',
+        type: 'POST',
+        contentType: 'application/json',
+        data: JSON.stringify(payload),
+        success: function(response) {
+            hideLoading();
+            if (response.success === true || response.Success === true) {
+                showToast('Approval saved successfully', 'success');
+                setTimeout(function() {
+                    showListView();
+                    loadApprovals();
+                    resetForm();
+                    isEditMode = false;
+                }, 1000);
+            } else {
+                showToast(response.message || 'Error saving approval record', 'error');
+            }
+        },
+        error: function(xhr) {
+            hideLoading();
+            showToast('Error saving approval record', 'error');
+            console.error(xhr.responseText);
+        }
+    });
+}
+        // ================= LOAD APPROVER DROPDOWN =================
+        function loadApproverDropdown() {
+            $.ajax({
+                url: '@Url.Action("GetApprovers", "Loan")',
+                type: 'GET',
+                success: function(response) {
+                    let approvers = [];
+                    if (Array.isArray(response)) approvers = response;
+                    else if (response && response.Data) approvers = response.Data;
+                    else if (response && response.data) approvers = response.data;
+                    console.log('Approvers loaded:', approvers.length);
+                },
+                error: function() {
+                    console.log('Error loading approvers');
+                }
+            });
+        }
+        // ================= UPDATE STATS =================
+        function updateStats() {
+            const total = approvalData.length;
+            const pending = approvalData.filter(a => (a.ApprovalStatus || a.AccountApprovalStatus || a.AApprovalStatus) === 'Pending').length;
+            const approved = approvalData.filter(a => (a.ApprovalStatus || a.AccountApprovalStatus || a.AApprovalStatus) === 'Approved').length;
+            const rejected = approvalData.filter(a => (a.ApprovalStatus || a.AccountApprovalStatus || a.AApprovalStatus) === 'Rejected').length;
+            const onHold = approvalData.filter(a => (a.ApprovalStatus || a.AccountApprovalStatus || a.AApprovalStatus) === 'OnHold').length;
+            const escalated = approvalData.filter(a => (a.ApprovalStatus || a.AccountApprovalStatus || a.AApprovalStatus) === 'Escalated').length;
+
+            $('.la-filter-btn[data-status="all"]').text(`All (${total})`);
+            $('.la-filter-btn[data-status="pending"]').text(`Pending (${pending})`);
+            $('.la-filter-btn[data-status="approved"]').text(`Approved (${approved})`);
+            $('.la-filter-btn[data-status="rejected"]').text(`Rejected (${rejected})`);
+            $('.la-filter-btn[data-status="onhold"]').text(`On Hold (${onHold})`);
+            $('.la-filter-btn[data-status="escalated"]').text(`Escalated (${escalated})`);
+        }
+        // ================= FILTER FUNCTION =================
+        function filterApprovals() {
+            let filtered = [...approvalData];
+            if (currentFilter !== 'all') {
+                const statusMap = { 'pending': 'Pending', 'approved': 'Approved', 'rejected': 'Rejected', 'onhold': 'OnHold', 'escalated': 'Escalated' };
+                filtered = filtered.filter(a => (a.ApprovalStatus || a.AccountApprovalStatus || a.AApprovalStatus) === statusMap[currentFilter]);
+            }
+            renderApprovalList(filtered);
+        }
+        // ================= VALIDATE FORM =================
+        function validateForm() {
+            if (!$('#ApprovalStatus').val()) { showToast('Please select approval status', 'error'); return false; }
+            return true;
+        }
+        // ================= BIND EVENTS =================
+        function bindEvents() {
+            $('#btnAddNew, #btnEmptyAdd').on('click', function() {
+                isEditMode = false;
+                resetForm();
+                showFormView();
+            });
+            $('#btnCancel').on('click', function() {
+                showListView();
+                resetForm();
+                isEditMode = false;
+            });
+            $('#btnReset').on('click', function() {
+                resetForm();
+            });
+            $('#btnViewAll').on('click', function() {
+                showListView();
+            });
+            $('#approvalForm').on('submit', function(e) {
+                e.preventDefault();
+                saveApproval();
+            });
+
+            $('.la-filter-btn').on('click', function() {
+                $('.la-filter-btn').removeClass('active');
+                $(this).addClass('active');
+                currentFilter = $(this).data('status');
+                filterApprovals();
+            });
+            function initMonthYearSelect2() {
+                $('#ApprovalStatus').select2({
+                    placeholder: "Select Status",
+                    allowClear: false,
+                    minimumResultsForSearch: -1, // no search box needed for 12 items
+                    width: '100%',
+                    dropdownParent: $('.la-form-card')
+                });
+                $('#StartMonth').select2({
+                    placeholder: "Select Month",
+                    allowClear: false,
+                    minimumResultsForSearch: -1, // no search box needed for 12 items
+                    width: '100%',
+                    dropdownParent: $('.la-form-card')
+                });
+
+                $('#StartYear').select2({
+                    placeholder: "Select Year",
+                    allowClear: false,
+                    minimumResultsForSearch: -1, // no search box needed for 6 items
+                    width: '100%',
+                    dropdownParent: $('.la-form-card')
+                });
+            }
+
+            // Call once on page load
+            initMonthYearSelect2();
+            // Add status change handler to show/hide approval date based on selection
+            $(document).on('change', '#ApprovalStatus', function () {
+                const status = $(this).val();
+                const approvalDateField = $('#ApprovalDate');
+                const dateGroup = approvalDateField.closest('.la-form-group');
+
+                if (status === 'Approved') {
+                    // Show the field and set to today's date
+                    dateGroup.show();
+                    approvalDateField.val(UniversalDate.getToday());
+                    approvalDateField.prop('readonly', true);
+                    approvalDateField.css('background', '#f0f0f0'); // Visual indication it's auto-set
+                } else {
+                    // Hide the field and clear value for non-approved statuses
+                    dateGroup.hide();
+                    approvalDateField.val('');
+                    approvalDateField.prop('readonly', false);
+                    approvalDateField.css('background', '');
+                }
+            });
+            $('.la-form-tab').on('click', function() {
+                const tab = $(this).data('tab');
+                $('.la-form-tab').removeClass('active');
+                $(this).addClass('active');
+                $('.la-tab-pane').removeClass('active');
+                $(`#${tab}Tab`).addClass('active');
+            });
+        }
+        // ================= VIEW MANAGEMENT =================
+        function showFormView() {
+            $('#dataContainer').hide();
+            $('#formContainer').show();
+            window.scrollTo(0, 0);
+        }
+
+        function showListView() {
+            $('#formContainer').hide();
+            $('#dataContainer').show();
+            window.scrollTo(0, 0);
+        }
+        // ================= FORM RESET =================
+        function resetForm() {
+            $('#approvalForm')[0].reset();
+            $('#ApprovalFlowID').val(0);
+            $('#UserID').val(currentUserID);
+            $('#ApproverUID').val('');
+            $('#ApproverName').val('');
+            $('#ApproverNameDisplay').val('').closest('.la-form-group').hide();
+            $('#EmployeeNameDisplay').val('');
+            $('#CompanyNameDisplay').val('');
+            $('#LoanAmountDisplay').val('');
+            $('#ApprovalStatus').val('Pending');
+            $('#NoOfInstallments').val('');      // Clear installments
+            $('#InstallmentAmount').val('');     // Clear installment amount
+            $('#TotalPayableAmount').val('');
+
+            // Reset approval date
+            $('#ApprovalDate').val('');
+            $('#approvalDateGroup').hide(); // Hide by default
+
+            if (selectedLoanId) {
+                $('#LoanId').val(selectedLoanId);
+            }
+        }
+        // ================= HELPER FUNCTIONS =================
+        function getStatusClass(status) {
+            const map = { 'Approved': 'approved', 'Rejected': 'rejected', 'Pending': 'pending', 'On Hold': 'onhold', 'Escalated': 'escalated' };
+            return map[status] || 'pending';
+        }
+        function getUserInitials(name) {
+            if (!name || name === '—') return '??';
+            return name.split(' ').map(w => w[0]).join('').toUpperCase().substring(0, 2);
+        }
+        function formatNumber(num) {
+            if (!num && num !== 0) return '0.00';
+            return parseFloat(num).toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,');
+        }
+        function showToast(message, type = 'success') {
+            const toast = $('#approvalToast');
+            toast.css({ 'background': type === 'error' ? '#f44336' : '#4caf50', 'color': '#fff' });
+            $('#approvalToastMsg').text(message);
+            toast.fadeIn(300).delay(3000).fadeOut(300);
+        }
+        function showLoading(msg) {
+            Swal.fire({ title: msg, allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+        }
+        function hideLoading() {
+            Swal.close();
+        }
+        function escapeHtml(text) {
+            if (!text) return '';
+            return String(text).replace(/[&<>]/g, function(m) {
+                return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[m];
+            });
+        }
+    });
+</script>   

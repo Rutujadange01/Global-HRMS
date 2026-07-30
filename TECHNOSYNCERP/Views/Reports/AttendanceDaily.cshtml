@@ -1,0 +1,1151 @@
+﻿<!-- Employee Attendance Management System -->
+<section id="MasterSection">
+    <div class="container-fluid py-2 py-md-2 mb-5">
+        <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+            <!-- Card Header -->
+            <div class="card-header bg-gradient-primary text-white py-2" style="background: linear-gradient(135deg, #f15e8c 0%, #fdac64 100%);">
+                <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+                    <div class="d-flex align-items-center">
+                        <div class="icon-container bg-white bg-opacity-25 rounded-circle p-2 me-2">
+                            <i class="bi bi-calendar-check fs-5"></i>
+                        </div>
+                        <div>
+                            <h2 class="h5 mb-0 fw-bold">Employee Daily Punch Monitor</h2>
+                            <p class="mb-0 opacity-85 small">Track and manage employee attendance records</p>
+                        </div>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <button id="btnToggleTables" class="btn btn-sm btn-outline-light">
+                            <i class="bi bi-layout-split me-1"></i> Late Mark View
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-body p-2 p-md-3">
+                <!-- Search and Filter Section -->
+                <div class="row g-2 mb-3">
+                    <div class="col-12 col-md-3" id="DatesData">
+                        <label class="form-label small fw-semibold mb-1">Punch Date</label>
+                        <div class="input-group input-group-sm">
+                            <input type="date" class="form-control form-control-sm0" id="PunchDate" value="">
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-3" id="CompanyData">
+                        <label class="form-label small fw-semibold mb-1">Company</label>
+                        <div class="dropdown w-100">
+                            <button class="btn btn-outline-primary btn-sm w-100 text-start d-flex justify-content-between align-items-center"
+                                    type="button" id="companyDropdownBtn"
+                                    data-bs-toggle="dropdown" aria-expanded="false">
+                                <span id="selectedCompanyText" style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">All Companies</span>
+                                <span>▼</span>
+                            </button>
+                            <div class="dropdown-menu w-100 p-2" aria-labelledby="companyDropdownBtn" id="companyDropdownMenu"
+                                 style="max-height: 250px; overflow-y: auto; font-size: 0.8rem; z-index: 9999;">
+                                <div>
+                                    <label class="dropdown-item d-flex align-items-center gap-2 mb-0" style="cursor:pointer;">
+                                        <input type="checkbox" id="companyAll" class="form-check-input" value="" style="margin:0;">
+                                        <strong>All Companies</strong>
+                                    </label>
+                                </div>
+                                <div><hr class="dropdown-divider my-1"></div>
+                                <div id="companyCheckboxList"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row g-2 mb-3">
+                    <div class="col-12 col-md-6" id="SerchInput">
+                        <div class="input-group input-group-sm">
+                            <span class="input-group-text bg-light border-end-0">
+                                <i class="bi bi-search text-muted"></i>
+                            </span>
+                            <input type="text" id="searchAttendance" class="form-control form-control-sm border-start-0"
+                                   placeholder="Search by employee name, ID, designation, or status...">
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-md-6 d-flex justify-content-end gap-1 flex-wrap">
+                        <button id="btnSearch" class="btn btn-primary btn-sm px-3">
+                            <i class="bi bi-search me-1"></i> Search
+                        </button>
+                        <button id="btnResetFilters" class="btn btn-outline-primary btn-sm px-3">
+                            <i class="bi bi-arrow-clockwise me-1"></i> Reset
+                        </button>
+                        <button id="btnExport" class="btn btn-outline-success btn-sm px-3">
+                            <i class="bi bi-download me-1"></i> Export
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Attendance Records Table Section -->
+                <div id="listView" class="mb-5">
+                    <div class="table-responsive attendance-table-container" style="overflow-x: auto !important; -webkit-overflow-scrolling: touch !important;">
+                        <table class="table table-hover table-sm align-middle mb-0" id="attendanceTable" style="min-width: 1200px; width: 100%;">
+                            <thead class="table-light sticky-top">
+                                <tr>
+                                    <th class="text-center sortable" data-sort="#" style="width:50px;min-width:50px;">SR No <span class="sort-indicator"></span></th>
+                                    <th class="sortable" data-sort="Date" style="width:95px;min-width:95px;">Date <span class="sort-indicator"></span></th>
+                                    <th class="sortable" data-sort="Emp Code" style="width:90px;min-width:90px;">Emp Code <span class="sort-indicator"></span></th>
+                                    <th class="sortable" data-sort="Emp Name" style="width:220px;min-width:180px;">Employee Name <span class="sort-indicator"></span></th>
+                                    <th class="sortable" data-sort="Company" style="width:160px;min-width:140px;">Company Name <span class="sort-indicator"></span></th>
+                                    <th class="sortable" data-sort="Designation" style="width:160px;min-width:140px;">Designation <span class="sort-indicator"></span></th>
+                                    <th class="text-center sortable" data-sort="In Time" style="width:90px;min-width:90px;">In Time <span class="sort-indicator"></span></th>
+                                    <th class="text-center sortable" data-sort="Out Time" style="width:90px;min-width:90px;">Out Time <span class="sort-indicator"></span></th>
+                                    <th class="text-center" style="width:110px;min-width:110px;">Working Hours</th>
+                                    <th class="text-center sortable" data-sort="Status" style="width:90px;min-width:90px;">Status <span class="sort-indicator"></span></th>
+                                    <th class="text-center" style="width:100px;min-width:100px;">Late Minutes</th>
+                                    <th class="text-center" style="width:110px;min-width:110px;">Early Minutes</th>
+                                </tr>
+                            </thead>
+                            <tbody id="TableBody">
+                                <tr><td colspan="12" class="text-center py-4"><div class="spinner-border spinner-border-sm text-primary me-2"></div>Loading attendance data...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div id="noDataMessage" class="text-center py-5 d-none">
+                        <i class="bi bi-calendar-x text-muted" style="font-size: 3rem;"></i>
+                        <h5 class="text-muted mt-3">No attendance records found</h5>
+                        <p class="text-muted">Try different search criteria to view records</p>
+                    </div>
+
+                    <div class="row mt-2 mb-4">
+                        <div class="col-12">
+                            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+                                <div class="small text-muted" id="totalRecordsInfo">
+                                    Total records: <span id="recordCount">0</span>
+                                </div>
+                                <div class="small text-muted" id="filteredRecordsInfo" style="display: none;">
+                                    Filtered: <span id="filteredCount">0</span> of <span id="totalCount">0</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Missed Punch Out Report Section -->
+                <div id="missedPunchTableSection" class="d-none">
+                    <div class="card border-primary border-1 mb-5">
+                        <div class="card-header bg-light-primary py-1 px-2" style="background: linear-gradient(135deg, rgba(241,94,140,0.1) 0%, rgba(253,172,100,0.1) 100%);">
+                            <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+                                <div class="d-flex align-items-center">
+                                    <div class="icon-container bg-primary bg-opacity-25 rounded-circle p-1 me-1">
+                                        <i class="bi bi-clock-history text-primary fs-6"></i>
+                                    </div>
+                                    <div class="me-2">
+                                        <h3 class="h6 mb-0 fw-bold text-black" >Late Mark Report</h3>
+                                        <p class="mb-0 opacity-85 small">Employees who miss time </p>
+                                    </div>
+                                </div>
+                                <div>
+                                    <button id="btnRefreshMissedPunch" class="btn btn-sm btn-outline-primary py-0">
+                                        <i class="bi bi-arrow-clockwise me-1"></i> Refresh
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card-body p-2">
+                            <div class="row g-2 align-items-end mb-3">
+                                <div class="col-12 col-md-3">
+                                    <label class="form-label small fw-semibold mb-0">From Date</label>
+                                    <input type="date" class="form-control form-control-sm py-1" id="missedPunchFromDate" value="">
+                                </div>
+                                <div class="col-12 col-md-3">
+                                    <label class="form-label small fw-semibold mb-0">To Date</label>
+                                    <input type="date" class="form-control form-control-sm py-1" id="missedPunchToDate" value="">
+                                </div>
+                                <div class="col-12 col-md-4">
+                                    <label class="form-label small fw-semibold mb-0">Search Employee</label>
+                                    <div class="input-group input-group-sm">
+                                        <span class="input-group-text bg-light border-end-0 py-1">
+                                            <i class="bi bi-search text-muted fs-6"></i>
+                                        </span>
+                                        <input type="text" id="searchMissedPunch" class="form-control form-control-sm border-start-0 py-1"
+                                               placeholder="Search employee...">
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-2">
+                                    <button id="btnFilterMissedPunch" class="btn btn-primary btn-sm w-100 py-1">
+                                        <i class="bi bi-filter me-1"></i> Filter
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="missed-punch-table-container">
+                                <table class="table table-sm align-middle mb-0" id="missedPunchTable" style="min-width: 700px; width: 100%;">
+                                    <thead class="table-light sticky-top">
+                                        <tr>
+                                            <th class="text-center sortable-miss" data-sort-miss="#" style="width:50px;min-width:50px;">SR No <span class="sort-indicator"></span></th>
+                                            <th class="sortable-miss" data-sort-miss="Emp Code" style="width:100px;min-width:100px;">Emp Code <span class="sort-indicator"></span></th>
+                                            <th class="sortable-miss" data-sort-miss="Emp Name" style="width:180px;min-width:150px;">Emp Name <span class="sort-indicator"></span></th>
+                                            <th class="sortable-miss" data-sort-miss="Designation" style="width:180px;min-width:150px;">Designation <span class="sort-indicator"></span></th>
+                                            <th class="text-center sortable-miss" data-sort-miss="MissCount" style="width:140px;min-width:120px;">Late Mark Count <span class="sort-indicator"></span></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="missedPunchTableBody">
+                                        <tr><td colspan="5" class="text-center py-2 text-muted"><span class="spinner-border spinner-border-sm me-1"></span>Loading missed punch report...</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div id="noMissedPunchDataMessage" class="text-center py-3 d-none">
+                                <i class="bi bi-check-circle text-success" style="font-size: 1.5rem;"></i>
+                                <h6 class="text-muted mt-1 mb-0">No missed punch records found</h6>
+                                <p class="text-muted small mb-0">All employees have proper punch out records</p>
+                            </div>
+                            <div class="mt-2 pt-2 border-top">
+                                <div class="small text-muted">
+                                    Total missed punches: <span id="missedPunchCount">0</span> employees
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    /* Fix for btn-outline-light on gradient background */
+    #MasterSection .btn-outline-light {
+        border: 1px solid rgba(255, 255, 255, 0.5) !important;
+        color: white !important;
+        background: transparent !important;
+        transition: all 0.3s ease !important;
+    }
+
+        #MasterSection .btn-outline-light:hover {
+            background: rgba(255, 255, 255, 0.2) !important;
+            color: white !important;
+            border-color: white !important;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        #MasterSection .btn-outline-light:active,
+        #MasterSection .btn-outline-light:focus {
+            background: rgba(255, 255, 255, 0.3) !important;
+            color: white !important;
+            box-shadow: 0 0 0 0.25rem rgba(255, 255, 255, 0.25) !important;
+        }
+    #MasterSection {
+        --primary: #f15e8c;
+        --secondary: #fdac64;
+        --accent: #f15e8c;
+        --background: #FEFEFE;
+        --card-bg: #FFFFFF;
+        --text-primary: #3f4752;
+        --text-secondary: #6c757d;
+        --border: #e2e8f0;
+        --shadow: rgba(63, 71, 82, 0.08);
+        --hover: #f15e8c;
+        --gradient-primary: linear-gradient(135deg, #f15e8c 0%, #fdac64 100%);
+        --gradient-accent: linear-gradient(135deg, #f15e8c 0%, #fdac64 100%);
+        --gradient-light: linear-gradient(135deg, rgba(241,94,140,0.1) 0%, rgba(253,172,100,0.1) 100%);
+        --shadow-sm: 0 2px 8px var(--shadow);
+        --shadow-md: 0 4px 12px var(--shadow);
+        --shadow-lg: 0 8px 24px var(--shadow);
+        --transition-fast: all 0.2s ease;
+        --transition-normal: all 0.3s ease;
+    }
+    #MasterSection .container-fluid {
+        height: 100%;
+        padding: 0 !important;
+    }
+
+    #MasterSection .card {
+        height: auto;
+        display: flex;
+        flex-direction: column;
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow-lg);
+        transition: var(--transition-normal);
+        overflow: visible;
+    }
+
+    #MasterSection .card-body {
+        flex: 1;
+        overflow-y: visible;
+        display: flex;
+        flex-direction: column;
+        height: auto;
+        background: var(--background);
+        padding: 1rem;
+    }
+
+    #MasterSection .card-header {
+        background: var(--gradient-primary) !important;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        padding: 0.75rem 1rem !important;
+        position: relative;
+        z-index: 10;
+    }
+
+    .icon-container {
+        background: rgba(255, 255, 255, 0.2) !important;
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        transition: var(--transition-fast);
+    }
+
+    .dropdown-menu {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        z-index: 9999 !important;
+        background: white;
+        border: 1px solid var(--border);
+        border-radius: 0.5rem;
+        box-shadow: var(--shadow-lg);
+        max-height: 250px;
+        overflow-y: auto;
+    }
+
+    .dropdown-item {
+        cursor: pointer;
+        user-select: none;
+        transition: var(--transition-fast);
+    }
+
+    .dropdown-item:hover {
+        background: var(--gradient-light);
+        color: var(--primary);
+    }
+
+    .dropdown-item input[type="checkbox"] {
+        cursor: pointer;
+        pointer-events: auto;
+    }
+
+    #MasterSection .btn-primary {
+        background: var(--primary) !important;
+        border: 1px solid var(--primary) !important;
+        color: white !important;
+        font-weight: 600;
+        padding: 0.375rem 1rem;
+        border-radius: 0.5rem;
+        transition: var(--transition-fast);
+        box-shadow: var(--shadow-sm);
+    }
+
+    #MasterSection .btn-primary:hover {
+        background: var(--hover) !important;
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-md);
+    }
+
+    #MasterSection .btn-outline-primary {
+        color: var(--primary) !important;
+        border: 2px solid var(--primary) !important;
+        background: transparent;
+        font-weight: 600;
+        padding: 0.375rem 1rem;
+        border-radius: 0.5rem;
+        transition: var(--transition-fast);
+    }
+
+    #MasterSection .btn-outline-primary:hover {
+        background: var(--primary) !important;
+        color: white !important;
+        transform: translateY(-2px);
+    }
+
+    #MasterSection .btn-outline-success {
+        color: #28a745 !important;
+        border: 2px solid #28a745 !important;
+        background: transparent;
+        font-weight: 600;
+        transition: var(--transition-fast);
+    }
+
+    #MasterSection .btn-outline-success:hover {
+        background: #28a745 !important;
+        color: white !important;
+        transform: translateY(-2px);
+    }
+
+    #MasterSection .btn-outline-light {
+        border: 1px solid rgba(255,255,255,0.5);
+        color: white;
+    }
+
+    #MasterSection .form-control,
+    #MasterSection .form-select {
+        border: 2px solid var(--border);
+        border-radius: 0.5rem;
+        padding: 0.5rem 0.75rem;
+        font-size: 0.875rem;
+        transition: var(--transition-fast);
+        background: var(--card-bg);
+        color: var(--text-primary);
+    }
+
+    #MasterSection .form-control:focus,
+    #MasterSection .form-select:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(241, 94, 140, 0.2);
+        outline: none;
+    }
+
+    #MasterSection .form-label {
+        color: var(--text-primary);
+        font-weight: 600;
+        font-size: 0.875rem;
+        margin-bottom: 0.25rem !important;
+    }
+
+    .attendance-table-container {
+        max-height: 450px;
+        overflow-x: auto !important;
+        overflow-y: auto !important;
+        border: 1px solid var(--border);
+        border-radius: 0.5rem;
+        position: relative;
+        z-index: 1;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .missed-punch-table-container {
+        max-height: 400px;
+        overflow-x: auto !important;
+        overflow-y: auto !important;
+        border: 1px solid var(--border);
+        border-radius: 0.5rem;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .attendance-table-container::-webkit-scrollbar,
+    .missed-punch-table-container::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+    }
+
+    .attendance-table-container::-webkit-scrollbar-track,
+    .missed-punch-table-container::-webkit-scrollbar-track {
+        background: var(--background);
+        border-radius: 10px;
+    }
+
+    .attendance-table-container::-webkit-scrollbar-thumb,
+    .missed-punch-table-container::-webkit-scrollbar-thumb {
+        background: linear-gradient(to bottom, var(--primary), var(--secondary));
+        border-radius: 10px;
+    }
+
+    #attendanceTable, #missedPunchTable {
+        width: 100%;
+        margin-bottom: 0;
+        table-layout: auto;
+    }
+
+    #attendanceTable th,
+    #missedPunchTable th {
+        position: sticky;
+        top: 0;
+        background: linear-gradient(to bottom, #f8fafc, #f1f5f9);
+        z-index: 10;
+        font-weight: 700;
+        font-size: 0.8rem;
+        white-space: nowrap;
+        padding: 0.6rem 0.5rem;
+        border-bottom: 2px solid var(--border);
+    }
+
+    #attendanceTable td,
+    #missedPunchTable td {
+        padding: 0.4rem 0.5rem;
+        font-size: 0.78rem;
+        border-bottom: 1px solid var(--border);
+        vertical-align: middle;
+        line-height: 1.3;
+        white-space: nowrap;
+    }
+
+    #attendanceTable tbody tr:hover,
+    #missedPunchTable tbody tr:hover {
+        background: var(--gradient-light);
+    }
+
+    #attendanceTable th.sortable,
+    #missedPunchTable th.sortable-miss {
+        cursor: pointer;
+        user-select: none;
+        transition: var(--transition-fast);
+    }
+
+    #attendanceTable th.sortable:hover,
+    #missedPunchTable th.sortable-miss:hover {
+        background: #e9ecef;
+    }
+
+    .sort-indicator {
+        margin-left: 4px;
+        font-size: 0.7rem;
+        color: var(--primary);
+        display: inline-block;
+        width: 12px;
+    }
+
+    .status-present {
+        background-color: #d1e7dd;
+        color: #0f5132;
+        padding: 0.25rem 0.5rem;
+        border-radius: 2rem;
+        font-size: 0.7rem;
+        font-weight: 600;
+        display: inline-block;
+    }
+
+    .status-absent {
+        background-color: #fff4e5;
+        color: #e65100;
+        padding: 0.25rem 0.5rem;
+        border-radius: 2rem;
+        font-size: 0.7rem;
+        font-weight: 600;
+        display: inline-block;
+    }
+
+    .status-late {
+        background-color: #fff3cd;
+        color: #664d03;
+        padding: 0.25rem 0.5rem;
+        border-radius: 2rem;
+        font-size: 0.7rem;
+        font-weight: 600;
+        display: inline-block;
+    }
+
+    .badge-missed-punch {
+        background: linear-gradient(135deg, #ff6b6b 0%, #ff5252 100%);
+        color: white;
+        font-weight: bold;
+        padding: 0.25rem 0.75rem;
+        border-radius: 2rem;
+        font-size: 0.8rem;
+        display: inline-block;
+    }
+
+    .bg-light-primary {
+        background: var(--gradient-light) !important;
+    }
+
+    mark {
+        background-color: #ffd700;
+        padding: 0 2px;
+        border-radius: 2px;
+    }
+
+    @@media (max-width: 768px) {
+        .attendance-table-container {
+            max-height: 350px !important;
+        }
+
+        #attendanceTable {
+            min-width: 1100px !important;
+        }
+
+        #missedPunchTable {
+            min-width: 650px !important;
+        }
+
+        .dropdown-menu {
+            position: fixed !important;
+            left: 10px !important;
+            right: 10px !important;
+            width: calc(100% - 20px) !important;
+        }
+    }
+
+    .spinner-border-sm {
+        width: 1rem;
+        height: 1rem;
+        border-width: 0.15em;
+    }
+</style>
+
+<script>
+    function fixMobileScroll() {
+        if (window.innerWidth <= 768) {
+            $('.attendance-table-container, .missed-punch-table-container').each(function () {
+                $(this).css({
+                    'overflow-x': 'auto',
+                    'overflow-y': 'auto',
+                    '-webkit-overflow-scrolling': 'touch'
+                });
+            });
+            $('#attendanceTable').css('min-width', '1100px');
+            $('#missedPunchTable').css('min-width', '650px');
+        }
+    }
+
+    $(document).ready(function () {
+        fixMobileScroll();
+        $(window).on('resize', fixMobileScroll);
+
+        let currentFilters = {};
+        let allAttendanceData = [];
+        let filteredAttendanceData = [];
+        let searchTimeout;
+        let missedPunchData = [];
+        let filteredMissedPunchData = [];
+        let missedPunchSearchTimeout;
+        let isShowingAttendanceTable = true;
+        let isLoading = false;
+        let currentSortColumn = '';
+        let currentSortDirection = 'asc';
+        let currentMissedPunchSortColumn = '';
+        let currentMissedPunchSortDirection = 'asc';
+
+        function initializeAttendanceSystem() {
+            $('#PunchDate').val(UniversalDate.getToday());
+            const thirtyDaysAgo = new Date();
+            thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
+            $('#missedPunchFromDate').val(UniversalDate.formatForInput(thirtyDaysAgo));
+            $('#missedPunchToDate').val(UniversalDate.getToday());
+            loadCompanies();
+            setupEventListeners();
+        }
+        function loadCompanies() {
+            $('#companyCheckboxList').html('<div class="text-muted p-2">Loading...</div>');
+            $.ajax({
+                url: '@Url.Action("GETCOMPANYY", "Masters")',
+                type: 'GET',
+                success: function(response) {
+                    const companyList = $('#companyCheckboxList');
+                    companyList.empty();
+                    if (response && response.length > 0) {
+                        response.forEach(function(company) {
+                            companyList.append(`
+                                <div>
+                                    <label class="dropdown-item d-flex align-items-center gap-2" style="cursor:pointer;">
+                                        <input type="checkbox" class="form-check-input company-item" value="${company.CompanyID}" style="margin:0;">
+                                        ${escapeHtml(company.CompanyName)}
+                                    </label>
+                                </div>
+                            `);
+                        });
+                        setupCompanyCheckboxListeners();
+                        loadAttendanceData();
+                        loadMissedPunchReport();
+                    } else {
+                        companyList.html('<div class="text-muted p-2">No companies found</div>');
+                        loadAttendanceData();
+                    }
+                },
+                error: function() {
+                    $('#companyCheckboxList').html('<div class="text-muted p-2">Failed to load companies</div>');
+                    loadAttendanceData();
+                }
+            });
+        }
+
+        function setupCompanyCheckboxListeners() {
+            $('#companyDropdownMenu').off('click').on('click', function(e) {
+                e.stopPropagation();
+            });
+
+            $('#companyAll').off('change').on('change', function() {
+                if ($(this).prop('checked')) {
+                    $('.company-item').prop('checked', false);
+                }
+                updateCompanySelection();
+                loadAttendanceData();
+            });
+
+            $(document).off('change', '.company-item').on('change', '.company-item', function() {
+                if ($('.company-item:checked').length > 0) {
+                    $('#companyAll').prop('checked', false);
+                } else {
+                    $('#companyAll').prop('checked', true);
+                }
+                updateCompanySelection();
+                loadAttendanceData();
+            });
+        }
+
+        function updateCompanySelection() {
+            const allChecked = $('#companyAll').prop('checked');
+            const checkedCompanies = $('.company-item:checked');
+            if (allChecked || checkedCompanies.length === 0) {
+                $('#selectedCompanyText').text('All Companies');
+            } else if (checkedCompanies.length === 1) {
+                const label = checkedCompanies.closest('label').text().trim();
+                $('#selectedCompanyText').text(label);
+            } else {
+                $('#selectedCompanyText').text(`${checkedCompanies.length} companies selected`);
+            }
+        }
+
+        function getSelectedCompanyIds() {
+            if ($('#companyAll').prop('checked')) return '';
+            const checkedIds = [];
+            $('.company-item:checked').each(function() { checkedIds.push($(this).val()); });
+            return checkedIds.length === 0 ? '' : checkedIds.join(',');
+        }
+
+        function loadAttendanceData() {
+            if (isLoading) return;
+            isLoading = true;
+
+            const tbody = $('#TableBody');
+            tbody.html('<tr><td colspan="12" class="text-center py-4"><div class="spinner-border spinner-border-sm text-primary me-2"></div>Loading attendance data...</td></tr>');
+
+            const PunchDate = $('#PunchDate').val();
+            const selectedCompanyIds = getSelectedCompanyIds();
+
+            if (!PunchDate) {
+                isLoading = false;
+                return;
+            }
+
+            $.ajax({
+                url: '@Url.Action("AllUERSATTENCE","Reports")',
+                type: 'GET',
+                timeout: 60000,
+                data: { PunchDate: PunchDate, CompanyIDs: selectedCompanyIds },
+                success: function (response) {
+                    console.log("res:",response)
+                    if (response && Array.isArray(response) && response.length > 0) {
+                        allAttendanceData = response;
+                        applyLocalFilters();
+                        $('#noDataMessage').addClass('d-none');
+                    } else {
+                        allAttendanceData = [];
+                        filteredAttendanceData = [];
+                        renderAttendanceTable();
+                        $('#noDataMessage').removeClass('d-none');
+                        updateRecordCount();
+                    }
+                    isLoading = false;
+                },
+                error: function() {
+                    allAttendanceData = [];
+                    filteredAttendanceData = [];
+                    renderAttendanceTable();
+                    $('#noDataMessage').removeClass('d-none');
+                    updateRecordCount();
+                    isLoading = false;
+                }
+            });
+        }
+
+        function applyLocalFilters() {
+            if (allAttendanceData.length === 0) {
+                filteredAttendanceData = [];
+                renderAttendanceTable();
+                $('#noDataMessage').removeClass('d-none');
+                updateRecordCount();
+                return;
+            }
+
+            $('#noDataMessage').addClass('d-none');
+            const filters = { search: $('#searchAttendance').val() };
+            currentFilters = filters;
+            let filteredData = [...allAttendanceData];
+
+            if (filters.search && filters.search.trim() !== '') {
+                const searchTerm = filters.search.toLowerCase().trim();
+                filteredData = filteredData.filter(item => {
+                    return (
+                        (item["Emp Code"] && item["Emp Code"].toString().toLowerCase().includes(searchTerm)) ||
+                        (item["Emp Name"] && item["Emp Name"].toString().toLowerCase().includes(searchTerm)) ||
+                        (item.Company && item.Company.toString().toLowerCase().includes(searchTerm)) ||
+                        (item.Designation && item.Designation.toString().toLowerCase().includes(searchTerm)) ||
+                        (item.Status && item.Status.toString().toLowerCase().includes(searchTerm))
+                    );
+                });
+            }
+
+            if (currentSortColumn) {
+                filteredData = sortData(filteredData, currentSortColumn, currentSortDirection);
+            }
+
+            filteredAttendanceData = filteredData;
+            renderAttendanceTable();
+            updateRecordCount();
+        }
+
+        function sortData(data, column, direction) {
+            return [...data].sort((a, b) => {
+                let valueA = getSortValue(a, column);
+                let valueB = getSortValue(b, column);
+                if (valueA === null || valueA === undefined) valueA = '';
+                if (valueB === null || valueB === undefined) valueB = '';
+                if (typeof valueA === 'number' && typeof valueB === 'number') {
+                    return direction === 'asc' ? valueA - valueB : valueB - valueA;
+                }
+                valueA = valueA.toString().toLowerCase();
+                valueB = valueB.toString().toLowerCase();
+                if (valueA < valueB) return direction === 'asc' ? -1 : 1;
+                if (valueA > valueB) return direction === 'asc' ? 1 : -1;
+                return 0;
+            });
+        }
+
+        function getSortValue(item, column) {
+            switch(column) {
+                case '#': return parseInt(item.rowIndex) || 0;
+                case 'Date': return $('#PunchDate').val() || '';
+                case 'Emp Code': return (item["Emp Code"] || '').toString();
+                case 'Emp Name': return (item["Emp Name"] || '').toString().toLowerCase();
+                case 'Company': return (item.Company || '').toString().toLowerCase();
+                case 'Designation': return (item.Designation || '').toString().toLowerCase();
+                case 'In Time': return formatTimeForSort(item.InTime);
+                case 'Out Time': return formatTimeForSort(item.OutTime);
+                case 'Status': return (item.Status || '').toString().toLowerCase();
+                default: return '';
+            }
+        }
+
+        function formatTimeForSort(time) {
+            if (!time || time === '--:--' || time === 'N/A') return '99:99';
+            const t = formatTimeForDisplay(time);
+            return t === '--:--' ? '99:99' : t;
+        }
+
+        function updateRecordCount() {
+            $('#recordCount').text(allAttendanceData.length);
+            $('#totalCount').text(allAttendanceData.length);
+            $('#filteredCount').text(filteredAttendanceData.length);
+            if (filteredAttendanceData.length < allAttendanceData.length && filteredAttendanceData.length > 0) {
+                $('#filteredRecordsInfo').show();
+            } else {
+                $('#filteredRecordsInfo').hide();
+            }
+        }
+
+        function renderAttendanceTable() {
+            const tbody = $('#TableBody');
+            if (!filteredAttendanceData || filteredAttendanceData.length === 0) {
+                $('#noDataMessage').removeClass('d-none');
+                tbody.html('');
+                return;
+            }
+
+            $('#noDataMessage').addClass('d-none');
+            const searchTerm = currentFilters.search ? currentFilters.search.trim() : '';
+            let html = '';
+
+            filteredAttendanceData.forEach((item, index) => {
+                const statusClass = getStatusClass(item.Status);
+                const inTime = formatTimeForDisplay(item.InTime);
+                const outTime = formatTimeForDisplay(item.OutTime);
+                const workingHours = calculateWorkingHours(inTime, outTime);
+                const date = $('#PunchDate').val() ? UniversalDate.formatDisplay($('#PunchDate').val()) : '-';
+
+                html += `
+                    <tr>
+                        <td class="text-center align-middle small">${index + 1}</td>
+                        <td class="align-middle small">${date}</td>
+                        <td class="align-middle small fw-semibold">${highlightText(item["Emp Code"] || '-', searchTerm)}</td>
+                        <td class="align-middle small">${highlightText(item["Emp Name"] || '-', searchTerm)}</td>
+                        <td class="align-middle small">${highlightText(item.Company || '-', searchTerm)}</td>
+                        <td class="align-middle small">${highlightText(item.Designation || '-', searchTerm)}</td>
+                        <td class="text-center align-middle small">${inTime}</td>
+                        <td class="text-center align-middle small">${outTime}</td>
+                        <td class="text-center align-middle small">${workingHours}</td>
+                        <td class="text-center align-middle"><span class="${statusClass}">${highlightText(item.Status || '-', searchTerm)}</span></td>
+                        <td class="text-center align-middle small">${item.LateMinutes || '-'}</td>
+                        <td class="text-center align-middle small">${item.EarlyMinutes || '-'}</td>
+                    </tr>
+                `;
+            });
+            tbody.html(html);
+        }
+
+        function highlightText(text, searchTerm) {
+            if (!text || !searchTerm || searchTerm.trim() === '') return escapeHtml(text || '');
+            const escapedText = escapeHtml(text.toString());
+            const escapedSearchTerm = escapeHtml(searchTerm);
+            const regex = new RegExp(`(${escapedSearchTerm.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
+            return escapedText.replace(regex, '<mark class="bg-warning px-1 rounded">$1</mark>');
+        }
+
+        function calculateWorkingHours(inTime, outTime) {
+            if (!inTime || !outTime || inTime === '--:--' || outTime === '--:--') return '0h 0m';
+            try {
+                const [inHour, inMinute] = inTime.split(':').map(Number);
+                const [outHour, outMinute] = outTime.split(':').map(Number);
+                if (isNaN(inHour) || isNaN(inMinute) || isNaN(outHour) || isNaN(outMinute)) return '0h 0m';
+                let totalMinutes = (outHour * 60 + outMinute) - (inHour * 60 + inMinute);
+                if (totalMinutes < 0) totalMinutes += 24 * 60;
+                return `${Math.floor(totalMinutes / 60)}h ${totalMinutes % 60}m`;
+            } catch (error) { return '0h 0m'; }
+        }
+
+        function formatTimeForDisplay(time) {
+            if (!time || time === '--:--' || time === 'N/A') return '--:--';
+            if (typeof time === 'string' && (time.includes('AM') || time.includes('PM'))) {
+                try {
+                    const [timePart, modifier] = time.split(/(AM|PM)/i);
+                    let [hours, minutes] = timePart.split(':');
+                    if (hours === '12') hours = '00';
+                    if (modifier && modifier.toUpperCase() === 'PM') hours = parseInt(hours, 10) + 12;
+                    return `${hours.toString().padStart(2, '0')}:${minutes}`;
+                } catch(e) { return '--:--'; }
+            }
+            return time;
+        }
+        function escapeHtml(text) {
+            if (!text) return '';
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function getStatusClass(status) {
+            if (!status) return 'bg-secondary';
+            switch(status.toString().toLowerCase()) {
+                case 'present': return 'status-present';
+                case 'absent': return 'status-absent';
+                case 'late': return 'status-late';
+                default: return "bg-warning";
+            }
+        }
+
+        function loadMissedPunchReport() {
+            const tbody = $('#missedPunchTableBody');
+            tbody.html('<tr><td colspan="5" class="text-center py-3"><div class="spinner-border spinner-border-sm text-primary me-2"></div>Loading missed punch report...</td></tr>');
+
+            const fromDate = $('#missedPunchFromDate').val();
+            const toDate = $('#missedPunchToDate').val();
+
+            if (!fromDate || !toDate) return;
+
+            $.ajax({
+                url: '@Url.Action("GET_MisspunchReport", "Reports")',
+                type: 'GET',
+                timeout: 30000,
+                data: { FromDate: fromDate, ToDate: toDate },
+                success: function(response) {
+                    if (response && Array.isArray(response) && response.length > 0) {
+                        missedPunchData = response;
+                        applyMissedPunchSearch();
+                        $('#noMissedPunchDataMessage').addClass('d-none');
+                    } else {
+                        missedPunchData = [];
+                        filteredMissedPunchData = [];
+                        renderMissedPunchTable();
+                        $('#noMissedPunchDataMessage').removeClass('d-none');
+                        $('#missedPunchCount').text('0');
+                    }
+                },
+                error: function() {
+                    missedPunchData = [];
+                    filteredMissedPunchData = [];
+                    renderMissedPunchTable();
+                    $('#noMissedPunchDataMessage').removeClass('d-none');
+                }
+            });
+        }
+
+        function applyMissedPunchSearch() {
+            if (!missedPunchData || missedPunchData.length === 0) {
+                filteredMissedPunchData = [];
+                renderMissedPunchTable();
+                return;
+            }
+
+            const searchTerm = $('#searchMissedPunch').val().toLowerCase().trim();
+            filteredMissedPunchData = searchTerm === '' ? [...missedPunchData] : missedPunchData.filter(item => {
+                const empCode = (item.UserCode || item["Emp Code"] || '').toString().toLowerCase();
+                const empName = (item.UserName || item["Emp Name"] || '').toString().toLowerCase();
+                return empCode.includes(searchTerm) || empName.includes(searchTerm);
+            });
+
+            if (currentMissedPunchSortColumn) {
+                filteredMissedPunchData = sortMissedPunchData(filteredMissedPunchData, currentMissedPunchSortColumn, currentMissedPunchSortDirection);
+            }
+            renderMissedPunchTable();
+        }
+
+        function sortMissedPunchData(data, column, direction) {
+            return [...data].sort((a, b) => {
+                let valueA, valueB;
+                switch(column) {
+                    case 'Emp Code': valueA = (a.UserCode || a["Emp Code"] || '').toString().toLowerCase(); valueB = (b.UserCode || b["Emp Code"] || '').toString().toLowerCase(); break;
+                    case 'Emp Name': valueA = (a.UserName || a["Emp Name"] || '').toString().toLowerCase(); valueB = (b.UserName || b["Emp Name"] || '').toString().toLowerCase(); break;
+                    case 'Designation': valueA = (a.Designation || '').toString().toLowerCase(); valueB = (b.Designation || '').toString().toLowerCase(); break;
+                    case 'MissCount': valueA = parseInt(a.LateMarkCount || a.MissCount || 0); valueB = parseInt(b.LateMarkCount || b.MissCount || 0); break;
+                    default: return 0;
+                }
+                if (typeof valueA === 'number') return direction === 'asc' ? valueA - valueB : valueB - valueA;
+                if (valueA < valueB) return direction === 'asc' ? -1 : 1;
+                if (valueA > valueB) return direction === 'asc' ? 1 : -1;
+                return 0;
+            });
+        }
+
+        function renderMissedPunchTable() {
+            const tbody = $('#missedPunchTableBody');
+            if (!filteredMissedPunchData || filteredMissedPunchData.length === 0) {
+                tbody.html('<tr><td colspan="5" class="text-center py-3 text-muted">No matching records found</td></tr>');
+                $('#missedPunchCount').text('0');
+                return;
+            }
+
+            const searchTerm = $('#searchMissedPunch').val().toLowerCase().trim();
+            let html = '';
+
+            filteredMissedPunchData.forEach((item, index) => {
+                const empCode = item.EmpCode || item.UserCode || item["Emp Code"] || '-';
+                const empName = item.UserName || item["Emp Name"] || item.FullName || '-';
+                const designation = item.Designation || item.Role || '-';
+                const missCount = item.LateMarkCount || item.MissCount || item.Miscount || 0;
+
+                html += `
+                    <tr>
+                        <td class="text-center align-middle small">${index + 1}</td>
+                        <td class="align-middle small fw-semibold">${highlightText(empCode, searchTerm)}</td>
+                        <td class="align-middle small">${highlightText(empName, searchTerm)}</td>
+                        <td class="align-middle small">${highlightText(designation, searchTerm)}</td>
+                        <td class="text-center align-middle"><span class="badge-missed-punch">${missCount}</span></td>
+                    </tr>
+                `;
+            });
+            tbody.html(html);
+            $('#missedPunchCount').text(filteredMissedPunchData.length);
+        }
+
+        function toggleTables() {
+            if (isShowingAttendanceTable) {
+                $('#listView,#DatesData,#CompanyData,#SerchInput').addClass('d-none');
+                $('#btnExport,#btnSearch,#btnResetFilters').hide();
+                $('#missedPunchTableSection').removeClass('d-none');
+                $('#btnToggleTables').html('<i class="bi bi-calendar-check me-1"></i> Show Attendance');
+                isShowingAttendanceTable = false;
+            } else {
+                $('#listView,#DatesData,#CompanyData,#SerchInput').removeClass('d-none');
+                $('#btnExport,#btnSearch,#btnResetFilters').show();
+                $('#missedPunchTableSection').addClass('d-none');
+                $('#btnToggleTables').html('<i class="bi bi-layout-split me-1"></i> Show  Late Mark');
+                isShowingAttendanceTable = true;
+            }
+        }
+
+        function setupEventListeners() {
+            $('#btnToggleTables').click(toggleTables);
+            $('#btnSearch').click(applyLocalFilters);
+            $('#btnResetFilters').click(function() {
+                $('#PunchDate').val(formatDate(new Date()));
+                $('#searchAttendance').val('');
+                $('.company-item').prop('checked', false);
+                $('#companyAll').prop('checked', true);
+                updateCompanySelection();
+                currentFilters = {};
+                currentSortColumn = '';
+                currentSortDirection = 'asc';
+                loadAttendanceData();
+            });
+            $('#btnExport').click(exportAttendanceData);
+            $('#btnRefreshMissedPunch').click(loadMissedPunchReport);
+            $('#btnFilterMissedPunch').click(loadMissedPunchReport);
+            $('#PunchDate').change(function() { loadAttendanceData(); });
+
+            $('#searchAttendance').on('input', function() {
+                if (searchTimeout) clearTimeout(searchTimeout);
+                searchTimeout = setTimeout(applyLocalFilters, 300);
+            });
+
+            $('#searchMissedPunch').on('input', function() {
+                if (missedPunchSearchTimeout) clearTimeout(missedPunchSearchTimeout);
+                missedPunchSearchTimeout = setTimeout(applyMissedPunchSearch, 300);
+            });
+
+            $('#attendanceTable').on('click', 'th.sortable', function() {
+                const column = $(this).data('sort');
+                if (currentSortColumn === column) {
+                    currentSortDirection = currentSortDirection === 'asc' ? 'desc' : 'asc';
+                } else {
+                    currentSortColumn = column;
+                    currentSortDirection = 'asc';
+                }
+                applyLocalFilters();
+            });
+
+            $('#missedPunchTable').on('click', 'th.sortable-miss', function() {
+                const column = $(this).data('sort-miss');
+                if (currentMissedPunchSortColumn === column) {
+                    currentMissedPunchSortDirection = currentMissedPunchSortDirection === 'asc' ? 'desc' : 'asc';
+                } else {
+                    currentMissedPunchSortColumn = column;
+                    currentMissedPunchSortDirection = 'asc';
+                }
+                applyMissedPunchSearch();
+            });
+
+            // Fix dropdown button
+            $('#companyDropdownBtn').off('click').on('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                const dropdownMenu = $('#companyDropdownMenu');
+                if (dropdownMenu.hasClass('show')) {
+                    dropdownMenu.removeClass('show');
+                    $(this).attr('aria-expanded', 'false');
+                } else {
+                    $('.dropdown-menu').removeClass('show');
+                    dropdownMenu.addClass('show');
+                    $(this).attr('aria-expanded', 'true');
+                }
+            });
+
+            $(document).on('click', function(e) {
+                if (!$(e.target).closest('.dropdown').length) {
+                    $('.dropdown-menu').removeClass('show');
+                    $('[data-bs-toggle="dropdown"]').attr('aria-expanded', 'false');
+                }
+            });
+        }
+
+        function exportAttendanceData() {
+            if (!filteredAttendanceData || filteredAttendanceData.length === 0) {
+                alert('No attendance records to export');
+                return;
+            }
+
+            const exportData = filteredAttendanceData.map(item => ({
+                Date: $('#PunchDate').val() ? UniversalDate.formatDisplay($('#PunchDate').val()) : '-',
+                EmpCode: item["Emp Code"] || '-',
+                EmpName: item["Emp Name"] || '-',
+                Company: item.Company || '-',
+                Designation: item.Designation || '-',
+                InTime: formatTimeForDisplay(item.InTime),
+                OutTime: formatTimeForDisplay(item.OutTime),
+                Status: item.Status || '-'
+            }));
+
+            const csv = convertToCSV(exportData);
+            downloadCSV(csv, `attendance_${$('#PunchDate').val() || 'export'}.csv`);
+        }
+
+        function convertToCSV(data) {
+            if (!data || data.length === 0) return '';
+            const headers = Object.keys(data[0]);
+            return [
+                headers.join(','),
+                ...data.map(row => headers.map(header => {
+                    const cell = row[header] === null || row[header] === undefined ? '' : row[header];
+                    return typeof cell === 'string' && cell.includes(',') ? `"${cell}"` : cell;
+                }).join(','))
+            ].join('\n');
+        }
+
+        function downloadCSV(csv, filename) {
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            const url = URL.createObjectURL(blob);
+            link.setAttribute('href', url);
+            link.setAttribute('download', filename);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        initializeAttendanceSystem();
+    });
+</script>

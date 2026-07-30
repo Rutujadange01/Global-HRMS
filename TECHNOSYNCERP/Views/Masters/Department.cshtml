@@ -1,0 +1,1196 @@
+﻿<!-- Department Master Section - UPDATED with same responsive as Holiday Master -->
+<section id="MasterSection">
+    <div class="container-fluid py-2 py-md-2">
+        <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+            <!-- Header with gradient (same as Holiday Master) -->
+            <div class="card-header bg-gradient-primary text-white py-2" style="background: linear-gradient(135deg, #f15e8c 0%, #fdac64 100%);">
+                <div class="row g-2 align-items-center">
+                    <div class="col-12 col-md-6">
+                        <div class="d-flex align-items-center">
+                            <div class="icon-container bg-white bg-opacity-25 rounded-circle p-2 me-2">
+                                <i class="bi bi-building fs-5"></i>
+                            </div>
+                            <div class="d-flex flex-column">
+                                <h2 class="h5 mb-0 fw-bold text-truncate">Department Master</h2>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- List View (Default) -->
+            <div id="listView" class="card-body p-2 p-md-3">
+                <!-- Search Bar and Add Button (same as Holiday Master) -->
+                <div class="row g-2 mb-3 align-items-center">
+                    <div class="col-12 col-md-6">
+                        <div class="input-group input-group-sm">
+                            <span class="input-group-text bg-light border-end-0">
+                                <i class="bi bi-search text-muted"></i>
+                            </span>
+                            <input type="text" id="Search" class="form-control form-control-sm border-start-0" placeholder="Search by name, company, or status...">
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6 d-flex justify-content-md-end">
+                        <button id="btnAddNew" class="btn btn-orange btn-sm">
+                            <i class="bi bi-plus-circle me-1"></i> <span class="d-none d-sm-inline">Add</span>
+                            <span class="d-inline d-sm-none">Add New</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Departments Grid with horizontal scroll (same as Holiday) -->
+                <div class="table-responsive">
+                    <table class="table table-hover table-sm align-middle mb-0" id="MainTable">
+                        <thead class="table-light sticky-top" style="top: -1px;">
+                            <tr>
+                                <th class="text-center">Sr No</th>
+                                <th class="text-center">Actions</th>
+                                <th>Company Name</th>
+                                <th>Branch</th>
+                                <th>Department Name</th>
+                                <th hidden>CompanyID</th>
+                                <th>Short Name</th>
+                                <th>Description</th>
+                                <th class="text-center">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="TableBody">
+                            <!-- Data loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+                <!-- No Data Message -->
+                <div id="noDataMessage" class="text-center py-5 d-none">
+                    <i class="bi bi-building text-muted" style="font-size: 3rem;"></i>
+                    <h5 class="text-muted mt-3">No departments found</h5>
+                    <p class="text-muted">Click "Add New" to create your first department</p>
+                </div>
+            </div>
+            <!-- Form View (Hidden by default) -->
+            <div id="formView" class="card-body p-2 p-md-3 d-none">
+                <form id="departmentForm">
+                    <input type="hidden" id="DepartmentID" name="DepartmentID" value="0">
+                    <div class="row g-3 mb-3">
+                        <!-- Company Dropdown -->
+                        <div class="col-12 col-md-4">
+                            <label for="CompanyID" class="form-label small fw-semibold mb-1">
+                                <span class="text-danger">*</span> Company
+                            </label>
+                            <select id="CompanyID" class="form-select form-select-sm" required>
+                                <option value="">Select Company</option>
+                            </select>
+                        </div>
+                        <div class="col-12 col-md-4">
+                            <label class="form-label">Branch</label>
+                            <select class="form-select" id="BranchID" name="BranchID"></select>
+                        </div>
+
+                        <!-- Department Name -->
+                        <div class="col-12 col-md-4">
+                            <label for="DepartmentName" class="form-label small fw-semibold mb-1">
+                                <span class="text-danger">*</span> Department Name
+                            </label>
+                            <input type="text" class="form-control form-control-sm" id="DepartmentName" name="DepartmentName" placeholder="Enter department name"maxlength="100"required>
+                        </div>
+                        <!-- Short Name -->
+                        <div class="col-12 col-md-4">
+                            <label for="ShortName" class="form-label small fw-semibold mb-1">Short Name </label>
+                            <input type="text"class="form-control form-control-sm"id="ShortName"name="ShortName" placeholder="Enter short name"maxlength="50">
+                        </div>
+                        <div class="col-12 col-md-6">
+                            <label for="Description" class="form-label small fw-semibold mb-1">Description</label>
+                            <input type="text"class="form-control form-control-sm"id="Description"name="Description"placeholder="Enter description"maxlength="200">
+                        </div>
+
+                        <!-- Status -->
+                        <div class="col-12 col-md-6">
+                            <label class="form-label small fw-semibold mb-1">Status</label>
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="form-check form-switch">
+                                    <input class="form-check-input" type="checkbox" id="IsActive" checked>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ACTION BUTTONS - same as Holiday Master -->
+                    <div class="d-flex justify-content-end gap-2 mt-4 pt-3 border-top">
+                        <button type="button" id="btnCancel" class="btn btn-outline-orange px-4">
+                            <i class="bi bi-x-circle me-1"></i> Cancel
+                        </button>
+                        <button type="button" id="btnReset" class="btn btn-orange px-4">
+                            <i class="bi bi-arrow-counterclockwise me-1"></i> Reset
+                        </button>
+                        <button type="submit" id="btnSave" class="btn btn-orange px-4">
+                            <i class="bi bi-save me-1"></i> Save
+                        </button>
+                        <button type="button" id="btnDelete" class="btn btn-danger px-4 d-none">
+                            <i class="bi bi-trash me-1"></i> Delete
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Success Toast (same as Holiday) -->
+<div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index:9999">
+    <div id="successToast"
+         class="toast align-items-center text-bg-success border-0 shadow-lg"
+         role="alert">
+        <div class="d-flex">
+            <div class="toast-body fw-semibold" id="successToastMsg">
+                ✅ Department saved successfully
+            </div>
+            <button type="button"class="btn-close btn-close-white me-2 m-auto"data-bs-dismiss="toast"></button>
+        </div>
+    </div>
+</div>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<style>
+    /* ===== EXACT SAME STYLING AS HOLIDAY MASTER FOR DEPARTMENT ===== */
+    :root {
+        /* Color Theme - EXACT same as Holiday Master */
+        --primary: #f15e8c;
+        --secondary: #fdac64;
+        --accent: #f15e8c;
+        --background: #FEFEFE;
+        --card-bg: #FFFFFF;
+        --text-primary: #3f4752;
+        --text-secondary: #6c757d;
+        --border: #e2e8f0;
+        --shadow: rgba(63, 71, 82, 0.08);
+        --hover: #f15e8c;
+        /* Gradients - EXACT same */
+        --gradient-primary: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+        --gradient-accent: linear-gradient(135deg, var(--accent) 0%, var(--secondary) 100%);
+        --gradient-light: linear-gradient(135deg, rgba(253, 172, 100, 0.1) 0%, rgba(252, 144, 110, 0.1) 100%);
+        /* Shadows - EXACT same */
+        --shadow-sm: 0 2px 8px var(--shadow);
+        --shadow-md: 0 4px 12px var(--shadow);
+        --shadow-lg: 0 8px 24px var(--shadow);
+        --shadow-inner: inset 0 2px 4px rgba(0, 0, 0, 0.06);
+        /* Transitions - EXACT same */
+        --transition-fast: all 0.2s ease;
+        --transition-normal: all 0.3s ease;
+        --transition-slow: all 0.4s ease;
+        /* Border Radius - EXACT same */
+        --radius-sm: 0.375rem;
+        --radius-md: 0.5rem;
+        --radius-lg: 0.75rem;
+        --radius-xl: 1rem;
+    }
+        #MasterSection .card {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-lg);
+            transition: var(--transition-normal);
+        }
+
+            #MasterSection .card:hover {
+                box-shadow: var(--shadow-lg), 0 12px 32px rgba(0, 0, 0, 0.1);
+            }
+
+        #MasterSection .card-body {
+            flex: 1;
+            background: var(--background);
+            overflow: hidden;
+        }
+
+        #MasterSection .container-fluid {
+            height: 100%;
+            padding-left: 12px;
+            padding-right: 12px;
+        }
+
+    /* ===== HEADER STYLES - EXACT same ===== */
+    .card-header.bg-gradient-primary {
+        background: var(--gradient-primary) !important;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        box-shadow: 0 4px 12px rgba(253, 172, 100, 0.2);
+        transition: var(--transition-normal);
+    }
+
+    .card-header:hover {
+        background: var(--gradient-accent) !important;
+    }
+
+    .icon-container {
+        background: rgba(255, 255, 255, 0.2) !important;
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        transition: var(--transition-fast);
+    }
+
+        .icon-container:hover {
+            background: rgba(255, 255, 255, 0.3) !important;
+            transform: translateY(-1px);
+        }
+
+    /* ===== BUTTON STYLES - EXACT same ===== */
+    .btn-orange {
+        background: var(--primary) !important;
+        border: 1px solid var(--primary) !important;
+        color: white !important;
+        font-weight: 600;
+        padding: 0.375rem 1rem;
+        border-radius: var(--radius-md);
+        transition: var(--transition-fast);
+        box-shadow: var(--shadow-sm);
+    }
+
+        .btn-orange:hover {
+            background: var(--hover) !important;
+            border-color: var(--hover) !important;
+            color: white !important;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+    .btn-outline-orange {
+        color: var(--primary) !important;
+        border: 2px solid var(--primary) !important;
+        background: transparent;
+        font-weight: 600;
+        padding: 0.375rem 1rem;
+        border-radius: var(--radius-md);
+        transition: var(--transition-fast);
+    }
+
+        .btn-outline-orange:hover {
+            background: var(--primary) !important;
+            color: white !important;
+            border-color: var(--primary) !important;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-sm);
+        }
+
+    .btn-danger {
+        background: linear-gradient(135deg, #ff6b6b 0%, #ff5252 100%);
+        border: none;
+        color: white;
+        font-weight: 600;
+        padding: 0.375rem 1rem;
+        border-radius: var(--radius-md);
+        transition: var(--transition-fast);
+        box-shadow: var(--shadow-sm);
+    }
+
+        .btn-danger:hover {
+            background: linear-gradient(135deg, #ff5252 0%, #ff3838 100%);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+    /* ===== TABLE STYLES - EXACT same structure ===== */
+    .table-responsive {
+        overflow-x: auto !important;
+        overflow-y: auto !important;
+        -webkit-overflow-scrolling: touch;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        margin-top: 10px;
+        max-height: calc(100vh - 200px);
+    }
+
+    #MainTable {
+        width: 100%;
+        table-layout: auto;
+        min-width: 1200px; /* Slightly wider due to more columns */
+        border-collapse: separate;
+        border-spacing: 0;
+    }
+
+    .table th {
+        background: linear-gradient(to bottom, #f8fafc, #f1f5f9) !important;
+        color: var(--text-primary);
+        font-weight: 700;
+        font-size: 0.875rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        border-bottom: 2px solid var(--border);
+        padding: 0.6rem 0.4rem !important;
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        backdrop-filter: blur(10px);
+        white-space: nowrap !important;
+        text-align: center;
+    }
+
+    .table td {
+        padding: 1.2rem 0.9rem !important;
+        border-bottom: 1px solid var(--border);
+        vertical-align: middle;
+        transition: var(--transition-fast);
+        white-space: nowrap !important;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        text-align: center;
+        font-size: 1.0rem;
+    }
+
+    /* Column widths for Department Master */
+    #MainTable th:nth-child(1), #MainTable td:nth-child(1) {
+        width: 60px;
+        min-width: 60px;
+        max-width: 60px;
+    }
+
+    #MainTable th:nth-child(2), #MainTable td:nth-child(2) {
+        width: 100px;
+        min-width: 100px;
+        max-width: 100px;
+    }
+
+    #MainTable th:nth-child(3), #MainTable td:nth-child(3) {
+        width: 150px;
+        min-width: 150px;
+        max-width: 150px;
+    }
+
+    #MainTable th:nth-child(4), #MainTable td:nth-child(4) {
+        width: 150px;
+        min-width: 150px;
+        max-width: 150px;
+    }
+    #MainTable th:nth-child(5), #MainTable td:nth-child(5) {
+        width: 180px;
+        min-width: 180px;
+        max-width: 180px;
+    }
+
+    #MainTable th:nth-child(6), #MainTable td:nth-child(6) {
+        display: none; /* Hidden CompanyID column */
+    }
+
+    #MainTable th:nth-child(7), #MainTable td:nth-child(7) {
+        width: 120px;
+        min-width: 120px;
+        max-width: 120px;
+    }
+
+    #MainTable th:nth-child(8), #MainTable td:nth-child(8) {
+        width: 250px;
+        min-width: 250px;
+        max-width: 250px;
+    }
+
+    #MainTable th:nth-child(9), #MainTable td:nth-child(9) {
+        width: 100px;
+        min-width: 100px;
+        max-width: 100px;
+    }
+
+    /* Hover effects */
+    .table-hover tbody tr {
+        transition: var(--transition-fast);
+    }
+
+        .table-hover tbody tr:hover {
+            background: var(--gradient-light) !important;
+            transform: translateX(2px);
+            box-shadow: inset 4px 0 0 var(--primary);
+        }
+
+    /* Action buttons container */
+    .action-btn {
+        width: 28px;
+        height: 28px;
+        padding: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 2px;
+        border-radius: var(--radius-md);
+        border: 1px solid var(--border);
+        background: var(--background);
+        color: var(--text-secondary);
+        transition: var(--transition-fast);
+    }
+
+        .action-btn:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-sm);
+        }
+
+    /* Status badge */
+    .status-badge {
+        display: inline-block !important;
+        padding: 4px 10px;
+        font-size: 12px;
+        font-weight: 700;
+        border-radius: 20px;
+        min-width: 70px;
+        text-align: center;
+        letter-spacing: 0.5px;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+        .status-badge.status-active {
+            background: linear-gradient(135deg, #4ade80, #22c55e);
+            color: #064e3b;
+        }
+
+        .status-badge.status-inactive {
+            background: linear-gradient(135deg, #fca5a5, #f87171);
+            color: #7f1d1d;
+        }
+
+    /* ===== FORM STYLES - EXACT same ===== */
+    .form-control, .form-select {
+        border: 2px solid var(--border);
+        border-radius: var(--radius-md);
+        padding: 0.5rem 0.75rem;
+        font-size: 0.875rem;
+        transition: var(--transition-fast);
+        background: var(--card-bg);
+        color: var(--text-primary);
+    }
+
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(253, 172, 100, 0.2);
+            outline: none;
+            transform: translateY(-1px);
+        }
+
+    .form-label {
+        color: var(--text-primary);
+        font-weight: 600;
+        font-size: 0.875rem;
+    }
+
+    /* ===== SWITCH STYLES ===== */
+    .form-switch .form-check-input {
+        height: 1.5rem;
+        width: 3rem;
+        background-color: var(--border);
+        border: 2px solid var(--border);
+        cursor: pointer;
+        transition: var(--transition-normal);
+    }
+
+        .form-switch .form-check-input:checked {
+            background-color: var(--primary);
+            border-color: var(--primary);
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='white'/%3e%3c/svg%3e");
+        }
+
+        .form-switch .form-check-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(253, 172, 100, 0.25);
+        }
+
+    /* ===== CUSTOM SCROLLBAR - EXACT same ===== */
+    .table-responsive::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+    }
+
+    .table-responsive::-webkit-scrollbar-track {
+        background: var(--background);
+        border-radius: 10px;
+    }
+
+    .table-responsive::-webkit-scrollbar-thumb {
+        background: linear-gradient(to bottom, var(--primary), var(--secondary));
+        border-radius: 10px;
+        border: 2px solid var(--background);
+    }
+
+        .table-responsive::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(to bottom, var(--secondary), var(--accent));
+        }
+
+    /* ===== NO DATA MESSAGE ===== */
+    #noDataMessage i {
+        color: var(--border);
+        font-size: 4rem;
+        opacity: 0.7;
+    }
+
+    #noDataMessage h5 {
+        color: var(--text-secondary);
+        font-weight: 600;
+    }
+
+    #noDataMessage p {
+        color: var(--text-secondary);
+        font-size: 0.875rem;
+    }
+
+    /* ===== SEARCH INPUT - EXACT same ===== */
+    .input-group {
+        border-radius: var(--radius-md);
+        overflow: hidden;
+        box-shadow: var(--shadow-sm);
+        transition: var(--transition-fast);
+    }
+
+        .input-group:focus-within {
+            box-shadow: var(--shadow-md);
+            transform: translateY(-1px);
+        }
+
+    .input-group-text {
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        color: var(--text-secondary);
+        padding: 0.375rem 0.75rem;
+    }
+
+    /* ===== FORM VALIDATION ===== */
+    .form-control.is-invalid,
+    .form-select.is-invalid {
+        border-color: #dc3545;
+        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' width='12' height='12' fill='none' stroke='%23dc3545'%3e%3ccircle cx='6' cy='6' r='4.5'/%3e%3cpath stroke-linejoin='round' d='M5.8 3.6h.4L6 6.5z'/%3e%3ccircle cx='6' cy='8.2' r='.6' fill='%23dc3545' stroke='none'/%3e%3c/svg%3e");
+        background-repeat: no-repeat;
+        background-position: right calc(0.375em + 0.125rem) center;
+        background-size: calc(0.75em + 0.25rem) calc(0.75em + 0.25rem);
+    }
+
+    .invalid-feedback {
+        color: #dc3545;
+        font-size: 0.75rem;
+        margin-top: 0.25rem;
+    }
+
+    /* ===== FORM VIEW SCROLL ===== */
+    #formView {
+        overflow-y: auto !important;
+        overflow-x: hidden;
+        max-height: calc(100vh - 140px);
+        padding: 1.25rem 1.75rem !important;
+    }
+
+    /* ===== RESPONSIVE DESIGN - EXACT same as Holiday Master ===== */
+    @@media (max-width: 768px) {
+            #MasterSection .card-body {
+                max-height: none;
+            }
+
+        .container-fluid {
+            padding-left: 5px !important;
+            padding-right: 5px !important;
+        }
+
+        .table-responsive {
+            overflow-x: auto !important;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        #MainTable {
+            min-width: 100% !important; /* 1200px वरून 100% केले */
+            width: 100% !important;
+            table-layout: auto !important; /* Keep min-width for horizontal scroll */
+        }
+
+        .table th,
+        .table td {
+            padding: 0.5rem 0.3rem !important;
+            font-size: 0.7rem;
+        }
+
+        .card-header {
+            padding: 0.75rem !important;
+        }
+
+            .card-header h2 {
+                font-size: 1rem !important;
+            }
+
+        .action-btn {
+            width: 26px;
+            height: 26px;
+        }
+
+        .status-badge {
+            font-size: 10px;
+            padding: 3px 8px;
+            min-width: 60px;
+        }
+
+        #MainTable th:nth-child(1), #MainTable td:nth-child(1) {
+            min-width: 2px;
+            max-width: 60px;
+        }
+
+        #MainTable th:nth-child(2), #MainTable td:nth-child(2) {
+            min-width: 2px;
+            max-width: 100px;
+        }
+
+        #MainTable th:nth-child(3), #MainTable td:nth-child(3) {
+            min-width: 2px;
+            max-width: 150px;
+        }
+    }
+
+    @@media (max-width: 576px) {
+        #MainTable th:nth-child(1), #MainTable td:nth-child(1) {
+            min-width: 2px;
+        }
+
+        #MainTable th:nth-child(2), #MainTable td:nth-child(2) {
+            min-width: 2px;
+        }
+
+        #MainTable th:nth-child(3), #MainTable td:nth-child(3) {
+            min-width: 2px;
+            max-width: 150px;
+        }
+
+        .d-flex.justify-content-end.gap-2 {
+            flex-direction: row !important; /* row मध्ये ठेवा (column नाही) */
+            flex-wrap: wrap !important; /* जर जागा नसेल तर wrap होईल */
+            justify-content: flex-end !important;
+            gap: 0.5rem !important;
+        }
+
+            .d-flex.justify-content-end.gap-2 .btn {
+                width: auto !important; /* auto width, 100% नाही */
+                padding: 0.375rem 0.75rem !important;
+                font-size: 0.75rem !important;
+            }
+                /* Buttons ची text लहान करा */
+                .d-flex.justify-content-end.gap-2 .btn i {
+                    font-size: 0.7rem;
+                }
+        /* Extra small screens वर buttons थोडे छोटे */
+        .btn-orange, .btn-outline-orange, .btn-danger {
+            padding: 0.25rem 0.6rem !important;
+            font-size: 0.7rem !important;
+        }
+    }
+    /* Mouse hover tooltip for truncated text */
+    .table td[title] {
+        cursor: help;
+    }
+   /* ===== SEARCH HIGHLIGHT STYLES - FAINT COLORS ===== */
+.highlight-match {
+    background-color: #fff3cd !important;  /* Soft pale yellow */
+    color: #856404 !important;              /* Muted golden-brown */
+    font-weight: 500 !important;            /* Semi-bold, not too heavy */
+    padding: 0 2px !important;
+    border-radius: 3px !important;
+    display: inline-block !important;
+    transition: all 0.2s ease;
+}
+
+.highlight-row {
+    background: linear-gradient(135deg, rgba(255, 243, 205, 0.3) 0%, rgba(255, 242, 204, 0.2) 100%) !important;
+    border-left: 3px solid #ffc107 !important;
+    box-shadow: inset 0 0 0 1px rgba(255, 193, 7, 0.15) !important;
+}
+
+/* Animation for highlight - subtle pulse */
+@@keyframes highlightPulse {
+    0% { background-color: rgba(255, 243, 205, 0.2); }
+    50% { background-color: rgba(255, 243, 205, 0.5); }
+    100% { background-color: rgba(255, 243, 205, 0.2); }
+}
+
+.highlight-row-animate {
+    animation: highlightPulse 0.8s ease-in-out 2;
+}
+
+/* Alternative pastel color scheme (uncomment if you prefer different colors) */
+/*
+.highlight-match {
+    background-color: #e8f4f8 !important;  /* Soft pastel blue */
+    color: #2c6e8f !important;
+    font-weight: 500 !important;
+}
+
+.highlight-row {
+    background: linear-gradient(135deg, rgba(232, 244, 248, 0.3) 0%, rgba(220, 240, 250, 0.2) 100%) !important;
+    border-left: 3px solid #5bc0de !important;
+}
+*/
+
+/* Optional: Green pastel version */
+/*
+.highlight-match {
+    background-color: #d4edda !important;  /* Soft pastel green */
+    color: #155724 !important;
+    font-weight: 500 !important;
+}
+
+.highlight-row {
+    background: linear-gradient(135deg, rgba(212, 237, 218, 0.3) 0%, rgba(200, 230, 210, 0.2) 100%) !important;
+    border-left: 3px solid #28a745 !important;
+}
+</style>
+
+<script>
+    $(document).ready(function () {
+    /* ================= GLOBAL ================= */
+    let departmentsData = [];
+    let companiesData = [];
+    let branchData = []; // ADDED: Store branch data like roster stores user data
+    let isEditMode = false;
+    let currentDepartmentId = null;
+
+    /* ================= INIT ================= */
+    init();
+
+    function init() {
+        loadCompaniesAndDepartments();
+        bindEvents();
+    }
+
+    /* ================= LOAD DATA ================= */
+    function loadCompaniesAndDepartments() {
+        $.get('@Url.Action("GETCOMPANYY", "Masters")', function (companies) {
+            companiesData = companies || [];
+
+            const $ddl = $('#CompanyID');
+            $ddl.empty().append('<option value="">Select Company</option>');
+
+            companiesData.forEach(c => {
+                $ddl.append(`<option value="${c.CompanyID}">${c.CompanyName}</option>`);
+            });
+
+            loadDepartments();
+        });
+    }
+
+    // ADDED: Load branches by company (exactly like roster's loadUsersByCompany)
+    function loadBranchesByCompany(companyId, callback) {
+        if (!companyId) {
+            branchData = [];
+            populateBranchDropdown();
+            if (callback) callback();
+            return;
+        }
+
+        $.ajax({
+            url: '@Url.Action("GETBRANCHFORCOMPANY", "Masters")',
+            type: 'GET',
+            data: { companyId: companyId },
+            success: function (branches) {
+                branchData = branches || [];
+                populateBranchDropdown();
+                if (callback) callback();
+            },
+            error: function(xhr) {
+                console.error('Failed to load branches:', xhr.responseText);
+                branchData = [];
+                populateBranchDropdown();
+                if (callback) callback();
+            }
+        });
+    }
+
+    // ADDED: Populate branch dropdown (exactly like roster's populateUserDropdown)
+    function populateBranchDropdown() {
+        const $ddl = $('#BranchID');
+        $ddl.empty().append('<option value="">-- Select Branch --</option>');
+
+        if (!branchData || branchData.length === 0) {
+            $ddl.append('<option value="" disabled>-- No branches available --</option>');
+            return;
+        }
+
+        const sortedBranches = [...branchData].sort((a, b) => {
+            const nameA = (a.BranchName || '').toLowerCase();
+            const nameB = (b.BranchName || '').toLowerCase();
+            return nameA.localeCompare(nameB);
+        });
+
+        sortedBranches.forEach(b => {
+            $ddl.append(`<option value="${b.BranchID}">${escapeHtml(b.BranchName)}</option>`);
+        });
+    }
+
+    function loadDepartments() {
+        $.get('@Url.Action("GETDEPARTMENT", "Masters")', function (data) {
+            console.log(data);
+            departmentsData = data || [];
+            renderTable(departmentsData);
+        });
+    }
+
+    /* ================= RENDER TABLE ================= */
+    function renderTable(data, searchTerm = '') {
+        const $tbody = $('#TableBody');
+        $tbody.empty();
+
+        if (!data || data.length === 0) {
+            $('#noDataMessage').removeClass('d-none');
+            return;
+        }
+
+        $('#noDataMessage').addClass('d-none');
+
+        data.forEach((d, i) => {
+            // Get values with highlighting
+            const companyName = getCompanyNameById(d.CompanyID);
+            const departmentName = d.DepartmentName || '';
+            const shortName = d.ShortName || '';
+            const description = d.Description || '';
+            const branchName = d.BranchName || ''; 
+            // Apply highlighting if search term exists
+            let highlightedCompanyName = companyName;
+            let highlightedDepartmentName = departmentName;
+            let highlightedShortName = shortName;
+            let highlightedDescription = description;
+            let highlightedBranchName = branchName; 
+            if (searchTerm && searchTerm !== '') {
+                const regex = new RegExp(`(${escapeRegex(searchTerm)})`, 'gi');
+                highlightedCompanyName = highlightText(companyName, regex);
+                highlightedDepartmentName = highlightText(departmentName, regex);
+                highlightedShortName = highlightText(shortName, regex);
+                highlightedDescription = highlightText(description, regex);
+                highlightedBranchName = highlightText(branchName, regex);
+            }
+
+            $tbody.append(`
+                <tr data-id="${d.DepartmentID}" class="${searchTerm ? 'highlight-row' : ''}">
+                    <td class="text-center">${i + 1}</td>
+                    <td class="text-center">
+                        <button class="action-btn btn-edit"><i class="bi bi-pencil"></i></button>
+                        <button class="action-btn btn-delete"><i class="bi bi-trash"></i></button>
+                    </td>
+                    <td>${highlightedCompanyName || '-'}</td>
+                    <td>${highlightedBranchName || '-'}</td>
+                    <td>${highlightedDepartmentName || '-'}</td>
+                    <td hidden>${d.CompanyID || ''}</td>
+                    <td>${highlightedShortName || '-'}</td>
+                    <td>${highlightedDescription || '-'}</td>
+                    <td class="text-center">
+                        <span class="status-badge ${d.IsActive == 'Y' ? 'status-active' : 'status-inactive'}">
+                            ${d.IsActive == 'Y' ? 'ACTIVE' : 'INACTIVE'}
+                        </span>
+                    </td>
+                </tr>
+            `);
+        });
+    }
+
+    // Helper function to escape regex special characters
+    function escapeRegex(str) {
+        return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+
+    // Helper function to highlight text
+    function highlightText(text, regex) {
+        if (!text) return '';
+        return text.replace(regex, match => `<span class="highlight-match">${match}</span>`);
+    }
+
+    // Escape HTML function
+    function escapeHtml(text) {
+        if (!text) return '';
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+    }
+
+    /* ================= HELPERS ================= */
+    function getCompanyNameById(id) {
+        if (!id) return 'N/A';
+        const c = companiesData.find(x => x.CompanyID == id);
+        return c ? c.CompanyName : 'N/A';
+    }
+
+    /* ================= EVENTS ================= */
+    function bindEvents() {
+        // Add New button
+        $('#btnAddNew').click(function () {
+            resetForm();
+            $('#listView').addClass('d-none');
+            $('#formView').removeClass('d-none');
+        });
+
+        // MODIFIED: Company change - load branches (exactly like roster's company change)
+        $('#CompanyID').on('change', function () {
+            const companyId = $(this).val();
+
+            // Load branches for this company (exactly like roster loads users)
+            if (companyId) {
+                loadBranchesByCompany(companyId, function() {
+                    $('#BranchID').val('');
+                });
+            } else {
+                branchData = [];
+                populateBranchDropdown();
+                $('#BranchID').val('');
+            }
+        });
+
+        // Cancel button
+        $('#btnCancel').click(showList);
+
+        // Reset button
+        $('#btnReset').click(resetForm);
+
+        // SEARCH FUNCTIONALITY
+        $('#Search').on('keyup', function () {
+            const searchTerm = $(this).val().toLowerCase().trim();
+
+            if (searchTerm === '') {
+                renderTable(departmentsData, '');
+                return;
+            }
+
+            const filteredData = departmentsData.filter(department => {
+                const companyName = getCompanyNameById(department.CompanyID).toLowerCase();
+                const branchName = (department.BranchName || '').toLowerCase();
+
+                return (
+                    (department.DepartmentName && department.DepartmentName.toLowerCase().includes(searchTerm)) ||
+                    (department.ShortName && department.ShortName.toLowerCase().includes(searchTerm)) ||
+                    (department.Description && department.Description.toLowerCase().includes(searchTerm)) ||
+                    companyName.includes(searchTerm) ||
+                    branchName.includes(searchTerm) ||  // ← ADD THIS LINE
+                    (department.IsActive === 'Y' && 'active'.includes(searchTerm)) ||
+                    (department.IsActive === 'N' && 'inactive'.includes(searchTerm))
+                );
+            });
+
+            renderTable(filteredData, $(this).val().trim());
+            showSearchResultCount(filteredData.length, departmentsData.length);
+        });
+
+        // Form submit
+        $('#departmentForm').submit(function (e) {
+            e.preventDefault();
+            clearValidation();
+
+            let isValid = true;
+            $('#departmentForm [required]').each(function () {
+                if (!$(this).val()) {
+                    $(this).addClass('is-invalid');
+                    isValid = false;
+                }
+            });
+
+            if (!isValid) return;
+            saveDepartment();
+        });
+
+        // Edit row
+        $('#TableBody').on('click', '.btn-edit', function () {
+            loadForEdit($(this).closest('tr').data('id'));
+        });
+
+        // Delete row
+        $('#TableBody').on('click', '.btn-delete', function () {
+            deleteDepartment($(this).closest('tr').data('id'));
+        });
+
+        // Status switch toggle
+        $('#IsActive').on('change', function () {
+            const isChecked = $(this).is(':checked');
+            $('#statusText').text(isChecked ? 'Active' : 'Inactive')
+                .removeClass(isChecked ? 'status-inactive' : 'status-active')
+                .addClass(isChecked ? 'status-active' : 'status-inactive');
+        });
+    }
+
+    // Optional: Add search result counter
+    function showSearchResultCount(filteredCount, totalCount) {
+        $('.search-result-count').remove();
+
+        if (filteredCount !== totalCount) {
+            const counterHtml = `<small class="search-result-count text-muted ms-2">
+                <i class="bi bi-info-circle"></i> Found ${filteredCount} of ${totalCount} departments
+            </small>`;
+            $('.input-group').after(counterHtml);
+        }
+    }
+
+    /* ================= EDIT (MODIFIED - exactly like shift roster) ================= */
+    function loadForEdit(id) {
+        const d = departmentsData.find(x => x.DepartmentID == id);
+        if (!d) return;
+
+        isEditMode = true;
+        currentDepartmentId = id;
+
+        // Set basic fields first
+        $('#DepartmentID').val(d.DepartmentID);
+        $('#DepartmentName').val(d.DepartmentName);
+        $('#ShortName').val(d.ShortName);
+        $('#Description').val(d.Description);
+        $('#IsActive').prop('checked', d.IsActive === 'Y').trigger('change');
+
+        // FIRST, set the company to trigger branch loading (exactly like roster)
+        $('#CompanyID').val(d.CompanyID);
+
+        // Add delay to allow branches to load after company selection (exactly like roster)
+        setTimeout(function () {
+            populateDepartmentForm(d);
+        }, 500); // Same 500ms delay as shift roster
+
+        $('#btnSave').html('<i class="bi bi-save me-1"></i> Update');
+        $('#btnDelete').removeClass('d-none');
+
+        $('#listView').addClass('d-none');
+        $('#formView').removeClass('d-none');
+    }
+
+    // ADDED: Populate department form (exactly like roster's populateRosterForm)
+    function populateDepartmentForm(d) {
+        // NOW set the branch after dropdown has been populated with company branches
+        $('#BranchID').val(d.BranchID ? d.BranchID.toString() : '');
+    }
+
+    /* ================= SAVE ================= */
+    function saveDepartment() {
+        const payload = {
+            DepartmentID: $('#DepartmentID').val() || "0",
+            DepartmentName: $('#DepartmentName').val(),
+            CompanyID: $('#CompanyID').val(),
+            BranchID: $('#BranchID').val() || 0,
+            ShortName: $('#ShortName').val(),
+            Description: $('#Description').val(),
+            IsActive: $('#IsActive').is(':checked') ? 'Y' : 'N'
+        };
+
+        // Show loading
+        $('#btnSave').prop('disabled', true).html('<span class="spinner-border spinner-border-sm me-1"></span> Saving...');
+
+        $.ajax({
+            url: '@Url.Action("SAVEDEPARTMENT", "Masters")',
+            type: 'POST',
+            contentType: 'application/json',
+            data: JSON.stringify(payload),
+            success: function (res) {
+                if (res && (res.success === true || res.Success === true)) {
+                    showSuccessToast(res.message || 'Department saved successfully');
+                    loadDepartments();
+                    showList();
+                } else {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Error',
+                        text: res?.message || res?.Message || 'Save failed',
+                        confirmButtonColor: '#f15e8c'
+                    });
+                }
+            },
+            error: function (xhr) {
+                console.error('Save error:', xhr.responseText);
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Error',
+                    text: 'Failed to save department',
+                    confirmButtonColor: '#f15e8c'
+                });
+            },
+            complete: function () {
+                $('#btnSave').prop('disabled', false).html('<i class="bi bi-save me-1"></i> Save');
+            }
+        });
+    }
+
+    /* ================= DELETE ================= */
+    $('#btnDelete').click(function () {
+        if (currentDepartmentId) {
+            deleteDepartment(currentDepartmentId);
+        }
+    });
+
+    function deleteDepartment(id) {
+        Swal.fire({
+            title: 'Delete Department?',
+            text: 'This action cannot be undone!',
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonText: 'Delete',
+            cancelButtonText: 'Cancel',
+            confirmButtonColor: '#f15e8c',
+            width: '350px'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                $.ajax({
+                    url: '@Url.Action("DELETEDEPARTMENT", "Masters")',
+                    type: 'POST',
+                    data: { id: id },
+                    traditional: true,
+                    success: function (res) {
+                        if (res && (res.success === true || res.Success === true)) {
+                            Swal.fire({
+                                title: 'Deleted!',
+                                text: res.message || res.Message || 'Department deleted successfully',
+                                icon: 'success',
+                                timer: 1500,
+                                showConfirmButton: false
+                            });
+                            loadDepartments();
+                        } else {
+                            Swal.fire({
+                                icon: 'error',
+                                title: 'Error',
+                                text: res?.message || res.Message || 'Delete failed',
+                                confirmButtonColor: '#f15e8c'
+                            });
+                        }
+                    },
+                    error: function (xhr) {
+                        console.error('Delete error:', xhr.responseText);
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Error',
+                            text: 'Failed to delete department',
+                            confirmButtonColor: '#f15e8c'
+                        });
+                    }
+                });
+            }
+        });
+    }
+
+    /* ================= UTILITIES ================= */
+    function resetForm() {
+        isEditMode = false;
+        currentDepartmentId = null;
+
+        $('#departmentForm')[0].reset();
+        clearValidation();
+
+        $('#Search').val('');
+        $('.search-result-count').remove();
+
+        $('#DepartmentID').val('');
+        $('#IsActive').prop('checked', true).trigger('change');
+        $('#btnSave').html('<i class="bi bi-save me-1"></i> Save');
+        $('#btnDelete').addClass('d-none');
+
+        // Reset branch dropdown
+        branchData = [];
+        populateBranchDropdown();
+        $('#BranchID').prop('disabled', false);
+    }
+
+    function showList() {
+        $('#formView').addClass('d-none');
+        $('#listView').removeClass('d-none');
+        resetForm();
+        $('#Search').val('');
+        $('.search-result-count').remove();
+        renderTable(departmentsData, '');
+    }
+
+    function clearValidation() {
+        $('#departmentForm .is-invalid').removeClass('is-invalid');
+    }
+
+    function showSuccessToast(message) {
+        $('#successToastMsg').text('✅ ' + message);
+        const toast = new bootstrap.Toast(document.getElementById('successToast'), { delay: 2500 });
+        toast.show();
+    }
+});
+</script>

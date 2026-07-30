@@ -1,0 +1,1117 @@
+﻿@{
+    string companyId = ViewBag.companyId as string;
+}
+<section class="employee-dashboard-vibrant mt-4">
+    <!-- Header Section -->
+    <div class="ed-header mt-5">
+        <div class="ed-header-content">
+            <div class="ed-title-section">
+                <div class="ed-icon-badge">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div>
+                    <h1 class="ed-title">Employee Directory</h1>
+                    <p class="ed-subtitle" id="employeeCountText">Loading employees...</p>
+                </div>
+            </div>
+            <div class="ed-header-actions" style="display: flex; justify-content: space-between; width: 100%;">
+                <button class="ed-btn ed-btn-outline" id="refreshBtn">
+                    <i class="fas fa-sync-alt"></i> Refresh
+                </button>
+                <button class="ed-btn ed-btn-outline " id="refreshBtnn">
+                    <i class="fas fa-sync-alt"></i> Refresh
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Search & Filter Bar -->
+    <div class="ed-search-filter">
+        <div class="ed-search-wrapper">
+            <i class="fas fa-search ed-search-icon"></i>
+            <input type="text" id="searchInput" class="ed-search-input" placeholder="Search by name, email, department or designation...">
+            <button class="ed-search-clear" id="clearSearchBtn"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="ed-filter-group">
+            <select id="deptFilter" class="ed-filter-select">
+                <option value="all">All Departments</option>
+            </select>
+            <select id="designationFilter" class="ed-filter-select">
+                <option value="all">All Designations</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- Employee Cards Grid - Responsive Masonry Style -->
+    <div class="ed-cards-container" id="cardsContainer">
+        <div class="ed-loading">
+            <div class="ed-loading-spinner">
+                <i class="fas fa-spinner fa-pulse"></i>
+            </div>
+            <p>Loading employee data...</p>
+        </div>
+    </div>
+
+    <!-- Empty State -->
+    <div class="ed-empty-state" id="emptyState" style="display: none;">
+        <div class="ed-empty-icon">
+            <i class="fas fa-user-slash"></i>
+        </div>
+        <h3>No Employees Found</h3>
+        <p>Try adjusting your search or filter to find what you're looking for.</p>
+        <button class="ed-btn ed-btn-primary" id="resetFiltersBtn">Reset Filters</button>
+    </div>
+</section>
+
+<style>
+    :root {
+        --vivid-crimson: #E34D6F;
+        --vivid-crimson-dark: #C73E5F;
+        --vivid-crimson-light: #FFE4EB;
+        --orange: #FF8C42;
+        --orange-dark: #E57A2E;
+        --orange-light: #FFF0E6;
+        --sunset-gradient: linear-gradient(135deg, #E34D6F 0%, #FF8C42 100%);
+        --soft-bg: #FEF8F5;
+        --card-white: #FFFFFF;
+        --text-primary: #2D2F36;
+        --text-secondary: #6B6F7A;
+        --text-muted: #9A9EAB;
+        --border-light: #F0E9E5;
+        --shadow-sm: 0 4px 12px rgba(227, 77, 111, 0.08);
+        --shadow-md: 0 8px 24px rgba(227, 77, 111, 0.12);
+        --shadow-hover: 0 16px 32px rgba(227, 77, 111, 0.15);
+        --radius-card: 20px;
+        --radius-element: 12px;
+        --transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        --toast-success: #10B981;
+        --toast-error: #EF4444;
+    }
+
+    .employee-dashboard-vibrant {
+        max-width: 1600px;
+        margin: 0 auto;
+        padding: 20px 24px;
+        background: var(--soft-bg);
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        min-height: 100vh;
+    }
+    /* ================= HEADER ================= */
+    .ed-header {
+        margin-bottom: 28px;
+    }
+
+    .ed-header-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 16px;
+    }
+
+    .ed-title-section {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+    }
+
+    .ed-icon-badge {
+        width: 56px;
+        height: 56px;
+        background: var(--sunset-gradient);
+        border-radius: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 8px 20px rgba(227, 77, 111, 0.25);
+    }
+
+        .ed-icon-badge i {
+            font-size: 28px;
+            color: white;
+        }
+
+    .ed-title {
+        font-size: 28px;
+        font-weight: 700;
+        background: var(--sunset-gradient);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        letter-spacing: -0.3px;
+        margin-bottom: 4px;
+    }
+
+    .ed-subtitle {
+        font-size: 14px;
+        color: var(--text-secondary);
+        font-weight: 500;
+    }
+
+    .ed-btn {
+        padding: 10px 20px;
+        border-radius: 40px;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: var(--transition);
+        border: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-family: inherit;
+    }
+
+    .ed-btn-outline {
+        background: transparent;
+        border: 2px solid var(--vivid-crimson);
+        color: var(--vivid-crimson);
+    }
+
+        .ed-btn-outline:hover {
+            background: var(--vivid-crimson-light);
+            transform: translateY(-2px);
+            border-color: var(--vivid-crimson-dark);
+        }
+
+    .ed-btn-primary {
+        background: var(--sunset-gradient);
+        color: white;
+        box-shadow: 0 4px 12px rgba(227, 77, 111, 0.3);
+    }
+
+        .ed-btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(227, 77, 111, 0.4);
+        }
+    /* ================= SEARCH & FILTER ================= */
+    .ed-search-filter {
+        background: var(--card-white);
+        border-radius: var(--radius-element);
+        padding: 16px 20px;
+        margin-bottom: 28px;
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+        align-items: center;
+        box-shadow: var(--shadow-sm);
+        border: 1px solid var(--border-light);
+    }
+
+    .ed-search-wrapper {
+        flex: 2;
+        min-width: 200px;
+        position: relative;
+    }
+
+    .ed-search-icon {
+        position: absolute;
+        left: 16px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--text-muted);
+        font-size: 14px;
+    }
+
+    .ed-search-input {
+        width: 100%;
+        padding: 12px 40px 12px 44px;
+        border: 2px solid var(--border-light);
+        border-radius: 50px;
+        font-size: 14px;
+        font-family: inherit;
+        transition: var(--transition);
+        background: var(--card-white);
+    }
+
+        .ed-search-input:focus {
+            outline: none;
+            border-color: var(--vivid-crimson);
+            box-shadow: 0 0 0 3px rgba(227, 77, 111, 0.1);
+        }
+
+    .ed-search-clear {
+        position: absolute;
+        right: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        background: transparent;
+        border: none;
+        color: var(--text-muted);
+        cursor: pointer;
+        padding: 4px 8px;
+        border-radius: 50%;
+        display: none;
+        font-size: 12px;
+    }
+
+        .ed-search-clear:hover {
+            background: var(--border-light);
+            color: var(--vivid-crimson);
+        }
+
+    .ed-filter-group {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .ed-filter-select {
+        padding: 10px 32px 10px 16px;
+        border: 2px solid var(--border-light);
+        border-radius: 40px;
+        font-size: 13px;
+        font-weight: 500;
+        font-family: inherit;
+        background: var(--card-white);
+        color: var(--text-primary);
+        cursor: pointer;
+        transition: var(--transition);
+        appearance: none;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23E34D6F' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 12px center;
+    }
+
+        .ed-filter-select:focus {
+            outline: none;
+            border-color: var(--vivid-crimson);
+        }
+    /* ================= CARDS CONTAINER - RESPONSIVE GRID ================= */
+    .ed-cards-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+        gap: 20px;
+        animation: fadeInUp 0.5s ease-out;
+    }
+    /* Employee Card - Small Compact Design */
+    .ed-card {
+        background: var(--card-white);
+        border-radius: var(--radius-card);
+        overflow: hidden;
+        transition: var(--transition);
+        box-shadow: var(--shadow-sm);
+        border: 1px solid var(--border-light);
+        position: relative;
+        cursor: pointer;
+        animation: cardAppear 0.4s ease-out backwards;
+    }
+
+        .ed-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--vivid-crimson-light);
+        }
+        /* Card Gradient Border Effect */
+        .ed-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--sunset-gradient);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .ed-card:hover::before {
+            opacity: 1;
+        }
+    /* Card Content */
+    .ed-card-content {
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+    /* Profile Section */
+    .ed-profile {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+    }
+
+    .ed-avatar {
+        width: 56px;
+        height: 56px;
+        border-radius: 28px;
+        background: var(--sunset-gradient);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: 700;
+        font-size: 20px;
+        flex-shrink: 0;
+        box-shadow: 0 6px 14px rgba(227, 77, 111, 0.25);
+    }
+
+    .ed-avatar-img {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+
+    .ed-user-info {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .ed-user-name {
+        font-size: 16px;
+        font-weight: 700;
+        color: var(--text-primary);
+        margin-bottom: 4px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .ed-designation {
+        font-size: 11px;
+        font-weight: 600;
+        color: var(--vivid-crimson);
+        background: var(--vivid-crimson-light);
+        display: inline-block;
+        padding: 3px 10px;
+        border-radius: 30px;
+        letter-spacing: 0.3px;
+    }
+    /* Contact Details - Compact with clickable copy */
+    .ed-contact-list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-top: 4px;
+    }
+
+    .ed-contact-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 12px;
+        color: var(--text-secondary);
+        transition: var(--transition);
+        padding: 6px 8px;
+        border-radius: 8px;
+        cursor: pointer;
+        position: relative;
+    }
+
+        .ed-contact-item:hover {
+            background: var(--orange-light);
+            transform: translateX(2px);
+        }
+
+        .ed-contact-item:active {
+            transform: scale(0.98);
+        }
+
+        .ed-contact-item i {
+            width: 24px;
+            font-size: 13px;
+            color: var(--vivid-crimson);
+            text-align: center;
+            transition: var(--transition);
+        }
+
+    .ed-contact-text {
+        flex: 1;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        font-weight: 500;
+        user-select: all;
+    }
+    /* Copy tooltip */
+    .ed-contact-item::after {
+        content: attr(data-copied-text);
+        position: absolute;
+        right: 8px;
+        top: 50%;
+        transform: translateY(-50%);
+        background: var(--vivid-crimson);
+        color: white;
+        font-size: 10px;
+        font-weight: 600;
+        padding: 4px 8px;
+        border-radius: 20px;
+        white-space: nowrap;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.2s;
+        z-index: 10;
+    }
+
+    .ed-contact-item.copied::after {
+        opacity: 1;
+    }
+    /* Additional Info Row */
+    .ed-meta-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+        padding-top: 8px;
+        border-top: 1px solid var(--border-light);
+        margin-top: 4px;
+    }
+
+    .ed-badge {
+        background: var(--orange-light);
+        padding: 4px 10px;
+        border-radius: 30px;
+        font-size: 10px;
+        font-weight: 600;
+        color: var(--orange-dark);
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+    }
+
+        .ed-badge i {
+            font-size: 10px;
+        }
+
+    .ed-code {
+        font-size: 10px;
+        color: var(--text-muted);
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        font-family: monospace;
+    }
+    /* Loading State */
+    .ed-loading {
+        grid-column: 1 / -1;
+        text-align: center;
+        padding: 60px 20px;
+        background: var(--card-white);
+        border-radius: var(--radius-card);
+        border: 1px solid var(--border-light);
+    }
+
+    .ed-loading-spinner i {
+        font-size: 40px;
+        color: var(--vivid-crimson);
+        margin-bottom: 12px;
+    }
+
+    .ed-loading p {
+        color: var(--text-secondary);
+        font-size: 14px;
+    }
+    /* Empty State */
+    .ed-empty-state {
+        text-align: center;
+        padding: 60px 20px;
+        background: var(--card-white);
+        border-radius: var(--radius-card);
+        border: 1px solid var(--border-light);
+        margin-top: 20px;
+    }
+
+    .ed-empty-icon {
+        font-size: 64px;
+        color: var(--text-muted);
+        margin-bottom: 16px;
+        opacity: 0.5;
+    }
+
+    .ed-empty-state h3 {
+        font-size: 20px;
+        font-weight: 700;
+        color: var(--text-primary);
+        margin-bottom: 8px;
+    }
+
+    .ed-empty-state p {
+        color: var(--text-secondary);
+        margin-bottom: 20px;
+    }
+    /* Toast Notification */
+    .ed-toast {
+        position: fixed;
+        bottom: 24px;
+        left: 50%;
+        transform: translateX(-50%) translateY(100px);
+        background: var(--text-primary);
+        color: white;
+        padding: 12px 24px;
+        border-radius: 50px;
+        font-size: 14px;
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        z-index: 10000;
+        opacity: 0;
+        transition: all 0.3s ease;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+        pointer-events: none;
+    }
+
+        .ed-toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        .ed-toast i {
+            font-size: 16px;
+        }
+
+        .ed-toast.success {
+            background: var(--toast-success);
+        }
+
+        .ed-toast.error {
+            background: var(--toast-error);
+        }
+    /* Animations */
+    @@keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @@keyframes cardAppear {
+        from {
+            opacity: 0;
+            transform: scale(0.96);
+        }
+
+        to {
+            opacity: 1;
+            transform: scale(1);
+        }
+    }
+    /* ================= RESPONSIVE DESIGN ================= */
+    @@media (max-width: 768px) {
+        .employee-dashboard-vibrant {
+            padding: 16px;
+        }
+
+        .ed-header-content {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .ed-title-section {
+            width: 100%;
+        }
+
+        .ed-icon-badge {
+            width: 48px;
+            height: 48px;
+        }
+
+            .ed-icon-badge i {
+                font-size: 24px;
+            }
+
+        .ed-title {
+            font-size: 22px;
+        }
+
+        .ed-search-filter {
+            flex-direction: column;
+            align-items: stretch;
+            padding: 16px;
+        }
+
+        .ed-filter-group {
+            width: 100%;
+            flex-direction: column;
+        }
+
+        .ed-filter-select {
+            width: 100%;
+        }
+
+        .ed-cards-container {
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+
+        .ed-card-content {
+            padding: 16px;
+        }
+
+        .ed-avatar {
+            width: 48px;
+            height: 48px;
+            font-size: 18px;
+        }
+
+        .ed-user-name {
+            font-size: 15px;
+        }
+
+        .ed-contact-item {
+            font-size: 11px;
+            padding: 5px 6px;
+        }
+
+            .ed-contact-item i {
+                width: 22px;
+            }
+    }
+
+    @@media (max-width: 480px) {
+        .employee-dashboard-vibrant {
+            padding: 12px;
+        }
+    }
+
+    @@media (min-width: 1200px) {
+        .ed-cards-container {
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 24px;
+        }
+    }
+
+    @@media (min-width: 769px) and (max-width: 1024px) {
+        .ed-cards-container {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+    }
+
+    @@media (hover: hover) {
+        .ed-card:hover {
+            transform: translateY(-6px);
+        }
+    }
+
+    #refreshBtnn {
+        color: #fef8f5;
+        background: #fef8f5;
+        border: #fef8f5;
+    }
+</style>
+
+<script>
+    (function () {
+        // DOM Elements
+        const cardsContainer = document.getElementById('cardsContainer');
+        const emptyState = document.getElementById('emptyState');
+        const searchInput = document.getElementById('searchInput');
+        const clearSearchBtn = document.getElementById('clearSearchBtn');
+        const deptFilter = document.getElementById('deptFilter');
+        const designationFilter = document.getElementById('designationFilter');
+        const refreshBtn = document.getElementById('refreshBtn');
+        const resetFiltersBtn = document.getElementById('resetFiltersBtn');
+        const employeeCountText = document.getElementById('employeeCountText');
+        // State
+        let allEmployees = [];
+        let filteredEmployees = [];
+        let departmentsSet = new Set();
+        let designationsSet = new Set();
+        // Get company ID from Razor ViewBag
+        let currentCompanyId = @companyId;
+        // Toast notification function
+        function showToast(message, type = 'success') {
+            const existingToast = document.querySelector('.ed-toast');
+            if (existingToast) existingToast.remove();
+
+            const toast = document.createElement('div');
+            toast.className = `ed-toast ${type}`;
+            const icon = type === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle';
+            toast.innerHTML = `<i class="fas ${icon}"></i><span>${message}</span>`;
+            document.body.appendChild(toast);
+
+            setTimeout(() => toast.classList.add('show'), 10);
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => toast.remove(), 300);
+            }, 2000);
+        }
+        // Copy to clipboard function
+        async function copyToClipboard(text, type) {
+            try {
+                await navigator.clipboard.writeText(text);
+                showToast(`${type} copied to clipboard!`, 'success');
+                return true;
+            } catch (err) {
+                const textarea = document.createElement('textarea');
+                textarea.value = text;
+                document.body.appendChild(textarea);
+                textarea.select();
+                const success = document.execCommand('copy');
+                document.body.removeChild(textarea);
+
+                if (success) {
+                    showToast(`${type} copied to clipboard!`, 'success');
+                    return true;
+                } else {
+                    showToast(`Failed to copy ${type.toLowerCase()}`, 'error');
+                    return false;
+                }
+            }
+        }
+        // Helper: Get initials from name
+        function getNameInitials(name) {
+            if (!name) return '??';
+            const parts = name.trim().split(/\s+/);
+            if (parts.length === 1) return parts[0].charAt(0).toUpperCase();
+            return (parts[0].charAt(0) + parts[parts.length - 1].charAt(0)).toUpperCase();
+        }
+        // ================= FETCH EMPLOYEE DATA FROM API =================
+        async function fetchEmployees() {
+            showLoading();
+
+            try {
+                const companyId = currentCompanyId;
+
+                const response = await fetch(`/Masters/GETUSERBYCOMPANY?companyId=${companyId}`, {
+                    method: 'GET',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    }
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+
+                const result = await response.json();
+
+                // Handle the response - result could be array or object with data property
+                let users = [];
+                if (Array.isArray(result)) {
+                    users = result;
+                } else if (result.data && Array.isArray(result.data)) {
+                    users = result.data;
+                } else if (result.users && Array.isArray(result.users)) {
+                    users = result.users;
+                } else {
+                    users = [];
+                }
+                // Direct mapping using exact field names from API response
+                allEmployees = users.map(user => ({
+                    id: user.UserID,
+                    name: user.FullName,
+                    email: user.Email,
+                    mobileNumber: user.MobileNo,
+                    designation: user.Designation,
+                    department: user.DepartmentName,
+                    employeeCode: user.UserCode,
+                    joiningDate: user.DOJ,
+                    profilePhoto: user.UPhoto,
+                    status: user.Status,
+                    companyId: user.CompanyID,
+                    userCode: user.UserCode,
+                    username: user.Username,
+                    role: user.Role,
+                    doj: user.DOJ,
+                    dob: user.DOB,
+                    dor: user.DOR,
+                    departmentId: user.DepartmentID,
+                    adharNo: user.AdharNo,
+                    panNo: user.PanNo,
+                    uanNo: user.UANNo,
+                    inTime: user.InTime,
+                    outTime: user.OutTime,
+                    isActive: user.IsActive,
+                    gender: user.Gender,
+                    location: user.Location,
+                    employmentType: user.EmploymentType,
+                    monthlyPayAmt: user.MonthlyPayAmt,
+                    branchId: user.BranchID,
+                    isPerDay: user.IsPerDay
+                }));
+
+                // Extract unique departments and designations for filters
+                departmentsSet.clear();
+                designationsSet.clear();
+                allEmployees.forEach(emp => {
+                    if (emp.department && emp.department !== 'General' && emp.department !== null && emp.department !== undefined && emp.department !== '') {
+                        departmentsSet.add(emp.department);
+                    }
+                    if (emp.designation && emp.designation !== null && emp.designation !== undefined && emp.designation !== '') {
+                        designationsSet.add(emp.designation);
+                    }
+                });
+
+
+
+                // If no departments found, add default
+                if (departmentsSet.size === 0 && allEmployees.length > 0) {
+                    departmentsSet.add('General');
+                }
+
+                // Update employee count
+                const activeCount = allEmployees.filter(emp => emp.isActive === 1 || emp.status === 'W' || emp.status === 'A').length;
+                employeeCountText.textContent = `${allEmployees.length} employees • ${activeCount} active`;
+
+                // Populate filters
+                populateFilters();
+
+                // Apply initial filter and render
+                applyFiltersAndRender();
+
+                hideLoading();
+
+            } catch (error) {
+                console.error('Error fetching employees:', error);
+                showErrorState('Failed to load employee data. Please try again.');
+                hideLoading();
+            }
+        }
+        // ================= POPULATE FILTER DROPDOWNS =================
+        function populateFilters() {
+            deptFilter.innerHTML = '<option value="all">All Departments</option>';
+            const sortedDepts = Array.from(departmentsSet).sort();
+            sortedDepts.forEach(dept => {
+                if (dept && dept !== 'undefined' && dept !== 'null' && dept !== '') {
+                    deptFilter.innerHTML += `<option value="${escapeHtml(dept)}">${escapeHtml(dept)}</option>`;
+                }
+            });
+
+            designationFilter.innerHTML = '<option value="all">All Designations</option>';
+            const sortedDesignations = Array.from(designationsSet).sort();
+            sortedDesignations.forEach(desig => {
+                if (desig && desig !== 'undefined' && desig !== 'null' && desig !== '') {
+                    designationFilter.innerHTML += `<option value="${escapeHtml(desig)}">${escapeHtml(desig)}</option>`;
+                }
+            });
+        }
+        // ================= APPLY FILTERS & SEARCH =================
+        function applyFiltersAndRender() {
+            const searchTerm = searchInput.value.toLowerCase().trim();
+            const selectedDept = deptFilter.value;
+            const selectedDesig = designationFilter.value;
+
+            filteredEmployees = allEmployees.filter(emp => {
+                let matchesSearch = true;
+                if (searchTerm) {
+                    matchesSearch =
+                        (emp.name && emp.name.toLowerCase().includes(searchTerm)) ||
+                        (emp.email && emp.email.toLowerCase().includes(searchTerm)) ||
+                        (emp.department && emp.department && emp.department.toLowerCase().includes(searchTerm)) ||
+                        (emp.designation && emp.designation && emp.designation.toLowerCase().includes(searchTerm)) ||
+                        (emp.mobileNumber && emp.mobileNumber.includes(searchTerm));
+                }
+
+                let matchesDept = true;
+                if (selectedDept !== 'all') {
+                    matchesDept = emp.department === selectedDept;
+                }
+
+                let matchesDesig = true;
+                if (selectedDesig !== 'all') {
+                    matchesDesig = emp.designation === selectedDesig;
+                }
+
+                return matchesSearch && matchesDept && matchesDesig;
+            });
+
+            renderCards();
+        }
+        // ================= RENDER COMPACT CARDS WITH INITIALS IN AVATAR =================
+        function renderCards() {
+            if (filteredEmployees.length === 0) {
+                cardsContainer.innerHTML = '';
+                emptyState.style.display = 'block';
+                return;
+            }
+
+            emptyState.style.display = 'none';
+
+            cardsContainer.innerHTML = filteredEmployees.map((emp, index) => {
+                const initials = getNameInitials(emp.name);
+
+                // Show initials when no profile photo, otherwise show image
+                const avatarHtml = emp.profilePhoto && emp.profilePhoto !== 'null' && emp.profilePhoto !== ''
+                    ? `<img src="${escapeHtml(emp.profilePhoto)}" alt="${escapeHtml(emp.name)}" class="ed-avatar-img">`
+                    : `<span style="font-weight: 600; font-size: 18px;">${escapeHtml(initials)}</span>`;
+
+                const formattedJoining = emp.doj ? formatDate(emp.doj) : 'Joined';
+                const mobileDisplay = emp.mobileNumber || 'N/A';
+                const emailDisplay = emp.email || 'N/A';
+                const departmentDisplay = emp.department || 'General';
+                const designationDisplay = emp.designation || 'Team Member';
+
+                return `
+                    <div class="ed-card" data-id="${emp.id}" data-user-code="${emp.userCode}" style="animation-delay: ${index * 0.03}s">
+                        <div class="ed-card-content">
+                            <div class="ed-profile">
+                                <div class="ed-avatar">
+                                    ${avatarHtml}
+                                </div>
+                                <div class="ed-user-info">
+                                    <div class="ed-user-name">${escapeHtml(emp.name)}</div>
+                                    <div class="ed-designation">${escapeHtml(designationDisplay)}</div>
+                                </div>
+                            </div>
+
+                            <div class="ed-contact-list">
+                                <div class="ed-contact-item" data-copy-value="${escapeHtml(emailDisplay)}" data-copy-type="Email" data-copied-text="Copied!">
+                                    <i class="fas fa-envelope"></i>
+                                    <span class="ed-contact-text" title="Click to copy email">${escapeHtml(emailDisplay)}</span>
+                                </div>
+                                <div class="ed-contact-item" data-copy-value="${escapeHtml(mobileDisplay)}" data-copy-type="Phone" data-copied-text="Copied!">
+                                    <i class="fas fa-phone-alt"></i>
+                                    <span class="ed-contact-text" title="Click to copy phone number">${escapeHtml(mobileDisplay)}</span>
+                                </div>
+                            </div>
+
+                            <div class="ed-meta-row">
+                                <div class="ed-badge">
+                                    <i class="fas fa-building"></i> ${escapeHtml(departmentDisplay)}
+                                </div>
+                                ${formattedJoining !== 'Joined' ? `
+                                <div class="ed-code">
+                                    <i class="fas fa-calendar-alt"></i> ${formattedJoining}
+                                </div>
+                                ` : ''}
+                            </div>
+
+                            ${emp.location ? `
+                            <div style="margin-top: 4px; font-size: 10px; color: var(--text-muted); display: flex; align-items: center; gap: 4px;">
+                                <i class="fas fa-map-marker-alt"></i> ${escapeHtml(emp.location)}
+                            </div>
+                            ` : ''}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            attachCopyEventListeners();
+        }
+        // Attach copy functionality to contact items
+        function attachCopyEventListeners() {
+            const contactItems = document.querySelectorAll('.ed-contact-item');
+            contactItems.forEach(item => {
+                item.removeEventListener('click', handleCopyClick);
+                item.addEventListener('click', handleCopyClick);
+            });
+        }
+        // Handle copy click
+        async function handleCopyClick(event) {
+            event.stopPropagation();
+            const item = event.currentTarget;
+            const valueToCopy = item.getAttribute('data-copy-value');
+            const copyType = item.getAttribute('data-copy-type');
+
+            if (valueToCopy && valueToCopy !== 'N/A') {
+                await copyToClipboard(valueToCopy, copyType);
+                item.classList.add('copied');
+                setTimeout(() => {
+                    item.classList.remove('copied');
+                }, 1000);
+            } else {
+                showToast(`No ${copyType?.toLowerCase()} available to copy`, 'error');
+            }
+        }
+        function formatDate(dateStr) {
+            if (!dateStr) return 'Joined';
+            try {
+                const formatted = UniversalDate.formatDisplay(dateStr);
+                if (formatted) return formatted;
+                return dateStr;
+            } catch {
+                return dateStr;
+            }
+        }
+        // Helper: Escape HTML
+        function escapeHtml(str) {
+            if (!str) return '';
+            return String(str).replace(/[&<>]/g, function (m) {
+                if (m === '&') return '&amp;';
+                if (m === '<') return '&lt;';
+                if (m === '>') return '&gt;';
+                return m;
+            });
+        }
+        // ================= UI STATE HANDLERS =================
+        function showLoading() {
+            cardsContainer.innerHTML = `
+                <div class="ed-loading">
+                    <div class="ed-loading-spinner">
+                        <i class="fas fa-spinner fa-pulse"></i>
+                    </div>
+                    <p>Loading employee directory...</p>
+                </div>
+            `;
+            emptyState.style.display = 'none';
+        }
+        function hideLoading() { }
+        function showErrorState(message) {
+            cardsContainer.innerHTML = `
+                <div class="ed-empty-state" style="grid-column:1/-1">
+                    <div class="ed-empty-icon"><i class="fas fa-exclamation-triangle"></i></div>
+                    <h3>Something went wrong</h3>
+                    <p>${message}</p>
+                    <button class="ed-btn ed-btn-primary" onclick="location.reload()">Retry</button>
+                </div>
+            `;
+            emptyState.style.display = 'none';
+        }
+        // ================= EVENT LISTENERS =================
+        function bindEvents() {
+            searchInput.addEventListener('input', () => {
+                if (searchInput.value.length > 0) {
+                    clearSearchBtn.style.display = 'flex';
+                } else {
+                    clearSearchBtn.style.display = 'none';
+                }
+                applyFiltersAndRender();
+            });
+
+            clearSearchBtn.addEventListener('click', () => {
+                searchInput.value = '';
+                clearSearchBtn.style.display = 'none';
+                applyFiltersAndRender();
+            });
+
+            refreshBtnn.addEventListener('click', async function () {
+                try {
+                    const response = await fetch('/Masters/GETEMPLOYEES', {
+                        method: 'GET',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Accept': 'application/json'
+                        }
+                    });
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! status: ${response.status}`);
+                    }
+                    const data = await response.json();
+                    console.log( data);
+                } catch (error) {
+                    console.error('Error calling GETEMPLOYEES:', error);
+                }
+            });
+            deptFilter.addEventListener('change', () => applyFiltersAndRender());
+            designationFilter.addEventListener('change', () => applyFiltersAndRender());
+            refreshBtn.addEventListener('click', () => fetchEmployees());
+
+            if (resetFiltersBtn) {
+                resetFiltersBtn.addEventListener('click', () => {
+                    searchInput.value = '';
+                    deptFilter.value = 'all';
+                    designationFilter.value = 'all';
+                    clearSearchBtn.style.display = 'none';
+                    applyFiltersAndRender();
+                });
+            }
+        }
+        // ================= INIT =================
+        function init() {
+            bindEvents();
+            fetchEmployees();
+        }
+        init();
+    })();
+</script>

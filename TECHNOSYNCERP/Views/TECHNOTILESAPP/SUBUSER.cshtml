@@ -1,0 +1,2508 @@
+﻿@{
+    Layout = "_Layout";
+}
+
+<div class="container-fluid px-3 px-md-4">
+    <!-- Page Header -->
+    <div class="page-header mb-4">
+        <div class="row align-items-center">
+            <div class="col">
+                <h1 class="page-title">Sub Users Management</h1>
+                <p class="page-subtitle text-muted">Manage all sub users linked to Golden users</p>
+            </div>
+            <div class="col-auto">
+                <button class="btn btn-primary" id="btnAddUser" data-bs-toggle="modal" data-bs-target="#editSubUserModal">
+                    <i class="fas fa-user-plus me-2"></i>Add User
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Golden Users Card -->
+    <div class="card card-filter mb-4">
+        <div class="card-header">
+            <h5 class="card-title mb-0">
+                <i class="fas fa-crown me-2 text-warning"></i>Golden Users
+            </h5>
+        </div>
+        <div class="card-body">
+            <div class="row g-3">
+                <div class="col-12 col-md-6 col-lg-4">
+                    <label class="form-label fw-semibold">Select Golden User</label>
+                    <div class="position-relative">
+                        <div class="input-group input-group-search">
+                            <span class="input-group-text">
+                                <i class="fas fa-search"></i>
+                            </span>
+                            <input type="text" class="form-control" id="searchGoldenUser" placeholder="Search by name, email or mobile...">
+                            <button class="btn btn-outline-secondary" type="button" id="btnClearGoldenSearch">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                        <div class="search-dropdown position-absolute w-100 bg-white border rounded shadow-lg mt-1 d-none" id="goldenUserSearchDropdown">
+                            <div class="dropdown-list" id="goldenUserSearchResults" style="max-height: 300px; overflow-y: auto;">
+                                <!-- Search results will appear here -->
+                            </div>
+                        </div>
+                    </div>
+                    <input type="hidden" id="selectedGoldenUserId">
+                </div>
+                <div class="col-12 col-md-6 col-lg-4 d-flex align-items-end">
+                    <button type="button" class="btn btn-primary w-100" id="btnLoadSubUsers">
+                        <i class="fas fa-sync-alt me-2"></i>Load Sub Users
+                    </button>
+                </div>
+                <div class="col-12 col-lg-4">
+                    <div class="golden-user-info d-flex align-items-center p-3 bg-light rounded">
+                        <div class="avatar-container me-3">
+                            <img id="goldenUserAvatar" class="golden-user-avatar" alt="Golden User">
+                        </div>
+                        <div class="user-details">
+                            <h6 class="mb-1" id="goldenUserName">No User Selected</h6>
+                            <p class="text-muted mb-0" id="goldenUserInfo">Select a golden user to view details</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="row row-cols-1 row-cols-md-2 row-cols-xl-4 g-3 mb-4">
+        <div class="col">
+            <div class="stats-card stats-primary">
+                <div class="stats-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="stats-content">
+                    <h6 class="stats-label">Total Sub Users</h6>
+                    <h3 class="stats-value" id="totalSubUsers">0</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Filters -->
+    <div class="card card-filter mb-4">
+        <div class="card-body">
+            <div class="row g-3">
+                <div class="col-12 col-md-6 col-lg-4">
+                    <label class="form-label fw-semibold">Search Sub User</label>
+                    <div class="input-group input-group-search">
+                        <span class="input-group-text">
+                            <i class="fas fa-search"></i>
+                        </span>
+                        <input type="text" class="form-control" id="searchSubUser" placeholder="Name, Email, Mobile...">
+                        <button class="btn btn-outline-secondary" type="button" id="btnClearSearch">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4 col-xl-2" hidden>
+                    <label class="form-label fw-semibold">Plan Type</label>
+                    <select class="form-select" id="filterPlanType">
+                        <option value="">All Plans</option>
+                        <option value="G">Golden</option>
+                        <option value="S">Silver</option>
+                        <option value="F">Free</option>
+                        <option value="N">Neutral</option>
+                    </select>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4 col-xl-2" hidden>
+                    <label class="form-label fw-semibold">Status</label>
+                    <select class="form-select" id="filterStatus">
+                        <option value="">All Status</option>
+                        <option value="active">Active</option>
+                        <option value="inactive">Inactive</option>
+                    </select>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4 col-xl-2 d-flex align-items-end">
+                    <div class="d-flex gap-2 w-100">
+                        <button type="button" class="btn btn-outline-secondary flex-fill" id="btnResetFilter">
+                            <i class="fas fa-redo me-2"></i>Reset
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Table -->
+    <div class="card card-table">
+        <div class="card-header">
+            <div class="row align-items-center">
+                <div class="col">
+                    <h5 class="card-title mb-0">Sub Users List</h5>
+                    <br />
+                    <p class="text-muted mb-0" id="currentGoldenUser">No golden user selected</p>
+                </div>
+                <div class="col-auto">
+                    <div class="d-flex gap-2 align-items-center">
+                        <div class="dropdown">
+                            <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                                <i class="fas fa-cog"></i>
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li><a class="dropdown-item" href="#" id="btnRefreshSubUsers"><i class="fas fa-sync-alt me-2"></i>Refresh</a></li>
+                                <li><a class="dropdown-item" href="#" id="btnExportSubUsersCSV"><i class="fas fa-download me-2"></i>Export CSV</a></li>
+                                <li><a class="dropdown-item" href="#" id="btnExportSubUsersExcel"><i class="fas fa-file-excel me-2"></i>Export Excel</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive custom-scroll">
+                <table class="table table-hover table-striped" id="subUsersTable">
+                    <thead>
+                        <tr>
+                            <th width="60">#</th>
+                            <th>User Info</th>
+                            <th>Contact Details</th>
+                            <th width="100">Status</th>
+                            <th width="100">Plan</th>
+                            <th width="120">Active From</th>
+                            <th width="120">Active To</th>
+                            <th width="180" class="text-end">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="subUsersTableBody">
+                        <!-- Sub users will be loaded here -->
+                        <tr>
+                            <td colspan="8" class="text-center py-5">
+                                <div class="empty-state">
+                                    <div class="empty-state-icon">
+                                        <i class="fas fa-users-slash"></i>
+                                    </div>
+                                    <h5 class="empty-state-title">No Sub Users Found</h5>
+                                    <p class="empty-state-description">Select a golden user to load sub users</p>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Pagination -->
+            <div class="row align-items-center mt-4">
+                <div class="col-md-6 mb-3 mb-md-0">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="table-info text-muted" id="tableInfo">Showing 0 to 0 of 0 entries</div>
+                        <div class="selected-count" id="selectedCount" style="display: none;">
+                            <span class="badge bg-primary"><span id="selectedItems">0</span> selected</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <nav aria-label="Page navigation">
+                        <ul class="pagination justify-content-end mb-0" id="pagination">
+                            <!-- Pagination will be generated here -->
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Edit Sub User Modal -->
+<div class="modal fade" id="editSubUserModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Edit Sub User</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="editSubUserForm" class="needs-validation" novalidate>
+                    <row>
+                        <div class="col-6">
+                            <label class="form-label fw-semibold required">Link to Golden User</label>
+                            <div class="position-relative">
+                                <div class="input-group input-group-search">
+                                    <span class="input-group-text">
+                                        <i class="fas fa-search"></i>
+                                    </span>
+                                    <input type="text" class="form-control" id="searchGoldenUserModal" placeholder="Search golden user by name, email or mobile...">
+                                    <button class="btn btn-outline-secondary" type="button" id="btnClearGoldenSearchModal">
+                                        <i class="fas fa-times"></i>
+                                    </button>
+                                </div>
+                                <div class="search-dropdown position-absolute w-100 bg-white border rounded shadow-lg mt-1 d-none" id="goldenUserSearchDropdownModal">
+                                    <div class="dropdown-list" id="goldenUserSearchResultsModal" style="max-height: 300px; overflow-y: auto;">
+                                        <!-- Search results will appear here -->
+                                    </div>
+                                </div>
+                            </div>
+                            <input type="hidden" id="selectedGoldenUserIdModal">
+                        </div>
+                    </row>
+                    <div class="row g-3 mt-2">
+                        <!-- Hidden Fields -->
+                        <input type="hidden" id="UserID" name="UserID">
+                        <input type="hidden" id="LinkedUserID" name="LinkedUserID">
+                        <input type="hidden" id="PlanType" name="PlanType">
+                        <input type="hidden" id="UserCount" name="UserCount">
+                        <input type="hidden" id="AuthToken" name="AuthToken">
+                        <input type="hidden" id="TokenExpiry" name="TokenExpiry">
+                        <input type="hidden" id="OTPCode" name="OTPCode">
+                        <input type="hidden" id="Password" name="Password">
+                        <input type="hidden" id="LastLogin" name="LastLogin">
+                        <input type="hidden" id="editUserId" name="editUserId">
+
+                        <div class="col-md-3">
+                            <label class="form-label required">Full Name</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-user input-icon"></i>
+                                <input type="text" class="form-control" id="editFirstName" name="editFirstName" required>
+                            </div>
+                            <div class="invalid-feedback">Please enter full name.</div>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label required">Mobile</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-phone input-icon"></i>
+                                <input type="tel" class="form-control" id="editMobile" name="editMobile" oninput="limitMobile(this)" required>
+                            </div>
+                            <div class="invalid-feedback">Please enter mobile number.</div>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label required">Email</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-envelope input-icon"></i>
+                                <input type="email" class="form-control" id="editEmail" name="editEmail" required>
+                            </div>
+                            <div class="invalid-feedback">Please enter valid email.</div>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Date of Birth</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-calendar-alt input-icon"></i>
+                                <input type="date" class="form-control" id="editDOB" name="editDOB">
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Company Name</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-building input-icon"></i>
+                                <input type="text" class="form-control" id="editCompanyName" name="editCompanyName">
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Plan</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-crown input-icon"></i>
+                                <select class="form-select" id="editPlan" name="editPlan">
+                                    <option value="">Select Plan</option>
+                                    <option value="G">Golden</option>
+                                    <option value="S">Silver</option>
+                                    <option value="F">Free</option>
+                                    <option value="N">Neutral</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Plan Span</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-calendar input-icon"></i>
+                                <select class="form-select" id="PlanSpan">
+                                    <option value="">Select Plan Span</option>
+                                    <!-- Plan spans will be loaded here -->
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Active From</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-calendar-check input-icon"></i>
+                                <input type="date" class="form-control" id="activeFrom">
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Active To</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-calendar-times input-icon"></i>
+                                <input type="date" class="form-control" id="activeTo">
+                            </div>
+                        </div>
+
+                        <!-- Profile Image Upload -->
+                        <div class="col-12 mb-3">
+                            <label class="form-label fw-semibold">Profile Image</label>
+                            <div class="image-upload-wrapper">
+                                <div class="text-center mb-3">
+                                    <img id="profilePreview" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Ccircle cx='60' cy='60' r='60' fill='%236c757d'/%3E%3Ctext x='50%25' y='50%25' dy='.3em' fill='white' font-size='40' text-anchor='middle'%3E%3F%3F%3C/text%3E%3C/svg%3E" class="preview-img rounded-circle" style="width: 120px; height: 120px; object-fit: cover; border: 3px solid #e2e8f0;" />
+                                </div>
+                                <div class="d-flex align-items-center gap-3">
+                                    <label class="upload-btn btn btn-outline-primary">
+                                        <i class="fas fa-upload me-2"></i> Upload Image
+                                        <input type="file" id="ProfileImage" name="ProfileImage" accept="image/*" hidden>
+                                    </label>
+                                    <p class="file-name mb-0 text-muted" id="fileName">No file selected</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-3">
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" role="switch" id="editIsActive" name="editIsActive" checked>
+                                <label class="form-check-label" for="editIsActive">Active User</label>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" role="switch" id="editSendEmail" name="editSendEmail">
+                                <label class="form-check-label" for="editSendEmail">Send Update Email</label>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="alert alert-info">
+                                <i class="fas fa-info-circle me-2"></i>
+                                <span id="linkedToUser">Select a golden user to link</span>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-danger d-none" id="btnUnlinkUser">
+                    <i class="fas fa-unlink me-1"></i>Unlink User
+                </button>
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary" id="btnSaveEdit">
+                    <span class="btn-text">Save Changes</span>
+                    <span class="btn-loading d-none">
+                        <span class="spinner-border spinner-border-sm me-2"></span>
+                        Saving...
+                    </span>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- View Details Modal -->
+<div class="modal fade" id="viewSubUserModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Sub User Details</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="user-profile-header mb-4">
+                    <div class="row align-items-center">
+                        <div class="col-auto">
+                            <div class="avatar-container">
+                                <img id="viewSubUserAvatar" class="modal-user-avatar" alt="User Avatar">
+                                <div class="avatar-status" id="viewSubUserStatus"></div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <h4 class="mb-1" id="viewSubUserName">John Doe</h4>
+                            <p class="text-muted mb-2" id="viewSubUserID">User ID: USR001</p>
+                            <div class="d-flex flex-wrap gap-2">
+                                <span class="badge" id="viewSubUserPlan">Free</span>
+                                <span class="status-badge" id="viewSubUserStatusBadge"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <div class="info-card">
+                            <div class="info-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div class="info-content">
+                                <label class="info-label">Mobile</label>
+                                <p class="info-value mb-0" id="viewSubUserMobile">+91 9876543210</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="info-card">
+                            <div class="info-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="info-content">
+                                <label class="info-label">Email</label>
+                                <p class="info-value mb-0" id="viewSubUserEmail">john@example.com</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="info-card">
+                            <div class="info-icon">
+                                <i class="fas fa-building"></i>
+                            </div>
+                            <div class="info-content">
+                                <label class="info-label">Company</label>
+                                <p class="info-value mb-0" id="viewSubUserCompany">ABC Corp</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="info-card">
+                            <div class="info-icon">
+                                <i class="fas fa-crown"></i>
+                            </div>
+                            <div class="info-content">
+                                <label class="info-label">Linked To</label>
+                                <p class="info-value mb-0" id="viewLinkedTo">Golden User Name</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Date Information Cards -->
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-4">
+                            <div class="info-card info-card-date">
+                                <div class="info-icon">
+                                    <i class="fas fa-calendar-plus"></i>
+                                </div>
+                                <div class="info-content">
+                                    <label class="info-label">Created Date</label>
+                                    <p class="info-value mb-0" id="viewCreatedDate">2024-01-01</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="info-card info-card-date">
+                                <div class="info-icon">
+                                    <i class="fas fa-play-circle"></i>
+                                </div>
+                                <div class="info-content">
+                                    <label class="info-label">Active From</label>
+                                    <p class="info-value mb-0" id="viewActiveFrom">2024-03-15</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="info-card info-card-date">
+                                <div class="info-icon">
+                                    <i class="fas fa-stop-circle"></i>
+                                </div>
+                                <div class="info-content">
+                                    <label class="info-label">Active To</label>
+                                    <p class="info-value mb-0" id="viewActiveTo">2024-12-31</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">
+                    <i class="fas fa-times me-1"></i>Close
+                </button>
+                <button type="button" class="btn btn-primary" id="btnEditFromView">
+                    <i class="fas fa-edit me-1"></i>Edit User
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Status Toast -->
+<div class="toast-container position-fixed top-0 end-0 p-3">
+    <div id="statusToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+        <div class="toast-header">
+            <i class="fas fa-check-circle me-2 text-success"></i>
+            <strong class="me-auto">Success</strong>
+            <button type="button" class="btn-close" data-bs-dismiss="toast"></button>
+        </div>
+        <div class="toast-body">
+            Operation completed successfully.
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Modern Color Scheme */
+    :root {
+        --primary: #4361ee;
+        --primary-light: #eef2ff;
+        --secondary: #6c757d;
+        --success: #10b981;
+        --warning: #f59e0b;
+        --danger: #ef4444;
+        --info: #3b82f6;
+        --dark: #1e293b;
+        --light: #f8fafc;
+        --border: #e2e8f0;
+        --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        --radius: 0.5rem;
+    }
+
+    /* Hide scrollbars globally */
+    * {
+        scrollbar-width: none; /* Firefox */
+        -ms-overflow-style: none; /* IE and Edge */
+    }
+
+        *::-webkit-scrollbar {
+            display: none; /* Chrome, Safari and Opera */
+        }
+    /* Table Header Colors */
+    #subUsersTable thead th {
+        background: #1d3557 !important;
+        color: #fff !important;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.8px;
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        border-bottom: 2px solid var(--primary);
+    }
+    /* Page Header */
+    .page-header {
+        padding: 1.5rem 0;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .page-title {
+        font-size: 1.75rem;
+        font-weight: 700;
+        color: var(--dark);
+        margin-bottom: 0.25rem;
+    }
+
+    .page-subtitle {
+        font-size: 0.875rem;
+        margin-bottom: 0;
+    }
+    /* Custom table scroll - only show on hover */
+    .custom-scroll {
+        overflow-x: auto;
+        overflow-y: hidden;
+        max-height: 500px;
+    }
+
+        .custom-scroll:hover {
+            overflow-y: auto;
+        }
+
+        .custom-scroll::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+            display: block;
+        }
+
+        .custom-scroll::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 4px;
+        }
+
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: #c1c1c1;
+            border-radius: 4px;
+        }
+
+            .custom-scroll::-webkit-scrollbar-thumb:hover {
+                background: #a8a8a8;
+            }
+
+    /* Golden User Info */
+    .golden-user-info {
+        border-left: 4px solid #ffd700;
+    }
+
+    .golden-user-avatar {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 3px solid #ffd700;
+        background: linear-gradient(45deg, #ffd700, #ffed4e);
+    }
+
+    /* Search Dropdown */
+    .search-dropdown {
+        z-index: 1000;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    }
+
+    .dropdown-item {
+        padding: 0.75rem 1rem;
+        border-bottom: 1px solid var(--border);
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+
+        .dropdown-item:hover {
+            background-color: var(--light);
+        }
+
+        .dropdown-item.selected {
+            background-color: rgba(67, 97, 238, 0.1);
+            border-left: 3px solid var(--primary);
+        }
+
+    .user-option-avatar {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        object-fit: cover;
+        margin-right: 10px;
+    }
+
+    /* Stats Cards */
+    .stats-primary {
+        border-left: 4px solid var(--primary);
+    }
+
+    .stats-success {
+        border-left: 4px solid var(--success);
+    }
+
+    .stats-warning {
+        border-left: 4px solid var(--warning);
+    }
+
+    .stats-info {
+        border-left: 4px solid var(--info);
+    }
+
+    .stats-card {
+        background: white;
+        border-radius: var(--radius);
+        padding: 1.25rem;
+        box-shadow: var(--shadow);
+        border: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+        .stats-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+    .stats-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.25rem;
+    }
+
+    .stats-primary .stats-icon {
+        background: rgba(67, 97, 238, 0.1);
+        color: var(--primary);
+    }
+
+    .stats-success .stats-icon {
+        background: rgba(16, 185, 129, 0.1);
+        color: var(--success);
+    }
+
+    .stats-warning .stats-icon {
+        background: rgba(245, 158, 11, 0.1);
+        color: var(--warning);
+    }
+
+    .stats-info .stats-icon {
+        background: rgba(59, 130, 246, 0.1);
+        color: var(--info);
+    }
+
+    .stats-label {
+        font-size: 0.875rem;
+        color: var(--secondary);
+        margin-bottom: 0.25rem;
+        font-weight: 500;
+    }
+
+    .stats-value {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--dark);
+        margin-bottom: 0;
+    }
+
+    /* Filter Card */
+    .card-filter {
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow);
+    }
+
+    .input-group-search .form-control {
+        border-right: 0;
+    }
+
+    .input-group-search .btn {
+        border-left: 0;
+    }
+
+    /* Table Card */
+    .card-table {
+        border: none;
+        box-shadow: var(--shadow);
+    }
+
+        .card-table .card-header {
+            background: var(--light);
+            border-bottom: 1px solid var(--border);
+            padding: 1.25rem 1.5rem;
+        }
+
+    .card-title {
+        font-weight: 600;
+        color: var(--dark);
+        margin-bottom: 0;
+    }
+
+    /* Modern Table */
+    .table {
+        --bs-table-bg: transparent;
+        --bs-table-striped-bg: rgba(0, 0, 0, 0.02);
+        margin-bottom: 0;
+    }
+
+        .table thead th {
+            font-weight: 600;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--secondary);
+            border-bottom: 2px solid var(--border);
+            padding: 0.75rem 1rem;
+            white-space: nowrap;
+        }
+
+        .table tbody td {
+            padding: 1rem;
+            vertical-align: middle;
+            border-color: var(--border);
+        }
+
+        .table tbody tr {
+            transition: background-color 0.15s;
+        }
+
+            .table tbody tr:hover {
+                background-color: rgba(67, 97, 238, 0.04);
+            }
+
+    /* User Avatar in Table */
+    .user-avatar-wrapper {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+    }
+
+    .user-avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 2px solid white;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .user-info {
+        line-height: 1.2;
+    }
+
+    .user-name {
+        font-weight: 600;
+        color: var(--dark);
+        margin-bottom: 0.125rem;
+    }
+
+    .user-id {
+        font-size: 0.75rem;
+        color: var(--secondary);
+    }
+
+    /* Status Badge */
+    .status-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.375rem;
+        padding: 0.375rem 0.75rem;
+        border-radius: 20px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .badge-active {
+        background: rgba(16, 185, 129, 0.1);
+        color: var(--success);
+        border: 1px solid rgba(16, 185, 129, 0.2);
+    }
+
+    .badge-inactive {
+        background: rgba(239, 68, 68, 0.1);
+        color: var(--danger);
+        border: 1px solid rgba(239, 68, 68, 0.2);
+    }
+
+    /* Plan Badges */
+    .badge-golden {
+        background: linear-gradient(135deg, #ffd700, #ffa500);
+        color: #000;
+        font-weight: 600;
+    }
+
+    .badge-silver {
+        background: linear-gradient(135deg, #c0c0c0, #d3d3d3);
+        color: #000;
+        font-weight: 600;
+    }
+
+    .badge-free {
+        background: linear-gradient(135deg, #f0f0f0, #e0e0e0);
+        color: #333;
+        border: 1px solid #ddd;
+        font-weight: 500;
+    }
+
+    .badge-neutral {
+        background: linear-gradient(135deg, #6c757d, #868e96);
+        color: white;
+        font-weight: 500;
+    }
+
+    /* Action Buttons */
+    .action-buttons {
+        display: flex;
+        gap: 0.375rem;
+        justify-content: flex-end;
+    }
+
+    .btn-action {
+        width: 36px;
+        height: 36px;
+        padding: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        transition: all 0.2s;
+    }
+
+        .btn-action:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-action.view {
+            color: var(--info);
+            border-color: rgba(59, 130, 246, 0.2);
+            background: rgba(59, 130, 246, 0.1);
+        }
+
+        .btn-action.edit {
+            color: var(--warning);
+            border-color: rgba(245, 158, 11, 0.2);
+            background: rgba(245, 158, 11, 0.1);
+        }
+
+        .btn-action.unlink {
+            color: var(--danger);
+            border-color: rgba(239, 68, 68, 0.2);
+            background: rgba(239, 68, 68, 0.1);
+        }
+
+        .btn-action.manage {
+            color: var(--success);
+            border-color: rgba(16, 185, 129, 0.2);
+            background: rgba(16, 185, 129, 0.1);
+        }
+
+    /* Pagination */
+    .pagination .page-link {
+        border: 1px solid var(--border);
+        color: var(--secondary);
+        font-size: 0.875rem;
+        padding: 0.5rem 0.75rem;
+        margin: 0 0.125rem;
+        border-radius: 6px;
+    }
+
+    .pagination .page-item.active .page-link {
+        background: var(--primary);
+        border-color: var(--primary);
+        color: white;
+    }
+
+    /* Modal Styling */
+    .modal-content {
+        border: none;
+        border-radius: var(--radius);
+        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    }
+
+    .modal-header {
+        padding: 1.5rem;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .modal-title {
+        font-weight: 600;
+        color: var(--dark);
+    }
+
+    .modal-body {
+        padding: 1.5rem;
+    }
+
+    .modal-footer {
+        padding: 1.5rem;
+        border-top: 1px solid var(--border);
+    }
+
+    /* Form Styling with Icons */
+    .form-label.required::after {
+        content: " *";
+        color: var(--danger);
+    }
+
+    .input-with-icon {
+        position: relative;
+    }
+
+    .input-icon {
+        position: absolute;
+        left: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--secondary);
+        font-size: 0.875rem;
+        z-index: 3;
+    }
+
+    .input-with-icon .form-control,
+    .input-with-icon .form-select {
+        padding-left: 40px;
+    }
+
+    .form-control, .form-select {
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 0.625rem 0.875rem;
+        font-size: 0.875rem;
+    }
+
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.1);
+        }
+
+    /* Image Upload */
+    .image-upload-wrapper {
+        border: 2px dashed var(--border);
+        border-radius: var(--radius);
+        padding: 1.5rem;
+        text-align: center;
+        background: var(--light);
+        transition: all 0.3s;
+    }
+
+        .image-upload-wrapper:hover {
+            border-color: var(--primary);
+            background: rgba(67, 97, 238, 0.05);
+        }
+
+    .preview-img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 8px;
+        margin-bottom: 1rem;
+    }
+
+    .upload-btn {
+        display: inline-flex;
+        align-items: center;
+        padding: 0.5rem 1rem;
+        background: var(--primary);
+        color: white;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: all 0.2s;
+        font-weight: 500;
+    }
+
+        .upload-btn:hover {
+            background: #3651d4;
+            transform: translateY(-1px);
+        }
+
+    .file-name {
+        margin-top: 0.5rem;
+        font-size: 0.875rem;
+        color: var(--secondary);
+    }
+
+    /* User Profile in Modal */
+    .avatar-container {
+        position: relative;
+        display: inline-block;
+    }
+
+    .modal-user-avatar {
+        width: 80px !important;
+        height: 80px !important;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 4px solid white;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        background-color: #f8f9fa;
+    }
+
+    .avatar-status {
+        position: absolute;
+        bottom: 5px;
+        right: 5px;
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        border: 2px solid white;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+        .avatar-status.active {
+            background-color: var(--success);
+        }
+
+        .avatar-status.inactive {
+            background-color: var(--danger);
+        }
+
+    .user-profile-header {
+        margin-bottom: 2rem;
+        padding-bottom: 1.5rem;
+        border-bottom: 1px solid var(--border);
+    }
+
+        .user-profile-header .row {
+            align-items: center;
+        }
+
+    /* Info Cards in Modal */
+    .info-card {
+        background: var(--light);
+        border-radius: 12px;
+        padding: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        border: 1px solid var(--border);
+        height: 100%;
+        transition: all 0.2s;
+    }
+
+        .info-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+    .info-card-date {
+        background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+    }
+
+    .info-icon {
+        width: 36px;
+        height: 36px;
+        border-radius: 8px;
+        background: var(--primary-light);
+        color: var(--primary);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
+
+    .info-content {
+        flex: 1;
+    }
+
+    .info-label {
+        font-size: 0.75rem;
+        color: var(--secondary);
+        margin-bottom: 0.25rem;
+        display: block;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .info-value {
+        font-weight: 600;
+        color: var(--dark);
+        margin: 0;
+        word-break: break-word;
+        font-size: 0.95rem;
+    }
+
+    /* Empty State */
+    .empty-state {
+        text-align: center;
+        padding: 3rem 1rem;
+    }
+
+    .empty-state-icon {
+        font-size: 3rem;
+        color: var(--border);
+        margin-bottom: 1rem;
+    }
+
+    .empty-state-title {
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: var(--secondary);
+        margin-bottom: 0.5rem;
+    }
+
+    .empty-state-description {
+        color: var(--secondary);
+        margin-bottom: 1.5rem;
+    }
+
+    /* Responsive Design */
+    @@media (max-width: 768px) {
+        .page-header {
+            padding: 1rem 0;
+        }
+
+        .page-title {
+            font-size: 1.5rem;
+        }
+        .golden-user-info {
+            margin-top: 1rem;
+        }
+
+        .golden-user-avatar {
+            width: 50px;
+            height: 50px;
+        }
+
+        .action-buttons {
+            flex-wrap: wrap;
+        }
+
+        .btn-action {
+            width: 32px;
+            height: 32px;
+            font-size: 0.75rem;
+        }
+
+        .table-responsive {
+            font-size: 0.875rem;
+        }
+
+        .modal-dialog {
+            margin: 0.5rem;
+        }
+
+        .user-avatar-wrapper {
+            min-width: 150px;
+        }
+
+        .modal-user-avatar {
+            width: 60px !important;
+            height: 60px !important;
+        }
+
+        .user-profile-header .row {
+            flex-direction: column;
+            text-align: center;
+            gap: 1rem;
+        }
+
+        .avatar-container {
+            display: inline-block;
+        }
+
+        .avatar-status {
+            width: 14px;
+            height: 14px;
+        }
+
+        .info-card {
+            padding: 0.75rem;
+        }
+
+        .image-upload-wrapper {
+            padding: 1rem;
+        }
+    }
+
+    /* Search highlighting styles */
+    .search-highlight {
+        background-color: #ffd700 !important;
+        color: #000 !important;
+        font-weight: bold;
+        padding: 2px 4px;
+        border-radius: 3px;
+        animation: highlight-pulse 2s infinite;
+    }
+
+    .selected-row {
+        background-color: rgba(255, 215, 0, 0.1) !important;
+        box-shadow: inset 0 0 0 2px #ffd700 !important;
+    }
+
+        .selected-row td {
+            border-color: #ffd700 !important;
+        }
+
+    @@keyframes highlight-pulse {
+        0% {
+            background-color: #ffd700;
+        }
+
+        50% {
+            background-color: #fffacd;
+        }
+
+        100% {
+            background-color: #ffd700;
+        }
+    }
+
+    #searchSubUser:focus,
+    #searchGoldenUser:focus,
+    #searchGoldenUserModal:focus {
+        background-color: #fffacd !important;
+        border-color: #ffd700 !important;
+        box-shadow: 0 0 0 0.2rem rgba(255, 215, 0, 0.25) !important;
+    }
+
+    .input-group-search:has(#searchSubUser:not(:empty)),
+    .input-group-search:has(#searchGoldenUser:not(:empty)),
+    .input-group-search:has(#searchGoldenUserModal:not(:empty)) {
+        border-color: #ffd700;
+        box-shadow: 0 0 0 2px rgba(255, 215, 0, 0.1);
+    }
+
+    .input-group-search:has(#searchSubUser:focus),
+    .input-group-search:has(#searchGoldenUser:focus),
+    .input-group-search:has(#searchGoldenUserModal:focus) {
+        border-color: #ffd700;
+        box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.2);
+    }
+</style>
+<script>
+    function limitMobile(input) {
+        // Allow only 0–9
+        input.value = input.value.replace(/[^0-9]/g, '');
+
+        // Limit to max 10 digits
+        if (input.value.length > 10) {
+            input.value = input.value.slice(0, 10);
+        }
+    }
+</script>
+<script>
+$(document).ready(function () {
+    let allGoldenUsers = [];
+    let allSubUsers = [];
+    let currentSubUsers = [];
+    let selectedGoldenUserId = null;
+    let currentPage = 1;
+    const itemsPerPage = 10;
+    let editingSubUserId = null;
+    let selectedUserId = null;
+    let searchTerm = '';
+    let searchTimeout;
+    let currentImageFile = null;
+    let isAddMode = false;
+
+    // Initialize tooltips
+    $('[data-bs-toggle="tooltip"]').tooltip();
+
+    // Initialize
+    loadGoldenUsers();
+    loadPlanSpan();
+    initializeEventHandlers();
+
+    function loadGoldenUsers() {
+        $.ajax({
+            type: "GET",
+            url: '@Url.Action("GETUSERBYGOLDEN", "TECHNOTILESAPP")',
+            success: function (data) {
+                if (data && data.length) {
+                    allGoldenUsers = data;
+                    populateGoldenUsersSearch();
+                } else {
+                    showToast('warning', 'No golden users found');
+                }
+            },
+            error: function () {
+                showToast('error', 'Failed to load golden users');
+            }
+        });
+    }
+
+    function loadPlanSpan() {
+        $.ajax({
+            url: '@Url.Action("GETPLANS", "TECHNOTILESAPP")',
+            type: 'GET',
+            dataType: 'json',
+            success: function (response) {
+                const $planSpan = $('#PlanSpan');
+                $planSpan.empty();
+                $planSpan.append(`<option value="">Select Plan Span</option>`);
+
+                if (response && Array.isArray(response)) {
+                    response.forEach(plan => {
+                        $planSpan.append(`
+                            <option value="${plan.PlanId || plan.PlanID}">
+                                ${plan.PlanName || 'N/A'}
+                            </option>
+                        `);
+                    });
+                }
+            },
+            error: function (xhr) {
+                console.error('Error loading plan span:', xhr);
+            }
+        });
+    }
+
+    function populateGoldenUsersSearch() {
+        // Main page search
+        $('#searchGoldenUser').on('input', function () {
+            clearTimeout(searchTimeout);
+            searchTimeout = setTimeout(() => {
+                searchGoldenUsers($(this).val(), 'main');
+            }, 300);
+        });
+
+        // Modal search
+        $('#searchGoldenUserModal').on('input', function () {
+            clearTimeout(searchTimeout);
+            searchTimeout = setTimeout(() => {
+                searchGoldenUsers($(this).val(), 'modal');
+            }, 300);
+        });
+    }
+
+    function searchGoldenUsers(searchTerm, type) {
+        let $dropdown, $results, searchInputId;
+
+        if (type === 'main') {
+            $dropdown = $('#goldenUserSearchDropdown');
+            $results = $('#goldenUserSearchResults');
+            searchInputId = '#searchGoldenUser';
+        } else {
+            $dropdown = $('#goldenUserSearchDropdownModal');
+            $results = $('#goldenUserSearchResultsModal');
+            searchInputId = '#searchGoldenUserModal';
+        }
+
+        if (!searchTerm || searchTerm.trim() === '') {
+            $dropdown.addClass('d-none');
+            return;
+        }
+
+        const term = searchTerm.toLowerCase().trim();
+        const filteredUsers = allGoldenUsers.filter(user => {
+            const fullName = `${user.FristName || ''} ${user.LastName || ''}`.toLowerCase();
+            const email = (user.Email || '').toLowerCase();
+            const mobile = (user.Mobile || '').toLowerCase();
+            const userId = (user.UserID || '').toLowerCase();
+
+            return fullName.includes(term) ||
+                   email.includes(term) ||
+                   mobile.includes(term) ||
+                   userId.includes(term);
+        });
+
+        if (filteredUsers.length === 0) {
+            $results.html(`
+                <div class="dropdown-item text-center text-muted py-3">
+                    <i class="fas fa-user-slash me-2"></i>
+                    No golden users found
+                </div>
+            `);
+        } else {
+            let html = '';
+            filteredUsers.forEach(user => {
+                const fullName = `${user.FristName || ''} ${user.LastName || ''}`.trim();
+                const highlightedName = highlightSearchTerm(fullName, term);
+                const highlightedMobile = highlightSearchTerm(user.Mobile, term);
+                const highlightedEmail = highlightSearchTerm(user.Email, term);
+                const avatarSrc = getAvatarSource(user, fullName);
+
+                html += `
+                    <div class="dropdown-item select-golden-user-${type}" data-userid="${user.UserID}">
+                        <div class="d-flex align-items-center">
+                            <img src="${avatarSrc}"
+                                 class="user-option-avatar"
+                                 alt="${fullName}"
+                                 onerror="this.onerror=null; this.src='data:image/svg+xml;base64,${btoa(createSvgAvatar(getInitials(fullName), getColorFromString(fullName)))}'">
+                            <div>
+                                <div class="fw-medium">${highlightedName || 'N/A'}</div>
+                                <div class="text-muted small">
+                                    ${highlightedEmail || ''} | ${highlightedMobile || ''}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            $results.html(html);
+        }
+
+        $dropdown.removeClass('d-none');
+        highlightSearchInput(searchInputId);
+    }
+
+    function selectGoldenUser(userId, type) {
+        const user = allGoldenUsers.find(u => u.UserID == userId);
+
+        if (user) {
+            const fullName = `${user.FristName || ''} ${user.LastName || ''}`.trim();
+
+            if (type === 'main') {
+                selectedGoldenUserId = userId;
+                $('#searchGoldenUser').val(fullName);
+                $('#selectedGoldenUserId').val(userId);
+                $('#goldenUserSearchDropdown').addClass('d-none');
+                updateGoldenUserInfo(userId);
+                clearSubUsersTable();
+            } else {
+                $('#searchGoldenUserModal').val(fullName);
+                $('#selectedGoldenUserIdModal').val(userId);
+                $('#goldenUserSearchDropdownModal').addClass('d-none');
+                $('#linkedToUser').html(`<strong> Main User:-${fullName}</strong>`);
+                $('#LinkedUserID').val(userId);
+            }
+
+            highlightSearchInput(type === 'main' ? '#searchGoldenUser' : '#searchGoldenUserModal');
+        }
+        $("#btnLoadSubUsers").click();
+    }
+
+    function clearSubUsersTable() {
+        allSubUsers = [];
+        currentSubUsers = [];
+        currentPage = 1;
+        renderSubUsersTable();
+        renderPagination();
+        updateStats();
+        $('#currentGoldenUser').text('No golden user selected');
+    }
+
+    function updateGoldenUserInfo(goldenUserId) {
+        const goldenUser = allGoldenUsers.find(u => u.UserID == goldenUserId);
+        if (!goldenUser) return;
+
+        const fullName = `${goldenUser.FristName || ''} ${goldenUser.LastName || ''}`.trim();
+        $('#goldenUserName').text(fullName);
+        $('#goldenUserInfo').text(`${goldenUser.Email || 'No email'} | ${goldenUser.Mobile || 'No mobile'}`);
+        $('#currentGoldenUser').text(`Showing sub users for: ${fullName}`);
+
+        // Set avatar
+        const avatarSrc = getAvatarSource(goldenUser, fullName);
+        $('#goldenUserAvatar').attr('src', avatarSrc).attr('alt', fullName);
+    }
+
+    function loadSubUsers(goldenUserId) {
+        if (!goldenUserId) {
+            showToast('warning', 'Please select a golden user first');
+            return;
+        }
+
+        $('#btnLoadSubUsers').prop('disabled', true).html('<i class="fas fa-spinner fa-spin me-2"></i>Loading...');
+
+        $.ajax({
+            type: "GET",
+            url: '@Url.Action("GETSUBSBYGOLDEN", "TECHNOTILESAPP")',
+            data: { UserId: goldenUserId },
+            success: function (data) {
+                allSubUsers = data || [];
+                currentSubUsers = [...allSubUsers];
+                updateStats();
+                renderSubUsersTable();
+                renderPagination();
+                updateGoldenUserInfo(goldenUserId);
+                $('#btnLoadSubUsers').prop('disabled', false).html('<i class="fas fa-sync-alt me-2"></i>Load Sub Users');
+            },
+            error: function () {
+                showToast('error', 'Failed to load sub users');
+                $('#btnLoadSubUsers').prop('disabled', false).html('<i class="fas fa-sync-alt me-2"></i>Load Sub Users');
+            }
+        });
+    }
+
+    function updateStats() {
+        const total = currentSubUsers.length;
+        $('#totalSubUsers').text(total);
+    }
+
+    function renderSubUsersTable() {
+        const $tbody = $('#subUsersTableBody');
+        $tbody.empty();
+
+        if (currentSubUsers.length === 0) {
+            $tbody.append(`
+                <tr>
+                    <td colspan="8" class="text-center py-5">
+                        <div class="empty-state">
+                            <div class="empty-state-icon">
+                                <i class="fas fa-users-slash"></i>
+                            </div>
+                            <h5 class="empty-state-title">No Sub Users Found</h5>
+                            <p class="empty-state-description">${selectedGoldenUserId ? 'This golden user has no linked sub users' : 'Select a golden user to load sub users'}</p>
+                        </div>
+                    </td>
+                </tr>
+            `);
+            updateTableInfo(0);
+            return;
+        }
+
+        const paginatedUsers = paginateUsers(currentSubUsers);
+        paginatedUsers.forEach((user, index) => {
+            const userNo = (currentPage - 1) * itemsPerPage + index + 1;
+            const isActive = isUserActive(user);
+            const fullName = `${user.FristName || ''} ${user.LastName || ''}`.trim();
+            const avatarSrc = getAvatarSource(user, fullName);
+            const activeFrom = formatDate(user.ActiveFrom) || 'N/A';
+            const activeTo = formatDate(user.ActiveTo) || 'N/A';
+
+            // Highlight search terms
+            const highlightedName = highlightSearchTerm(fullName, searchTerm);
+            const highlightedMobile = highlightSearchTerm(user.Mobile, searchTerm);
+            const highlightedEmail = highlightSearchTerm(user.Email, searchTerm);
+            const highlightedUserId = highlightSearchTerm(user.UserID, searchTerm);
+
+            const isSelected = selectedUserId === user.UserID;
+            const rowClass = isSelected ? 'selected-row' : '';
+
+            $tbody.append(`
+                <tr class="fade-in ${rowClass}" data-user-id="${user.UserID}">
+                    <td>${userNo}</td>
+                    <td>
+                        <div class="user-avatar-wrapper">
+                            <img src="${avatarSrc}"
+                                 class="user-avatar"
+                                 alt="${fullName}"
+                                 onerror="this.onerror=null; this.src='data:image/svg+xml;base64,${btoa(createSvgAvatar(getInitials(fullName), getColorFromString(fullName)))}'">
+                            <div class="user-info">
+                                <div class="user-name">${highlightedName || 'N/A'}</div>
+                                <div class="user-id">ID: ${highlightedUserId || 'N/A'}</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="contact-details">
+                            <div class="d-flex align-items-center mb-1">
+                                <i class="fas fa-phone me-2 text-muted" style="width: 16px;"></i>
+                                <span>${highlightedMobile || 'N/A'}</span>
+                            </div>
+                            <div class="d-flex align-items-center">
+                                <i class="fas fa-envelope me-2 text-muted" style="width: 16px;"></i>
+                                <span class="text-truncate" style="max-width: 200px;">${highlightedEmail || 'N/A'}</span>
+                            </div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class="status-badge ${isActive ? 'badge-active' : 'badge-inactive'}">
+                            <i class="fas ${isActive ? 'fa-check-circle' : 'fa-times-circle'}"></i>
+                            ${isActive ? 'Active' : 'Inactive'}
+                        </span>
+                    </td>
+                    <td>
+                        <span class="badge ${getPlanBadgeClass(user.Plan)}">
+                            ${getPlanName(user.Plan)}
+                        </span>
+                    </td>
+                    <td>
+                        <span class="text-nowrap">${activeFrom}</span>
+                    </td>
+                    <td>
+                        <span class="text-nowrap">${activeTo}</span>
+                    </td>
+                    <td>
+                        <div class="action-buttons">
+                            <button class="btn btn-action view" data-id="${user.UserID}"
+                                    data-bs-toggle="tooltip" title="View Details">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                            <button class="btn btn-action edit" data-id="${user.UserID}"
+                                    data-bs-toggle="tooltip" title="Edit User">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn btn-action unlink" data-id="${user.UserID}"
+                                    data-bs-toggle="tooltip" title="Unlink User">
+                                <i class="fas fa-unlink"></i>
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+            `);
+        });
+
+        updateTableInfo(currentSubUsers.length);
+        $('[data-bs-toggle="tooltip"]').tooltip();
+    }
+
+    function filterSubUsers() {
+        const planFilter = $('#filterPlanType').val();
+        const statusFilter = $('#filterStatus').val();
+        searchTerm = $('#searchSubUser').val().toLowerCase().trim();
+
+        let filtered = [...allSubUsers];
+
+        if(planFilter) {
+            filtered = filtered.filter(user => {
+                const userPlan = user.Plan ? user.Plan.toUpperCase() : 'F';
+                return userPlan === planFilter.toUpperCase();
+            });
+        }
+
+        if(statusFilter) {
+            const isActiveFilter = statusFilter === 'active';
+            filtered = filtered.filter(user => isUserActive(user) === isActiveFilter);
+        }
+
+        if(searchTerm) {
+            filtered = filtered.filter(user => {
+                const searchableFields = [
+                    user.FristName,
+                    user.LastName,
+                    user.Email,
+                    user.Mobile,
+                    user.CompanyName,
+                    user.UserID
+                ].filter(field => field);
+
+                return searchableFields.some(field =>
+                    field.toString().toLowerCase().includes(searchTerm)
+                );
+            });
+        }
+
+        currentSubUsers = filtered;
+        return currentSubUsers;
+    }
+
+    function paginateUsers(users) {
+        const start = (currentPage - 1) * itemsPerPage;
+        const end = start + itemsPerPage;
+        return users.slice(start, end);
+    }
+
+    function renderPagination() {
+        const totalPages = Math.ceil(currentSubUsers.length / itemsPerPage);
+        const $pagination = $('#pagination');
+        $pagination.empty();
+
+        if(totalPages <= 1) return;
+
+        $pagination.append(`
+            <li class="page-item ${currentPage === 1 ? 'disabled' : ''}">
+                <a class="page-link" href="#" data-page="${currentPage - 1}">
+                    <i class="fas fa-chevron-left"></i>
+                </a>
+            </li>
+        `);
+
+        const maxVisiblePages = 5;
+        let startPage = Math.max(1, currentPage - Math.floor(maxVisiblePages / 2));
+        let endPage = Math.min(totalPages, startPage + maxVisiblePages - 1);
+
+        if (endPage - startPage + 1 < maxVisiblePages) {
+            startPage = Math.max(1, endPage - maxVisiblePages + 1);
+        }
+
+        if(startPage > 1) {
+            $pagination.append(`
+                <li class="page-item">
+                    <a class="page-link" href="#" data-page="1">1</a>
+                </li>
+                ${startPage > 2 ? '<li class="page-item disabled"><span class="page-link">...</span></li>' : ''}
+            `);
+        }
+
+        for(let i = startPage; i <= endPage; i++) {
+            $pagination.append(`
+                <li class="page-item ${currentPage === i ? 'active' : ''}">
+                    <a class="page-link" href="#" data-page="${i}">${i}</a>
+                </li>
+            `);
+        }
+
+        if(endPage < totalPages) {
+            $pagination.append(`
+                ${endPage < totalPages - 1 ? '<li class="page-item disabled"><span class="page-link">...</span></li>' : ''}
+                <li class="page-item">
+                    <a class="page-link" href="#" data-page="${totalPages}">${totalPages}</a>
+                </li>
+            `);
+        }
+
+        $pagination.append(`
+            <li class="page-item ${currentPage === totalPages ? 'disabled' : ''}">
+                <a class="page-link" href="#" data-page="${currentPage + 1}">
+                    <i class="fas fa-chevron-right"></i>
+                </a>
+            </li>
+        `);
+    }
+
+    function updateTableInfo(totalFiltered) {
+        const start = (currentPage - 1) * itemsPerPage + 1;
+        const end = Math.min(currentPage * itemsPerPage, totalFiltered);
+        $('#tableInfo').text(`Showing ${start} to ${end} of ${totalFiltered} entries`);
+    }
+
+    function showToast(type, message, title = null) {
+        const toast = new bootstrap.Toast(document.getElementById('statusToast'));
+        const toastHeader = $('#statusToast .toast-header');
+        const toastBody = $('#statusToast .toast-body');
+
+        let icon = 'fa-info-circle';
+        let bgClass = '';
+
+        switch(type) {
+            case 'success':
+                icon = 'fa-check-circle';
+                bgClass = 'text-success';
+                title = title || 'Success';
+                break;
+            case 'error':
+                icon = 'fa-times-circle';
+                bgClass = 'text-danger';
+                title = title || 'Error';
+                break;
+            case 'warning':
+                icon = 'fa-exclamation-triangle';
+                bgClass = 'text-warning';
+                title = title || 'Warning';
+                break;
+            case 'info':
+                icon = 'fa-info-circle';
+                bgClass = 'text-info';
+                title = title || 'Info';
+                break;
+        }
+
+        toastHeader.find('i').removeClass().addClass(`fas ${icon} me-2 ${bgClass}`);
+        toastHeader.find('strong').text(title);
+        toastBody.text(message);
+
+        toast.show();
+    }
+
+    // Helper functions
+    function getAvatarSource(user, fullName) {
+        if (user.ProfileImage && user.ProfileImage.trim() !== '' &&
+            (user.ProfileImage.startsWith('data:image/') ||
+             user.ProfileImage.includes('/9j/') ||
+             user.ProfileImage.includes('/iVBORw0'))) {
+            return user.ProfileImage;
+        }
+        const initials = getInitials(fullName);
+        const bgColor = getColorFromString(fullName);
+        return createSvgAvatar(initials, bgColor);
+    }
+
+    function getInitials(fullName) {
+        if (!fullName || fullName.trim() === '') return '??';
+        const names = fullName.trim().split(' ').filter(name => name.length > 0);
+        let initials = '';
+        if (names[0]) initials += names[0].charAt(0).toUpperCase();
+        if (names.length > 1 && names[1]) initials += names[1].charAt(0).toUpperCase();
+        return initials || names[0].charAt(0).toUpperCase();
+    }
+
+    function getColorFromString(str) {
+        if (!str) return '6c757d';
+        let hash = 0;
+        for (let i = 0; i < str.length; i++) {
+            hash = str.charCodeAt(i) + ((hash << 5) - hash);
+        }
+        const colors = ['4361ee', '10b981', 'f59e0b', 'ef4444', '8b5cf6', '06b6d4', 'f97316'];
+        return colors[Math.abs(hash) % colors.length];
+    }
+
+    function createSvgAvatar(initials, color) {
+        const svgString = `<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40">
+            <circle cx="20" cy="20" r="20" fill="#${color}"/>
+            <text x="20" y="26" font-family="Arial, sans-serif" font-size="14" fill="white"
+                  text-anchor="middle" font-weight="bold" dominant-baseline="middle">${initials}</text>
+        </svg>`;
+        return 'data:image/svg+xml;base64,' + btoa(svgString);
+    }
+
+    function highlightSearchTerm(text, term) {
+        if (!term || !text) return escapeHtml(text);
+
+        const escapedText = escapeHtml(text);
+        const escapedTerm = escapeHtml(term);
+
+        try {
+            const regex = new RegExp(`(${escapedTerm.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
+            return escapedText.replace(regex, '<span class="search-highlight">$1</span>');
+        } catch (e) {
+            return escapedText;
+        }
+    }
+
+    function escapeHtml(text) {
+        if (!text) return '';
+        const map = {
+            '&': '&amp;',
+            '<': '&lt;',
+            '>': '&gt;',
+            '"': '&quot;',
+            "'": '&#039;'
+        };
+        return text.toString().replace(/[&<>"']/g, function (m) { return map[m]; });
+    }
+
+    function getPlanName(plan) {
+        if (!plan) return 'Free';
+        switch (plan.toUpperCase()) {
+            case 'G': return 'Golden';
+            case 'S': return 'Silver';
+            case 'F': return 'Free';
+            case 'N': return 'Neutral';
+            default: return plan;
+        }
+    }
+
+    function getPlanBadgeClass(plan) {
+        if (!plan) return 'badge-free';
+        switch (plan.toUpperCase()) {
+            case 'G': return 'badge-golden';
+            case 'S': return 'badge-silver';
+            case 'F': return 'badge-free';
+            case 'N': return 'badge-neutral';
+            default: return 'badge-free';
+        }
+    }
+
+    function isUserActive(user) {
+        return user.IsActive === true ||
+            user.IsActive === 'true' ||
+            user.IsActive === 1 ||
+            user.IsActive === '1';
+    }
+
+    function formatDate(dateString) {
+        if (!dateString || dateString === '0001-01-01T00:00:00' || dateString === '0001-01-01') {
+            return 'N/A';
+        }
+
+        try {
+            // If already DD-MM-YYYY
+            if (/^\d{2}-\d{2}-\d{4}$/.test(dateString)) {
+                return dateString;
+            }
+
+            let date;
+
+            if (dateString.includes("T")) {
+                date = new Date(dateString);
+            } else if (dateString.includes(" ")) {
+                date = new Date(dateString);
+            } else if (/^\d{4}-\d{2}-\d{2}$/.test(dateString)) {
+                const [year, month, day] = dateString.split('-');
+                date = new Date(year, month - 1, day);
+            } else if (/^\d{2}-\d{2}-\d{4}$/.test(dateString)) {
+                const [day, month, year] = dateString.split('-');
+                date = new Date(year, month - 1, day);
+            } else {
+                date = new Date(dateString);
+            }
+
+            if (isNaN(date.getTime())) {
+                return 'N/A';
+            }
+
+            const day = String(date.getDate()).padStart(2, '0');
+            const month = String(date.getMonth() + 1).padStart(2, '0');
+            const year = date.getFullYear();
+
+            return `${day}-${month}-${year}`;
+        } catch {
+            return 'N/A';
+        }
+    }
+
+
+    function highlightSearchInput(selector) {
+        const $input = $(selector);
+        if ($input.val().trim()) {
+            $input.css({
+                'background-color': '#fffacd',
+                'border-color': '#ffd700',
+                'box-shadow': '0 0 0 0.2rem rgba(255, 215, 0, 0.25)'
+            });
+        } else {
+            $input.css({
+                'background-color': '',
+                'border-color': '',
+                'box-shadow': ''
+            });
+        }
+       
+
+    }
+
+    function initializeEventHandlers() {
+        // Load sub users button
+        $('#btnLoadSubUsers').click(function () {
+            if (!selectedGoldenUserId) {
+                return;
+            }
+            loadSubUsers(selectedGoldenUserId);
+        });
+
+        // Golden user search dropdown selection
+        $(document).on('click', '.select-golden-user-main', function () {
+            const userId = $(this).data('userid');
+            selectGoldenUser(userId, 'main');
+        });
+
+        $(document).on('click', '.select-golden-user-modal', function () {
+            const userId = $(this).data('userid');
+            selectGoldenUser(userId, 'modal');
+        });
+
+        // Close golden user dropdown when clicking outside
+        $(document).on('click', function (e) {
+            if (!$(e.target).closest('#searchGoldenUser, #goldenUserSearchDropdown').length) {
+                $('#goldenUserSearchDropdown').addClass('d-none');
+            }
+            if (!$(e.target).closest('#searchGoldenUserModal, #goldenUserSearchDropdownModal').length) {
+                $('#goldenUserSearchDropdownModal').addClass('d-none');
+            }
+        });
+
+        // Clear golden user search
+        $('#btnClearGoldenSearch').click(function () {
+            $('#searchGoldenUser').val('');
+            $('#goldenUserSearchDropdown').addClass('d-none');
+            highlightSearchInput('#searchGoldenUser');
+        });
+
+        $('#btnClearGoldenSearchModal').click(function () {
+            $('#searchGoldenUserModal').val('');
+            $('#goldenUserSearchDropdownModal').addClass('d-none');
+            highlightSearchInput('#searchGoldenUserModal');
+        });
+
+        // Sub user search
+        $('#searchSubUser').on('input', function () {
+            clearTimeout(searchTimeout);
+            searchTimeout = setTimeout(() => {
+                currentPage = 1;
+                filterSubUsers();
+                renderSubUsersTable();
+                renderPagination();
+                highlightSearchInput('#searchSubUser');
+
+            }, 300);
+        });
+
+        // Clear sub user search
+        $('#btnClearSearch').click(function () {
+            $('#searchSubUser').val('');
+            searchTerm = '';
+            currentPage = 1;
+            filterSubUsers();
+            renderSubUsersTable();
+            renderPagination();
+            highlightSearchInput('#searchSubUser');
+        });
+
+        // Reset filter
+        $('#btnResetFilter').click(function () {
+            $('#searchSubUser').val('');
+            $('#filterPlanType').val('');
+            $('#filterStatus').val('');
+            searchTerm = '';
+            currentPage = 1;
+            filterSubUsers();
+            renderSubUsersTable();
+            renderPagination();
+            highlightSearchInput('#searchSubUser');
+            showToast('info', 'Filters reset successfully');
+        });
+
+        // Filter change events
+        $('#filterPlanType, #filterStatus').change(function () {
+            currentPage = 1;
+            filterSubUsers();
+            renderSubUsersTable();
+            renderPagination();
+        });
+
+        // Pagination
+        $(document).on('click', '.page-link', function (e) {
+            e.preventDefault();
+            const page = $(this).data('page');
+            if (page && page !== currentPage) {
+                currentPage = page;
+                renderSubUsersTable();
+                renderPagination();
+            }
+        });
+
+        // Row selection
+        $(document).on('click', '#subUsersTableBody tr', function(e) {
+            if ($(e.target).closest('.btn-action').length) {
+                return;
+            }
+
+            const userId = $(this).data('user-id');
+            $('tr.selected-row').removeClass('selected-row');
+            $(this).addClass('selected-row');
+            selectedUserId = userId;
+        });
+
+        // View user
+        $(document).on('click', '.view', function () {
+            const userId = $(this).data('id');
+            viewSubUser(userId);
+        });
+
+        // Edit user
+        $(document).on('click', '.edit', function () {
+            const userId = $(this).data('id');
+            editSubUser(userId);
+        });
+
+        // Unlink user
+        $(document).on('click', '.unlink', function () {
+            const userId = $(this).data('id');
+            unlinkSubUser(userId);
+        });
+
+        $('#btnUnlinkUser').click(function () {
+            if (editingSubUserId) {
+                unlinkSubUser(editingSubUserId);
+            }
+        });
+
+        // Edit from view
+        $('#btnEditFromView').click(function () {
+            const userId = $(this).data('id') || $('#viewSubUserID').text().replace('ID: ', '').trim();
+            $('#viewSubUserModal').modal('hide');
+            setTimeout(() => {
+                editSubUser(userId);
+            }, 300);
+        });
+
+        // Refresh sub users
+        $('#btnRefreshSubUsers').click(function () {
+            if (selectedGoldenUserId) {
+                loadSubUsers(selectedGoldenUserId);
+                showToast('info', 'Sub users list refreshed');
+            } else {
+                showToast('warning', 'Please select a golden user first');
+            }
+        });
+
+        // Export functionality
+        $('#btnExportSubUsersCSV').click(function () {
+            exportToCSV();
+        });
+
+        $('#btnExportSubUsersExcel').click(function () {
+            exportToExcel();
+        });
+
+        // Image upload handling
+        $('#ProfileImage').change(function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                currentImageFile = file;
+                $('#fileName').text(file.name);
+
+                // Preview image
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    $('#profilePreview').attr('src', e.target.result);
+                }
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // Plan span change event
+        $('#PlanSpan').on('change', function () {
+            const selectedText = $(this).find('option:selected').text().trim();
+            const match = selectedText.match(/\d+/);
+
+            if (!match) return;
+
+            const years = parseInt(match[0], 10);
+            const from = new Date();
+            const to = new Date();
+            to.setFullYear(to.getFullYear() + years);
+
+            const format = (d) => d.toISOString().split('T')[0];
+            $('#activeFrom').val(format(from));
+            $('#activeTo').val(format(to));
+        });
+
+        // Add User button
+        $('#btnAddUser').click(function() {
+            resetEditForm();
+            isAddMode = true;
+            $('#editSubUserModal .modal-title').text('Add New User');
+            $('#btnUnlinkUser').addClass('d-none');
+            $('#linkedToUser').html('Select a golden user to link');
+        });
+
+        // Modal show/hide events
+        $('#editSubUserModal').on('show.bs.modal', function() {
+            loadPlanSpan(); // Refresh plan spans
+        });
+
+        $('#editSubUserModal').on('hidden.bs.modal', function() {
+            resetEditForm();
+            isAddMode = false;
+        });
+    }
+
+    function resetEditForm() {
+        $('#editSubUserForm')[0].reset();
+        $('#editSubUserForm')[0].classList.remove('was-validated');
+
+        // Reset hidden fields
+        $('#UserID').val('');
+        $('#LinkedUserID').val('');
+        $('#PlanType').val('');
+        $('#UserCount').val('');
+        $('#AuthToken').val('');
+        $('#TokenExpiry').val('');
+        $('#OTPCode').val('');
+        $('#Password').val('');
+        $('#LastLogin').val('');
+        $('#editUserId').val('');
+        $('#selectedGoldenUserIdModal').val('');
+        $('#searchGoldenUserModal').val('');
+
+        // Reset profile image
+        $('#profilePreview').attr('src', "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Ccircle cx='60' cy='60' r='60' fill='%236c757d'/%3E%3Ctext x='50%25' y='50%25' dy='.3em' fill='white' font-size='40' text-anchor='middle'%3E%3F%3F%3C/text%3E%3C/svg%3E");
+        $('#fileName').text('No file selected');
+        currentImageFile = null;
+
+        // Reset date fields
+        $('#activeFrom').val('');
+        $('#activeTo').val('');
+        $('#editDOB').val('');
+
+        editingSubUserId = null;
+    }
+
+    function viewSubUser(userId) {
+        const user = allSubUsers.find(u => u.UserID == userId);
+        if (!user) return;
+
+        const fullName = `${user.FristName || ''} ${user.LastName || ''}`.trim();
+        const isActive = isUserActive(user);
+        const goldenUser = allGoldenUsers.find(u => u.UserID == user.LinkedUserID);
+
+        // Set basic info
+        $('#viewSubUserName').text(fullName || 'N/A');
+        $('#viewSubUserID').text(`ID: ${user.UserID || 'N/A'}`);
+        $('#viewSubUserMobile').text(user.Mobile || 'N/A');
+        $('#viewSubUserEmail').text(user.Email || 'N/A');
+        $('#viewSubUserCompany').text(user.CompanyName || 'N/A');
+        $('#viewCreatedDate').text(formatDate(user.CreatedDate) || 'N/A');
+        $('#viewActiveFrom').text(formatDate(user.ActiveFrom) || 'N/A');
+        $('#viewActiveTo').text(formatDate(user.ActiveTo) || 'N/A');
+
+        // Set linked to info
+        if (goldenUser) {
+            const goldenName = `${goldenUser.FristName || ''} ${goldenUser.LastName || ''}`.trim();
+            $('#viewLinkedTo').text(goldenName);
+        } else {
+            $('#viewLinkedTo').text('Not linked');
+        }
+
+        // Set avatar
+        const avatarSrc = getAvatarSource(user, fullName);
+        $('#viewSubUserAvatar').attr('src', avatarSrc).attr('alt', fullName);
+
+        // Set status
+        const $statusBadge = $('#viewSubUserStatusBadge');
+        $statusBadge.removeClass().addClass('status-badge');
+        if (isActive) {
+            $statusBadge.addClass('badge-active');
+            $statusBadge.html('<i class="fas fa-check-circle me-1"></i> Active');
+            $('#viewSubUserStatus').removeClass().addClass('avatar-status active');
+        } else {
+            $statusBadge.addClass('badge-inactive');
+            $statusBadge.html('<i class="fas fa-times-circle me-1"></i> Inactive');
+            $('#viewSubUserStatus').removeClass().addClass('avatar-status inactive');
+        }
+
+        // Set plan badge
+        $('#viewSubUserPlan').removeClass().addClass('badge');
+        $('#viewSubUserPlan').addClass(getPlanBadgeClass(user.Plan));
+        $('#viewSubUserPlan').text(getPlanName(user.Plan));
+
+        // Store user id for edit button
+        $('#btnEditFromView').data('id', userId);
+
+        $('#viewSubUserModal').modal('show');
+    }
+
+    function editSubUser(userId) {
+        const user = allSubUsers.find(u => u.UserID == userId);
+        if (!user) {
+            showToast('error', 'User not found');
+            return;
+        }
+        console.log(user)
+        editingSubUserId = userId;
+        isAddMode = false;
+
+        const goldenUser = allGoldenUsers.find(u => u.UserID == user.LinkedUserID);
+        const goldenName = goldenUser ? `${goldenUser.FristName || ''} ${goldenUser.LastName || ''}`.trim() : 'Not linked';
+
+        // Populate form
+        $('#editSubUserModal .modal-title').text('Edit User');
+        $('#UserID').val(user.UserID);
+        $('#LinkedUserID').val(user.LinkedUserID || '');
+        $('#PlanType').val(user.PlanType || '');
+        $('#UserCount').val(user.UserCount || '');
+        $('#AuthToken').val(user.AuthToken || '');
+        $('#TokenExpiry').val(user.TokenExpiry || '');
+        $('#OTPCode').val(user.OTPCode || '');
+        $('#Password').val(user.Password || '');
+        $('#LastLogin').val(user.LastLogin || '');
+        $('#editUserId').val(user.UserID);
+        $('#editFirstName').val(user.FristName || '');
+        $('#editMobile').val(user.Mobile || '');
+        $('#editEmail').val(user.Email || '');
+        $('#editPlan').val(user.Plan || '');
+        $('#editCompanyName').val(user.CompanyName || '');
+        $('#editIsActive').prop('checked', isUserActive(user));
+        $('#editSendEmail').prop('checked', false);
+        $('#linkedToUser').html(`<strong>${goldenName}</strong>`);
+        $('#activeFrom').val(toInputDate(user.ActiveFrom));
+        $('#activeTo').val(toInputDate(user.ActiveTo));
+        $('#editDOB').val(toInputDate(user.DOB));
+        // Set selected golden user in modal search
+        if (goldenUser) {
+            $('#searchGoldenUserModal').val(goldenName);
+            $('#selectedGoldenUserIdModal').val(user.LinkedUserID);
+        }
+
+        // Set profile image
+        if (user.ProfileImage && user.ProfileImage.trim() !== '') {
+            $('#profilePreview').attr('src', user.ProfileImage);
+            $('#fileName').text('Image loaded');
+        } else {
+            $('#profilePreview').attr('src', "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Ccircle cx='60' cy='60' r='60' fill='%236c757d'/%3E%3Ctext x='50%25' y='50%25' dy='.3em' fill='white' font-size='40' text-anchor='middle'%3E%3F%3F%3C/text%3E%3C/svg%3E");
+            $('#fileName').text('No file selected');
+        }
+        currentImageFile = null;
+
+        // Show unlink button only for existing linked users
+        if (user.LinkedUserID) {
+            $('#btnUnlinkUser').removeClass('d-none');
+        } else {
+            $('#btnUnlinkUser').addClass('d-none');
+        }
+
+        $('#editSubUserModal').modal('show');
+    }
+    function toInputDate(dateStr) {
+        if (!dateStr) return "";
+
+        // If ISO (2025-12-03T15:16:18)
+        if (dateStr.includes("T")) return dateStr.split("T")[0];
+
+        // If already yyyy-mm-dd
+        if (/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return dateStr;
+
+        // Convert dd-mm-yyyy → yyyy-mm-dd
+        if (/^\d{2}-\d{2}-\d{4}$/.test(dateStr)) {
+            const [dd, mm, yyyy] = dateStr.split("-");
+            return `${yyyy}-${mm}-${dd}`;
+        }
+
+        return "";
+    }
+
+    function unlinkSubUser(userId) {
+            console.log("Unlinking user:", userId);
+            const user = allSubUsers.find(u => u.UserID == userId);
+            if (!user) return;
+
+            const fullName = `${user.FristName || ''} ${user.LastName || ''}`.trim();
+             $.ajax({
+                    url: '@Url.Action("DELETEUSER", "TECHNOTILESAPP")',
+                    type: 'POST',
+                    dataType: 'json',
+                    data: { UserId: userId },
+                    success: function (response) {
+                        if (response && response.success) {
+                            showToast('success', 'User unlinked successfully');
+                            $('#editSubUserModal').modal('hide');
+                            if (selectedGoldenUserId) {
+                                loadSubUsers(selectedGoldenUserId);
+                            }
+                        } else {
+                            showToast('error', response?.message || 'Failed to unlink user');
+                        }
+                    },
+                    error: function () {
+                        showToast('error', 'Failed to unlink user');
+                    }
+                });
+        }
+
+    // Save edited user
+    $('#btnSaveEdit').click(function () {
+        const form = $('#editSubUserForm')[0];
+        if (!form.checkValidity()) {
+            form.classList.add('was-validated');
+            return;
+        }
+
+        // Validate golden user selection for new users
+        if (isAddMode && !$('#selectedGoldenUserIdModal').val()) {
+            showToast('warning', 'Please select a golden user to link');
+            return;
+        }
+
+        const userData = {
+            UserID: parseInt($('#UserID').val()) || 0,
+            LinkedUserID: $('#selectedGoldenUserIdModal').val() || $('#LinkedUserID').val(),
+            PlanType: $('#PlanType').val(),
+            UserCount: $('#UserCount').val(),
+            AuthToken: $('#AuthToken').val(),
+            TokenExpiry: $('#TokenExpiry').val(),
+            OTPCode: $('#OTPCode').val(),
+            Password: $('#Password').val(),
+            LastLogin: $('#LastLogin').val(),
+            FristName: $('#editFirstName').val(),
+            LastName: '', // Empty for now
+            Mobile: $('#editMobile').val(),
+            Email: $('#editEmail').val(),
+            ActiveFrom: $('#activeFrom').val() || null,
+            ActiveTo: $('#activeTo').val() || null,
+            DOB: $('#editDOB').val(),
+            Plan: $('#editPlan').val(),
+            CompanyName: $('#editCompanyName').val(),
+            IsActive: $('#editIsActive').is(':checked') ? "1" : "0"
+        };
+
+        // Add profile image if uploaded
+        if (currentImageFile) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                userData.ProfileImage = e.target.result;
+                saveUserData(userData);
+            };
+            reader.readAsDataURL(currentImageFile);
+        } else {
+            saveUserData(userData);
+        }
+    });
+
+    function saveUserData(userData) {
+        console.log("Saving user data:", userData);
+
+        $('#btnSaveEdit').prop('disabled', true);
+        $('#btnSaveEdit').find('.btn-text').addClass('d-none');
+        $('#btnSaveEdit').find('.btn-loading').removeClass('d-none');
+
+        const url = editingSubUserId ? '@Url.Action("UpdateAPPUser", "TECHNOTILESAPP")' : '@Url.Action("CREATEAPPUser", "TECHNOTILESAPP")';
+
+        $.ajax({
+            url: url,
+            type: "POST",
+            data: JSON.stringify(userData),
+            contentType: "application/json; charset=utf-8",
+            success: function (response) {
+                $('#btnSaveEdit').prop('disabled', false);
+                $('#btnSaveEdit').find('.btn-text').removeClass('d-none');
+                $('#btnSaveEdit').find('.btn-loading').addClass('d-none');
+
+                if (response && response.success) {
+                    const message = isAddMode ? 'User added successfully' : 'User updated successfully';
+                    showToast('success', message);
+                    $('#editSubUserModal').modal('hide');
+                    if (selectedGoldenUserId) {
+                        loadSubUsers(selectedGoldenUserId);
+                    }
+                } else {
+                    showToast('error', response?.message || 'Failed to save user');
+                }
+            },
+            error: function (xhr) {
+                $('#btnSaveEdit').prop('disabled', false);
+                $('#btnSaveEdit').find('.btn-text').removeClass('d-none');
+                $('#btnSaveEdit').find('.btn-loading').addClass('d-none');
+                console.error('Save error:', xhr);
+                showToast('error', 'Failed to save user');
+            }
+        });
+    }
+
+    function exportToCSV() {
+        const usersToExport = currentSubUsers.length > 0 ? currentSubUsers : allSubUsers;
+
+        if (usersToExport.length === 0) {
+            showToast('warning', 'No data to export');
+            return;
+        }
+
+        const headers = ['User ID', 'Name', 'Mobile', 'Email', 'Plan', 'Status', 'Active From', 'Active To', 'Linked To'];
+
+        const data = usersToExport.map(user => {
+            const isActive = isUserActive(user);
+            const fullName = `${user.FristName || ''} ${user.LastName || ''}`.trim();
+            const goldenUser = allGoldenUsers.find(u => u.UserID == user.LinkedUserID);
+            const linkedTo = goldenUser ? `${goldenUser.FristName || ''} ${goldenUser.LastName || ''}`.trim() : '';
+
+            return [
+                user.UserID || '',
+                fullName,
+                user.Mobile || '',
+                user.Email || '',
+                getPlanName(user.Plan) || '',
+                isActive ? 'Active' : 'Inactive',
+                formatDate(user.ActiveFrom),
+                formatDate(user.ActiveTo),
+                linkedTo
+            ];
+        });
+
+        let csvContent = headers.join(',') + '\n';
+        data.forEach(row => {
+            csvContent += row.map(cell => `"${cell}"`).join(',') + '\n';
+        });
+
+        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+        const link = document.createElement('a');
+        const url = URL.createObjectURL(blob);
+        link.setAttribute('href', url);
+        link.setAttribute('download', `sub_users_${new Date().toISOString().split('T')[0]}.csv`);
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+
+        showToast('success', 'Sub users exported to CSV successfully');
+    }
+
+    function exportToExcel() {
+        showToast('info', 'Excel export functionality will be implemented soon');
+    }
+});
+</script>

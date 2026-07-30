@@ -1,0 +1,3062 @@
+@{
+    Layout = null;
+}
+
+<style>
+    /* ========== TECHNO HRMS MODULES REDESIGN SYSTEM ========== */
+
+    :root {
+        --primary-color: #2c3e50;
+        --secondary-color: #f15e8c;
+        --accent-color: #fdac64;
+        --bg-light: #f8fafc;
+        --card-bg: #ffffff;
+        --text-main: #2d3748;
+        --text-muted: #718096;
+        --gradient-primary: linear-gradient(135deg, #2c3e50 0%, #1a252f 100%);
+        --gradient-accent: linear-gradient(135deg, #f15e8c 0%, #fdac64 100%);
+        --gradient-accent-light: linear-gradient(135deg, rgba(241, 94, 140, 0.08) 0%, rgba(253, 172, 100, 0.04) 100%);
+        --glass-bg: rgba(255, 255, 255, 0.85);
+        --glass-border: rgba(241, 94, 140, 0.12);
+        --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.02);
+        --shadow-md: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+        --shadow-lg: 0 20px 40px -15px rgba(0, 0, 0, 0.08);
+        --shadow-hover: 0 25px 40px -12px rgba(241, 94, 140, 0.15);
+        --radius-lg: 24px;
+        --radius-md: 16px;
+        --transition-base: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Container alignment */
+    .modules-page-wrapper {
+        background-color: var(--bg-light);
+        color: var(--text-main);
+        font-family: 'Inter', sans-serif;
+        padding-bottom: 2rem;
+    }
+
+    .modules-container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 0 24px;
+    }
+
+    /* Hero Section styling */
+    .modules-hero {
+        position: relative;
+        background: linear-gradient(135deg, #ffffff 0%, #f1f5f9 100%);
+        padding: 5rem 0 3.5rem 0;
+        overflow: hidden;
+        border-bottom: 1px solid rgba(241, 94, 140, 0.08);
+        text-align: center;
+    }
+
+    .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        background: rgba(241, 94, 140, 0.08);
+        padding: 0.6rem 1.5rem;
+        border-radius: 100px;
+        font-size: 0.85rem;
+        font-weight: 700;
+        color: var(--secondary-color);
+        margin-bottom: 1.5rem;
+        border: 1px solid rgba(241, 94, 140, 0.12);
+    }
+
+    .badge-pulse {
+        width: 8px;
+        height: 8px;
+        background: var(--secondary-color);
+        border-radius: 50%;
+        animation: pulse 2s infinite;
+    }
+
+    .hero-title {
+        font-size: 3.2rem;
+        font-weight: 800;
+        line-height: 1.2;
+        color: var(--primary-color);
+        margin-bottom: 1.2rem;
+        letter-spacing: -1px;
+    }
+
+        .hero-title span {
+            background: var(--gradient-accent);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+    .hero-description {
+        font-size: 1.15rem;
+        color: var(--text-muted);
+        max-width: 720px;
+        margin: 0 auto 2.5rem;
+        line-height: 1.6;
+    }
+
+    /* Stats Quick Bar */
+    .hero-stats-row {
+        display: flex;
+        justify-content: center;
+        gap: 4rem;
+        margin-top: 1rem;
+        flex-wrap: wrap;
+    }
+
+    .stat-box {
+        text-align: center;
+    }
+
+    .stat-val {
+        font-size: 2rem;
+        font-weight: 800;
+        color: var(--primary-color);
+        display: block;
+    }
+
+    .stat-lbl {
+        font-size: 0.85rem;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        font-weight: 600;
+    }
+
+    /* ========== INTERACTIVE SEARCH SYSTEM ========== */
+    .search-wrapper {
+        margin: -2rem auto 3rem;
+        max-width: 750px;
+        position: relative;
+        z-index: 10;
+        padding: 0 1rem;
+    }
+
+    .search-box {
+        display: flex;
+        align-items: center;
+        background: var(--card-bg);
+        border-radius: 100px;
+        padding: 0.6rem 1.5rem;
+        box-shadow: var(--shadow-lg);
+        border: 2px solid transparent;
+        transition: var(--transition-base);
+    }
+
+        .search-box:focus-within {
+            border-color: var(--secondary-color);
+            box-shadow: 0 15px 30px rgba(241, 94, 140, 0.12);
+            transform: translateY(-2px);
+        }
+
+    .search-icon {
+        color: var(--secondary-color);
+        font-size: 1.25rem;
+        margin-right: 0.75rem;
+    }
+
+    .search-input {
+        flex: 1;
+        border: none;
+        outline: none;
+        font-size: 1rem;
+        font-family: inherit;
+        color: var(--text-main);
+        background: transparent;
+    }
+
+    .clear-search-btn {
+        background: none;
+        border: none;
+        color: var(--text-muted);
+        cursor: pointer;
+        padding: 0.2rem;
+        font-size: 1.1rem;
+        transition: var(--transition-base);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+        .clear-search-btn:hover {
+            color: var(--secondary-color);
+        }
+
+    /* ========== TABS BROWSER LAYOUT ========== */
+    .tabs-container {
+        display: grid;
+        grid-template-columns: 320px 1fr;
+        gap: 2.5rem;
+        margin-bottom: 4rem;
+        align-items: start;
+    }
+
+    /* Sidebar tabs */
+    .tabs-sidebar {
+        background: var(--card-bg);
+        border-radius: var(--radius-lg);
+        padding: 1.5rem;
+        box-shadow: var(--shadow-md);
+        border: 1px solid #eef2f6;
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .tab-item-btn {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 1rem 1.25rem;
+        border-radius: var(--radius-md);
+        border: 1px solid transparent;
+        background: transparent;
+        color: var(--text-main);
+        font-family: inherit;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: var(--transition-base);
+        text-align: left;
+    }
+
+    .tab-btn-content {
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+    }
+
+    .tab-btn-icon {
+        font-size: 1.25rem;
+        color: var(--text-muted);
+        transition: var(--transition-base);
+        width: 25px;
+        text-align: center;
+    }
+
+    .tab-badge {
+        font-size: 0.75rem;
+        background: #f1f5f9;
+        color: var(--text-muted);
+        padding: 0.2rem 0.6rem;
+        border-radius: 20px;
+        font-weight: 700;
+        transition: var(--transition-base);
+    }
+
+    .tab-item-btn:hover {
+        background: #fafbfc;
+        color: var(--secondary-color);
+    }
+
+        .tab-item-btn:hover .tab-btn-icon {
+            color: var(--secondary-color);
+            transform: scale(1.1);
+        }
+
+    /* Active Tab */
+    .tab-item-btn.active {
+        background: var(--gradient-accent-light);
+        border-color: rgba(241, 94, 140, 0.15);
+        color: var(--secondary-color);
+    }
+
+        .tab-item-btn.active .tab-btn-icon {
+            color: var(--secondary-color);
+        }
+
+        .tab-item-btn.active .tab-badge {
+            background: var(--secondary-color);
+            color: white;
+        }
+
+    /* Canvas Display Panel */
+    .canvas-display {
+        background: var(--card-bg);
+        border-radius: var(--radius-lg);
+        padding: 2.5rem;
+        box-shadow: var(--shadow-md);
+        border: 1px solid #eef2f6;
+        min-height: 500px;
+        transition: var(--transition-base);
+    }
+
+    /* Pane styles */
+    .module-pane {
+        display: none;
+        animation: fadeIn 0.4s ease;
+    }
+
+        .module-pane.active {
+            display: block;
+        }
+
+    .pane-header {
+        margin-bottom: 1.5rem;
+    }
+
+        .pane-header h2 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+            .pane-header h2 i {
+                color: var(--secondary-color);
+            }
+
+        .pane-header p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            line-height: 1.5;
+        }
+
+    /* Features Grid (Two columns) */
+    .features-grid-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+        gap: 1.2rem;
+        margin-bottom: 2.5rem;
+    }
+
+    .feature-item-card {
+        background: #fafbfc;
+        border: 1px solid #eef2f6;
+        border-radius: var(--radius-md);
+        padding: 1.25rem;
+        transition: var(--transition-base);
+        position: relative;
+        overflow: hidden;
+    }
+
+        .feature-item-card:hover {
+            transform: translateY(-3px);
+            background: white;
+            border-color: rgba(241, 94, 140, 0.15);
+            box-shadow: var(--shadow-sm);
+        }
+
+    .feature-card-header {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin-bottom: 0.5rem;
+    }
+
+        .feature-card-header i {
+            color: var(--accent-color);
+            font-size: 1rem;
+        }
+
+        .feature-card-header h4 {
+            margin: 0;
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+    .feature-item-card p {
+        margin: 0;
+        font-size: 0.88rem;
+        color: #4a5568;
+        line-height: 1.45;
+    }
+
+    /* ========== ADVANCED LIVE MOCKUP ELEMENTS ========== */
+    .live-mockup-panel {
+        background: #0f172a;
+        border-radius: var(--radius-md);
+        overflow: hidden;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+        border: 1px solid rgba(255,255,255,0.08);
+        margin-top: 2rem;
+    }
+
+    .mock-chrome-header {
+        background: #1e293b;
+        padding: 0.75rem 1.25rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .chrome-buttons {
+        display: flex;
+        gap: 6px;
+    }
+
+    .chrome-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+    }
+
+    .dot-red {
+        background: #ef4444;
+    }
+
+    .dot-yellow {
+        background: #f59e0b;
+    }
+
+    .dot-green {
+        background: #10b981;
+    }
+
+    .chrome-search {
+        background: #0f172a;
+        color: #94a3b8;
+        font-size: 0.75rem;
+        padding: 0.25rem 2.5rem;
+        border-radius: 6px;
+        width: 40%;
+        text-align: center;
+        border: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .chrome-status {
+        color: #475569;
+        font-size: 0.75rem;
+    }
+
+    .mock-canvas-body {
+        padding: 1.5rem;
+        color: #f1f5f9;
+        font-size: 0.88rem;
+    }
+
+    /* Table Mockup inside Canvas */
+    .mock-table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: left;
+    }
+
+        .mock-table th {
+            color: #94a3b8;
+            font-weight: 600;
+            padding: 0.6rem 0.8rem;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+        }
+
+        .mock-table td {
+            padding: 0.75rem 0.8rem;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            color: #cbd5e1;
+        }
+
+        .mock-table tr:last-child td {
+            border-bottom: none;
+        }
+
+    .status-badge {
+        padding: 0.15rem 0.5rem;
+        border-radius: 12px;
+        font-size: 0.72rem;
+        font-weight: 600;
+        display: inline-block;
+    }
+
+    .badge-success {
+        background: rgba(16, 185, 129, 0.15);
+        color: #34d399;
+    }
+
+    .badge-warning {
+        background: rgba(245, 158, 11, 0.15);
+        color: #fbbf24;
+    }
+
+    .badge-danger {
+        background: rgba(239, 68, 68, 0.15);
+        color: #f87171;
+    }
+
+    .badge-info {
+        background: rgba(59, 130, 246, 0.15);
+        color: #60a5fa;
+    }
+
+    .badge-purple {
+        background: rgba(139, 92, 246, 0.15);
+        color: #a78bfa;
+    }
+
+    /* Interactive elements */
+    .mock-action-btn {
+        background: var(--gradient-accent);
+        color: white;
+        border: none;
+        padding: 0.35rem 0.75rem;
+        border-radius: 6px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: var(--transition-base);
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+    }
+
+        .mock-action-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(241, 94, 140, 0.3);
+        }
+
+        .mock-action-btn:active {
+            transform: translateY(0);
+        }
+
+    /* Live Analytics Mockup Widget */
+    .mock-analytics-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1rem;
+        margin-bottom: 1.25rem;
+    }
+
+    .analytics-card {
+        background: #1e293b;
+        border-radius: 8px;
+        padding: 1rem;
+        border: 1px solid rgba(255,255,255,0.04);
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+    }
+
+        .analytics-card span {
+            color: #94a3b8;
+            font-size: 0.75rem;
+        }
+
+        .analytics-card strong {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: white;
+        }
+
+    .chart-visual-wrapper {
+        height: 120px;
+        background: rgba(255,255,255,0.02);
+        border-radius: 8px;
+        padding: 1rem;
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        position: relative;
+    }
+
+    .chart-bar {
+        width: 14%;
+        background: linear-gradient(180deg, var(--secondary-color) 0%, rgba(241, 94, 140, 0.3) 100%);
+        border-radius: 4px 4px 0 0;
+        position: relative;
+        transition: height 0.6s ease;
+    }
+
+        .chart-bar:hover::after {
+            content: attr(data-val);
+            position: absolute;
+            top: -24px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #334155;
+            color: white;
+            font-size: 0.7rem;
+            padding: 2px 6px;
+            border-radius: 4px;
+            white-space: nowrap;
+        }
+
+    /* Messaging Chat Mock */
+    .chat-mock-window {
+        background: #1e293b;
+        border-radius: 8px;
+        display: flex;
+        flex-direction: column;
+        height: 250px;
+        border: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .chat-feed {
+        flex: 1;
+        padding: 1rem;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+
+    .chat-message {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+    }
+
+    .chat-avatar {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background: var(--secondary-color);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.75rem;
+        font-weight: 700;
+        color: white;
+    }
+
+        .chat-avatar.sys {
+            background: #334155;
+        }
+
+    .chat-bubble {
+        background: rgba(255,255,255,0.05);
+        padding: 0.5rem 0.8rem;
+        border-radius: 0 12px 12px 12px;
+        max-width: 80%;
+    }
+
+        .chat-bubble strong {
+            display: block;
+            font-size: 0.75rem;
+            color: var(--accent-color);
+            margin-bottom: 2px;
+        }
+
+        .chat-bubble p {
+            margin: 0;
+            font-size: 0.8rem;
+            color: #cbd5e1;
+        }
+
+    .chat-input-bar {
+        background: #0f172a;
+        padding: 0.6rem 1rem;
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        border-top: 1px solid rgba(255,255,255,0.05);
+    }
+
+        .chat-input-bar input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: white;
+            font-size: 0.8rem;
+        }
+
+    .chat-send-btn {
+        background: none;
+        border: none;
+        color: var(--secondary-color);
+        cursor: pointer;
+        font-size: 0.95rem;
+    }
+
+    /* Toast Notification system */
+    .toast-overlay {
+        position: fixed;
+        bottom: 24px;
+        right: 24px;
+        z-index: 1000;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .toast-alert {
+        background: #1e293b;
+        color: white;
+        border-left: 4px solid var(--secondary-color);
+        padding: 1rem 1.5rem;
+        border-radius: 8px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        animation: slideInRight 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Global Search Results view */
+    .search-results-pane {
+        display: none;
+        animation: fadeIn 0.4s ease;
+    }
+
+        .search-results-pane.active {
+            display: block;
+        }
+
+    /* ========== SYNERGY FLOW DIAGRAM ========== */
+    .synergy-section {
+        background: white;
+        border-radius: var(--radius-lg);
+        padding: 3rem;
+        margin: 4rem 0;
+        box-shadow: var(--shadow-md);
+        border: 1px solid #eef2f6;
+    }
+
+    .synergy-header {
+        text-align: center;
+        margin-bottom: 2.5rem;
+    }
+
+        .synergy-header h2 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .synergy-header p {
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+    .flow-diagram {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin: 3rem 0;
+        position: relative;
+        flex-wrap: wrap;
+        gap: 2rem;
+    }
+
+    .flow-node {
+        background: #fafbfc;
+        border: 1px solid #eef2f6;
+        border-radius: var(--radius-md);
+        padding: 1.5rem;
+        width: 250px;
+        text-align: center;
+        box-shadow: var(--shadow-sm);
+        transition: var(--transition-base);
+        z-index: 2;
+    }
+
+        .flow-node:hover {
+            transform: translateY(-4px);
+            border-color: rgba(241, 94, 140, 0.2);
+            box-shadow: var(--shadow-md);
+        }
+
+    .flow-node-icon {
+        width: 60px;
+        height: 60px;
+        background: rgba(241, 94, 140, 0.08);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1rem;
+        font-size: 1.5rem;
+        color: var(--secondary-color);
+    }
+
+    .flow-node h4 {
+        margin: 0 0 0.5rem 0;
+        font-size: 1.05rem;
+        font-weight: 700;
+        color: var(--primary-color);
+    }
+
+    .flow-node p {
+        margin: 0;
+        font-size: 0.8rem;
+        color: var(--text-muted);
+        line-height: 1.4;
+    }
+
+    .flow-connector {
+        flex: 1;
+        height: 2px;
+        background: linear-gradient(90deg, var(--secondary-color) 0%, var(--accent-color) 100%);
+        position: relative;
+        min-width: 50px;
+    }
+
+        .flow-connector::after {
+            content: '\f105';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--accent-color);
+            font-size: 1.2rem;
+        }
+
+    /* ========== MODULES ECOSYSTEM MATRIX ========== */
+    .matrix-section {
+        background: white;
+        border-radius: var(--radius-lg);
+        padding: 3rem;
+        margin-bottom: 4rem;
+        box-shadow: var(--shadow-md);
+        border: 1px solid #eef2f6;
+    }
+
+    .matrix-header {
+        text-align: center;
+        margin-bottom: 2rem;
+    }
+
+        .matrix-header h2 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary-color);
+        }
+
+    .matrix-table-wrapper {
+        overflow-x: auto;
+        border-radius: var(--radius-md);
+        border: 1px solid #eef2f6;
+    }
+
+    .matrix-table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: left;
+        font-size: 0.95rem;
+    }
+
+        .matrix-table th {
+            background: var(--primary-color);
+            color: white;
+            padding: 1.25rem 1.5rem;
+            font-weight: 600;
+        }
+
+        .matrix-table td {
+            padding: 1.25rem 1.5rem;
+            border-bottom: 1px solid #eef2f6;
+            color: var(--text-main);
+        }
+
+        .matrix-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .matrix-table tr:hover td {
+            background: #fafbfc;
+        }
+
+    .check-ready {
+        color: #10b981;
+        font-size: 1.1rem;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-weight: 600;
+    }
+
+    /* ========== bottom CTA section ========== */
+    .cta-module {
+        background: var(--gradient-primary);
+        border-radius: var(--radius-lg);
+        padding: 4rem 2rem;
+        text-align: center;
+        color: white;
+        box-shadow: var(--shadow-lg);
+        position: relative;
+        overflow: hidden;
+    }
+
+        .cta-module::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(241, 94, 140, 0.05) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        .cta-module h2 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .cta-module p {
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto 2.5rem;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+    .cta-buttons-row {
+        display: flex;
+        justify-content: center;
+        gap: 1.25rem;
+        flex-wrap: wrap;
+    }
+
+    .btn-cta-primary {
+        background: var(--gradient-accent);
+        color: white;
+        border: none;
+        padding: 1rem 2.5rem;
+        border-radius: 100px;
+        font-weight: 700;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: var(--transition-base);
+        box-shadow: 0 10px 20px rgba(241, 94, 140, 0.3);
+    }
+
+        .btn-cta-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 25px rgba(241, 94, 140, 0.4);
+        }
+
+    .btn-cta-outline-light {
+        background: transparent;
+        border: 2px solid rgba(255,255,255,0.4);
+        color: white;
+        padding: 1rem 2.5rem;
+        border-radius: 100px;
+        font-weight: 600;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: var(--transition-base);
+    }
+
+        .btn-cta-outline-light:hover {
+            background: rgba(255,255,255,0.08);
+            border-color: white;
+            transform: translateY(-2px);
+        }
+
+    /* ========== KEYFRAMES ANIMATIONS ========== */
+    @@keyframes pulse {
+        0%, 100% {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        50% {
+            opacity: 0.5;
+            transform: scale(1.15);
+        }
+    }
+
+    @@keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(8px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @@keyframes slideInRight {
+        from {
+            transform: translateX(100%);
+            opacity: 0;
+        }
+
+        to {
+            transform: translateX(0);
+            opacity: 1;
+        }
+    }
+
+    /* ========== RESPONSIVE MEDIA QUERIES ========== */
+    @@media (max-width: 1024px) {
+        .tabs-container {
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        .tabs-sidebar {
+            flex-direction: row;
+            overflow-x: auto;
+            padding: 1rem;
+            white-space: nowrap;
+        }
+
+        .tab-item-btn {
+            padding: 0.75rem 1.25rem;
+        }
+
+        .hero-title {
+            font-size: 2.8rem;
+        }
+
+        .flow-diagram {
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .flow-connector {
+            width: 2px;
+            height: 40px;
+            min-width: auto;
+            background: linear-gradient(180deg, var(--secondary-color) 0%, var(--accent-color) 100%);
+        }
+
+            .flow-connector::after {
+                content: '\f107';
+                right: auto;
+                left: 50%;
+                top: auto;
+                bottom: 0;
+                transform: translateX(-50%);
+            }
+    }
+
+    @@media (max-width: 768px) {
+        .modules-hero {
+            padding: 3.5rem 0 2rem 0;
+        }
+
+        .hero-title {
+            font-size: 2.2rem;
+        }
+
+        .hero-description {
+            font-size: 1rem;
+        }
+
+        .hero-stats-row {
+            gap: 2rem;
+        }
+
+        .canvas-display {
+            padding: 1.5rem;
+        }
+
+        .pane-header h2 {
+            font-size: 1.5rem;
+        }
+
+        .features-grid-list {
+            grid-template-columns: 1fr;
+        }
+
+        .mock-analytics-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .synergy-section, .matrix-section {
+            padding: 1.5rem;
+        }
+
+        .flow-node {
+            width: 100%;
+        }
+    }
+
+    @@media (max-width: 480px) {
+        .tabs-sidebar {
+            gap: 0.35rem;
+        }
+
+        .tab-item-btn {
+            font-size: 0.88rem;
+            padding: 0.6rem 1rem;
+        }
+
+        .tab-badge {
+            display: none;
+        }
+
+        .chrome-search {
+            display: none;
+        }
+    }
+    /* ========== MASTER MODULE - RESPONSIVE WITH REDUCED PADDING ========== */
+
+/* Tablet and below - 768px */
+@@media (max-width: 768px) {
+    /* Feature cards - 2 columns */
+    .master-features-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 0.4rem !important;
+    }
+
+    .master-feature-card {
+        padding: 0.5rem !important;
+    }
+
+    .master-feature-card h4 {
+        font-size: 0.7rem !important;
+    }
+
+    .master-feature-card p {
+        font-size: 0.6rem !important;
+        line-height: 1.2 !important;
+    }
+
+    .master-feature-card i {
+        font-size: 0.75rem !important;
+    }
+
+    /* Company form - single column */
+    .company-form-grid {
+        grid-template-columns: 1fr !important;
+        gap: 0 !important;
+    }
+
+    .form-left-col,
+    .form-right-col {
+        width: 100% !important;
+    }
+
+    .company-form-container {
+        padding: 0.5rem !important;
+    }
+
+    .company-form-grid input,
+    .company-form-grid select {
+        font-size: 0.7rem !important;
+        padding: 0.2rem 0.4rem !important;
+    }
+
+    .company-form-grid label {
+        font-size: 0.6rem !important;
+        margin-bottom: 0.1rem !important;
+    }
+
+    .company-form-grid > div {
+        margin-bottom: 0.4rem !important;
+    }
+
+    /* Status and Last Updated */
+    .company-form-grid .status-display {
+        padding: 0.2rem 0.4rem !important;
+        font-size: 0.7rem !important;
+    }
+
+    .company-form-grid .last-updated {
+        padding: 0.2rem 0.4rem !important;
+        font-size: 0.7rem !important;
+    }
+
+    /* Action buttons - wrap */
+    .form-action-buttons {
+        gap: 0.3rem !important;
+        margin-top: 0.6rem !important;
+        padding-top: 0.6rem !important;
+        justify-content: center !important;
+    }
+
+    .form-action-buttons button {
+        font-size: 0.6rem !important;
+        padding: 0.2rem 0.6rem !important;
+        flex: 1 !important;
+        min-width: 50px !important;
+        justify-content: center !important;
+        white-space: nowrap !important;
+    }
+
+    .form-action-buttons button i {
+        font-size: 0.55rem !important;
+    }
+}
+
+/* Mobile small - 480px and below */
+@@media (max-width: 480px) {
+    /* Feature cards - 1 column */
+    .master-features-grid {
+        grid-template-columns: 1fr !important;
+        gap: 0.3rem !important;
+    }
+
+    .master-feature-card {
+        padding: 0.4rem !important;
+    }
+
+    .master-feature-card h4 {
+        font-size: 0.65rem !important;
+    }
+
+    .master-feature-card p {
+        font-size: 0.55rem !important;
+        line-height: 1.2 !important;
+    }
+
+    .master-feature-card i {
+        font-size: 0.7rem !important;
+    }
+
+    /* Company form - further reduced padding */
+    .company-form-container {
+        padding: 0.4rem !important;
+    }
+
+    .company-form-grid input,
+    .company-form-grid select {
+        font-size: 0.65rem !important;
+        padding: 0.15rem 0.35rem !important;
+        border-radius: 3px !important;
+    }
+
+    .company-form-grid label {
+        font-size: 0.55rem !important;
+    }
+
+    .company-form-grid > div {
+        margin-bottom: 0.3rem !important;
+    }
+
+    .company-form-grid .status-display {
+        padding: 0.15rem 0.35rem !important;
+        font-size: 0.65rem !important;
+    }
+
+    .company-form-grid .last-updated {
+        padding: 0.15rem 0.35rem !important;
+        font-size: 0.65rem !important;
+    }
+
+    /* Action buttons - stack vertically */
+    .form-action-buttons {
+        flex-direction: column !important;
+        gap: 0.25rem !important;
+        align-items: stretch !important;
+        margin-top: 0.5rem !important;
+        padding-top: 0.5rem !important;
+    }
+
+    .form-action-buttons button {
+        font-size: 0.65rem !important;
+        padding: 0.25rem 0.6rem !important;
+        flex: none !important;
+        width: 100% !important;
+        justify-content: center !important;
+        white-space: nowrap !important;
+        border-radius: 4px !important;
+    }
+
+    .form-action-buttons button i {
+        font-size: 0.5rem !important;
+    }
+}
+
+/* Extra small - 360px and below */
+@@media (max-width: 360px) {
+    .company-form-container {
+        padding: 0.3rem !important;
+    }
+
+    .company-form-grid input,
+    .company-form-grid select {
+        font-size: 0.6rem !important;
+        padding: 0.12rem 0.3rem !important;
+    }
+
+    .company-form-grid label {
+        font-size: 0.5rem !important;
+    }
+
+    .form-action-buttons button {
+        font-size: 0.6rem !important;
+        padding: 0.2rem 0.5rem !important;
+    }
+}
+</style>
+ <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+ <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+ <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<partial name="_header" model="Model" />
+
+<div class="modules-page-wrapper">
+    <!-- Hero Section -->
+    <section class="modules-hero">
+        <div class="modules-container">
+            <div class="hero-badge">
+                <span class="badge-pulse"></span>
+                <i class="fas fa-cubes"></i> Technosync HRMS Intelligent Suite
+            </div>
+            <h1 class="hero-title">
+                Powerful HR Modules <span>Built to Scale</span>
+            </h1>
+            <p class="hero-description">
+                Techno HRMS integrates all aspects of your human resource management. Streamline workforce operations, automate key HR processes, and eliminate data silos with our next-generation modular suite.
+            </p>
+            <div class="hero-stats-row">
+                <div class="stat-box">
+                    <span class="stat-val">6+</span>
+                    <span class="stat-lbl">Core Modules</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-val">30+</span>
+                    <span class="stat-lbl">Built-in Features</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-val">100%</span>
+                    <span class="stat-lbl">Sync Speed</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Search Section -->
+    <div class="search-wrapper">
+        <div class="search-box">
+            <i class="fas fa-search search-icon"></i>
+            <input type="text" id="featureSearch" class="search-input" placeholder="Search HR modules, features, or keywords (e.g., attendance, payroll, loan)..." onkeyup="filterFeatures()">
+            <button class="clear-search-btn" id="clearSearchBtn" onclick="clearSearch()" style="display: none;" title="Clear Search">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+    </div>
+
+    <div class="modules-container">
+        <!-- Interactive Layout -->
+        <div class="tabs-container">
+            <!-- Sidebar Navigation -->
+            <div class="tabs-sidebar" id="sidebarMenu">
+                <!-- Add these before the Attendance tab or after Master tab -->
+                <button class="tab-item-btn active" onclick="switchTab('admin-dashboard')" data-module="admin-dashboard">
+                    <span class="tab-btn-content">
+                        <i class="fas fa-chart-line tab-btn-icon"></i>
+                        <span>Admin Dashboard</span>
+                    </span>
+                    <span class="tab-badge">7</span>
+                </button>
+                <button class="tab-item-btn" onclick="switchTab('employee-dashboard')" data-module="employee-dashboard">
+                    <span class="tab-btn-content">
+                        <i class="fas fa-user-circle tab-btn-icon"></i>
+                        <span>Employee Dashboard</span>
+                    </span>
+                    <span class="tab-badge">5</span>
+                </button>
+                <button class="tab-item-btn " onclick="switchTab('attendance')" data-module="attendance">
+                    <span class="tab-btn-content">
+                        <i class="fas fa-clock tab-btn-icon"></i>
+                        <span>
+                            Attendance
+                        </span>
+                    </span>
+                    <span class="tab-badge">6</span>
+                </button>
+                <button class="tab-item-btn" onclick="switchTab('payroll')" data-module="payroll">
+                    <span class="tab-btn-content">
+                        <i class="fas fa-wallet tab-btn-icon"></i>
+                        <span>Payroll</span>
+                    </span>
+                    <span class="tab-badge">5</span>
+                </button>
+                <button class="tab-item-btn" onclick="switchTab('employee')" data-module="employee">
+                    <span class="tab-btn-content">
+                        <i class="fas fa-users tab-btn-icon"></i>
+                        <span>Employee</span>
+                    </span>
+                    <span class="tab-badge">6</span>
+                </button>
+                <button class="tab-item-btn" onclick="switchTab('loan')" data-module="loan">
+                    <span class="tab-btn-content">
+                        <i class="fas fa-hand-holding-usd tab-btn-icon"></i>
+                        <span>Loan</span>
+                    </span>
+                    <span class="tab-badge">4</span>
+                </button>
+                <button class="tab-item-btn" onclick="switchTab('report')" data-module="report">
+                    <span class="tab-btn-content">
+                        <i class="fas fa-chart-pie tab-btn-icon"></i>
+                        <span>Report</span>
+                    </span>
+                    <span class="tab-badge">5</span>
+                </button>
+                <button class="tab-item-btn" onclick="switchTab('master')" data-module="master">
+                    <span class="tab-btn-content">
+                        <i class="fas fa-database tab-btn-icon"></i>
+                        <span>Master</span>
+                    </span>
+                    <span class="tab-badge">4</span>
+                </button>
+            </div>
+
+            <!-- Content Area Panel -->
+            <div class="canvas-display" id="contentDisplay">
+                <!-- PAYROLL TAB PANE -->
+                <div class="module-pane" id="attendance">
+                    <!-- Header -->
+                    <div style="margin-bottom:1rem;">
+                        <h2 style="font-size:1.1rem; font-weight:700; color:#1e293b; margin:0 0 2px 0; display:flex; align-items:center; gap:8px;">
+                            <i class="fas fa-clock" style="color:#f15e8c; font-size:1rem;"></i>
+                            Employee Daily Punch Monitor
+                        </h2>
+                        <p style="color:#64748b; font-size:0.8rem; margin:0;">Track and manage employee attendance records</p>
+                    </div>
+
+                    <!-- Filter Section - Inline -->
+                    <div style="display:flex; align-items:center; gap:1.5rem; margin-bottom:0.8rem; flex-wrap:wrap;">
+                        <div style="display:flex; align-items:center; gap:0.4rem;">
+                            <span style="font-size:0.55rem; font-weight:600; color:#64748b; text-transform:uppercase; letter-spacing:0.3px;">Punch Date:</span>
+                            <span style="font-weight:600; color:#1e293b; font-size:0.7rem;">01-07-2026</span>
+                        </div>
+                        <div style="display:flex; align-items:center; gap:0.4rem;">
+                            <span style="font-size:0.65rem; font-weight:600; color:#64748b; text-transform:uppercase; letter-spacing:0.3px;">Company:</span>
+                            <span style="font-weight:600; color:#f15e8c; font-size:0.7rem; background:#fce4ec; padding:0.1rem 0.5rem; border-radius:4px; border:1px solid #f8bbd0; display:inline-block;">All Companies</span>
+                        </div>
+                        <div style="flex:1; min-width:180px;">
+                            <div style="display:flex; align-items:center; background:#f8fafc; border-radius:6px; padding:0.15rem 0.8rem; border:1px solid #e2e8f0;">
+                                <i class="fas fa-search" style="color:#94a3b8; font-size:0.75rem; margin-right:0.5rem;"></i>
+                                <input type="text" placeholder="Search by employee name, ID, designation, or status..." style="flex:1; border:none; outline:none; font-size:0.75rem; padding:0.35rem 0; background:transparent; color:#1e293b;">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Table -->
+                    <div style="background:#ffffff; border-radius:8px; border:1px solid #e2e8f0; overflow:hidden;">
+                        <div style="background:linear-gradient(135deg, #fce4ec, #f8bbd0); padding:0.3rem 1rem; border-bottom:1px solid #e2e8f0; display:flex; justify-content:space-between; align-items:center;">
+                            <span style="color:#475569; font-size:0.7rem; font-weight:600;"><i class="fas fa-table" style="color:#f15e8c; margin-right:0.4rem;"></i> Attendance Records</span>
+                            <span style="color:#94a3b8; font-size:0.65rem;"><i class="fas fa-sync-alt" style="color:#94a3b8; margin-right:0.3rem;"></i> Auto-refresh</span>
+                        </div>
+                        <div style="padding:0.4rem; overflow-x:auto;">
+                            <table style="width:100%; border-collapse:collapse; font-size:0.68rem;">
+                                <thead>
+                                    <tr style="background:#f1f5f9;">
+                                        <th style="text-align:center; padding:0.3rem 0.2rem; color:#475569; font-weight:700; font-size:0.6rem; text-transform:uppercase; letter-spacing:0.3px; border-bottom:2px solid #e2e8f0; white-space:nowrap;">SR</th>
+                                        <th style="text-align:center; padding:0.3rem 0.2rem; color:#475569; font-weight:700; font-size:0.6rem; text-transform:uppercase; letter-spacing:0.3px; border-bottom:2px solid #e2e8f0; white-space:nowrap;">Date</th>
+                                        <th style="text-align:center; padding:0.3rem 0.2rem; color:#475569; font-weight:700; font-size:0.6rem; text-transform:uppercase; letter-spacing:0.3px; border-bottom:2px solid #e2e8f0; white-space:nowrap;">Emp Code</th>
+                                        <th style="text-align:left; padding:0.3rem 0.2rem; color:#475569; font-weight:700; font-size:0.6rem; text-transform:uppercase; letter-spacing:0.3px; border-bottom:2px solid #e2e8f0; white-space:nowrap;">Employee</th>
+                                        <th style="text-align:left; padding:0.3rem 0.2rem; color:#475569; font-weight:700; font-size:0.6rem; text-transform:uppercase; letter-spacing:0.3px; border-bottom:2px solid #e2e8f0; white-space:nowrap;">Company</th>
+                                        <th style="text-align:left; padding:0.3rem 0.2rem; color:#475569; font-weight:700; font-size:0.6rem; text-transform:uppercase; letter-spacing:0.3px; border-bottom:2px solid #e2e8f0; white-space:nowrap;">Designation</th>
+                                        <th style="text-align:center; padding:0.3rem 0.2rem; color:#475569; font-weight:700; font-size:0.6rem; text-transform:uppercase; letter-spacing:0.3px; border-bottom:2px solid #e2e8f0; white-space:nowrap;">In Time</th>
+                                        <th style="text-align:center; padding:0.3rem 0.2rem; color:#475569; font-weight:700; font-size:0.6rem; text-transform:uppercase; letter-spacing:0.3px; border-bottom:2px solid #e2e8f0; white-space:nowrap;">Out Time</th>
+                                        <th style="text-align:center; padding:0.3rem 0.2rem; color:#475569; font-weight:700; font-size:0.6rem; text-transform:uppercase; letter-spacing:0.3px; border-bottom:2px solid #e2e8f0; white-space:nowrap;">Working Hrs</th>
+                                        <th style="text-align:center; padding:0.3rem 0.2rem; color:#475569; font-weight:700; font-size:0.6rem; text-transform:uppercase; letter-spacing:0.3px; border-bottom:2px solid #e2e8f0; white-space:nowrap;">Status</th>
+                                        <th style="text-align:center; padding:0.3rem 0.2rem; color:#475569; font-weight:700; font-size:0.6rem; text-transform:uppercase; letter-spacing:0.3px; border-bottom:2px solid #e2e8f0; white-space:nowrap;">Late Min</th>
+                                        <th style="text-align:center; padding:0.3rem 0.2rem; color:#475569; font-weight:700; font-size:0.6rem; text-transform:uppercase; letter-spacing:0.3px; border-bottom:2px solid #e2e8f0; white-space:nowrap;">Early Min</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr style="border-bottom:1px solid #f1f5f9;">
+                                        <td style="text-align:center; padding:0.25rem 0.15rem; color:#475569;">1</td>
+                                        <td style="text-align:center; padding:0.25rem 0.15rem; color:#1e293b; font-weight:500; font-size:0.55rem;">01-07-2026</td>
+                                        <td style="text-align:center; padding:0.25rem 0.15rem; color:#1e293b; font-weight:600; font-size:0.55rem;">300</td>
+                                        <td style="padding:0.25rem 0.15rem; color:#1e293b; font-size:0.65rem;">sneha</td>
+                                        <td style="padding:0.25rem 0.15rem; color:#1e293b; font-size:0.65rem;">Priyanka Traders</td>
+                                        <td style="padding:0.25rem 0.15rem; color:#1e293b; font-size:0.65rem;">Software Engineer</td>
+                                        <td style="text-align:center; padding:0.25rem 0.15rem; color:#059669; font-weight:600; font-size:0.65rem;">08:57</td>
+                                        <td style="text-align:center; padding:0.25rem 0.15rem; color:#dc2626; font-size:0.65rem;">17:58</td>
+                                        <td style="text-align:center; padding:0.25rem 0.15rem; color:#2563eb; font-weight:600; font-size:0.65rem;">9h 1m</td>
+                                        <td style="text-align:center; padding:0.25rem 0.15rem;"><span style="background:#dcfce7; color:#059669; padding:0.05rem 0.5rem; border-radius:10px; font-size:0.6rem; font-weight:600; display:inline-block; white-space:nowrap;">Present</span></td>
+                                        <td style="text-align:center; padding:0.25rem 0.15rem; color:#94a3b8; font-size:0.65rem;">0</td>
+                                        <td style="text-align:center; padding:0.25rem 0.15rem; color:#d97706; font-size:0.65rem;">62</td>
+                                    </tr>
+                                    <tr style="border-bottom:1px solid #f1f5f9;">
+                                        <td style="text-align:center; padding:0.25rem 0.15rem; color:#475569;">2</td>
+                                        <td style="text-align:center; padding:0.25rem 0.15rem; color:#1e293b; font-weight:500; font-size:0.55rem;">01-07-2026</td>
+                                        <td style="text-align:center; padding:0.25rem 0.15rem; color:#1e293b; font-weight:600; font-size:0.55rem;">3009</td>
+                                        <td style="padding:0.25rem 0.15rem; color:#1e293b; font-size:0.65rem;">Rutuja Dange</td>
+                                        <td style="padding:0.25rem 0.15rem; color:#1e293b; font-size:0.65rem;">Shailly</td>
+                                        <td style="padding:0.25rem 0.15rem; color:#1e293b; font-size:0.65rem;">Software Engineer</td>
+                                        <td style="text-align:center; padding:0.25rem 0.15rem; color:#94a3b8; font-size:0.65rem;">---</td>
+                                        <td style="text-align:center; padding:0.25rem 0.15rem; color:#94a3b8; font-size:0.65rem;">---</td>
+                                        <td style="text-align:center; padding:0.25rem 0.15rem; color:#94a3b8; font-size:0.65rem;">0h 0m</td>
+                                        <td style="text-align:center; padding:0.25rem 0.15rem;"><span style="background:#fee2e2; color:#dc2626; padding:0.05rem 0.5rem; border-radius:10px; font-size:0.6rem; font-weight:600; display:inline-block; white-space:nowrap;">Not Present</span></td>
+                                        <td style="text-align:center; padding:0.25rem 0.15rem; color:#94a3b8; font-size:0.65rem;">0</td>
+                                        <td style="text-align:center; padding:0.25rem 0.15rem; color:#94a3b8; font-size:0.65rem;">0</td>
+                                    </tr>
+                                    <tr style="border-bottom:1px solid #f1f5f9;">
+                                        <td style="text-align:center; padding:0.25rem 0.15rem; color:#475569;">3</td>
+                                        <td style="text-align:center; padding:0.25rem 0.15rem; color:#1e293b; font-weight:500; font-size:0.55rem;">01-07-2026</td>
+                                        <td style="text-align:center; padding:0.25rem 0.15rem; color:#1e293b; font-weight:600; font-size:0.55rem;">33</td>
+                                        <td style="padding:0.25rem 0.15rem; color:#1e293b; font-size:0.65rem;">priya</td>
+                                        <td style="padding:0.25rem 0.15rem; color:#1e293b; font-size:0.65rem;">Noa</td>
+                                        <td style="padding:0.25rem 0.15rem; color:#1e293b; font-size:0.65rem;">Executive</td>
+                                        <td style="text-align:center; padding:0.25rem 0.15rem; color:#94a3b8; font-size:0.65rem;">---</td>
+                                        <td style="text-align:center; padding:0.25rem 0.15rem; color:#94a3b8; font-size:0.65rem;">---</td>
+                                        <td style="text-align:center; padding:0.25rem 0.15rem; color:#94a3b8; font-size:0.65rem;">0h 0m</td>
+                                        <td style="text-align:center; padding:0.25rem 0.15rem;"><span style="background:#fee2e2; color:#dc2626; padding:0.05rem 0.5rem; border-radius:10px; font-size:0.6rem; font-weight:600; display:inline-block; white-space:nowrap;">Not Present</span></td>
+                                        <td style="text-align:center; padding:0.25rem 0.15rem; color:#94a3b8; font-size:0.65rem;">0</td>
+                                        <td style="text-align:center; padding:0.25rem 0.15rem; color:#94a3b8; font-size:0.65rem;">0</td>
+                                    </tr>
+                                    <tr style="border-bottom:1px solid #f1f5f9;">
+                                        <td style="text-align:center; padding:0.25rem 0.15rem; color:#475569;">4</td>
+                                        <td style="text-align:center; padding:0.25rem 0.15rem; color:#1e293b; font-weight:500; font-size:0.55rem;">01-07-2026</td>
+                                        <td style="text-align:center; padding:0.25rem 0.15rem; color:#1e293b; font-weight:600; font-size:0.55rem;">444</td>
+                                        <td style="padding:0.25rem 0.15rem; color:#1e293b; font-size:0.65rem;">Karan</td>
+                                        <td style="padding:0.25rem 0.15rem; color:#1e293b; font-size:0.65rem;">TechnoSync Innovations</td>
+                                        <td style="padding:0.25rem 0.15rem; color:#1e293b; font-size:0.65rem;">Software Engineer</td>
+                                        <td style="text-align:center; padding:0.25rem 0.15rem; color:#d97706; font-weight:600; font-size:0.65rem;">09:18</td>
+                                        <td style="text-align:center; padding:0.25rem 0.15rem; color:#059669; font-size:0.65rem;">18:00</td>
+                                        <td style="text-align:center; padding:0.25rem 0.15rem; color:#2563eb; font-weight:600; font-size:0.65rem;">8h 42m</td>
+                                        <td style="text-align:center; padding:0.25rem 0.15rem;"><span style="background:#dcfce7; color:#059669; padding:0.05rem 0.5rem; border-radius:10px; font-size:0.6rem; font-weight:600; display:inline-block; white-space:nowrap;">Present</span></td>
+                                        <td style="text-align:center; padding:0.25rem 0.15rem; color:#dc2626; font-weight:600; font-size:0.65rem;">18</td>
+                                        <td style="text-align:center; padding:0.25rem 0.15rem; color:#94a3b8; font-size:0.65rem;">0</td>
+                                    </tr>
+                                    <tr>
+                                        <td style="text-align:center; padding:0.25rem 0.15rem; color:#475569;">5</td>
+                                        <td style="text-align:center; padding:0.25rem 0.15rem; color:#1e293b; font-weight:500; font-size:0.55rem;">01-07-2026</td>
+                                        <td style="text-align:center; padding:0.25rem 0.15rem; color:#1e293b; font-weight:600; font-size:0.55rem;">33042</td>
+                                        <td style="padding:0.25rem 0.15rem; color:#1e293b; font-size:0.65rem;">Karanvir</td>
+                                        <td style="padding:0.25rem 0.15rem; color:#1e293b; font-size:0.65rem;">TechnoSync Innovations</td>
+                                        <td style="padding:0.25rem 0.15rem; color:#1e293b; font-size:0.65rem;">Software Engineer</td>
+                                        <td style="text-align:center; padding:0.25rem 0.15rem; color:#059669; font-weight:600; font-size:0.65rem;">08:40</td>
+                                        <td style="text-align:center; padding:0.25rem 0.15rem; color:#dc2626; font-size:0.65rem;">16:04</td>
+                                        <td style="text-align:center; padding:0.25rem 0.15rem; color:#2563eb; font-weight:600; font-size:0.65rem;">7h 24m</td>
+                                        <td style="text-align:center; padding:0.25rem 0.15rem;"><span style="background:#dcfce7; color:#059669; padding:0.05rem 0.5rem; border-radius:10px; font-size:0.6rem; font-weight:600; display:inline-block; white-space:nowrap;">Present</span></td>
+                                        <td style="text-align:center; padding:0.25rem 0.15rem; color:#94a3b8; font-size:0.65rem;">0</td>
+                                        <td style="text-align:center; padding:0.25rem 0.15rem; color:#d97706; font-weight:600; font-size:0.65rem;">116</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                            <!-- Footer -->
+                            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:0.6rem; padding-top:0.5rem; border-top:1px solid #e2e8f0; flex-wrap:wrap; gap:0.4rem;">
+                                <span style="color:#64748b; font-size:0.75rem; display:flex; align-items:center; gap:0.4rem;">
+                                    <i class="fas fa-list-ul" style="color:#94a3b8; font-size:0.65rem;"></i>
+                                    <strong style="color:#1e293b; font-weight:600;">Total records: 5</strong>
+                                </span>
+                                <div style="display:flex; align-items:center; gap:0.6rem;">
+                                    <label style="color:#475569; font-size:0.7rem; display:flex; align-items:center; gap:0.3rem; cursor:pointer; padding:0.1rem 0.5rem; border-radius:4px; background:#f8fafc; border:1px solid #e2e8f0;">
+                                        <input type="checkbox" style="accent-color:#f15e8c; width:12px; height:12px; cursor:pointer;">
+                                        <span>Show Late Mark</span>
+                                    </label>
+                                    <button style="background:linear-gradient(135deg, #f15e8c, #e91e63); color:white; border:none; padding:0.2rem 0.9rem; border-radius:4px; font-size:0.7rem; font-weight:600; cursor:pointer; display:inline-flex; align-items:center; gap:0.3rem;">
+                                        <i class="fas fa-file-export" style="font-size:0.6rem;"></i> Export
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PAYROLL TAB PANE -->
+                <div class="module-pane" id="payroll">
+                    <div class="pane-header">
+                        <h2><i class="fas fa-wallet"></i> Payroll Management</h2>
+                        <p>Automated salary processing, tax calculations, statutory compliance, and instant payslip generation.</p>
+                    </div>
+                    <div class="features-grid-list">
+                        <div class="feature-item-card" data-search="Salary Calculation pay slip salary structure compensation pay">
+                            <div class="feature-card-header">
+                                <i class="fas fa-calculator"></i>
+                                <h4>Salary Calculation</h4>
+                            </div>
+                            <p>Automated salary processing with configurable components, deductions, and statutory calculations.</p>
+                        </div>
+                        <div class="feature-item-card" data-search="Tax Calculation IT income tax deductions TDS compliance">
+                            <div class="feature-card-header">
+                                <i class="fas fa-file-invoice-dollar"></i>
+                                <h4>Tax Calculation</h4>
+                            </div>
+                            <p>Calculate income tax, TDS, and other statutory deductions with compliance to latest regulations.</p>
+                        </div>
+                        <div class="feature-item-card" data-search="Payslip Generator payslip PDF email salary slip">
+                            <div class="feature-card-header">
+                                <i class="fas fa-file-pdf"></i>
+                                <h4>Payslip Generator</h4>
+                            </div>
+                            <p>Generate and email professional payslips in PDF format with complete salary breakdowns.</p>
+                        </div>
+                        <div class="feature-item-card" data-search="Statutory Compliance PF ESI gratuity bonus labor laws">
+                            <div class="feature-card-header">
+                                <i class="fas fa-gavel"></i>
+                                <h4>Statutory Compliance</h4>
+                            </div>
+                            <p>Manage PF, ESI, Gratuity, Bonus, and other statutory requirements with automated calculations.</p>
+                        </div>
+                        <div class="feature-item-card" data-search="Salary Revision increment appraisal promotion pay grade">
+                            <div class="feature-card-header">
+                                <i class="fas fa-arrow-up"></i>
+                                <h4>Salary Revision</h4>
+                            </div>
+                            <p>Track and process salary revisions, increments, promotions, and pay grade changes.</p>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Live Panel -->
+                    <div class="module-pane" id="payroll">
+                        <!-- Header -->
+                        <div style="margin-bottom:1.5rem;">
+                            <h2 style="font-size:1.2rem; font-weight:700; color:#1e293b; margin:0 0 2px 0; display:flex; align-items:center; gap:8px;">
+                                <i class="fas fa-wallet" style="color:#f15e8c; font-size:1.1rem;"></i>
+                                Process Payroll
+                            </h2>
+                        </div>
+
+                        <!-- Filter Section - Inline -->
+                        <div style="display:flex; align-items:center; gap:2rem; margin-bottom:1.2rem; flex-wrap:wrap;">
+                            <div style="display:flex; align-items:center; gap:0.5rem;">
+                                <span style="font-size:0.7rem; font-weight:600; color:#64748b; text-transform:uppercase; letter-spacing:0.3px;">Company</span>
+                                <span style="font-weight:600; color:#f15e8c; font-size:0.75rem; background:#fce4ec; padding:0.1rem 0.6rem; border-radius:4px; border:1px solid #f8bbd0; display:inline-block;">TechnoSync Innovations (TSI)</span>
+                            </div>
+                            <div style="display:flex; align-items:center; gap:0.5rem;">
+                                <span style="font-size:0.7rem; font-weight:600; color:#64748b; text-transform:uppercase; letter-spacing:0.3px;">Month</span>
+                                <span style="font-weight:600; color:#1e293b; font-size:0.9rem;">May</span>
+                            </div>
+                            <div style="display:flex; align-items:center; gap:0.5rem;">
+                                <span style="font-size:0.7rem; font-weight:600; color:#64748b; text-transform:uppercase; letter-spacing:0.3px;">Year</span>
+                                <span style="font-weight:600; color:#1e293b; font-size:0.9rem;">2026</span>
+                            </div>
+                        </div>
+
+                        <!-- Payroll Details Section -->
+                        <div style="background:#ffffff; border-radius:8px; border:1px solid #e2e8f0; overflow:hidden; margin-bottom:1.5rem;">
+                            <div style="background:linear-gradient(135deg, #fce4ec, #f8bbd0); padding:0.4rem 1rem; border-bottom:1px solid #e2e8f0;">
+                                <span style="color:#475569; font-size:0.75rem; font-weight:600;">
+                                    <i class="fas fa-file-invoice" style="color:#f15e8c; margin-right:0.4rem;"></i> Payroll Details
+                                </span>
+                                <span style="float:right; color:#475569; font-size:0.75rem; font-weight:600;">May 2026</span>
+                            </div>
+                            <div style="padding:1rem;">
+                                <!-- Summary Cards -->
+                                <div style="display:grid; grid-template-columns: repeat(4, 1fr); gap:1rem; margin-bottom:1.2rem;">
+                                    <div style="background:#f8fafc; padding:0.8rem; border-radius:6px; border:1px solid #eef2f6; text-align:center;">
+                                        <div style="font-size:0.65rem; color:#64748b; text-transform:uppercase; letter-spacing:0.3px; font-weight:600;">Total Employees</div>
+                                        <div style="font-size:1.2rem; font-weight:700; color:#1e293b;">1</div>
+                                    </div>
+                                    <div style="background:#f8fafc; padding:0.8rem; border-radius:6px; border:1px solid #eef2f6; text-align:center;">
+                                        <div style="font-size:0.65rem; color:#64748b; text-transform:uppercase; letter-spacing:0.3px; font-weight:600;">Gross Pay</div>
+                                        <div style="font-size:1.2rem; font-weight:700; color:#1e293b;">33,452.00</div>
+                                    </div>
+                                    <div style="background:#f8fafc; padding:0.8rem; border-radius:6px; border:1px solid #eef2f6; text-align:center;">
+                                        <div style="font-size:0.65rem; color:#64748b; text-transform:uppercase; letter-spacing:0.3px; font-weight:600;">Deductions</div>
+                                        <div style="font-size:1.2rem; font-weight:700; color:#dc2626;">1,971.00</div>
+                                    </div>
+                                    <div style="background:#f8fafc; padding:0.8rem; border-radius:6px; border:1px solid #eef2f6; text-align:center;">
+                                        <div style="font-size:0.65rem; color:#64748b; text-transform:uppercase; letter-spacing:0.3px; font-weight:600;">Net Pay</div>
+                                        <div style="font-size:1.2rem; font-weight:700; color:#059669;">31,481.00</div>
+                                    </div>
+                                </div>
+
+                                <!-- Table -->
+                                <div style="overflow-x:auto;">
+                                    <table style="width:100%; border-collapse:collapse; font-size:0.7rem;">
+                                        <thead>
+                                            <tr style="background:#f1f5f9;">
+                                                <th style="text-align:left; padding:0.4rem 0.5rem; color:#475569; font-weight:700; font-size:0.6rem; text-transform:uppercase; letter-spacing:0.3px; border-bottom:2px solid #e2e8f0; white-space:nowrap;">Emp Code</th>
+                                                <th style="text-align:left; padding:0.4rem 0.5rem; color:#475569; font-weight:700; font-size:0.6rem; text-transform:uppercase; letter-spacing:0.3px; border-bottom:2px solid #e2e8f0; white-space:nowrap;">Employee Name</th>
+                                                <th style="text-align:left; padding:0.4rem 0.5rem; color:#475569; font-weight:700; font-size:0.6rem; text-transform:uppercase; letter-spacing:0.3px; border-bottom:2px solid #e2e8f0; white-space:nowrap;">Designation</th>
+                                                <th style="text-align:left; padding:0.4rem 0.5rem; color:#475569; font-weight:700; font-size:0.6rem; text-transform:uppercase; letter-spacing:0.3px; border-bottom:2px solid #e2e8f0; white-space:nowrap;">Department</th>
+                                                <th style="text-align:center; padding:0.4rem 0.5rem; color:#475569; font-weight:700; font-size:0.6rem; text-transform:uppercase; letter-spacing:0.3px; border-bottom:2px solid #e2e8f0; white-space:nowrap;">Present</th>
+                                                <th style="text-align:center; padding:0.4rem 0.5rem; color:#475569; font-weight:700; font-size:0.6rem; text-transform:uppercase; letter-spacing:0.3px; border-bottom:2px solid #e2e8f0; white-space:nowrap;">Absent</th>
+                                                <th style="text-align:center; padding:0.4rem 0.5rem; color:#475569; font-weight:700; font-size:0.6rem; text-transform:uppercase; letter-spacing:0.3px; border-bottom:2px solid #e2e8f0; white-space:nowrap;">Week Off</th>
+                                                <th style="text-align:center; padding:0.4rem 0.5rem; color:#475569; font-weight:700; font-size:0.6rem; text-transform:uppercase; letter-spacing:0.3px; border-bottom:2px solid #e2e8f0; white-space:nowrap;">Total Days</th>
+                                                <th style="text-align:center; padding:0.4rem 0.5rem; color:#475569; font-weight:700; font-size:0.6rem; text-transform:uppercase; letter-spacing:0.3px; border-bottom:2px solid #e2e8f0; white-space:nowrap;">Total Hours</th>
+                                                <th style="text-align:center; padding:0.4rem 0.5rem; color:#475569; font-weight:700; font-size:0.6rem; text-transform:uppercase; letter-spacing:0.3px; border-bottom:2px solid #e2e8f0; white-space:nowrap;">Basic</th>
+                                                <th style="text-align:center; padding:0.4rem 0.5rem; color:#475569; font-weight:700; font-size:0.6rem; text-transform:uppercase; letter-spacing:0.3px; border-bottom:2px solid #e2e8f0; white-space:nowrap;">HRA</th>
+                                                <th style="text-align:center; padding:0.4rem 0.5rem; color:#475569; font-weight:700; font-size:0.6rem; text-transform:uppercase; letter-spacing:0.3px; border-bottom:2px solid #e2e8f0; white-space:nowrap;">Conv</th>
+                                                <th style="text-align:center; padding:0.4rem 0.5rem; color:#475569; font-weight:700; font-size:0.6rem; text-transform:uppercase; letter-spacing:0.3px; border-bottom:2px solid #e2e8f0; white-space:nowrap;">Bon</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr style="border-bottom:1px solid #f1f5f9;">
+                                                <td style="padding:0.4rem 0.5rem; color:#1e293b; font-weight:600;">33042</td>
+                                                <td style="padding:0.4rem 0.5rem; color:#1e293b;">Karanvir</td>
+                                                <td style="padding:0.4rem 0.5rem; color:#1e293b;">Software Engineer</td>
+                                                <td style="padding:0.4rem 0.5rem; color:#1e293b;">Administration</td>
+                                                <td style="text-align:center; padding:0.4rem 0.5rem; color:#1e293b;">25.50</td>
+                                                <td style="text-align:center; padding:0.4rem 0.5rem; color:#1e293b;">0.50</td>
+                                                <td style="text-align:center; padding:0.4rem 0.5rem; color:#1e293b;">5</td>
+                                                <td style="text-align:center; padding:0.4rem 0.5rem; color:#1e293b;">26.00</td>
+                                                <td style="text-align:center; padding:0.4rem 0.5rem; color:#1e293b;">223.45</td>
+                                                <td style="text-align:center; padding:0.4rem 0.5rem; color:#1e293b; font-weight:600;">14,758.00</td>
+                                                <td style="text-align:center; padding:0.4rem 0.5rem; color:#1e293b; font-weight:600;">7,379.00</td>
+                                                <td style="text-align:center; padding:0.4rem 0.5rem; color:#1e293b; font-weight:600;">2,460.00</td>
+                                                <td style="text-align:center; padding:0.4rem 0.5rem; color:#1e293b; font-weight:600;">0.00</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div style="display:flex; justify-content:flex-end; gap:0.8rem; margin-top:0.5rem;">
+                            <button style="background:linear-gradient(135deg, #f15e8c, #e91e63); color:white; border:none; padding:0.4rem 1.5rem; border-radius:6px; font-size:0.8rem; font-weight:600; cursor:pointer; display:inline-flex; align-items:center; gap:0.4rem;">
+                                <i class="fas fa-check-double"></i> Process Payroll
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- EMPLOYEE TAB PANE -->
+                <!-- EMPLOYEE TAB PANE -->
+                <div class="module-pane" id="employee">
+                    <!-- Header -->
+                    <div style="margin-bottom:1.5rem;">
+                        <h2 style="font-size:1.2rem; font-weight:700; color:#1e293b; margin:0 0 2px 0; display:flex; align-items:center; gap:8px;">
+                            <i class="fas fa-users" style="color:#f15e8c; font-size:1.1rem;"></i>
+                            Employee Management
+                        </h2>
+                        <p style="color:#64748b; font-size:0.85rem; margin:0;">Complete employee lifecycle management with digital profiles, document storage, and seamless onboarding.</p>
+                    </div>
+
+                    <!-- Feature Cards Grid -->
+                    <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:1rem; margin-bottom:2rem;">
+                        <!-- Employee Profile -->
+                        <div style="background:#ffffff; padding:1rem; border-radius:8px; border:1px solid #e2e8f0;">
+                            <div style="display:flex; align-items:center; gap:0.5rem; margin-bottom:0.3rem;">
+                                <i class="fas fa-id-card" style="color:#f15e8c; font-size:1rem;"></i>
+                                <h4 style="font-size:0.85rem; font-weight:600; color:#1e293b; margin:0;">Employee Profile</h4>
+                            </div>
+                            <p style="font-size:0.75rem; color:#64748b; margin:0; line-height:1.4;">Comprehensive employee profiles with personal details, contact info, employment history, and documents.</p>
+                        </div>
+
+                        <!-- Onboarding -->
+                        <div style="background:#ffffff; padding:1rem; border-radius:8px; border:1px solid #e2e8f0;">
+                            <div style="display:flex; align-items:center; gap:0.5rem; margin-bottom:0.3rem;">
+                                <i class="fas fa-user-plus" style="color:#f15e8c; font-size:1rem;"></i>
+                                <h4 style="font-size:0.85rem; font-weight:600; color:#1e293b; margin:0;">Onboarding</h4>
+                            </div>
+                            <p style="font-size:0.75rem; color:#64748b; margin:0; line-height:1.4;">Streamlined onboarding process with document verification, orientation scheduling, and task management.</p>
+                        </div>
+
+                        <!-- Document Management -->
+                        <div style="background:#ffffff; padding:1rem; border-radius:8px; border:1px solid #e2e8f0;">
+                            <div style="display:flex; align-items:center; gap:0.5rem; margin-bottom:0.3rem;">
+                                <i class="fas fa-folder-open" style="color:#f15e8c; font-size:1rem;"></i>
+                                <h4 style="font-size:0.85rem; font-weight:600; color:#1e293b; margin:0;">Document Management</h4>
+                            </div>
+                            <p style="font-size:0.75rem; color:#64748b; margin:0; line-height:1.4;">Secure document repository for employee records, certificates, contracts, and compliance documents.</p>
+                        </div>
+                        <!-- Skills Matrix -->
+                        <div style="background:#ffffff; padding:1rem; border-radius:8px; border:1px solid #e2e8f0;">
+                            <div style="display:flex; align-items:center; gap:0.5rem; margin-bottom:0.3rem;">
+                                <i class="fas fa-graduation-cap" style="color:#f15e8c; font-size:1rem;"></i>
+                                <h4 style="font-size:0.85rem; font-weight:600; color:#1e293b; margin:0;">Skills Matrix</h4>
+                            </div>
+                            <p style="font-size:0.75rem; color:#64748b; margin:0; line-height:1.4;">Track employee skills, certifications, competencies, and training requirements.</p>
+                        </div>
+                    </div>
+
+                    <!-- Employee Dashboard -->
+                    <div style="margin-top:0.5rem;">
+                        <!-- Header -->
+                        <div style="margin-bottom:1.5rem;">
+                            <h2 style="font-size:1.2rem; font-weight:700; color:#1e293b; margin:0 0 2px 0; display:flex; align-items:center; gap:8px;">
+                                <i class="fas fa-user" style="color:#f15e8c; font-size:1.1rem;"></i>
+                                Employee Dashboard
+                            </h2>
+                        </div>
+
+                        <!-- Greeting Section -->
+                        <div style="background:linear-gradient(135deg, #fce4ec, #f8bbd0); border-radius:8px; padding:1.2rem 1.5rem; margin-bottom:1.5rem;">
+                            <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:0.5rem;">
+                                <div>
+                                    <h3 style="font-size:1.1rem; font-weight:700; color:#1e293b; margin:0;">Good Afternoon, karan</h3>
+                                    <p style="color:#64748b; font-size:0.8rem; margin:0;">Wednesday, July 01 - 12:29:38 PM</p>
+                                </div>
+                                <p style="color:#64748b; font-size:0.8rem; margin:0; max-width:400px; text-align:right;">Welcome to your professional workspace. Stay productive and manage your attendance efficiently.</p>
+                            </div>
+                        </div>
+
+                        <!-- Stats Cards -->
+                        <div style="display:grid; grid-template-columns: repeat(4, 1fr); gap:1rem; margin-bottom:1.5rem;">
+                            <div style="background:#ffffff; padding:1rem; border-radius:8px; border:1px solid #e2e8f0; text-align:center;">
+                                <div style="font-size:0.65rem; color:#64748b; text-transform:uppercase; letter-spacing:0.3px; font-weight:600;">Days Present</div>
+                                <div style="font-size:1.5rem; font-weight:700; color:#059669;">1</div>
+                            </div>
+                            <div style="background:#ffffff; padding:1rem; border-radius:8px; border:1px solid #e2e8f0; text-align:center;">
+                                <div style="font-size:0.65rem; color:#64748b; text-transform:uppercase; letter-spacing:0.3px; font-weight:600;">Avg. Hours/Day</div>
+                                <div style="font-size:1.5rem; font-weight:700; color:#1e293b;">0.0</div>
+                            </div>
+                            <div style="background:#ffffff; padding:1rem; border-radius:8px; border:1px solid #e2e8f0; text-align:center;">
+                                <div style="font-size:0.65rem; color:#64748b; text-transform:uppercase; letter-spacing:0.3px; font-weight:600;">Late Marks</div>
+                                <div style="font-size:1.5rem; font-weight:700; color:#dc2626;">1</div>
+                            </div>
+                            <div style="background:#ffffff; padding:1rem; border-radius:8px; border:1px solid #e2e8f0; text-align:center;">
+                                <div style="font-size:0.65rem; color:#64748b; text-transform:uppercase; letter-spacing:0.3px; font-weight:600;">Punctuality</div>
+                                <div style="font-size:1.5rem; font-weight:700; color:#d97706;">0%</div>
+                            </div>
+                        </div>
+
+                        <!-- Team Attendance -->
+                        <div style="background:#ffffff; border-radius:8px; border:1px solid #e2e8f0; overflow:hidden; margin-bottom:1.5rem;">
+                            <div style="background:linear-gradient(135deg, #fce4ec, #f8bbd0); padding:0.4rem 1rem; border-bottom:1px solid #e2e8f0;">
+                                <span style="color:#475569; font-size:0.75rem; font-weight:600;">
+                                    <i class="fas fa-users" style="color:#f15e8c; margin-right:0.4rem;"></i> Team Attendance
+                                </span>
+                            </div>
+                            <div style="padding:1rem;">
+                                <table style="width:100%; border-collapse:collapse; font-size:0.75rem;">
+                                    <thead>
+                                        <tr style="background:#f8fafc;">
+                                            <th style="text-align:left; padding:0.5rem 0.5rem; color:#475569; font-weight:600; border-bottom:2px solid #e2e8f0;">Employee</th>
+                                            <th style="text-align:center; padding:0.5rem 0.5rem; color:#475569; font-weight:600; border-bottom:2px solid #e2e8f0;">Present</th>
+                                            <th style="text-align:center; padding:0.5rem 0.5rem; color:#475569; font-weight:600; border-bottom:2px solid #e2e8f0;">Late</th>
+                                            <th style="text-align:center; padding:0.5rem 0.5rem; color:#475569; font-weight:600; border-bottom:2px solid #e2e8f0;">Absent</th>
+                                            <th style="text-align:center; padding:0.5rem 0.5rem; color:#475569; font-weight:600; border-bottom:2px solid #e2e8f0;">Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr style="border-bottom:1px solid #f1f5f9;">
+                                            <td style="padding:0.5rem 0.5rem; color:#1e293b; font-weight:500;">karan</td>
+                                            <td style="text-align:center; padding:0.5rem 0.5rem; color:#059669;">1</td>
+                                            <td style="text-align:center; padding:0.5rem 0.5rem; color:#dc2626;">1</td>
+                                            <td style="text-align:center; padding:0.5rem 0.5rem; color:#94a3b8;">0</td>
+                                            <td style="text-align:center; padding:0.5rem 0.5rem;"><span style="background:#dcfce7; color:#059669; padding:0.1rem 0.6rem; border-radius:10px; font-size:0.65rem; font-weight:600;">Present</span></td>
+                                        </tr>
+                                        <tr style="border-bottom:1px solid #f1f5f9;">
+                                            <td style="padding:0.5rem 0.5rem; color:#1e293b; font-weight:500;">sneha</td>
+                                            <td style="text-align:center; padding:0.5rem 0.5rem; color:#059669;">1</td>
+                                            <td style="text-align:center; padding:0.5rem 0.5rem; color:#94a3b8;">0</td>
+                                            <td style="text-align:center; padding:0.5rem 0.5rem; color:#94a3b8;">0</td>
+                                            <td style="text-align:center; padding:0.5rem 0.5rem;"><span style="background:#dcfce7; color:#059669; padding:0.1rem 0.6rem; border-radius:10px; font-size:0.65rem; font-weight:600;">Present</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td style="padding:0.5rem 0.5rem; color:#1e293b; font-weight:500;">Rutuja Dange</td>
+                                            <td style="text-align:center; padding:0.5rem 0.5rem; color:#94a3b8;">0</td>
+                                            <td style="text-align:center; padding:0.5rem 0.5rem; color:#94a3b8;">0</td>
+                                            <td style="text-align:center; padding:0.5rem 0.5rem; color:#dc2626;">1</td>
+                                            <td style="text-align:center; padding:0.5rem 0.5rem;"><span style="background:#fee2e2; color:#dc2626; padding:0.1rem 0.6rem; border-radius:10px; font-size:0.65rem; font-weight:600;">Absent</span></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Performance Overview & Work Status Row -->
+                        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:1.5rem; margin-bottom:1.5rem;">
+                            <!-- Performance Overview -->
+                            <div style="background:#ffffff; border-radius:8px; border:1px solid #e2e8f0; overflow:hidden;">
+                                <div style="background:linear-gradient(135deg, #fce4ec, #f8bbd0); padding:0.4rem 1rem; border-bottom:1px solid #e2e8f0;">
+                                    <span style="color:#475569; font-size:0.75rem; font-weight:600;">
+                                        <i class="fas fa-chart-line" style="color:#f15e8c; margin-right:0.4rem;"></i> Performance Overview
+                                    </span>
+                                </div>
+                                <div style="padding:1rem;">
+                                    <p style="font-size:0.8rem; color:#64748b; margin:0;">Your work analytics and productivity metrics</p>
+                                    <div style="margin-top:0.8rem;">
+                                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.4rem;">
+                                            <span style="font-size:0.75rem; color:#64748b;">Attendance Rate</span>
+                                            <span style="font-size:0.75rem; font-weight:600; color:#1e293b;">20%</span>
+                                        </div>
+                                        <div style="width:100%; background:#f1f5f9; border-radius:4px; height:6px;">
+                                            <div style="width:20%; background:linear-gradient(135deg, #f15e8c, #e91e63); border-radius:4px; height:6px;"></div>
+                                        </div>
+                                        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:0.6rem; margin-bottom:0.4rem;">
+                                            <span style="font-size:0.75rem; color:#64748b;">Productivity Score</span>
+                                            <span style="font-size:0.75rem; font-weight:600; color:#1e293b;">65%</span>
+                                        </div>
+                                        <div style="width:100%; background:#f1f5f9; border-radius:4px; height:6px;">
+                                            <div style="width:65%; background:linear-gradient(135deg, #f15e8c, #e91e63); border-radius:4px; height:6px;"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Work Status -->
+                            <div style="background:#ffffff; border-radius:8px; border:1px solid #e2e8f0; overflow:hidden;">
+                                <div style="background:linear-gradient(135deg, #fce4ec, #f8bbd0); padding:0.4rem 1rem; border-bottom:1px solid #e2e8f0;">
+                                    <span style="color:#475569; font-size:0.75rem; font-weight:600;">
+                                        <i class="fas fa-briefcase" style="color:#f15e8c; margin-right:0.4rem;"></i> Work Status
+                                    </span>
+                                </div>
+                                <div style="padding:1rem;">
+                                    <p style="font-size:0.8rem; color:#64748b; margin:0;">Current session details</p>
+                                    <div style="margin-top:0.8rem; display:flex; flex-direction:column; gap:0.5rem;">
+                                        <div style="display:flex; justify-content:space-between; align-items:center; background:#f8fafc; padding:0.3rem 0.6rem; border-radius:4px;">
+                                            <span style="font-size:0.75rem; color:#64748b;">Status</span>
+                                            <span style="font-size:0.75rem; font-weight:600; color:#059669;"><i class="fas fa-circle" style="font-size:0.5rem; margin-right:0.3rem;"></i> Active</span>
+                                        </div>
+                                        <div style="display:flex; justify-content:space-between; align-items:center; background:#f8fafc; padding:0.3rem 0.6rem; border-radius:4px;">
+                                            <span style="font-size:0.75rem; color:#64748b;">Session</span>
+                                            <span style="font-size:0.75rem; font-weight:600; color:#1e293b;">9:00 AM - 6:00 PM</span>
+                                        </div>
+                                        <div style="display:flex; justify-content:space-between; align-items:center; background:#f8fafc; padding:0.3rem 0.6rem; border-radius:4px;">
+                                            <span style="font-size:0.75rem; color:#64748b;">Break</span>
+                                            <span style="font-size:0.75rem; font-weight:600; color:#1e293b;">1:00 PM - 2:00 PM</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Today's Hours & Monthly Attendance Row -->
+                        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:1.5rem; margin-bottom:1.5rem;">
+                            <!-- Today's Hours -->
+                            <div style="background:#ffffff; border-radius:8px; border:1px solid #e2e8f0; overflow:hidden;">
+                                <div style="background:linear-gradient(135deg, #fce4ec, #f8bbd0); padding:0.4rem 1rem; border-bottom:1px solid #e2e8f0;">
+                                    <span style="color:#475569; font-size:0.75rem; font-weight:600;">
+                                        <i class="fas fa-clock" style="color:#f15e8c; margin-right:0.4rem;"></i> Today's Hours
+                                    </span>
+                                </div>
+                                <div style="padding:1rem;">
+                                    <p style="font-size:0.8rem; color:#64748b; margin:0;">Progress towards daily target</p>
+                                    <div style="margin-top:0.8rem;">
+                                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.3rem;">
+                                            <span style="font-size:0.75rem; color:#64748b;">8h 0m / 9h 0m</span>
+                                            <span style="font-size:0.75rem; font-weight:600; color:#1e293b;">89%</span>
+                                        </div>
+                                        <div style="width:100%; background:#f1f5f9; border-radius:4px; height:6px;">
+                                            <div style="width:89%; background:linear-gradient(135deg, #f15e8c, #e91e63); border-radius:4px; height:6px;"></div>
+                                        </div>
+                                        <div style="margin-top:0.6rem; background:#f8fafc; padding:0.4rem 0.6rem; border-radius:4px;">
+                                            <span style="font-size:0.7rem; color:#64748b;">1 General Shift : 9:00 AM - 6:00 PM</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Monthly Attendance -->
+                            <div style="background:#ffffff; border-radius:8px; border:1px solid #e2e8f0; overflow:hidden;">
+                                <div style="background:linear-gradient(135deg, #fce4ec, #f8bbd0); padding:0.4rem 1rem; border-bottom:1px solid #e2e8f0; display:flex; justify-content:space-between; align-items:center;">
+                                    <span style="color:#475569; font-size:0.75rem; font-weight:600;">
+                                        <i class="fas fa-calendar-alt" style="color:#f15e8c; margin-right:0.4rem;"></i> Monthly Attendance
+                                    </span>
+                                    <span style="color:#475569; font-size:0.7rem;">July 2026</span>
+                                </div>
+                                <div style="padding:1rem;">
+                                    <div style="display:grid; grid-template-columns: repeat(7, 1fr); gap:4px; margin-bottom:0.5rem;">
+                                        <span style="font-size:0.5rem; text-align:center; color:#94a3b8; font-weight:600;">S</span>
+                                        <span style="font-size:0.5rem; text-align:center; color:#94a3b8; font-weight:600;">M</span>
+                                        <span style="font-size:0.5rem; text-align:center; color:#94a3b8; font-weight:600;">T</span>
+                                        <span style="font-size:0.5rem; text-align:center; color:#94a3b8; font-weight:600;">W</span>
+                                        <span style="font-size:0.5rem; text-align:center; color:#94a3b8; font-weight:600;">T</span>
+                                        <span style="font-size:0.5rem; text-align:center; color:#94a3b8; font-weight:600;">F</span>
+                                        <span style="font-size:0.5rem; text-align:center; color:#94a3b8; font-weight:600;">S</span>
+                                    </div>
+                                    <div style="display:grid; grid-template-columns: repeat(7, 1fr); gap:4px;">
+                                        <span style="font-size:0.6rem; text-align:center; color:#94a3b8;">28</span>
+                                        <span style="font-size:0.6rem; text-align:center; color:#94a3b8;">29</span>
+                                        <span style="font-size:0.6rem; text-align:center; color:#94a3b8;">30</span>
+                                        <span style="font-size:0.6rem; text-align:center; background:#059669; color:white; border-radius:4px; padding:1px 0; font-weight:600;">1</span>
+                                        <span style="font-size:0.6rem; text-align:center; background:#dc2626; color:white; border-radius:4px; padding:1px 0; font-weight:600;">2</span>
+                                        <span style="font-size:0.6rem; text-align:center; color:#94a3b8;">3</span>
+                                        <span style="font-size:0.6rem; text-align:center; color:#94a3b8;">4</span>
+                                        <span style="font-size:0.6rem; text-align:center; color:#94a3b8;">5</span>
+                                        <span style="font-size:0.6rem; text-align:center; color:#94a3b8;">6</span>
+                                        <span style="font-size:0.6rem; text-align:center; color:#94a3b8;">7</span>
+                                        <span style="font-size:0.6rem; text-align:center; color:#94a3b8;">8</span>
+                                        <span style="font-size:0.6rem; text-align:center; color:#94a3b8;">9</span>
+                                        <span style="font-size:0.6rem; text-align:center; color:#94a3b8;">10</span>
+                                        <span style="font-size:0.6rem; text-align:center; color:#94a3b8;">11</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Mark Attendance -->
+                        <div style="background:#ffffff; border-radius:8px; border:1px solid #e2e8f0; overflow:hidden;">
+                            <div style="background:linear-gradient(135deg, #fce4ec, #f8bbd0); padding:0.4rem 1rem; border-bottom:1px solid #e2e8f0; display:flex; justify-content:space-between; align-items:center;">
+                                <span style="color:#475569; font-size:0.75rem; font-weight:600;">
+                                    <i class="fas fa-check-circle" style="color:#f15e8c; margin-right:0.4rem;"></i> Mark Attendance
+                                </span>
+                                <span style="color:#f15e8c; font-size:0.8rem; font-weight:700;">1</span>
+                            </div>
+                            <div style="padding:1rem;">
+                                <div style="display:flex; gap:0.8rem; align-items:center; flex-wrap:wrap;">
+                                    <button style="background:linear-gradient(135deg, #f15e8c, #e91e63); color:white; border:none; padding:0.3rem 1.5rem; border-radius:6px; font-size:0.75rem; font-weight:600; cursor:pointer;">
+                                        <i class="fas fa-fingerprint"></i> Check In
+                                    </button>
+                                    <button style="background:#e2e8f0; color:#475569; border:none; padding:0.3rem 1.5rem; border-radius:6px; font-size:0.75rem; font-weight:600; cursor:pointer;">
+                                        <i class="fas fa-fingerprint"></i> Check Out
+                                    </button>
+                                    <span style="font-size:0.75rem; color:#64748b; margin-left:auto;">Today: 8h 0m worked</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- LOAN TAB PANE -->
+                <!-- LOAN TAB PANE -->
+                <div class="module-pane" id="loan">
+                    <!-- Header -->
+                    <div style="margin-bottom:1.5rem;">
+                        <h2 style="font-size:1.2rem; font-weight:700; color:#1e293b; margin:0 0 2px 0; display:flex; align-items:center; gap:8px;">
+                            <i class="fas fa-hand-holding-usd" style="color:#f15e8c; font-size:1.1rem;"></i>
+                            Loan Management
+                        </h2>
+                        <p style="color:#64748b; font-size:0.85rem; margin:0;">Comprehensive loan management with application tracking, EMI calculations, and automated deductions.</p>
+                    </div>
+
+                    <!-- Feature Cards Grid -->
+                    <div style="display:grid; grid-template-columns: repeat(4, 1fr); gap:1rem; margin-bottom:2rem;">
+                        <!-- Loan Application -->
+                        <div style="background:#ffffff; padding:1rem; border-radius:8px; border:1px solid #e2e8f0;">
+                            <div style="display:flex; align-items:center; gap:0.5rem; margin-bottom:0.3rem;">
+                                <i class="fas fa-file-invoice" style="color:#f15e8c; font-size:1rem;"></i>
+                                <h4 style="font-size:0.85rem; font-weight:600; color:#1e293b; margin:0;">Loan Application</h4>
+                            </div>
+                            <p style="font-size:0.75rem; color:#64748b; margin:0; line-height:1.4;">Employee loan applications with configurable types, approval workflows, and document attachments.</p>
+                        </div>
+
+                        <!-- EMI Calculation -->
+                        <div style="background:#ffffff; padding:1rem; border-radius:8px; border:1px solid #e2e8f0;">
+                            <div style="display:flex; align-items:center; gap:0.5rem; margin-bottom:0.3rem;">
+                                <i class="fas fa-calculator" style="color:#f15e8c; font-size:1rem;"></i>
+                                <h4 style="font-size:0.85rem; font-weight:600; color:#1e293b; margin:0;">EMI Calculation</h4>
+                            </div>
+                            <p style="font-size:0.75rem; color:#64748b; margin:0; line-height:1.4;">Automated EMI calculations with interest, tenure, and monthly installment management.</p>
+                        </div>
+
+                        <!-- Loan Schedule -->
+                        <div style="background:#ffffff; padding:1rem; border-radius:8px; border:1px solid #e2e8f0;">
+                            <div style="display:flex; align-items:center; gap:0.5rem; margin-bottom:0.3rem;">
+                                <i class="fas fa-calendar-alt" style="color:#f15e8c; font-size:1rem;"></i>
+                                <h4 style="font-size:0.85rem; font-weight:600; color:#1e293b; margin:0;">Loan Schedule</h4>
+                            </div>
+                            <p style="font-size:0.75rem; color:#64748b; margin:0; line-height:1.4;">Detailed repayment schedules showing principal, interest, and outstanding balance tracking.</p>
+                        </div>
+
+                        <!-- Auto Deduction -->
+                        <div style="background:#ffffff; padding:1rem; border-radius:8px; border:1px solid #e2e8f0;">
+                            <div style="display:flex; align-items:center; gap:0.5rem; margin-bottom:0.3rem;">
+                                <i class="fas fa-credit-card" style="color:#f15e8c; font-size:1rem;"></i>
+                                <h4 style="font-size:0.85rem; font-weight:600; color:#1e293b; margin:0;">Auto Deduction</h4>
+                            </div>
+                            <p style="font-size:0.75rem; color:#64748b; margin:0; line-height:1.4;">Seamless integration with payroll for automatic loan installment deductions from salaries.</p>
+                        </div>
+                    </div>
+
+                    <!-- EMI Dashboard -->
+                    <div style="margin-top:0.5rem;">
+                        <!-- Header -->
+                        <div style="margin-bottom:1.5rem;">
+                            <h2 style="font-size:1.2rem; font-weight:700; color:#1e293b; margin:0 0 2px 0; display:flex; align-items:center; gap:8px;">
+                                <i class="fas fa-hand-holding-usd" style="color:#f15e8c; font-size:1.1rem;"></i>
+                                Loan Management
+                            </h2>
+                            <p style="color:#64748b; font-size:0.85rem; margin:0;">Manage employee loans, EMI schedules, and installment tracking.</p>
+                        </div>
+
+                        <!-- Company & Employee Header -->
+                        <div style="background:linear-gradient(135deg, #fce4ec, #f8bbd0); border-radius:8px; padding:1rem 1.5rem; margin-bottom:1.5rem;">
+                            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+                                <div>
+                                    <h3 style="font-size:1rem; font-weight:700; color:#1e293b; margin:0;">TechnoSync Innovations</h3>
+                                    <p style="color:#64748b; font-size:0.8rem; margin:0;">karan</p>
+                                </div>
+                                <span style="background:#ffffff; padding:0.2rem 1rem; border-radius:4px; font-size:0.8rem; font-weight:600; color:#f15e8c; border:1px solid #f8bbd0;">EMI Dashboard & Loan Details</span>
+                            </div>
+                        </div>
+
+                        <!-- Loan Details Cards -->
+                        <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap:1rem; margin-bottom:1.5rem;">
+                            <!-- Card 1: Loan Type & Total Amount -->
+                            <div style="background:#ffffff; border-radius:8px; border:1px solid #e2e8f0; padding:1rem;">
+                                <div style="margin-bottom:0.8rem;">
+                                    <div style="font-size:0.6rem; color:#64748b; text-transform:uppercase; letter-spacing:0.3px; font-weight:600;">Loan Type</div>
+                                    <div style="font-size:0.9rem; font-weight:600; color:#1e293b;">Personal</div>
+                                </div>
+                                <div>
+                                    <div style="font-size:0.6rem; color:#64748b; text-transform:uppercase; letter-spacing:0.3px; font-weight:600;">Total Amount</div>
+                                    <div style="font-size:0.9rem; font-weight:600; color:#1e293b;">&#8377; 50,000.00</div>
+                                </div>
+                            </div>
+
+                            <!-- Card 2: Approved Amount & EMI -->
+                            <div style="background:#ffffff; border-radius:8px; border:1px solid #e2e8f0; padding:1rem;">
+                                <div style="margin-bottom:0.8rem;">
+                                    <div style="font-size:0.6rem; color:#64748b; text-transform:uppercase; letter-spacing:0.3px; font-weight:600;">Approved Amount</div>
+                                    <div style="font-size:0.9rem; font-weight:600; color:#1e293b;">&#8377; 50,000.00</div>
+                                </div>
+                                <div>
+                                    <div style="font-size:0.6rem; color:#64748b; text-transform:uppercase; letter-spacing:0.3px; font-weight:600;">EMI Per Month</div>
+                                    <div style="font-size:0.9rem; font-weight:600; color:#1e293b;">&#8377; 10,000.00</div>
+                                </div>
+                            </div>
+
+                            <!-- Card 3: Installments & Period -->
+                            <div style="background:#ffffff; border-radius:8px; border:1px solid #e2e8f0; padding:1rem;">
+                                <div style="margin-bottom:0.8rem;">
+                                    <div style="font-size:0.6rem; color:#64748b; text-transform:uppercase; letter-spacing:0.3px; font-weight:600;">Installments</div>
+                                    <div style="font-size:0.9rem; font-weight:600; color:#1e293b;">5</div>
+                                </div>
+                                <div>
+                                    <div style="font-size:0.6rem; color:#64748b; text-transform:uppercase; letter-spacing:0.3px; font-weight:600;">Start Period</div>
+                                    <div style="font-size:0.9rem; font-weight:600; color:#1e293b;">7/2026</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Balance & Deducted Row -->
+                        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:1rem; margin-bottom:1.5rem;">
+                            <div style="background:#ffffff; border-radius:8px; border:1px solid #e2e8f0; padding:1rem; text-align:center;">
+                                <div style="font-size:0.6rem; color:#64748b; text-transform:uppercase; letter-spacing:0.3px; font-weight:600;">Balance Amount</div>
+                                <div style="font-size:1.2rem; font-weight:700; color:#dc2626;">&#8377; 50,000.00</div>
+                            </div>
+                            <div style="background:#ffffff; border-radius:8px; border:1px solid #e2e8f0; padding:1rem; text-align:center;">
+                                <div style="font-size:0.6rem; color:#64748b; text-transform:uppercase; letter-spacing:0.3px; font-weight:600;">Deducted / Paid</div>
+                                <div style="font-size:1.2rem; font-weight:700; color:#059669;">0 / 5</div>
+                            </div>
+                        </div>
+
+                        <!-- EMI Stats Buttons - Inline -->
+                        <div style="display:flex; gap:0.8rem; margin-bottom:1.5rem; flex-wrap:wrap;">
+                            <button style="background:linear-gradient(135deg, #f15e8c, #e91e63); color:white; border:none; padding:0.3rem 1.2rem; border-radius:6px; font-size:0.75rem; font-weight:600; cursor:pointer; white-space:nowrap;">5 TOTAL EMI</button>
+                            <button style="background:#e2e8f0; color:#475569; border:none; padding:0.3rem 1.2rem; border-radius:6px; font-size:0.75rem; font-weight:600; cursor:pointer; white-space:nowrap;">0 DEDUCTED</button>
+                            <button style="background:#e2e8f0; color:#475569; border:none; padding:0.3rem 1.2rem; border-radius:6px; font-size:0.75rem; font-weight:600; cursor:pointer; white-space:nowrap;">5 PENDING</button>
+                            <button style="background:linear-gradient(135deg, #f15e8c, #e91e63); color:white; border:none; padding:0.3rem 1.5rem; border-radius:6px; font-size:0.75rem; font-weight:600; cursor:pointer; display:inline-flex; align-items:center; gap:0.4rem; white-space:nowrap;">
+                                <i class="fas fa-eye"></i> View Schedule
+                            </button>
+                            <button style="background:#059669; color:white; border:none; padding:0.3rem 1.5rem; border-radius:6px; font-size:0.75rem; font-weight:600; cursor:pointer; display:inline-flex; align-items:center; gap:0.4rem; white-space:nowrap;">
+                                <i class="fas fa-check"></i> Verify
+                            </button>
+                            <button style="background:#dc2626; color:white; border:none; padding:0.3rem 1.5rem; border-radius:6px; font-size:0.75rem; font-weight:600; cursor:pointer; display:inline-flex; align-items:center; gap:0.4rem; white-space:nowrap;">
+                                <i class="fas fa-times"></i> Cancel
+                            </button>
+                        </div>
+                        <!-- Installment Schedule -->
+                        <div style="background:#ffffff; border-radius:8px; border:1px solid #e2e8f0; overflow:hidden;">
+                            <div style="background:linear-gradient(135deg, #fce4ec, #f8bbd0); padding:0.4rem 1rem; border-bottom:1px solid #e2e8f0;">
+                                <span style="color:#475569; font-size:0.75rem; font-weight:600;">
+                                    <i class="fas fa-calendar-alt" style="color:#f15e8c; margin-right:0.4rem;"></i> Installment Schedule
+                                </span>
+                                <span style="float:right; color:#64748b; font-size:0.7rem;">Click to view deduction details</span>
+                            </div>
+                            <div style="padding:1rem;">
+                                <!-- Installment 1 -->
+                                <div style="display:grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap:1rem; background:#f8fafc; padding:0.8rem 1rem; border-radius:6px; margin-bottom:0.5rem; align-items:center;">
+                                    <div>
+                                        <div style="font-size:0.6rem; color:#64748b; text-transform:uppercase; font-weight:600;"># Installment 1</div>
+                                        <div style="font-size:0.7rem; color:#64748b; margin-top:0.1rem;">Due Date</div>
+                                        <div style="font-size:0.8rem; font-weight:600; color:#1e293b;">01-08-2026</div>
+                                    </div>
+                                    <div>
+                                        <div style="font-size:0.6rem; color:#64748b; text-transform:uppercase; font-weight:600;">Outstanding</div>
+                                        <div style="font-size:0.8rem; font-weight:600; color:#dc2626;">&#8377; 40,000.00</div>
+                                    </div>
+                                    <div>
+                                        <div style="font-size:0.6rem; color:#64748b; text-transform:uppercase; font-weight:600;">EMI Amount</div>
+                                        <div style="font-size:0.8rem; font-weight:600; color:#1e293b;">&#8377; 10,000.00</div>
+                                    </div>
+                                    <div style="text-align:right;">
+                                        <span style="background:#fef3c7; color:#d97706; padding:0.1rem 0.8rem; border-radius:10px; font-size:0.65rem; font-weight:600; display:inline-block;">Pending</span>
+                                    </div>
+                                </div>
+
+                                <!-- Installment 2 -->
+                                <div style="display:grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap:1rem; background:#f8fafc; padding:0.8rem 1rem; border-radius:6px; margin-bottom:0.5rem; align-items:center;">
+                                    <div>
+                                        <div style="font-size:0.6rem; color:#64748b; text-transform:uppercase; font-weight:600;"># Installment 2</div>
+                                        <div style="font-size:0.7rem; color:#64748b; margin-top:0.1rem;">Due Date</div>
+                                        <div style="font-size:0.8rem; font-weight:600; color:#1e293b;">01-09-2026</div>
+                                    </div>
+                                    <div>
+                                        <div style="font-size:0.6rem; color:#64748b; text-transform:uppercase; font-weight:600;">Outstanding</div>
+                                        <div style="font-size:0.8rem; font-weight:600; color:#dc2626;">&#8377; 30,000.00</div>
+                                    </div>
+                                    <div>
+                                        <div style="font-size:0.6rem; color:#64748b; text-transform:uppercase; font-weight:600;">EMI Amount</div>
+                                        <div style="font-size:0.8rem; font-weight:600; color:#1e293b;">&#8377; 10,000.00</div>
+                                    </div>
+                                    <div style="text-align:right;">
+                                        <span style="background:#fef3c7; color:#d97706; padding:0.1rem 0.8rem; border-radius:10px; font-size:0.65rem; font-weight:600; display:inline-block;">Pending</span>
+                                    </div>
+                                </div>
+
+                                <!-- Installment 3 -->
+                                <div style="display:grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap:1rem; background:#f8fafc; padding:0.8rem 1rem; border-radius:6px; margin-bottom:0.5rem; align-items:center;">
+                                    <div>
+                                        <div style="font-size:0.6rem; color:#64748b; text-transform:uppercase; font-weight:600;"># Installment 3</div>
+                                        <div style="font-size:0.7rem; color:#64748b; margin-top:0.1rem;">Due Date</div>
+                                        <div style="font-size:0.8rem; font-weight:600; color:#1e293b;">01-10-2026</div>
+                                    </div>
+                                    <div>
+                                        <div style="font-size:0.6rem; color:#64748b; text-transform:uppercase; font-weight:600;">Outstanding</div>
+                                        <div style="font-size:0.8rem; font-weight:600; color:#dc2626;">&#8377; 20,000.00</div>
+                                    </div>
+                                    <div>
+                                        <div style="font-size:0.6rem; color:#64748b; text-transform:uppercase; font-weight:600;">EMI Amount</div>
+                                        <div style="font-size:0.8rem; font-weight:600; color:#1e293b;">&#8377; 10,000.00</div>
+                                    </div>
+                                    <div style="text-align:right;">
+                                        <span style="background:#fef3c7; color:#d97706; padding:0.1rem 0.8rem; border-radius:10px; font-size:0.65rem; font-weight:600; display:inline-block;">Pending</span>
+                                    </div>
+                                </div>
+
+                                <!-- Installment 4 -->
+                                <div style="display:grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap:1rem; background:#f8fafc; padding:0.8rem 1rem; border-radius:6px; margin-bottom:0.5rem; align-items:center;">
+                                    <div>
+                                        <div style="font-size:0.6rem; color:#64748b; text-transform:uppercase; font-weight:600;"># Installment 4</div>
+                                        <div style="font-size:0.7rem; color:#64748b; margin-top:0.1rem;">Due Date</div>
+                                        <div style="font-size:0.8rem; font-weight:600; color:#1e293b;">01-11-2026</div>
+                                    </div>
+                                    <div>
+                                        <div style="font-size:0.6rem; color:#64748b; text-transform:uppercase; font-weight:600;">Outstanding</div>
+                                        <div style="font-size:0.8rem; font-weight:600; color:#dc2626;">&#8377; 10,000.00</div>
+                                    </div>
+                                    <div>
+                                        <div style="font-size:0.6rem; color:#64748b; text-transform:uppercase; font-weight:600;">EMI Amount</div>
+                                        <div style="font-size:0.8rem; font-weight:600; color:#1e293b;">&#8377; 10,000.00</div>
+                                    </div>
+                                    <div style="text-align:right;">
+                                        <span style="background:#fef3c7; color:#d97706; padding:0.1rem 0.8rem; border-radius:10px; font-size:0.65rem; font-weight:600; display:inline-block;">Pending</span>
+                                    </div>
+                                </div>
+
+                                <!-- Installment 5 -->
+                                <div style="display:grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap:1rem; background:#f8fafc; padding:0.8rem 1rem; border-radius:6px; align-items:center;">
+                                    <div>
+                                        <div style="font-size:0.6rem; color:#64748b; text-transform:uppercase; font-weight:600;"># Installment 5</div>
+                                        <div style="font-size:0.7rem; color:#64748b; margin-top:0.1rem;">Due Date</div>
+                                        <div style="font-size:0.8rem; font-weight:600; color:#1e293b;">01-12-2026</div>
+                                    </div>
+                                    <div>
+                                        <div style="font-size:0.6rem; color:#64748b; text-transform:uppercase; font-weight:600;">Outstanding</div>
+                                        <div style="font-size:0.8rem; font-weight:600; color:#dc2626;">&#8377; 10,000.00</div>
+                                    </div>
+                                    <div>
+                                        <div style="font-size:0.6rem; color:#64748b; text-transform:uppercase; font-weight:600;">EMI Amount</div>
+                                        <div style="font-size:0.8rem; font-weight:600; color:#1e293b;">&#8377; 10,000.00</div>
+                                    </div>
+                                    <div style="text-align:right;">
+                                        <span style="background:#fef3c7; color:#d97706; padding:0.1rem 0.8rem; border-radius:10px; font-size:0.65rem; font-weight:600; display:inline-block;">Pending</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- REPORT TAB PANE -->
+                <div class="module-pane" id="report">
+                    <!-- Header -->
+                    <div style="margin-bottom:1.5rem;">
+                        <h2 style="font-size:1.2rem; font-weight:700; color:#1e293b; margin:0 0 2px 0; display:flex; align-items:center; gap:8px;">
+                            <i class="fas fa-chart-pie" style="color:#f15e8c; font-size:1.1rem;"></i>
+                            Reports & Analytics
+                        </h2>
+                        <p style="color:#64748b; font-size:0.85rem; margin:0;">Comprehensive HR analytics with real-time dashboards, custom reports, and export capabilities.</p>
+                    </div>
+
+                    <!-- Feature Cards Grid -->
+                    <div style="display:grid; grid-template-columns: repeat(5, 1fr); gap:1rem; margin-bottom:2rem;">
+                        <!-- Attendance Reports -->
+                        <div style="background:#ffffff; padding:1rem; border-radius:8px; border:1px solid #e2e8f0;">
+                            <div style="display:flex; align-items:center; gap:0.5rem; margin-bottom:0.3rem;">
+                                <i class="fas fa-clock" style="color:#f15e8c; font-size:1rem;"></i>
+                                <h4 style="font-size:0.85rem; font-weight:600; color:#1e293b; margin:0;">Attendance Reports</h4>
+                            </div>
+                            <p style="font-size:0.75rem; color:#64748b; margin:0; line-height:1.4;">Detailed attendance reports with daily, monthly, and department-wise summaries and trends.</p>
+                        </div>
+
+                        <!-- Payroll Reports -->
+                        <div style="background:#ffffff; padding:1rem; border-radius:8px; border:1px solid #e2e8f0;">
+                            <div style="display:flex; align-items:center; gap:0.5rem; margin-bottom:0.3rem;">
+                                <i class="fas fa-wallet" style="color:#f15e8c; font-size:1rem;"></i>
+                                <h4 style="font-size:0.85rem; font-weight:600; color:#1e293b; margin:0;">Payroll Reports</h4>
+                            </div>
+                            <p style="font-size:0.75rem; color:#64748b; margin:0; line-height:1.4;">Comprehensive payroll reports including salary cost analysis, tax summaries, and compliance reports.</p>
+                        </div>
+
+                        <!-- Leave Reports -->
+                        <div style="background:#ffffff; padding:1rem; border-radius:8px; border:1px solid #e2e8f0;">
+                            <div style="display:flex; align-items:center; gap:0.5rem; margin-bottom:0.3rem;">
+                                <i class="fas fa-file-signature" style="color:#f15e8c; font-size:1rem;"></i>
+                                <h4 style="font-size:0.85rem; font-weight:600; color:#1e293b; margin:0;">Leave Reports</h4>
+                            </div>
+                            <p style="font-size:0.75rem; color:#64748b; margin:0; line-height:1.4;">Leave utilization reports, trends, department summaries, and balance forecasts.</p>
+                        </div>
+
+                        <!-- Employee Reports -->
+                        <div style="background:#ffffff; padding:1rem; border-radius:8px; border:1px solid #e2e8f0;">
+                            <div style="display:flex; align-items:center; gap:0.5rem; margin-bottom:0.3rem;">
+                                <i class="fas fa-users" style="color:#f15e8c; font-size:1rem;"></i>
+                                <h4 style="font-size:0.85rem; font-weight:600; color:#1e293b; margin:0;">Employee Reports</h4>
+                            </div>
+                            <p style="font-size:0.75rem; color:#64748b; margin:0; line-height:1.4;">Headcount analysis, demographics, turnover rates, and attrition trends across departments.</p>
+                        </div>
+
+                        <!-- Custom Reports -->
+                        <div style="background:#ffffff; padding:1rem; border-radius:8px; border:1px solid #e2e8f0;">
+                            <div style="display:flex; align-items:center; gap:0.5rem; margin-bottom:0.3rem;">
+                                <i class="fas fa-file-export" style="color:#f15e8c; font-size:1rem;"></i>
+                                <h4 style="font-size:0.85rem; font-weight:600; color:#1e293b; margin:0;">Custom Reports</h4>
+                            </div>
+                            <p style="font-size:0.75rem; color:#64748b; margin:0; line-height:1.4;">Build custom reports with configurable fields, filters, and export options to PDF, Excel, CSV.</p>
+                        </div>
+                    </div>
+
+                    <!-- Employee Monthly Punch Monitor -->
+                    <div style="margin-top:0.5rem;">
+                        <!-- Header -->
+                        <div style="margin-bottom:1.5rem;">
+                            <h2 style="font-size:1.2rem; font-weight:700; color:#1e293b; margin:0 0 2px 0; display:flex; align-items:center; gap:8px;">
+                                <i class="fas fa-clock" style="color:#f15e8c; font-size:1.1rem;"></i>
+                                Employee Monthly Punch Monitor
+                            </h2>
+                            <p style="color:#64748b; font-size:0.85rem; margin:0;">Track and manage employee attendance records</p>
+                        </div>
+
+                        <!-- Filter Section - Inline -->
+                        <div style="display:flex; align-items:center; gap:2rem; margin-bottom:1.2rem; flex-wrap:wrap;">
+                            <div style="display:flex; align-items:center; gap:0.5rem;">
+                                <span style="font-size:0.7rem; font-weight:600; color:#64748b; text-transform:uppercase; letter-spacing:0.3px;">Month</span>
+                                <select style="font-weight:600; color:#1e293b; font-size:0.9rem; padding:0.2rem 1.8rem 0.2rem 0.6rem; border:1px solid #e2e8f0; border-radius:4px; background:#ffffff; appearance:none; -webkit-appearance:none; background-image:url('data:image/svg+xml;utf8,<svg xmlns=" http: //www.w3.org/2000/svg" width="10" height="6" viewBox="0 0 10 6">
+                                    <path d="M0 0l5 6 5-6z" fill="%2394a3b8" /></svg>'); background-repeat:no-repeat; background-position:right 0.6rem center; cursor:pointer; outline:none; min-width:80px;">
+                                    <option value="Jan">Jan</option>
+                                    <option value="Feb">Feb</option>
+                                    <option value="Mar">Mar</option>
+                                    <option value="Apr">Apr</option>
+                                    <option value="May">May</option>
+                                    <option value="Jun">Jun</option>
+                                    <option value="Jul" selected>Jul</option>
+                                    <option value="Aug">Aug</option>
+                                    <option value="Sep">Sep</option>
+                                    <option value="Oct">Oct</option>
+                                    <option value="Nov">Nov</option>
+                                    <option value="Dec">Dec</option>
+                                </select>
+                            </div>
+                            <div style="display:flex; align-items:center; gap:0.5rem;">
+                                <span style="font-size:0.7rem; font-weight:600; color:#64748b; text-transform:uppercase; letter-spacing:0.3px;">Year</span>
+                                <select style="font-weight:600; color:#1e293b; font-size:0.9rem; padding:0.2rem 1.8rem 0.2rem 0.6rem; border:1px solid #e2e8f0; border-radius:4px; background:#ffffff; appearance:none; -webkit-appearance:none; background-image:url('data:image/svg+xml;utf8,<svg xmlns=" http: //www.w3.org/2000/svg" width="10" height="6" viewBox="0 0 10 6">
+                                    <path d="M0 0l5 6 5-6z" fill="%2394a3b8" /></svg>'); background-repeat:no-repeat; background-position:right 0.6rem center; cursor:pointer; outline:none; min-width:80px;">
+                                    <option value="2024">2024</option>
+                                    <option value="2025">2025</option>
+                                    <option value="2026" selected>2026</option>
+                                    <option value="2027">2027</option>
+                                    <option value="2028">2028</option>
+                                </select>
+                            </div>
+                            <div style="display:flex; align-items:center; gap:0.5rem;">
+                                <span style="font-size:0.7rem; font-weight:600; color:#64748b; text-transform:uppercase; letter-spacing:0.3px;">Company</span>
+                                <span style="font-weight:600; color:#f15e8c; font-size:0.75rem; background:#fce4ec; padding:0.1rem 0.6rem; border-radius:4px; border:1px solid #f8bbd0; display:inline-block;">TechnoSync Innovations</span>
+                            </div>
+                        </div>
+
+                        <!-- Action Buttons - Inline -->
+                        <div style="display:flex; gap:0.8rem; margin-bottom:1.2rem;">
+                            <button style="background:linear-gradient(135deg, #f15e8c, #e91e63); color:white; border:none; padding:0.3rem 1.5rem; border-radius:6px; font-size:0.75rem; font-weight:600; cursor:pointer; display:inline-flex; align-items:center; gap:0.4rem;">
+                                <i class="fas fa-eye"></i> View
+                            </button>
+                            <button style="background:#1e293b; color:white; border:none; padding:0.3rem 1.5rem; border-radius:6px; font-size:0.75rem; font-weight:600; cursor:pointer; display:inline-flex; align-items:center; gap:0.4rem;">
+                                <i class="fas fa-file-export"></i> Export
+                            </button>
+                        </div>
+
+                        <!-- Punch Monitor Table -->
+                        <div style="background:#ffffff; border-radius:8px; border:1px solid #e2e8f0; overflow:hidden;">
+                            <div style="background:linear-gradient(135deg, #fce4ec, #f8bbd0); padding:0.4rem 1rem; border-bottom:1px solid #e2e8f0; display:flex; justify-content:space-between; align-items:center;">
+                                <span style="color:#475569; font-size:0.75rem; font-weight:600;">
+                                    <i class="fas fa-table" style="color:#f15e8c; margin-right:0.4rem;"></i> Monthly Attendance Record
+                                </span>
+                                <span style="color:#64748b; font-size:0.7rem;">July 2026</span>
+                            </div>
+                            <div style="padding:0.8rem; overflow-x:auto;">
+                                <table style="width:100%; border-collapse:collapse; font-size:0.7rem;">
+                                    <thead>
+                                        <tr style="background:#f1f5f9;">
+                                            <th style="text-align:left; padding:0.4rem 0.5rem; color:#475569; font-weight:700; font-size:0.6rem; text-transform:uppercase; letter-spacing:0.3px; border-bottom:2px solid #e2e8f0; white-space:nowrap;">Employee Name</th>
+                                            <th style="text-align:left; padding:0.4rem 0.5rem; color:#475569; font-weight:700; font-size:0.6rem; text-transform:uppercase; letter-spacing:0.3px; border-bottom:2px solid #e2e8f0; white-space:nowrap;">Row Type</th>
+                                            <th style="text-align:center; padding:0.4rem 0.3rem; color:#475569; font-weight:700; font-size:0.6rem; text-transform:uppercase; letter-spacing:0.3px; border-bottom:2px solid #e2e8f0; white-space:nowrap;">1</th>
+                                            <th style="text-align:center; padding:0.4rem 0.3rem; color:#475569; font-weight:700; font-size:0.6rem; text-transform:uppercase; letter-spacing:0.3px; border-bottom:2px solid #e2e8f0; white-space:nowrap;">2</th>
+                                            <th style="text-align:center; padding:0.4rem 0.3rem; color:#475569; font-weight:700; font-size:0.6rem; text-transform:uppercase; letter-spacing:0.3px; border-bottom:2px solid #e2e8f0; white-space:nowrap;">3</th>
+                                            <th style="text-align:center; padding:0.4rem 0.3rem; color:#475569; font-weight:700; font-size:0.6rem; text-transform:uppercase; letter-spacing:0.3px; border-bottom:2px solid #e2e8f0; white-space:nowrap;">4</th>
+                                            <th style="text-align:center; padding:0.4rem 0.3rem; color:#475569; font-weight:700; font-size:0.6rem; text-transform:uppercase; letter-spacing:0.3px; border-bottom:2px solid #e2e8f0; white-space:nowrap;">5</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <!-- Karan - Status Row -->
+                                        <tr style="border-bottom:1px solid #f1f5f9;">
+                                            <td style="padding:0.4rem 0.5rem; color:#1e293b; font-weight:600;">Karan</td>
+                                            <td style="padding:0.4rem 0.5rem; color:#475569; font-weight:500;">Status</td>
+                                            <td style="text-align:center; padding:0.4rem 0.3rem; background:#fef3c7; color:#d97706; font-weight:600;">HD</td>
+                                            <td style="text-align:center; padding:0.4rem 0.3rem; background:#fee2e2; color:#dc2626; font-weight:600;">A</td>
+                                            <td style="text-align:center; padding:0.4rem 0.3rem; background:#fee2e2; color:#dc2626; font-weight:600;">A</td>
+                                            <td style="text-align:center; padding:0.4rem 0.3rem; background:#fee2e2; color:#dc2626; font-weight:600;">A</td>
+                                            <td style="text-align:center; padding:0.4rem 0.3rem; background:#fee2e2; color:#dc2626; font-weight:600;">A</td>
+                                        </tr>
+                                        <!-- Karan - InTime Row -->
+                                        <tr style="border-bottom:1px solid #f1f5f9;">
+                                            <td style="padding:0.4rem 0.5rem; color:#1e293b; font-weight:600;">Karan</td>
+                                            <td style="padding:0.4rem 0.5rem; color:#475569; font-weight:500;">InTime</td>
+                                            <td style="text-align:center; padding:0.4rem 0.3rem; color:#1e293b;">09:18</td>
+                                            <td style="text-align:center; padding:0.4rem 0.3rem; color:#94a3b8;">00:00</td>
+                                            <td style="text-align:center; padding:0.4rem 0.3rem; color:#94a3b8;">00:00</td>
+                                            <td style="text-align:center; padding:0.4rem 0.3rem; color:#94a3b8;">00:00</td>
+                                            <td style="text-align:center; padding:0.4rem 0.3rem; color:#94a3b8;">00:00</td>
+                                        </tr>
+                                        <!-- Karan - OutTime Row -->
+                                        <tr style="border-bottom:1px solid #f1f5f9;">
+                                            <td style="padding:0.4rem 0.5rem; color:#1e293b; font-weight:600;">Karan</td>
+                                            <td style="padding:0.4rem 0.5rem; color:#475569; font-weight:500;">OutTime</td>
+                                            <td style="text-align:center; padding:0.4rem 0.3rem; color:#1e293b;">18:00</td>
+                                            <td style="text-align:center; padding:0.4rem 0.3rem; color:#94a3b8;">00:00</td>
+                                            <td style="text-align:center; padding:0.4rem 0.3rem; color:#94a3b8;">00:00</td>
+                                            <td style="text-align:center; padding:0.4rem 0.3rem; color:#94a3b8;">00:00</td>
+                                            <td style="text-align:center; padding:0.4rem 0.3rem; color:#94a3b8;">00:00</td>
+                                        </tr>
+                                        <!-- Karan - Duration Row -->
+                                        <tr style="border-bottom:1px solid #f1f5f9;">
+                                            <td style="padding:0.4rem 0.5rem; color:#1e293b; font-weight:600;">Karan</td>
+                                            <td style="padding:0.4rem 0.5rem; color:#475569; font-weight:500;">Duration</td>
+                                            <td style="text-align:center; padding:0.4rem 0.3rem; color:#1e293b;">08:42</td>
+                                            <td style="text-align:center; padding:0.4rem 0.3rem; color:#94a3b8;">00:00</td>
+                                            <td style="text-align:center; padding:0.4rem 0.3rem; color:#94a3b8;">00:00</td>
+                                            <td style="text-align:center; padding:0.4rem 0.3rem; color:#94a3b8;">00:00</td>
+                                            <td style="text-align:center; padding:0.4rem 0.3rem; color:#94a3b8;">00:00</td>
+                                        </tr>
+                                        <!-- Karan - LateBy Row -->
+                                        <tr style="border-bottom:1px solid #f1f5f9;">
+                                            <td style="padding:0.4rem 0.5rem; color:#1e293b; font-weight:600;">Karan</td>
+                                            <td style="padding:0.4rem 0.5rem; color:#475569; font-weight:500;">LateBy</td>
+                                            <td style="text-align:center; padding:0.4rem 0.3rem; color:#dc2626; font-weight:600;">00:18</td>
+                                            <td style="text-align:center; padding:0.4rem 0.3rem; color:#94a3b8;">00:00</td>
+                                            <td style="text-align:center; padding:0.4rem 0.3rem; color:#94a3b8;">00:00</td>
+                                            <td style="text-align:center; padding:0.4rem 0.3rem; color:#94a3b8;">00:00</td>
+                                            <td style="text-align:center; padding:0.4rem 0.3rem; color:#94a3b8;">00:00</td>
+                                        </tr>
+                                        <!-- Karan - EarlyBy Row -->
+                                        <tr style="border-bottom:1px solid #f1f5f9;">
+                                            <td style="padding:0.4rem 0.5rem; color:#1e293b; font-weight:600;">Karan</td>
+                                            <td style="padding:0.4rem 0.5rem; color:#475569; font-weight:500;">EarlyBy</td>
+                                            <td style="text-align:center; padding:0.4rem 0.3rem; color:#d97706; font-weight:600;">00:18</td>
+                                            <td style="text-align:center; padding:0.4rem 0.3rem; color:#94a3b8;">00:00</td>
+                                            <td style="text-align:center; padding:0.4rem 0.3rem; color:#94a3b8;">00:00</td>
+                                            <td style="text-align:center; padding:0.4rem 0.3rem; color:#94a3b8;">00:00</td>
+                                            <td style="text-align:center; padding:0.4rem 0.3rem; color:#94a3b8;">00:00</td>
+                                        </tr>
+                                        <!-- Karan - OT Row -->
+                                        <tr>
+                                            <td style="padding:0.4rem 0.5rem; color:#1e293b; font-weight:600;">Karan</td>
+                                            <td style="padding:0.4rem 0.5rem; color:#475569; font-weight:500;">OT</td>
+                                            <td style="text-align:center; padding:0.4rem 0.3rem; color:#94a3b8;">00:00</td>
+                                            <td style="text-align:center; padding:0.4rem 0.3rem; color:#94a3b8;">00:00</td>
+                                            <td style="text-align:center; padding:0.4rem 0.3rem; color:#94a3b8;">00:00</td>
+                                            <td style="text-align:center; padding:0.4rem 0.3rem; color:#94a3b8;">00:00</td>
+                                            <td style="text-align:center; padding:0.4rem 0.3rem; color:#94a3b8;">00:00</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MASTER TAB PANE -->
+                <!-- MASTER DATA MANAGEMENT -->
+                <div class="module-pane" id="master">
+                    <!-- Header -->
+                    <div style="margin-bottom:1rem;">
+                        <h2 style="font-size:1.1rem; font-weight:700; color:#1e293b; margin:0 0 2px 0; display:flex; align-items:center; gap:6px;">
+                            <i class="fas fa-database" style="color:#f15e8c; font-size:1rem;"></i>
+                            Master Data Management
+                        </h2>
+                        <p style="color:#64748b; font-size:0.8rem; margin:0;">Centralized configuration for all HR master data including departments, designations, and system settings.</p>
+                    </div>
+
+                    <!-- Feature Cards Grid - Responsive -->
+                    <div style="display:grid; grid-template-columns: repeat(4, 1fr); gap:0.8rem; margin-bottom:1.5rem;" class="master-features-grid">
+                        <!-- Department Management -->
+                        <div style="background:#ffffff; padding:0.8rem; border-radius:8px; border:1px solid #e2e8f0;" class="master-feature-card">
+                            <div style="display:flex; align-items:center; gap:0.4rem; margin-bottom:0.2rem;">
+                                <i class="fas fa-building" style="color:#f15e8c; font-size:0.9rem;"></i>
+                                <h4 style="font-size:0.8rem; font-weight:600; color:#1e293b; margin:0;">Department Management</h4>
+                            </div>
+                            <p style="font-size:0.7rem; color:#64748b; margin:0; line-height:1.3;">Configure departments, sub-departments, cost centers, and organizational hierarchies.</p>
+                        </div>
+
+                        <!-- Designation Management -->
+                        <div style="background:#ffffff; padding:0.8rem; border-radius:8px; border:1px solid #e2e8f0;" class="master-feature-card">
+                            <div style="display:flex; align-items:center; gap:0.4rem; margin-bottom:0.2rem;">
+                                <i class="fas fa-briefcase" style="color:#f15e8c; font-size:0.9rem;"></i>
+                                <h4 style="font-size:0.8rem; font-weight:600; color:#1e293b; margin:0;">Designation Management</h4>
+                            </div>
+                            <p style="font-size:0.7rem; color:#64748b; margin:0; line-height:1.3;">Manage job titles, roles, grades, levels, and career progression pathways.</p>
+                        </div>
+
+                        <!-- Leave Settings -->
+                        <div style="background:#ffffff; padding:0.8rem; border-radius:8px; border:1px solid #e2e8f0;" class="master-feature-card">
+                            <div style="display:flex; align-items:center; gap:0.4rem; margin-bottom:0.2rem;">
+                                <i class="fas fa-cog" style="color:#f15e8c; font-size:0.9rem;"></i>
+                                <h4 style="font-size:0.8rem; font-weight:600; color:#1e293b; margin:0;">Leave Settings</h4>
+                            </div>
+                            <p style="font-size:0.7rem; color:#64748b; margin:0; line-height:1.3;">Configure leave policies, eligibility rules, accrual settings, and approval workflows.</p>
+                        </div>
+
+                        <!-- Payroll Settings -->
+                        <div style="background:#ffffff; padding:0.8rem; border-radius:8px; border:1px solid #e2e8f0;" class="master-feature-card">
+                            <div style="display:flex; align-items:center; gap:0.4rem; margin-bottom:0.2rem;">
+                                <i class="fas fa-sliders-h" style="color:#f15e8c; font-size:0.9rem;"></i>
+                                <h4 style="font-size:0.8rem; font-weight:600; color:#1e293b; margin:0;">Payroll Settings</h4>
+                            </div>
+                            <p style="font-size:0.7rem; color:#64748b; margin:0; line-height:1.3;">Configure salary components, deduction rules, statutory compliance parameters, and calculation logic.</p>
+                        </div>
+                    </div>
+
+                    <!-- Company Management -->
+                    <div style="margin-top:0.3rem;">
+                        <!-- Header -->
+                        <div style="margin-bottom:1rem;">
+                            <h2 style="font-size:1.1rem; font-weight:700; color:#1e293b; margin:0 0 2px 0; display:flex; align-items:center; gap:6px;">
+                                <i class="fas fa-building" style="color:#f15e8c; font-size:1rem;"></i>
+                                Company
+                            </h2>
+                            <p style="color:#64748b; font-size:0.8rem; margin:0;">Manage company details, configurations, and master data.</p>
+                        </div>
+
+                        <!-- Company Form - Responsive with reduced padding -->
+                        <div style="background:#ffffff; border-radius:8px; border:1px solid #e2e8f0; overflow:hidden; margin-bottom:1rem;">
+                            <div style="background:linear-gradient(135deg, #fce4ec, #f8bbd0); padding:0.3rem 0.8rem; border-bottom:1px solid #e2e8f0; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.2rem;">
+                                <span style="color:#475569; font-size:0.7rem; font-weight:600;">
+                                    <i class="fas fa-building" style="color:#f15e8c; margin-right:0.3rem;"></i> Basic Information
+                                </span>
+                                <span style="color:#64748b; font-size:0.65rem;">Company primary details</span>
+                            </div>
+                            <div style="padding:0.8rem;" class="company-form-container">
+                                <!-- Form Fields - Responsive Grid -->
+                                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:0.8rem;" class="company-form-grid">
+                                    <!-- Left Column -->
+                                    <div class="form-left-col">
+                                        <!-- Company Code -->
+                                        <div style="margin-bottom:0.6rem;">
+                                            <label style="font-size:0.65rem; font-weight:600; color:#64748b; text-transform:uppercase; letter-spacing:0.3px; display:block; margin-bottom:0.15rem;">Company Code</label>
+                                            <input type="text" value="TSI001" style="width:100%; padding:0.3rem 0.5rem; border:1px solid #e2e8f0; border-radius:4px; font-size:0.75rem; color:#1e293b; background:#f8fafc; outline:none; box-sizing:border-box;">
+                                        </div>
+                                        <!-- Company Name -->
+                                        <div style="margin-bottom:0.6rem;">
+                                            <label style="font-size:0.65rem; font-weight:600; color:#64748b; text-transform:uppercase; letter-spacing:0.3px; display:block; margin-bottom:0.15rem;">Company Name</label>
+                                            <input type="text" value="TechnoSync Innovations" style="width:100%; padding:0.3rem 0.5rem; border:1px solid #e2e8f0; border-radius:4px; font-size:0.75rem; color:#1e293b; outline:none; box-sizing:border-box;">
+                                        </div>
+                                        <!-- Address Line 1 -->
+                                        <div style="margin-bottom:0.6rem;">
+                                            <label style="font-size:0.65rem; font-weight:600; color:#64748b; text-transform:uppercase; letter-spacing:0.3px; display:block; margin-bottom:0.15rem;">Address Line 1</label>
+                                            <input type="text" value="123 Business Park" style="width:100%; padding:0.3rem 0.5rem; border:1px solid #e2e8f0; border-radius:4px; font-size:0.75rem; color:#1e293b; outline:none; box-sizing:border-box;">
+                                        </div>
+                                        <!-- Address Line 2 -->
+                                        <div style="margin-bottom:0.6rem;">
+                                            <label style="font-size:0.65rem; font-weight:600; color:#64748b; text-transform:uppercase; letter-spacing:0.3px; display:block; margin-bottom:0.15rem;">Address Line 2</label>
+                                            <input type="text" placeholder="Address (Optional)" style="width:100%; padding:0.3rem 0.5rem; border:1px solid #e2e8f0; border-radius:4px; font-size:0.75rem; color:#94a3b8; outline:none; box-sizing:border-box;">
+                                        </div>
+                                        <!-- City -->
+                                        <div style="margin-bottom:0.6rem;">
+                                            <label style="font-size:0.65rem; font-weight:600; color:#64748b; text-transform:uppercase; letter-spacing:0.3px; display:block; margin-bottom:0.15rem;">City</label>
+                                            <input type="text" value="Mumbai" style="width:100%; padding:0.3rem 0.5rem; border:1px solid #e2e8f0; border-radius:4px; font-size:0.75rem; color:#1e293b; outline:none; box-sizing:border-box;">
+                                        </div>
+                                    </div>
+
+                                    <!-- Right Column -->
+                                    <div class="form-right-col">
+                                        <!-- Country -->
+                                        <div style="margin-bottom:0.6rem;">
+                                            <label style="font-size:0.65rem; font-weight:600; color:#64748b; text-transform:uppercase; letter-spacing:0.3px; display:block; margin-bottom:0.15rem;">Country</label>
+                                            <select style="width:100%; padding:0.3rem 0.5rem; border:1px solid #e2e8f0; border-radius:4px; font-size:0.75rem; color:#1e293b; background:#ffffff; outline:none; box-sizing:border-box; appearance:auto;">
+                                                <option value="India" selected>India</option>
+                                                <option value="USA">USA</option>
+                                                <option value="UK">UK</option>
+                                                <option value="Canada">Canada</option>
+                                                <option value="Australia">Australia</option>
+                                            </select>
+                                        </div>
+                                        <!-- State -->
+                                        <div style="margin-bottom:0.6rem;">
+                                            <label style="font-size:0.65rem; font-weight:600; color:#64748b; text-transform:uppercase; letter-spacing:0.3px; display:block; margin-bottom:0.15rem;">State</label>
+                                            <select style="width:100%; padding:0.3rem 0.5rem; border:1px solid #e2e8f0; border-radius:4px; font-size:0.75rem; color:#1e293b; background:#ffffff; outline:none; box-sizing:border-box; appearance:auto;">
+                                                <option value="Maharashtra" selected>Maharashtra</option>
+                                                <option value="Gujarat">Gujarat</option>
+                                                <option value="Karnataka">Karnataka</option>
+                                                <option value="Tamil Nadu">Tamil Nadu</option>
+                                                <option value="Delhi">Delhi</option>
+                                            </select>
+                                        </div>
+                                        <!-- Pincode -->
+                                        <div style="margin-bottom:0.6rem;">
+                                            <label style="font-size:0.65rem; font-weight:600; color:#64748b; text-transform:uppercase; letter-spacing:0.3px; display:block; margin-bottom:0.15rem;">Pincode</label>
+                                            <input type="text" value="400001" style="width:100%; padding:0.3rem 0.5rem; border:1px solid #e2e8f0; border-radius:4px; font-size:0.75rem; color:#1e293b; outline:none; box-sizing:border-box;">
+                                        </div>
+                                        <!-- Status -->
+                                        <div style="margin-bottom:0.6rem;">
+                                            <label style="font-size:0.65rem; font-weight:600; color:#64748b; text-transform:uppercase; letter-spacing:0.3px; display:block; margin-bottom:0.15rem;">Status</label>
+                                            <div style="display:flex; align-items:center; gap:0.4rem; padding:0.2rem 0.5rem; background:#dcfce7; border-radius:4px; border:1px solid #86efac; box-sizing:border-box;">
+                                                <span style="display:inline-block; width:6px; height:6px; background:#059669; border-radius:50%; flex-shrink:0;"></span>
+                                                <span style="font-size:0.75rem; font-weight:600; color:#059669;">Active</span>
+                                            </div>
+                                        </div>
+                                        <!-- Last Updated -->
+                                        <div>
+                                            <label style="font-size:0.65rem; font-weight:600; color:#64748b; text-transform:uppercase; letter-spacing:0.3px; display:block; margin-bottom:0.15rem;">Last Updated</label>
+                                            <div style="font-size:0.75rem; color:#64748b; padding:0.25rem 0.5rem; background:#f8fafc; border-radius:4px; border:1px solid #e2e8f0; box-sizing:border-box;">
+                                                3/24/2026 11:04:39 AM
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Action Buttons - Responsive -->
+                                <div style="display:flex; gap:0.4rem; flex-wrap:wrap; margin-top:1rem; padding-top:0.8rem; border-top:1px solid #e2e8f0;" class="form-action-buttons">
+                                    <button style="background:linear-gradient(135deg, #f15e8c, #e91e63); color:white; border:none; padding:0.25rem 0.8rem; border-radius:4px; font-size:0.7rem; font-weight:600; cursor:pointer; display:inline-flex; align-items:center; gap:0.25rem; white-space:nowrap;">
+                                        <i class="fas fa-list" style="font-size:0.6rem;"></i> Show List
+                                    </button>
+                                    <button style="background:#1e293b; color:white; border:none; padding:0.25rem 0.8rem; border-radius:4px; font-size:0.7rem; font-weight:600; cursor:pointer; display:inline-flex; align-items:center; gap:0.25rem; white-space:nowrap;">
+                                        <i class="fas fa-plus" style="font-size:0.6rem;"></i> Add New
+                                    </button>
+                                    <button style="background:#059669; color:white; border:none; padding:0.25rem 0.8rem; border-radius:4px; font-size:0.7rem; font-weight:600; cursor:pointer; display:inline-flex; align-items:center; gap:0.25rem; white-space:nowrap;">
+                                        <i class="fas fa-save" style="font-size:0.6rem;"></i> Save
+                                    </button>
+                                    <button style="background:#dc2626; color:white; border:none; padding:0.25rem 0.8rem; border-radius:4px; font-size:0.7rem; font-weight:600; cursor:pointer; display:inline-flex; align-items:center; gap:0.25rem; white-space:nowrap;">
+                                        <i class="fas fa-trash" style="font-size:0.6rem;"></i> Delete
+                                    </button>
+                                    <button style="background:#e2e8f0; color:#475569; border:none; padding:0.25rem 0.8rem; border-radius:4px; font-size:0.7rem; font-weight:600; cursor:pointer; display:inline-flex; align-items:center; gap:0.25rem; white-space:nowrap;">
+                                        <i class="fas fa-undo" style="font-size:0.6rem;"></i> Reset
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- ADMIN DASHBOARD TAB PANE -->
+                <div class="module-pane active" id="admin-dashboard">
+                    <div class="pane-header">
+                        <h2><i class="fas fa-chart-line"></i> Admin Dashboard</h2>
+                        <p>Attendance & Employee Management overview with real-time statistics and company insights.</p>
+                    </div>
+
+                    <!-- Quick Stats Cards -->
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-3">
+                            <div class="feature-item-card" style="background: linear-gradient(135deg, #f8fafc 0%, #ffffff 100%);">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <span style="font-size:0.85rem; color:var(--text-muted);">Total Companies</span>
+                                        <h3 class="mb-0" style="font-weight:800;">7</h3>
+                                    </div>
+                                    <i class="fas fa-building" style="font-size:2rem; color:var(--secondary-color); opacity:0.6;"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="feature-item-card" style="background: linear-gradient(135deg, #f8fafc 0%, #ffffff 100%);">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <span style="font-size:0.85rem; color:var(--text-muted);">Total Employees</span>
+                                        <h3 class="mb-0" style="font-weight:800;">4</h3>
+                                    </div>
+                                    <i class="fas fa-users" style="font-size:2rem; color:var(--accent-color); opacity:0.6;"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="feature-item-card" style="background: linear-gradient(135deg, #f8fafc 0%, #ffffff 100%);">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <span style="font-size:0.85rem; color:var(--text-muted);">Today's Present</span>
+                                        <h3 class="mb-0" style="font-weight:800;">0</h3>
+                                    </div>
+                                    <i class="fas fa-clock" style="font-size:2rem; color:#10b981; opacity:0.6;"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="feature-item-card" style="background: linear-gradient(135deg, #f8fafc 0%, #ffffff 100%);">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <span style="font-size:0.85rem; color:var(--text-muted);">Welcome</span>
+                                        <h3 class="mb-0" style="font-weight:800; font-size:1.1rem;">Admin</h3>
+                                    </div>
+                                    <i class="fas fa-user-shield" style="font-size:2rem; color:var(--primary-color); opacity:0.6;"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Attendance & Analytics Tabs -->
+                    <div class="feature-item-card mb-3" style="background:#fafbfc; border:1px solid #eef2f6;">
+                        <div class="d-flex gap-3 p-2">
+                            <button class="btn btn-sm" style="background:var(--secondary-color); color:white; border-radius:20px; padding:0.4rem 1.2rem; border:none;">Employees</button>
+                            <button class="btn btn-sm" style="background:transparent; color:var(--text-muted); border-radius:20px; padding:0.4rem 1.2rem; border:none;">Analytics</button>
+                        </div>
+                    </div>
+
+                    <!-- Company Header -->
+                    <div class="feature-item-card mb-3" style="background:var(--gradient-primary); color:white; border:none;">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span style="font-weight:700; font-size:1.1rem;"><i class="fas fa-building me-2"></i>TechnoSync Innovations</span>
+                            <span><i class="far fa-calendar-alt me-1"></i>01-07-2026 � Wednesday</span>
+                        </div>
+                    </div>
+
+                    <!-- Present & Absent Today -->
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <div class="feature-item-card" style="border-left:4px solid #10b981;">
+                                <h5><i class="fas fa-check-circle text-success me-2"></i>Present Today</h5>
+                                <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:0.5rem;">Employee � Check-In � Check-Out</p>
+                                <div style="background:#fafbfc; border-radius:8px; padding:1rem; text-align:center; color:var(--text-muted);">
+                                    <i class="fas fa-user-slash" style="font-size:1.5rem; display:block; margin-bottom:0.3rem;"></i>
+                                    No present employees
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="feature-item-card" style="border-left:4px solid #ef4444;">
+                                <h5><i class="fas fa-user-slash text-danger me-2"></i>Absent Today</h5>
+                                <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:0.5rem;">Employee � Status</p>
+                                <div style="display:flex; flex-direction:column; gap:0.4rem;">
+                                    <div style="background:#fafbfc; border-radius:8px; padding:0.6rem 1rem; display:flex; justify-content:space-between; align-items:center;">
+                                        <span><span style="font-weight:700; background:var(--secondary-color); color:white; border-radius:50%; width:28px; height:28px; display:inline-flex; align-items:center; justify-content:center; font-size:0.7rem;">BH</span> BHAVIK PATEL</span>
+                                        <span class="status-badge badge-danger">Absent</span>
+                                    </div>
+                                    <div style="background:#fafbfc; border-radius:8px; padding:0.6rem 1rem; display:flex; justify-content:space-between; align-items:center;">
+                                        <span><span style="font-weight:700; background:#3b82f6; color:white; border-radius:50%; width:28px; height:28px; display:inline-flex; align-items:center; justify-content:center; font-size:0.7rem;">KA</span> Karan</span>
+                                        <span class="status-badge badge-danger">Absent</span>
+                                    </div>
+                                    <div style="background:#fafbfc; border-radius:8px; padding:0.6rem 1rem; display:flex; justify-content:space-between; align-items:center;">
+                                        <span><span style="font-weight:700; background:#8b5cf6; color:white; border-radius:50%; width:28px; height:28px; display:inline-flex; align-items:center; justify-content:center; font-size:0.7rem;">KA</span> Karanvir</span>
+                                        <span class="status-badge badge-danger">Absent</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- EMPLOYEE DASHBOARD TAB PANE -->
+                <div class="module-pane" id="employee-dashboard">
+                    <div class="pane-header">
+                        <h2><i class="fas fa-user-circle"></i> Employee Dashboard</h2>
+                        <p>Personal workspace with attendance tracking, performance metrics, and team updates.</p>
+                    </div>
+
+                    <!-- Welcome Section -->
+                    <div class="feature-item-card mb-3" style="background:var(--gradient-accent-light); border:1px solid rgba(241,94,140,0.12);">
+                        <div class="d-flex flex-wrap justify-content-between align-items-center">
+                            <div>
+                                <h3 style="font-weight:800; color:var(--primary-color); margin-bottom:0.2rem;">Good Morning, karan</h3>
+                                <span style="color:var(--text-muted); font-size:0.9rem;"><i class="far fa-calendar-alt me-1"></i>Wednesday, July 01 � 09:22:59 AM</span>
+                                <p style="color:var(--text-muted); font-size:0.9rem; margin-top:0.3rem; max-width:400px;">Welcome to your professional workspace. Stay productive and manage your attendance efficiently.</p>
+                            </div>
+                            <div>
+                                <button class="mock-action-btn" onclick="triggerToast('Attendance marked successfully!')" style="padding:0.5rem 1.2rem; border-radius:100px;">
+                                    <i class="fas fa-fingerprint me-1"></i> Mark Attendance
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Stats Cards -->
+                    <div class="row g-3 mb-3">
+                        <div class="col-3">
+                            <div class="feature-item-card text-center" style="padding:0.8rem;">
+                                <div style="font-size:0.7rem; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.5px;">Days Present</div>
+                                <h4 style="font-weight:800; margin:0.1rem 0;">0</h4>
+                            </div>
+                        </div>
+                        <div class="col-3">
+                            <div class="feature-item-card text-center" style="padding:0.8rem;">
+                                <div style="font-size:0.7rem; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.5px;">Avg. Hours/Day</div>
+                                <h4 style="font-weight:800; margin:0.1rem 0;">0.0</h4>
+                            </div>
+                        </div>
+                        <div class="col-3">
+                            <div class="feature-item-card text-center" style="padding:0.8rem;">
+                                <div style="font-size:0.7rem; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.5px;">Late Marks</div>
+                                <h4 style="font-weight:800; margin:0.1rem 0;">0</h4>
+                            </div>
+                        </div>
+                        <div class="col-3">
+                            <div class="feature-item-card text-center" style="padding:0.8rem;">
+                                <div style="font-size:0.7rem; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.5px;">Punctuality</div>
+                                <h4 style="font-weight:800; margin:0.1rem 0; color:#10b981;">100%</h4>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Team & Announcements -->
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <div class="feature-item-card">
+                                <h6><i class="fas fa-users text-primary me-2"></i>Team Attendance</h6>
+                                <div style="display:flex; gap:1rem; flex-wrap:wrap;">
+                                    <span><span class="status-badge badge-success">?</span> 5 Present</span>
+                                    <span><span class="status-badge badge-warning">?</span> 2 Late</span>
+                                    <span><span class="status-badge badge-danger">?</span> 1 Absent</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="feature-item-card">
+                                <h6><i class="fas fa-bullhorn text-warning me-2"></i>Announcements</h6>
+                                <p style="font-size:0.85rem; color:var(--text-muted); margin:0;">?? Company holiday on 15th July. Please plan accordingly.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Today's Status & Performance Overview -->
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <div class="feature-item-card text-center" style="background:linear-gradient(135deg, #f0fdf4, #dcfce7); border-color:#86efac;">
+                                <i class="fas fa-play-circle" style="font-size:1.5rem; color:#22c55e;"></i>
+                                <h6 style="font-weight:700; margin:0.2rem 0;">Ready to Start</h6>
+                                <span style="font-size:0.8rem; color:var(--text-muted);">Status: Active</span>
+                            </div>
+                        </div>
+                        <div class="col-md-8">
+                            <div class="feature-item-card">
+                                <h6><i class="fas fa-chart-line text-success me-2"></i>Performance Overview</h6>
+                                <p style="font-size:0.85rem; color:var(--text-muted);">Your work analytics and productivity metrics</p>
+                                <div style="display:flex; gap:1.5rem; flex-wrap:wrap; font-size:0.85rem;">
+                                    <span><span style="font-weight:700;">92%</span> Task Completion</span>
+                                    <span><span style="font-weight:700;">8.5h</span> Avg. Workday</span>
+                                    <span><span style="font-weight:700;">4.8</span> Rating</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bottom Navigation (Mobile style) -->
+                    <div class="mt-3" style="display:flex; gap:1.5rem; justify-content:center; padding:0.8rem; background:#fafbfc; border-radius:50px; border:1px solid #eef2f6;">
+                        <span style="font-weight:600; color:var(--secondary-color);"><i class="fas fa-home me-1"></i>Home</span>
+                        <span style="font-weight:500; color:var(--text-muted);"><i class="fas fa-fingerprint me-1"></i>Punch</span>
+                        <span style="font-weight:500; color:var(--text-muted);"><i class="fas fa-history me-1"></i>History</span>
+                        <span style="font-weight:500; color:var(--text-muted);"><i class="fas fa-user me-1"></i>Profile</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SEARCH RESULTS PANE -->
+            <div class="canvas-display search-results-pane" id="searchResultsDisplay">
+                <div class="pane-header">
+                    <h2><i class="fas fa-search"></i> Search Results</h2>
+                    <p id="searchSummaryText">Found 0 features matching your query.</p>
+                </div>
+                <div class="features-grid-list" id="searchResultsGrid">
+                    <!-- Javascript will inject cards here -->
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Integration Synergy Flow Section -->
+        <section class="synergy-section">
+            <div class="synergy-header">
+                <h2>Cross-Module Integration Workflows</h2>
+                <p>Techno HRMS modules talk to each other in real-time, automating data transitions from attendance through payroll and beyond.</p>
+            </div>
+            <div class="flow-diagram">
+                <div class="flow-node">
+                    <div class="mv-icon"><i class="fas fa-fingerprint"></i></div>
+                    <h4>1. Attendance</h4>
+                    <p>Record daily check-ins, leaves, and overtime hours for each employee.</p>
+                </div>
+                <div class="flow-connector"></div>
+                <div class="flow-node">
+                    <div class="mv-icon"><i class="fas fa-money-bill-wave"></i></div>
+                    <h4>2. Payroll</h4>
+                    <p>Calculate salaries with attendance, leave, and loan deductions integrated.</p>
+                </div>
+                <div class="flow-connector"></div>
+                <div class="flow-node">
+                    <div class="mv-icon"><i class="fas fa-file-alt"></i></div>
+                    <h4>3. Reporting</h4>
+                    <p>Generate comprehensive reports with data from all modules.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Complete Ecosystem Matrix -->
+        <section class="matrix-section">
+            <div class="matrix-header">
+                <h2>HRMS Ecosystem Compatibility Matrix</h2>
+            </div>
+            <div class="matrix-table-wrapper">
+                <table class="matrix-table">
+                    <thead>
+                        <tr>
+                            <th>Module Title</th>
+                            <th>Critical Functionalities Included</th>
+                            <th>Integration Support</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Attendance</strong></td>
+                            <td>Check-in/out, shift management, leave tracking, OT</td>
+                            <td><span class="check-ready"><i class="fas fa-check-circle"></i> Payroll</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Payroll</strong></td>
+                            <td>Salary calculation, tax, payslip, statutory compliance</td>
+                            <td><span class="check-ready"><i class="fas fa-check-circle"></i> Attendance, Loan, Employee</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Employee</strong></td>
+                            <td>Profiles, onboarding, documents, skills,Requests, exit management</td>
+                            <td><span class="check-ready"><i class="fas fa-check-circle"></i> All Modules</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Loan</strong></td>
+                            <td>Applications, EMI, schedules, auto deductions</td>
+                            <td><span class="check-ready"><i class="fas fa-check-circle"></i> Payroll, Employee</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Report</strong></td>
+                            <td>Attendance, payroll, leave, employee analytics</td>
+                            <td><span class="check-ready"><i class="fas fa-check-circle"></i> All Modules</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Master</strong></td>
+                            <td>Departments, designations, settings, configurations</td>
+                            <td><span class="check-ready"><i class="fas fa-check-circle"></i> All Modules</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Final Call to Action Section -->
+        <div class="cta-module">
+            <h2>Ready to Transform Your HR Operations?</h2>
+            <p>Upgrade to a complete HRMS ecosystem. Start your 14-day trial for Techno HRMS, or schedule a customized live demo with our specialists today.</p>
+            <div class="cta-buttons-row">
+                <button class="btn-cta-primary"
+                        onclick="window.location.href='@Url.Action("Register", "Home")'">
+                    Start Free Trial <i class="fas fa-arrow-right"></i>
+                </button>
+                <button class="btn-cta-outline-light"
+                        onclick="window.location.href='@Url.Action("ContactUs", "Web")'">
+                    Schedule Demo <i class="fas fa-phone"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Toast alerts wrapper -->
+<div class="toast-overlay" id="toastContainer"></div>
+
+<!-- FOOTER INJECTION -->
+<partial name="_footer" model="Model" />
+
+<!-- JS FOR INTERACTION & ADVANCED SEARCHING -->
+<script>
+    // Tab Swapping Script
+    function switchTab(tabId) {
+        // Clear any search filters when switching tabs manually
+        const searchInput = document.getElementById('featureSearch');
+        if (searchInput && searchInput.value.trim() !== '') {
+            searchInput.value = '';
+            document.getElementById('clearSearchBtn').style.display = 'none';
+        }
+
+        // Hide search results display and restore standard view
+        document.getElementById('searchResultsDisplay').classList.remove('active');
+        document.getElementById('contentDisplay').style.display = 'block';
+        document.getElementById('sidebarMenu').style.display = 'flex';
+
+        // Set active state for target tab button
+        const tabButtons = document.querySelectorAll('.tab-item-btn');
+        tabButtons.forEach(btn => {
+            if (btn.getAttribute('data-module') === tabId) {
+                btn.classList.add('active');
+            } else {
+                btn.classList.remove('active');
+            }
+        });
+
+        // Toggle active status for content panes
+        const panes = document.querySelectorAll('.module-pane');
+        panes.forEach(pane => {
+            if (pane.id === tabId) {
+                pane.classList.add('active');
+            } else {
+                pane.classList.remove('active');
+            }
+        });
+    }
+
+    // Interactive Toast trigger script
+    function triggerToast(message) {
+        const container = document.getElementById('toastContainer');
+
+        // Build toast div
+        const toast = document.createElement('div');
+        toast.className = 'toast-alert';
+        toast.innerHTML = `<i class="fas fa-info-circle" style="color:var(--accent-color)"></i> <span>${message}</span>`;
+
+        container.appendChild(toast);
+
+        // Auto-remove toast after 4.5 seconds
+        setTimeout(() => {
+            toast.style.opacity = '0';
+            toast.style.transform = 'translateY(15px)';
+            toast.style.transition = 'all 0.4s ease';
+            setTimeout(() => toast.remove(), 400);
+        }, 4500);
+    }
+
+    // Global Search & Live Filter Script
+    function filterFeatures() {
+        const searchInput = document.getElementById('featureSearch');
+        const clearBtn = document.getElementById('clearSearchBtn');
+        const query = searchInput.value.toLowerCase().trim();
+
+        if (!searchInput) return;
+
+        // Toggle clear search button visibility
+        if (query.length > 0) {
+            clearBtn.style.display = 'flex';
+        } else {
+            clearBtn.style.display = 'none';
+            clearSearch();
+            return;
+        }
+
+        // Hide regular tab content and Sidebar
+        document.getElementById('contentDisplay').style.display = 'none';
+        document.getElementById('sidebarMenu').style.display = 'none';
+
+        // Load search pane view
+        const searchResultsDisplay = document.getElementById('searchResultsDisplay');
+        const resultsGrid = document.getElementById('searchResultsGrid');
+        const summaryText = document.getElementById('searchSummaryText');
+
+        searchResultsDisplay.classList.add('active');
+        resultsGrid.innerHTML = ''; // clear grid
+
+        // Gather all cards across all panes
+        const allCards = document.querySelectorAll('.feature-item-card');
+        let matchCount = 0;
+
+        allCards.forEach(card => {
+            const cardData = card.getAttribute('data-search').toLowerCase();
+            const cardTitle = card.querySelector('h4').innerText.toLowerCase();
+            const cardDesc = card.querySelector('p').innerText.toLowerCase();
+
+            if (cardData.includes(query) || cardTitle.includes(query) || cardDesc.includes(query)) {
+                matchCount++;
+
+                // Clone the matching card node cleanly
+                const clone = card.cloneNode(true);
+                // Remove inline or manual modifiers if any
+                clone.style.display = 'block';
+                resultsGrid.appendChild(clone);
+            }
+        });
+
+        summaryText.innerHTML = `Found <strong>${matchCount}</strong> feature${matchCount === 1 ? '' : 's'} matching your query "<em>${searchInput.value}</em>".`;
+    }
+
+    // Reset and close search filters
+    function clearSearch() {
+        const searchInput = document.getElementById('featureSearch');
+        if (searchInput) searchInput.value = '';
+
+        document.getElementById('clearSearchBtn').style.display = 'none';
+        document.getElementById('searchResultsDisplay').classList.remove('active');
+        document.getElementById('contentDisplay').style.display = 'block';
+        document.getElementById('sidebarMenu').style.display = 'flex';
+
+        // Re-align display grid and keep the current active tab
+        const activeTabBtn = document.querySelector('.tab-item-btn.active');
+        if (activeTabBtn) {
+            const activeModule = activeTabBtn.getAttribute('data-module');
+            switchTab(activeModule);
+        }
+    }
+</script>

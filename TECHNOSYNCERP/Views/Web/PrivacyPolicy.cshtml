@@ -1,0 +1,1810 @@
+﻿@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
+    <title>Technosync HRMS · Privacy Policy</title>
+    <!-- HRMS-context Privacy Policy: covers employee, attendance, payroll & organizational data -->
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <style>
+        /* ===== ROOT VARIABLES (same theme as Pricing page) ===== */
+        :root {
+            --primary: #f15e8c;
+            --secondary: #fdac64;
+            --accent: #f15e8c;
+            --background: #FEFEFE;
+            --card-bg: #FFFFFF;
+            --text-primary: #3f4752;
+            --text-secondary: #6c757d;
+            --border: #e2e8f0;
+            --shadow: rgba(63, 71, 82, 0.08);
+            --gradient-primary: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            --gradient-light: linear-gradient(135deg, rgba(253, 172, 100, 0.1) 0%, rgba(252, 144, 110, 0.1) 100%);
+            --nav-height: 72px;
+            --radius-lg: 0.75rem;
+            --radius-xl: 1rem;
+            --orange: var(--secondary);
+            --white: #ffffff;
+            --shadow-sm: 0 2px 8px var(--shadow);
+            --shadow-md: 0 4px 12px var(--shadow);
+            --shadow-lg: 0 8px 24px var(--shadow);
+            /* Mapped aliases so the Privacy Policy content classes below
+               (originally written against a Material-style token set)
+               resolve to the exact same palette as the Pricing page. */
+            --surface: var(--card-bg);
+            --surface-container: rgba(241, 94, 140, 0.04);
+            --on-surface: var(--text-primary);
+            --on-surface-variant: var(--text-secondary);
+            --outline: var(--border);
+            --gradient: var(--gradient-primary);
+            --transition: 0.2s ease;
+            --border-radius-small: 0.5rem;
+            --border-radius-medium: var(--radius-lg);
+            --border-radius-large: var(--radius-xl);
+            --border-radius-extra-large: 1.5rem;
+            --border-radius-full: 999px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        body {
+            background: var(--background);
+            color: var(--text-primary);
+            padding-top: var(--nav-height);
+        }
+
+        /* ===== STICKY NAV (identical to Pricing page) ===== */
+        .navbar-wrapper {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            box-shadow: 0 2px 8px var(--shadow);
+            height: var(--nav-height);
+            display: flex;
+            align-items: center;
+            padding: 0 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-inner {
+            max-width: 1280px;
+            width: 100%;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand-badge {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            flex-shrink: 0;
+        }
+
+            .brand-badge i {
+                font-size: 1.8rem;
+                color: var(--primary);
+                filter: drop-shadow(0 0 6px rgba(241, 94, 140, 0.2));
+            }
+
+            .brand-badge span {
+                font-weight: 700;
+                font-size: 1.5rem;
+                letter-spacing: -0.02em;
+                color: var(--text-primary);
+                white-space: nowrap;
+            }
+
+                .brand-badge span .lite {
+                    font-weight: 300;
+                    opacity: 0.7;
+                    font-size: 1.1rem;
+                    color: var(--text-secondary);
+                }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.2rem 0.4rem;
+            list-style: none;
+            align-items: center;
+        }
+
+            .nav-links li {
+                display: inline;
+            }
+
+        .nav-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            font-weight: 500;
+            font-size: 0.85rem;
+            padding: 0.4rem 0.9rem;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            white-space: nowrap;
+        }
+
+            .nav-btn i {
+                font-size: 0.85rem;
+                color: var(--primary);
+                opacity: 0.6;
+            }
+
+            .nav-btn:hover {
+                color: var(--text-primary);
+                background: var(--gradient-light);
+            }
+
+            .nav-btn.active {
+                color: #fff;
+                background: var(--gradient-primary);
+                box-shadow: 0 4px 14px rgba(241, 94, 140, 0.3);
+            }
+
+                .nav-btn.active i {
+                    color: #fff;
+                    opacity: 1;
+                }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 4px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 6px 4px;
+            z-index: 20;
+        }
+
+            .hamburger span {
+                display: block;
+                width: 26px;
+                height: 3px;
+                background: var(--text-primary);
+                border-radius: 6px;
+                transition: all 0.2s ease;
+                transform-origin: center;
+            }
+
+            .hamburger.active span:nth-child(1) {
+                transform: translateY(7px) rotate(45deg);
+            }
+
+            .hamburger.active span:nth-child(2) {
+                opacity: 0;
+                transform: scaleX(0);
+            }
+
+            .hamburger.active span:nth-child(3) {
+                transform: translateY(-7px) rotate(-45deg);
+            }
+
+        .nav-overlay {
+            display: flex;
+            flex-direction: column;
+            background: rgba(255, 255, 255, 0.98);
+            padding: 1.2rem 1rem 1.8rem;
+            border-radius: 1.2rem 0 0 1.2rem;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border);
+            border-right: none;
+            width: 280px;
+            max-width: 80%;
+            position: fixed;
+            top: var(--nav-height);
+            right: 0;
+            left: auto;
+            bottom: 0;
+            height: calc(100vh - var(--nav-height));
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+            overflow-y: auto;
+            z-index: 999;
+        }
+
+            .nav-overlay.open {
+                transform: translateX(0);
+            }
+
+            .nav-overlay .nav-btn {
+                padding: 0.7rem 1.2rem;
+                width: 100%;
+                justify-content: flex-start;
+                border-radius: var(--radius-lg);
+                font-size: 0.95rem;
+            }
+
+                .nav-overlay .nav-btn i {
+                    width: 1.8rem;
+                }
+
+        /* ===== FOOTER (identical to Pricing page) ===== */
+        .footer {
+            background: #ffffff;
+            border-top: 1px solid var(--border);
+            padding: 3rem 0 1.5rem;
+            margin-top: 1rem;
+            color: var(--text-secondary);
+        }
+
+            .footer h4 {
+                font-weight: 600;
+                color: var(--text-primary);
+                font-size: 1.1rem;
+                margin-bottom: 1.2rem;
+            }
+
+            .footer a {
+                display: block;
+                color: var(--text-secondary);
+                text-decoration: none;
+                padding: 0.3rem 0;
+                font-size: 0.9rem;
+                transition: all 0.2s ease;
+            }
+
+                .footer a:hover {
+                    color: var(--primary);
+                    padding-left: 4px;
+                }
+
+            .footer .social-icons a {
+                display: inline-block;
+                background: var(--gradient-light);
+                width: 36px;
+                height: 36px;
+                line-height: 36px;
+                text-align: center;
+                border-radius: 50%;
+                margin-right: 0.5rem;
+                margin-top: 0.5rem;
+                color: var(--primary);
+                border: 1px solid rgba(241, 94, 140, 0.08);
+                transition: all 0.2s ease;
+            }
+
+                .footer .social-icons a:hover {
+                    background: var(--gradient-primary);
+                    color: #fff;
+                    border-color: transparent;
+                    transform: translateY(-2px);
+                }
+
+        .copyright {
+            border-top: 1px solid var(--border);
+            padding-top: 1.5rem;
+            margin-top: 1.5rem;
+            font-size: 0.85rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+            .copyright span i {
+                color: var(--primary);
+                margin-right: 4px;
+            }
+
+        /* ===================================================== */
+        /* ===== PRIVACY POLICY PAGE CONTENT (re-themed)    ===== */
+        /* ===================================================== */
+
+        .app-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: var(--surface);
+            position: relative;
+        }
+
+        /* Page header */
+        .pp-header {
+            background: var(--gradient-light);
+            padding: 50px 20px 40px;
+            text-align: center;
+            border-bottom: 1px solid var(--outline);
+        }
+
+        .pp-logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .pp-logo-icon {
+            width: 44px;
+            height: 44px;
+            background: var(--gradient);
+            border-radius: var(--border-radius-medium);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+            box-shadow: 0 8px 20px -4px rgba(241, 94, 140, 0.35);
+        }
+
+        .pp-logo-text {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--on-surface);
+            letter-spacing: -0.02em;
+        }
+
+        .pp-header-title {
+            font-size: 2.6rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: var(--on-surface);
+            letter-spacing: -0.03em;
+        }
+
+        .pp-header-subtitle {
+            font-size: 1.05rem;
+            color: var(--on-surface-variant);
+            max-width: 700px;
+            margin: 0 auto 28px;
+            line-height: 1.7;
+        }
+
+        .pp-header-meta {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            color: var(--on-surface-variant);
+            font-size: 0.85rem;
+            padding-top: 20px;
+            border-top: 1px solid var(--outline);
+        }
+
+        .pp-meta-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+            .pp-meta-item i {
+                color: var(--primary);
+            }
+
+        /* Main content */
+        .pp-main {
+            padding: 50px 20px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .pp-back-container {
+            margin-bottom: 36px;
+        }
+
+        .pp-btn-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--surface);
+            border: 1px solid var(--outline);
+            color: var(--on-surface);
+            padding: 10px 22px;
+            border-radius: var(--border-radius-medium);
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+            .pp-btn-back:hover {
+                background: var(--gradient-light);
+                border-color: var(--primary);
+                color: var(--primary);
+            }
+
+        /* Table of contents */
+        .pp-toc-container {
+            background: var(--surface-container);
+            border-radius: var(--border-radius-large);
+            padding: 28px;
+            margin-bottom: 40px;
+            border: 1px solid var(--outline);
+        }
+
+        .pp-toc-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 18px;
+            color: var(--on-surface);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+            .pp-toc-title i {
+                color: var(--primary);
+            }
+
+        .pp-toc-list {
+            list-style-type: none;
+        }
+
+        .pp-toc-item {
+            margin-bottom: 4px;
+            border-bottom: 1px solid var(--outline);
+        }
+
+            .pp-toc-item:last-child {
+                border-bottom: none;
+            }
+
+        .pp-toc-link {
+            color: var(--on-surface);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 8px;
+            border-radius: var(--border-radius-medium);
+            transition: var(--transition);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+            .pp-toc-link:hover {
+                color: var(--primary);
+                background: rgba(241, 94, 140, 0.06);
+            }
+
+        .pp-toc-number {
+            background: #fff;
+            width: 26px;
+            height: 26px;
+            border-radius: var(--border-radius-full);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.75rem;
+            color: var(--primary);
+            border: 1px solid var(--outline);
+            flex-shrink: 0;
+        }
+
+        /* Policy sections */
+        .pp-section {
+            margin-bottom: 44px;
+            padding-bottom: 28px;
+            border-bottom: 1px solid var(--outline);
+        }
+
+            .pp-section:last-child {
+                border-bottom: none;
+            }
+
+        .pp-section-number {
+            display: inline-block;
+            background: var(--surface-container);
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 0.8rem;
+            padding: 6px 14px;
+            border-radius: var(--border-radius-medium);
+            margin-bottom: 12px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .pp-section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 14px;
+            color: var(--on-surface);
+        }
+
+        .pp-content-text {
+            color: var(--on-surface-variant);
+            margin-bottom: 14px;
+            line-height: 1.8;
+            font-size: 0.95rem;
+        }
+
+        .pp-content-list {
+            padding-left: 22px;
+            margin-bottom: 16px;
+        }
+
+            .pp-content-list li {
+                margin-bottom: 10px;
+                color: var(--on-surface-variant);
+                line-height: 1.8;
+                font-size: 0.95rem;
+            }
+
+            .pp-content-list strong {
+                color: var(--on-surface);
+                font-weight: 600;
+            }
+
+        .pp-highlight-box {
+            background: var(--surface-container);
+            border-left: 4px solid var(--secondary);
+            padding: 20px 22px;
+            border-radius: var(--border-radius-medium);
+            margin: 24px 0;
+        }
+
+        .pp-highlight-title {
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--primary);
+            font-size: 1rem;
+        }
+
+        /* Contact section */
+        .pp-contact-section {
+            background: var(--surface-container);
+            border-radius: var(--border-radius-extra-large);
+            padding: 36px;
+            margin-top: 50px;
+            border: 1px solid var(--outline);
+        }
+
+        .pp-contact-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 14px;
+            color: var(--on-surface);
+        }
+
+        .pp-contact-text {
+            color: var(--on-surface-variant);
+            margin-bottom: 26px;
+            line-height: 1.8;
+            font-size: 0.95rem;
+        }
+
+        .pp-contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            margin-bottom: 26px;
+        }
+
+        .pp-contact-item {
+            flex: 1;
+            min-width: 220px;
+            padding: 18px;
+            background: var(--surface);
+            border-radius: var(--border-radius-medium);
+            border: 1px solid var(--outline);
+            transition: var(--transition);
+        }
+
+            .pp-contact-item:hover {
+                border-color: var(--primary);
+                box-shadow: 0 4px 12px var(--shadow);
+            }
+
+        .pp-contact-icon {
+            color: var(--primary);
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        .pp-contact-label {
+            font-weight: 700;
+            margin-bottom: 6px;
+            color: var(--on-surface);
+            font-size: 0.9rem;
+        }
+
+        .pp-contact-footer-links {
+            display: flex;
+            gap: 1.4rem;
+            flex-wrap: wrap;
+        }
+
+            .pp-contact-footer-links a {
+                color: var(--text-secondary);
+                font-weight: 600;
+                text-decoration: none;
+                font-size: 0.9rem;
+                transition: var(--transition);
+            }
+
+                .pp-contact-footer-links a:hover {
+                    color: var(--primary);
+                }
+
+        /* ===== RESPONSIVE ===== */
+        @@media screen and (max-width: 768px) {
+            .navbar-wrapper {
+                padding: 0 1rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .pp-header-title {
+                font-size: 2rem;
+            }
+
+            .pp-section-title {
+                font-size: 1.25rem;
+            }
+
+            .pp-contact-info {
+                flex-direction: column;
+            }
+
+            .pp-contact-item {
+                min-width: 100%;
+            }
+
+            .pp-header-meta {
+                flex-direction: column;
+                gap: 14px;
+            }
+
+            .copyright {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+        @@media screen and (max-width: 576px) {
+            .pp-header-title {
+                font-size: 1.6rem;
+            }
+
+            .pp-header-subtitle {
+                font-size: 0.95rem;
+            }
+
+            .pp-contact-section {
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ===== NAVBAR (same as Pricing page) ===== -->
+    <header class="navbar-wrapper" id="navbar">
+        <div class="navbar-inner">
+            <div class="brand-badge d-flex align-items-center">
+                <img src="~/img/Techno Logo/TEC.png"
+                     alt="Technosync HRMS Logo"
+                     class="brand-logo"
+                     style="height: clamp(px, 4vw, 45px); width: auto; max-width: 180px; object-fit: contain;">
+            </div>
+            <ul class="nav-links" id="desktopNav">
+                <li><button class="nav-btn" onclick="window.location.href='@Url.Action("Index", "Web")?section=home'"><i class="fas fa-home"></i> Home</button></li>
+                <li><button class="nav-btn" data-page="modules" onclick="window.location.href='@Url.Action("Index", "Web")?section=modules'"><i class="fas fa-cubes"></i> Modules</button></li>
+                <li><button class="nav-btn" data-page="about" onclick="window.location.href='@Url.Action("Index", "Web")?section=about'"><i class="fas fa-info-circle"></i> About</button></li>
+                <li><button class="nav-btn" onclick="window.location.href='@Url.Action("Pricing", "Web")'"><i class="fas fa-tag"></i> Pricing</button></li>
+                <li><button class="nav-btn" data-page="contact" onclick="window.location.href='@Url.Action("contactus", "Web")'"><i class="fas fa-envelope"></i> Contact Us</button></li>
+                <li><button class="nav-btn" data-page="contact" onclick="window.location.href='@Url.Action("Register", "Home")'"><i class="fas fa-user-plus"></i> Free trial</button></li>
+                <li>
+                    <button class="nav-btn" onclick="window.location.href='@Url.Action("Index", "Home")'">
+                        <i class="fas fa-sign-in-alt"></i> Sign In
+                    </button>
+                </li>
+            </ul>
+            <button class="hamburger" id="hamburgerBtn" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+        <div class="nav-overlay" id="mobileNavOverlay">
+            <button class="nav-btn" onclick="window.location.href='@Url.Action("Index", "Web")?section=home'"><i class="fas fa-home"></i> Home</button>
+            <button class="nav-btn" data-page="modules" onclick="window.location.href='@Url.Action("Index", "Web")?section=modules'"><i class="fas fa-cubes"></i> Modules</button>
+            <button class="nav-btn" data-page="about" onclick="window.location.href='@Url.Action("Index", "Web")?section=about'"><i class="fas fa-info-circle"></i> About</button>
+            <button class="nav-btn" onclick="window.location.href='@Url.Action("Pricing", "Web")'"><i class="fas fa-tag"></i> Pricing</button>
+            <button class="nav-btn" data-page="contact" onclick="window.location.href='@Url.Action("contactus", "Web")'"><i class="fas fa-envelope"></i> Contact Us</button>
+            <button class="nav-btn" data-page="contact" onclick="window.location.href='@Url.Action("Register", "Home")'"><i class="fas fa-user-plus"></i> Free trial</button>
+            <button class="nav-btn" onclick="window.location.href='@Url.Action("Index", "Home")'">
+                <i class="fas fa-sign-in-alt"></i> Sign In
+            </button>
+        </div>
+    </header>
+
+    <!-- ===== PRIVACY POLICY CONTENT ===== -->
+    <div class="app-container">
+        <!-- Page Header -->
+        <header class="pp-header">
+            <div class="pp-logo">
+                <div class="pp-logo-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <div class="pp-logo-text">Technosync HRMS</div>
+            </div>
+            <h1 class="pp-header-title">Privacy <span class="text-gradient-primary" style="background: var(--gradient-primary); -webkit-background-clip: text; background-clip: text; color: transparent;">Policy</span></h1>
+            <p class="pp-header-subtitle">Welcome to Technosync HRMS. Your privacy — and the privacy of every employee whose data passes through our platform — matters to us. This Privacy Policy explains how we collect, use, store, and protect information across our Human Resource Management System, including modules for Masters, Attendance, Payroll, Employee Self-Service, Assets, Skills and Geofencing.</p>
+
+            <div class="pp-header-meta">
+                <div class="pp-meta-item">
+                    <i class="fas fa-clock"></i>
+                    <span>Last Updated: 01/07/2026</span>
+                </div>
+                <div class="pp-meta-item">
+                    <i class="fas fa-file-alt"></i>
+                    <span>Version: 1.0</span>
+                </div>
+                <div class="pp-meta-item">
+                    <i class="fas fa-building"></i>
+                    <span>Applicable to All Client Organizations</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="pp-main">
+            <!-- Back Button -->
+            <div class="pp-back-container">
+                <a href="@Url.Action("Index", "Web")" class="pp-btn-back">
+                    <i class="fas fa-arrow-left"></i> Back
+                </a>
+            </div>
+
+            <!-- Table of Contents -->
+            <div class="pp-toc-container">
+                <h2 class="pp-toc-title"><i class="fas fa-list"></i> Table of Contents</h2>
+                <ul class="pp-toc-list">
+                    <li class="pp-toc-item">
+                        <a href="#information-collection" class="pp-toc-link">
+                            <span class="pp-toc-number">1</span>
+                            <span>Information We Collect</span>
+                        </a>
+                    </li>
+                    <li class="pp-toc-item">
+                        <a href="#information-use" class="pp-toc-link">
+                            <span class="pp-toc-number">2</span>
+                            <span>How We Use Your Information</span>
+                        </a>
+                    </li>
+                    <li class="pp-toc-item">
+                        <a href="#cookies" class="pp-toc-link">
+                            <span class="pp-toc-number">3</span>
+                            <span>Cookies and Tracking Technologies</span>
+                        </a>
+                    </li>
+                    <li class="pp-toc-item">
+                        <a href="#third-party" class="pp-toc-link">
+                            <span class="pp-toc-number">4</span>
+                            <span>Third-Party Services</span>
+                        </a>
+                    </li>
+                    <li class="pp-toc-item">
+                        <a href="#data-security" class="pp-toc-link">
+                            <span class="pp-toc-number">5</span>
+                            <span>Data Security</span>
+                        </a>
+                    </li>
+                    <li class="pp-toc-item">
+                        <a href="#children" class="pp-toc-link">
+                            <span class="pp-toc-number">6</span>
+                            <span>Children's Information</span>
+                        </a>
+                    </li>
+                    <li class="pp-toc-item">
+                        <a href="#external-links" class="pp-toc-link">
+                            <span class="pp-toc-number">7</span>
+                            <span>External Links</span>
+                        </a>
+                    </li>
+                    <li class="pp-toc-item">
+                        <a href="#your-rights" class="pp-toc-link">
+                            <span class="pp-toc-number">8</span>
+                            <span>Your Privacy Rights</span>
+                        </a>
+                    </li>
+                    <li class="pp-toc-item">
+                        <a href="#changes" class="pp-toc-link">
+                            <span class="pp-toc-number">9</span>
+                            <span>Changes to This Privacy Policy</span>
+                        </a>
+                    </li>
+                    <li class="pp-toc-item">
+                        <a href="#contact" class="pp-toc-link">
+                            <span class="pp-toc-number">10</span>
+                            <span>Contact Us</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- 1. Information We Collect -->
+            <div class="pp-section" id="information-collection">
+                <div class="pp-section-number">1.0</div>
+                <h2 class="pp-section-title">Information We Collect</h2>
+                <p class="pp-content-text">
+                    Technosync HRMS is a Human Resource Management platform used by organizations to manage their workforce. To deliver Masters, Attendance, Payroll, Employee Self-Service, Asset, Skill and Geofencing features, we collect information provided by your employer (the "Client Organization") and information generated as you use the system, including:
+                </p>
+                <ul class="pp-content-list">
+                    <li><strong>Identity &amp; profile data:</strong> name, employee ID, designation, department, category, date of joining, contact number and email address</li>
+                    <li><strong>Attendance &amp; location data:</strong> punch-in/punch-out timestamps, shift and roster details, manual attendance entries, and geofenced location coordinates where location-based attendance is enabled</li>
+                    <li><strong>Payroll &amp; financial data:</strong> salary components, deductions, bank and branch details used solely for payroll processing</li>
+                    <li><strong>Leave, expense &amp; request data:</strong> leave applications, shift requests, expense claims, work requests and helpdesk tickets raised through Employee Self-Service</li>
+                    <li><strong>Asset &amp; skill records:</strong> assets assigned to an employee and performance/skill evaluation entries</li>
+                    <li><strong>Device &amp; technical data:</strong> browser type, device information and IP address, collected for security and system performance purposes</li>
+                </ul>
+                <p class="pp-content-text">
+                    Employee data is entered and managed by the Client Organization's authorized HR administrators. Technosync HRMS acts as a data processor on behalf of the Client Organization for this information.
+                </p>
+            </div>
+
+            <!-- 2. How We Use Information -->
+            <div class="pp-section" id="information-use">
+                <div class="pp-section-number">2.0</div>
+                <h2 class="pp-section-title">How We Use Your Information</h2>
+                <p class="pp-content-text">
+                    Employee and organizational information collected within Technosync HRMS is used strictly to operate core HR functions on behalf of the Client Organization, including to:
+                </p>
+                <ul class="pp-content-list">
+                    <li>Record and reconcile attendance, leave and shift data</li>
+                    <li>Process payroll, salary components and statutory deductions</li>
+                    <li>Enable Employee Self-Service requests such as leave, expense claims and helpdesk tickets</li>
+                    <li>Track assigned assets and skill/performance records</li>
+                    <li>Support geofenced attendance validation where the Client Organization enables this feature</li>
+                    <li>Generate HR and payroll reports for authorized administrators</li>
+                    <li>Maintain platform security and prevent unauthorized access</li>
+                </ul>
+                <div class="pp-highlight-box">
+                    <h4 class="pp-highlight-title">Important Note</h4>
+                    <p class="pp-content-text" style="margin-bottom:0;">
+                        We do not sell, rent, or trade employee or organizational data to third parties. Access to employee records within the system is restricted to authorized personnel of the respective Client Organization.
+                    </p>
+                </div>
+            </div>
+
+            <!-- 3. Cookies and Tracking Technologies -->
+            <div class="pp-section" id="cookies">
+                <div class="pp-section-number">3.0</div>
+                <h2 class="pp-section-title">Cookies and Tracking Technologies</h2>
+                <p class="pp-content-text">
+                    Technosync HRMS may use cookies and similar technologies to:
+                </p>
+                <ul class="pp-content-list">
+                    <li>Keep you securely signed in to your HR portal session</li>
+                    <li>Remember dashboard and module preferences</li>
+                    <li>Analyze usage patterns to improve module performance</li>
+                    <li>Support session-based security controls</li>
+                </ul>
+                <p class="pp-content-text">
+                    You can choose to disable cookies through your browser settings; however, disabling essential cookies may prevent you from logging in or using certain HRMS features such as Attendance punching or Employee Self-Service.
+                </p>
+            </div>
+
+            <!-- 4. Third-Party Services -->
+            <div class="pp-section" id="third-party">
+                <div class="pp-section-number">4.0</div>
+                <h2 class="pp-section-title">Third-Party Services</h2>
+                <p class="pp-content-text">
+                    We may rely on trusted third-party providers to help operate Technosync HRMS, such as cloud hosting and infrastructure providers, SMS/email notification gateways, and analytics services used to understand system usage. Where a Client Organization enables geofencing, mapping services may be used to validate location during attendance punches.
+                </p>
+                <p class="pp-content-text">
+                    These providers only process the data necessary to deliver their specific service and are bound by confidentiality and data-processing obligations.
+                </p>
+                <div class="pp-highlight-box">
+                    <h4 class="pp-highlight-title">Important Disclaimer</h4>
+                    <p class="pp-content-text" style="margin-bottom:0;">
+                        Technosync HRMS does not permit third parties to use employee or payroll data for their own marketing or unrelated purposes.
+                    </p>
+                </div>
+            </div>
+
+            <!-- 5. Data Security -->
+            <div class="pp-section" id="data-security">
+                <div class="pp-section-number">5.0</div>
+                <h2 class="pp-section-title">Data Security</h2>
+                <p class="pp-content-text">
+                    Given the sensitivity of employee, attendance and payroll data, we apply role-based access controls so that only authorized HR administrators and the employee themselves can view relevant records. Data is protected with encryption in transit, restricted database access, and regular security reviews.
+                </p>
+                <p class="pp-content-text">
+                    While no online platform can guarantee absolute security, we use commercially acceptable safeguards to protect organizational and employee data against unauthorized access, loss, or misuse.
+                </p>
+            </div>
+
+            <!-- 6. Children's Information -->
+            <div class="pp-section" id="children">
+                <div class="pp-section-number">6.0</div>
+                <h2 class="pp-section-title">Children's Information</h2>
+                <p class="pp-content-text">
+                    Technosync HRMS is a workplace platform intended for use by employees and administrators of Client Organizations and is not directed at children. We do not knowingly collect personal information from individuals under the legal working age. If you believe a minor's data has been entered into the system in error, please contact us immediately so we can take appropriate action.
+                </p>
+            </div>
+
+            <!-- 7. External Links -->
+            <div class="pp-section" id="external-links">
+                <div class="pp-section-number">7.0</div>
+                <h2 class="pp-section-title">External Links</h2>
+                <p class="pp-content-text">
+                    The HRMS portal, helpdesk tickets or notification emails may occasionally contain links to external resources such as bank portals, government compliance sites, or Client Organization intranets. We are not responsible for the privacy practices or content of these external sites, and encourage you to review their privacy policies before sharing any information.
+                </p>
+            </div>
+
+            <!-- 8. Your Rights -->
+            <div class="pp-section" id="your-rights">
+                <div class="pp-section-number">8.0</div>
+                <h2 class="pp-section-title">Your Privacy Rights</h2>
+                <p class="pp-content-text">
+                    As an employee whose data is managed within Technosync HRMS, you may have rights regarding your information, including:
+                </p>
+                <ul class="pp-content-list">
+                    <li>The right to view your own profile, attendance, leave and payroll records via Employee Self-Service</li>
+                    <li>The right to request correction of inaccurate personal or employment data</li>
+                    <li>The right to request deletion of your data, subject to your employer's statutory record-keeping obligations</li>
+                    <li>The right to raise concerns about how your data is used through your HR administrator</li>
+                </ul>
+                <p class="pp-content-text">
+                    Because employee records are owned and managed by your employer (the Client Organization), many requests — such as data correction or deletion — should first be raised with your organization's HR administrator. You may also contact us directly using the details in the Contact Us section.
+                </p>
+            </div>
+
+            <!-- 9. Changes to Privacy Policy -->
+            <div class="pp-section" id="changes">
+                <div class="pp-section-number">9.0</div>
+                <h2 class="pp-section-title">Changes to This Privacy Policy</h2>
+                <p class="pp-content-text">
+                    We may update this Privacy Policy from time to time as our HRMS modules evolve or as legal and compliance requirements change. Any changes will be posted on this page with an updated revision date, and significant changes affecting how employee data is handled will be communicated to Client Organizations.
+                </p>
+            </div>
+
+            <!-- 10. Contact Section -->
+            <div class="pp-contact-section" id="contact">
+                <h2 class="pp-contact-title">Contact Us</h2>
+                <p class="pp-contact-text">
+                    If you have any questions or concerns about this Privacy Policy or our practices, you can contact us at:
+                </p>
+                <div class="pp-contact-info">
+                    <div class="pp-contact-item">
+                        <i class="fas fa-envelope pp-contact-icon"></i>
+                        <div class="pp-contact-label">Email Address</div>
+                        <div>technosync.in@gmail.com</div>
+                    </div>
+                    <div class="pp-contact-item">
+                        <i class="fas fa-phone pp-contact-icon"></i>
+                        <div class="pp-contact-label">Contact</div>
+                        <div>+91 9545929277</div>
+                    </div>
+                    <div class="pp-contact-item">
+                        <i class="fas fa-building pp-contact-icon"></i>
+                        <div class="pp-contact-label">Address</div>
+                        <div>Pipeline Rd,<br>Savedi,<br>Ahilyanagar,<br>Maharashtra 414003</div>
+                    </div>
+                </div>
+                <p class="pp-contact-text">
+                    <strong style="color: var(--on-surface);">Technosync HRMS</strong><br>
+                    We are committed to protecting the privacy of every organization and employee using our Human Resource Management System, across Masters, Attendance, Payroll, Employee Self-Service, Assets, Skill and Geofencing modules.
+                </p>
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-3" style="border-top: 1px solid var(--outline); padding-top: 22px; margin-top: 22px;">
+                    <a href="@Url.Action("Index", "Web")" class="pp-btn-back">
+                        <i class="fas fa-arrow-left"></i> Back
+                    </a>
+                    <div class="pp-contact-footer-links">
+                        <a href="@Url.Action("RefundPolicy", "Web")">Refund Policy</a>
+                        <a href="@Url.Action("TermsandConditions", "Web")">Terms &amp; Conditions</a>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- ===== FOOTER (same as Pricing page) ===== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-6 col-md-3">
+                    <h4>TechnoHRMS</h4>
+                    <a href="@Url.Action("contactus", "Web")">About Us</a>
+                    <a href="#">Press</a>
+                    <a href="@Url.Action("PrivacyPolicy", "Web")">Security</a>
+                </div>
+                <div class="col-6 col-md-3">
+                    <h4>Product</h4>
+                    <a href="#">Features</a>
+                    <a href="#">Integrations</a>
+                    <a href="#" id="roadmapLink">Roadmap</a>
+                </div>
+                <div class="col-6 col-md-3">
+                    <h4>Resources</h4>
+                    <a href="@Url.Action("contactus", "Web")">Help Center</a>
+                    <a href="@Url.Action("Pricing", "Web")">Pricing</a>
+                </div>
+                <div class="col-6 col-md-3">
+                    <h4>Legal</h4>
+                    <a href="@Url.Action("PrivacyPolicy", "Web")">Privacy Policy</a>
+                    <a href="@Url.Action("RefundPolicy", "Web")">Refund Policy</a>
+                    <a href="@Url.Action("TermsandConditions", "Web")">Terms and Conditions</a>
+                </div>
+            </div>
+            <div class="copyright">
+                <span>© 2025 TechnoHRMS — Intelligent Business Suite. All rights reserved.</span>
+                <span style="color: var(--primary);"><i class="fas fa-charging-station"></i> Powering Technosync Innovations</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== SCRIPTS ===== -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // ===== NAVIGATION =====
+        (function () {
+            const mobileOverlay = document.getElementById('mobileNavOverlay');
+            const hamburger = document.getElementById('hamburgerBtn');
+
+            hamburger.addEventListener('click', function (e) {
+                e.stopPropagation();
+                this.classList.toggle('active');
+                mobileOverlay.classList.toggle('open');
+            });
+
+            document.addEventListener('click', function (e) {
+                if (mobileOverlay.classList.contains('open')) {
+                    const navbar = document.getElementById('navbar');
+                    if (!navbar.contains(e.target)) {
+                        mobileOverlay.classList.remove('open');
+                        hamburger.classList.remove('active');
+                    }
+                }
+            });
+        })();
+    </script>
+    <!-- ===== ROADMAP MODAL (Add before </body>) ===== -->
+    <style>
+        .roadmap-modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(63, 71, 82, 0.55);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            animation: fadeIn 0.25s ease;
+        }
+
+            .roadmap-modal-overlay.open {
+                display: flex;
+            }
+
+        .roadmap-modal-box {
+            background: var(--white);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border);
+            width: 100%;
+            max-width: 1260px;
+            max-height: 92vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .roadmap-modal-header {
+            background: var(--gradient-primary);
+            color: #fff;
+            padding: 14px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-shrink: 0;
+        }
+
+            .roadmap-modal-header h5 {
+                margin: 0;
+                font-weight: 700;
+                font-size: 1rem;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            }
+
+        .roadmap-modal-close {
+            background: rgba(255, 255, 255, 0.18);
+            border: none;
+            color: #fff;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.2s ease;
+            flex-shrink: 0;
+        }
+
+            .roadmap-modal-close:hover {
+                background: rgba(255, 255, 255, 0.32);
+                transform: rotate(90deg);
+            }
+
+        .roadmap-modal-body {
+            padding: 26px 24px;
+            overflow-y: auto;
+            background: #f4f6f8;
+        }
+
+        /* ===== HEAD ===== */
+        .roadmap-diagram-head {
+            text-align: center;
+            margin-bottom: 14px;
+        }
+
+            .roadmap-diagram-head h2 {
+                font-size: 1.7rem;
+                font-weight: 800;
+                color: var(--text-primary);
+                letter-spacing: -0.01em;
+                margin-bottom: 6px;
+                text-transform: uppercase;
+            }
+
+            .roadmap-diagram-head p {
+                font-size: 0.85rem;
+                color: var(--text-secondary);
+                margin: 0;
+            }
+
+            .roadmap-diagram-head .rule {
+                width: 100px;
+                height: 3px;
+                margin: 12px auto 0;
+                border-radius: 4px;
+                background: var(--gradient-primary);
+            }
+
+        .roadmap-intro {
+            max-width: 820px;
+            margin: 0 auto 26px;
+            text-align: center;
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 14px 20px;
+        }
+
+        /* ===== ROW ===== */
+        .roadmap-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+            align-items: stretch;
+            position: relative;
+        }
+
+            .roadmap-row.roadmap-row-2 {
+                grid-template-columns: 1fr 1.7fr;
+            }
+
+        /* precise elbow connector matching reference image (desktop) */
+        /* ===== CONNECTOR (elbow/zigzag style) ===== */
+        .roadmap-connector {
+            position: relative;
+            height: 46px;
+            margin: 0 0 6px 0;
+        }
+
+            .roadmap-connector .cline-v1 {
+                position: absolute;
+                top: 0;
+                height: 50%;
+                width: 3px;
+                left: var(--start-x, 83.3%);
+                background: var(--connector-color, var(--orange));
+                transform: translateX(-50%);
+                border-radius: 2px;
+            }
+
+            .roadmap-connector .cline-h {
+                position: absolute;
+                top: 50%;
+                height: 3px;
+                left: var(--end-x, 16.7%);
+                right: calc(100% - var(--start-x, 83.3%));
+                background: var(--connector-color, var(--orange));
+                transform: translateY(-50%);
+                border-radius: 2px;
+            }
+
+            .roadmap-connector .cline-v2 {
+                position: absolute;
+                top: 50%;
+                bottom: 10px;
+                width: 3px;
+                left: var(--end-x, 16.7%);
+                background: var(--connector-color, var(--orange));
+                transform: translateX(-50%);
+                border-radius: 2px;
+            }
+
+            .roadmap-connector .carrow {
+                position: absolute;
+                bottom: 0;
+                left: var(--end-x, 16.7%);
+                transform: translateX(-50%);
+                width: 0;
+                height: 0;
+                border-left: 7px solid transparent;
+                border-right: 7px solid transparent;
+                border-top: 10px solid var(--connector-color, var(--orange));
+            }
+
+        .roadmap-connector-mobile {
+            display: none;
+            justify-content: center;
+            padding: 8px 0;
+        }
+
+            .roadmap-connector-mobile .elbow {
+                width: 40px;
+                height: 40px;
+                border-radius: 50%;
+                background: var(--connector-color, var(--orange));
+                color: #fff;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 0.9rem;
+                box-shadow: 0 4px 14px rgba(0,0,0,0.15);
+            }
+
+        /* ===== STEP CARD ===== */
+        .roadmap-step {
+            position: relative;
+            background: var(--white);
+            border: 2px solid var(--step-color, var(--primary));
+            border-radius: var(--radius-lg);
+            padding: 24px 16px 16px;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.25s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+            .roadmap-step:hover {
+                transform: translateY(-3px);
+                box-shadow: var(--shadow-md);
+            }
+
+        .roadmap-step-num {
+            position: absolute;
+            top: -16px;
+            left: 18px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--step-color, var(--primary));
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 0.85rem;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            border: 3px solid var(--white);
+        }
+
+        .roadmap-step-title {
+            text-align: right;
+            font-size: 0.85rem;
+            font-weight: 800;
+            color: var(--step-color, var(--primary));
+            letter-spacing: 0.01em;
+            line-height: 1.25;
+            margin-bottom: 14px;
+            min-height: 22px;
+        }
+
+        .roadmap-step-icon-circle {
+            width: 68px;
+            height: 68px;
+            border-radius: 50%;
+            background: color-mix(in srgb, var(--step-color, var(--primary)) 12%, white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+            flex-shrink: 0;
+        }
+
+            .roadmap-step-icon-circle i {
+                font-size: 1.7rem;
+                color: var(--step-color, var(--primary));
+            }
+
+        .roadmap-step ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+            .roadmap-step ul li {
+                font-size: 0.74rem;
+                color: var(--text-secondary);
+                display: flex;
+                align-items: flex-start;
+                gap: 7px;
+                line-height: 1.4;
+            }
+
+                .roadmap-step ul li::before {
+                    content: "";
+                    width: 5px;
+                    height: 5px;
+                    border-radius: 50%;
+                    background: var(--step-color, var(--primary));
+                    margin-top: 6px;
+                    flex-shrink: 0;
+                }
+
+        .roadmap-step-desc {
+            margin-top: 12px;
+            padding-top: 10px;
+            border-top: 1px dashed var(--border);
+            font-size: 0.68rem;
+            font-style: italic;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        /* horizontal connector arrows within a row, desktop only */
+        .roadmap-row:not(.roadmap-row-2) .roadmap-step:not(:last-child)::after {
+            content: "\f061";
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            position: absolute;
+            top: 50%;
+            right: -18px;
+            transform: translateY(-50%);
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: var(--step-color, var(--primary));
+            color: #fff;
+            font-size: 0.65rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2;
+            box-shadow: var(--shadow-sm);
+        }
+
+        /* Reports card icon grid */
+        .roadmap-reports-icons {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+            margin-top: 6px;
+        }
+
+            .roadmap-reports-icons div {
+                text-align: center;
+                background: #f8f9fa;
+                border: 1px solid var(--border);
+                border-radius: 10px;
+                padding: 10px 4px;
+            }
+
+            .roadmap-reports-icons i {
+                font-size: 1.15rem;
+                color: var(--orange);
+                margin-bottom: 5px;
+                display: block;
+            }
+
+            .roadmap-reports-icons span {
+                font-size: 0.6rem;
+                color: var(--text-secondary);
+                font-weight: 600;
+            }
+
+        /* Benefits strip */
+        .roadmap-benefits {
+            margin-top: 22px;
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 18px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .roadmap-benefits-title {
+            text-align: center;
+            margin-bottom: 14px;
+        }
+
+            .roadmap-benefits-title span {
+                background: var(--gradient-primary);
+                color: #fff;
+                font-size: 0.7rem;
+                font-weight: 700;
+                letter-spacing: 0.06em;
+                padding: 6px 22px;
+                border-radius: 20px;
+                text-transform: uppercase;
+            }
+
+        .roadmap-benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 12px;
+        }
+
+        .roadmap-benefit {
+            text-align: center;
+            padding: 10px 6px;
+        }
+
+            .roadmap-benefit i {
+                font-size: 1.5rem;
+                color: var(--primary);
+                margin-bottom: 8px;
+                display: block;
+            }
+
+            .roadmap-benefit span {
+                font-size: 0.7rem;
+                font-weight: 600;
+                color: var(--text-primary);
+                line-height: 1.3;
+                display: block;
+            }
+
+        .roadmap-footer-tag {
+            text-align: center;
+            margin-top: 18px;
+            font-size: 0.85rem;
+            font-weight: 800;
+            color: var(--primary);
+            letter-spacing: 0.02em;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @@media screen and (max-width: 992px) {
+            .roadmap-row {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+                .roadmap-row.roadmap-row-2 {
+                    grid-template-columns: repeat(2, 1fr);
+                }
+
+                .roadmap-row:not(.roadmap-row-2) .roadmap-step:nth-child(2)::after {
+                    display: none;
+                }
+
+            .roadmap-benefits-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .roadmap-reports-icons {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .roadmap-connector {
+                display: none;
+            }
+
+            .roadmap-connector-mobile {
+                display: flex !important;
+            }
+        }
+
+        @@media screen and (max-width: 576px) {
+            .roadmap-modal-overlay {
+                padding: 10px;
+            }
+
+            .roadmap-connector-mobile .elbow {
+                width: 36px;
+                height: 36px;
+                font-size: 0.8rem;
+            }
+
+            .roadmap-modal-header {
+                padding: 10px 14px;
+            }
+
+                .roadmap-modal-header h5 {
+                    font-size: 0.85rem;
+                }
+
+            .roadmap-modal-body {
+                padding: 16px 12px;
+            }
+
+            .roadmap-diagram-head h2 {
+                font-size: 1.25rem;
+            }
+
+            .roadmap-intro {
+                padding: 12px 14px;
+                font-size: 0.76rem;
+            }
+
+            .roadmap-row,
+            .roadmap-row.roadmap-row-2 {
+                grid-template-columns: 1fr;
+                gap: 26px;
+            }
+
+            .roadmap-step::after {
+                display: none !important;
+            }
+
+            .roadmap-step-title {
+                text-align: center;
+            }
+
+            .roadmap-benefits-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .roadmap-reports-icons {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+
+    <div class="roadmap-modal-overlay" id="roadmapModalOverlay">
+        <div class="roadmap-modal-box" onclick="event.stopPropagation()">
+            <div class="roadmap-modal-header">
+                <h5><i class="fas fa-route"></i> Techno HRMS — End to End Roadmap</h5>
+                <button class="roadmap-modal-close" id="roadmapModalClose" aria-label="Close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="roadmap-modal-body">
+
+                <div class="roadmap-diagram-head">
+                    <h2>HRMS — End to End Flow Diagram</h2>
+                    <p>Complete Employee Lifecycle Management</p>
+                    <div class="rule"></div>
+                </div>
+
+                <div class="roadmap-intro">
+                    Every employee's journey through Techno HRMS follows one connected path. It starts the moment a
+                    company signs up and ends with clean exit paperwork and full analytics — with attendance, leave,
+                    payroll and performance all talking to each other automatically along the way, so nothing has to
+                    be re-entered twice.
+                </div>
+
+                <!-- Row 1: Steps 1-3 -->
+                <div class="roadmap-row">
+                    <div class="roadmap-step" style="--step-color:#1e3a5f;">
+                        <div class="roadmap-step-num">01</div>
+                        <div class="roadmap-step-title">COMPANY<br>REGISTRATION</div>
+                        <div class="roadmap-step-icon-circle"><i class="fas fa-building"></i></div>
+                        <ul>
+                            <li>Company Sign Up</li>
+                            <li>Enter Company Details</li>
+                            <li>Create Admin Account</li>
+                            <li>Plan / Subscription</li>
+                            <li>Company Activated</li>
+                        </ul>
+                        <div class="roadmap-step-desc">The starting point — a company creates its workspace, picks a plan, and gets its admin account activated.</div>
+                    </div>
+                    <div class="roadmap-step" style="--step-color:#4CAF50;">
+                        <div class="roadmap-step-num">02</div>
+                        <div class="roadmap-step-title">EMPLOYEE SETUP</div>
+                        <div class="roadmap-step-icon-circle"><i class="fas fa-users"></i></div>
+                        <ul>
+                            <li>Create Department</li>
+                            <li>Create Designation</li>
+                            <li>Add Employee Details</li>
+                            <li>Assign Role &amp; Permissions</li>
+                            <li>Generate Employee ID</li>
+                        </ul>
+                        <div class="roadmap-step-desc">The org chart takes shape — departments and roles are defined and every employee gets a unique ID.</div>
+                    </div>
+                    <div class="roadmap-step" style="--step-color:var(--orange);">
+                        <div class="roadmap-step-num">03</div>
+                        <div class="roadmap-step-title">ATTENDANCE<br>TRACKING</div>
+                        <div class="roadmap-step-icon-circle"><i class="fas fa-calendar-check"></i></div>
+                        <ul>
+                            <li>Punch In / Punch Out (Biometric / Mobile / Web)</li>
+                            <li>Working Hours Calculation</li>
+                            <li>Late / Early / Overtime</li>
+                            <li>Daily Attendance Records</li>
+                        </ul>
+                        <div class="roadmap-step-desc">Day-to-day activity begins here, logging every punch-in and out that later feeds leave and payroll.</div>
+                    </div>
+                </div>
+
+                <!-- Connector: Row1 -> Row2 (desktop elbow, matches reference image) -->
+                <div class="roadmap-connector" style="--connector-color:var(--orange); --end-x:16.7%;">
+                    <div class="cline-v1"></div>
+                    <div class="cline-h"></div>
+                    <div class="cline-v2"></div>
+                    <div class="carrow"></div>
+                </div>
+                <div class="roadmap-connector-mobile" style="--connector-color:var(--orange);">
+                    <div class="elbow"><i class="fas fa-arrow-down"></i></div>
+                </div>
+
+                <!-- Row 2: Steps 4-6 -->
+                <div class="roadmap-row">
+                    <div class="roadmap-step" style="--step-color:#9c27b0;">
+                        <div class="roadmap-step-num">04</div>
+                        <div class="roadmap-step-title">LEAVE<br>MANAGEMENT</div>
+                        <div class="roadmap-step-icon-circle"><i class="fas fa-umbrella-beach"></i></div>
+                        <ul>
+                            <li>Apply Leave</li>
+                            <li>Manager Approval</li>
+                            <li>HR Approval</li>
+                            <li>Leave Balance Update</li>
+                            <li>Attendance Adjustment</li>
+                        </ul>
+                        <div class="roadmap-step-desc">Time-off requests route through manager and HR approval, then automatically adjust the attendance record.</div>
+                    </div>
+                    <div class="roadmap-step" style="--step-color:#2196F3;">
+                        <div class="roadmap-step-num">05</div>
+                        <div class="roadmap-step-title">PAYROLL<br>PROCESSING</div>
+                        <div class="roadmap-step-icon-circle"><i class="fas fa-money-bill-wave"></i></div>
+                        <ul>
+                            <li>Fetch Attendance &amp; Leave</li>
+                            <li>Salary Calculation</li>
+                            <li>Additions (OT, Bonus, Allowance)</li>
+                            <li>Deductions (PF, ESI, Loan, LOP)</li>
+                            <li>Net Salary &amp; Payslip Generation</li>
+                        </ul>
+                        <div class="roadmap-step-desc">Attendance and leave data flow straight into salary calculation, so payslips are generated without manual entry.</div>
+                    </div>
+                    <div class="roadmap-step" style="--step-color:var(--primary);">
+                        <div class="roadmap-step-num">06</div>
+                        <div class="roadmap-step-title">PERFORMANCE<br>MANAGEMENT</div>
+                        <div class="roadmap-step-icon-circle"><i class="fas fa-chart-line"></i></div>
+                        <ul>
+                            <li>Set Goals / KPI</li>
+                            <li>Performance Review</li>
+                            <li>Manager Feedback</li>
+                            <li>Rating &amp; Evaluation</li>
+                            <li>Appraisal / Increment</li>
+                        </ul>
+                        <div class="roadmap-step-desc">Goals, reviews, and manager feedback come together into a rating that can trigger an appraisal or increment.</div>
+                    </div>
+                </div>
+
+                <!-- Connector: Row2 -> Row3 (desktop elbow, matches reference image) -->
+                <div class="roadmap-connector" style="--connector-color:var(--primary); --end-x:18.5%;">
+                    <div class="cline-v1"></div>
+                    <div class="cline-h"></div>
+                    <div class="cline-v2"></div>
+                    <div class="carrow"></div>
+                </div>
+                <div class="roadmap-connector-mobile" style="--connector-color:var(--primary);">
+                    <div class="elbow"><i class="fas fa-arrow-down"></i></div>
+                </div>
+
+                <!-- Row 3: Step 7 + Step 8 (wide) -->
+                <div class="roadmap-row roadmap-row-2">
+                    <div class="roadmap-step" style="--step-color:#00BCD4;">
+                        <div class="roadmap-step-num">07</div>
+                        <div class="roadmap-step-title">EXIT<br>MANAGEMENT</div>
+                        <div class="roadmap-step-icon-circle"><i class="fas fa-door-open"></i></div>
+                        <ul>
+                            <li>Resignation Request</li>
+                            <li>Approval Workflow</li>
+                            <li>Notice Period Tracking</li>
+                            <li>Full &amp; Final Settlement</li>
+                            <li>Employee Exit</li>
+                        </ul>
+                        <div class="roadmap-step-desc">When someone leaves, resignation, notice period, and final settlement are all tracked to a clean close-out.</div>
+                    </div>
+                    <div class="roadmap-step" style="--step-color:#FF9800;">
+                        <div class="roadmap-step-num">08</div>
+                        <div class="roadmap-step-title">REPORTS &amp; ANALYTICS</div>
+                        <div class="roadmap-step-icon-circle"><i class="fas fa-chart-pie"></i></div>
+                        <div class="roadmap-reports-icons">
+                            <div><i class="fas fa-clipboard-check"></i><span>Attendance</span></div>
+                            <div><i class="fas fa-file-invoice-dollar"></i><span>Payroll</span></div>
+                            <div><i class="fas fa-calendar-alt"></i><span>Leave</span></div>
+                            <div><i class="fas fa-chart-bar"></i><span>Performance</span></div>
+                            <div><i class="fas fa-file-alt"></i><span>Custom</span></div>
+                        </div>
+                        <p style="font-size:0.68rem; color:var(--text-secondary); text-align:center; margin:10px 0 0;">
+                            Dashboard &amp; Analytics for Better Decision Making
+                        </p>
+                        <div class="roadmap-step-desc" style="text-align:center; border-top:none; padding-top:0; margin-top:8px;">
+                            Every stage above feeds this dashboard, turning raw records into reports leadership can act on.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Benefits Strip -->
+                <div class="roadmap-benefits">
+                    <div class="roadmap-benefits-title"><span>Benefits</span></div>
+                    <div class="roadmap-benefits-grid">
+                        <div class="roadmap-benefit"><i class="fas fa-gears"></i><span>Automated Processes</span></div>
+                        <div class="roadmap-benefit"><i class="fas fa-shield-alt"></i><span>Accurate Data</span></div>
+                        <div class="roadmap-benefit"><i class="fas fa-clock"></i><span>Saves Time &amp; Effort</span></div>
+                        <div class="roadmap-benefit"><i class="fas fa-arrow-trend-up"></i><span>Improved Productivity</span></div>
+                        <div class="roadmap-benefit"><i class="fas fa-user-tie"></i><span>Better Decision Making</span></div>
+                    </div>
+                </div>
+
+                <div class="roadmap-footer-tag">One System — Complete HR Management</div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            const roadmapLink = document.getElementById('roadmapLink');
+            const roadmapOverlay = document.getElementById('roadmapModalOverlay');
+            const roadmapClose = document.getElementById('roadmapModalClose');
+
+            function openRoadmapModal(e) {
+                if (e) e.preventDefault();
+                if (roadmapOverlay) {
+                    roadmapOverlay.classList.add('open');
+                    document.body.style.overflow = 'hidden';
+                }
+            }
+
+            function closeRoadmapModal() {
+                if (roadmapOverlay) {
+                    roadmapOverlay.classList.remove('open');
+                    document.body.style.overflow = '';
+                }
+            }
+
+            if (roadmapLink) roadmapLink.addEventListener('click', openRoadmapModal);
+            if (roadmapClose) roadmapClose.addEventListener('click', closeRoadmapModal);
+            if (roadmapOverlay) {
+                roadmapOverlay.addEventListener('click', closeRoadmapModal);
+            }
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape') closeRoadmapModal();
+            });
+        })();
+    </script>
+    <!-- ===== END ROADMAP MODAL ===== -->
+</body>
+</html>

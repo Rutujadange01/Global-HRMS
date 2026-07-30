@@ -1,0 +1,3407 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.Title = "My Profile";
+}
+
+<!-- Hidden input for user ID -->
+<input type="hidden" id="userId" value="@ViewBag.UserId" />
+
+<div class="ai-profile mt-3">
+    <!-- Loading Animation -->
+    <div class="profile-loader" id="profileLoading">
+        <div class="loader-wrapper">
+            <div class="ai-loader">
+                <div class="ai-loader-inner">
+                    <div class="ai-particle" style="--i:1"></div>
+                    <div class="ai-particle" style="--i:2"></div>
+                    <div class="ai-particle" style="--i:3"></div>
+                    <div class="ai-particle" style="--i:4"></div>
+                    <div class="ai-particle" style="--i:5"></div>
+                    <div class="ai-particle" style="--i:6"></div>
+                    <div class="ai-particle" style="--i:7"></div>
+                    <div class="ai-particle" style="--i:8"></div>
+                    <div class="ai-particle" style="--i:9"></div>
+                    <div class="ai-particle" style="--i:10"></div>
+                </div>
+                <div class="ai-glow"></div>
+            </div>
+            <div class="loading-text-group">
+                <h3 class="ai-loading-text" id="loadingText">Loading your profile</h3>
+                <div class="loading-dots">
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Advanced Profile Container -->
+    <div class="ai-profile-container" id="profileContainer" style="display: none;">
+        <!-- Neural Navigation -->
+        <div class="neural-nav">
+            <div class="neural-nav-left">
+                <button class="hologram-btn back-btn" onclick="goBack()">
+                    <span class="btn-glow"></span>
+                    <i class="bi bi-chevron-left"></i>
+                </button>
+                <div class="nav-wave"></div>
+            </div>
+            <div class="neural-title">
+                <div class="title-glow"></div>
+                <span class="title-text">Profile</span>
+            </div>
+            <div class="neural-nav-right">
+                <div class="nav-wave"></div>
+                <button class="hologram-btn refresh-btn" onclick="refreshProfile()">
+                    <span class="btn-glow"></span>
+                    <i class="bi bi-arrow-clockwise"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Holographic Header -->
+        <div class="holographic-header">
+            <div class="header-matrix">
+                <canvas id="matrixCanvas"></canvas>
+            </div>
+            <div class="header-glow"></div>
+            <div class="header-content">
+                <div class="hologram-avatar">
+                    <div class="avatar-ring">
+                        <div class="ring-inner"></div>
+                        <div class="ring-outer"></div>
+                    </div>
+                    <div class="avatar-core" id="profileAvatar">
+                        <div class="neural-pulse"></div>
+                        <!-- Initials (shown by default) -->
+                        <div class="avatar-initials" id="avatarInitials">
+                            <span id="initialsText">--</span>
+                        </div>
+                        <!-- Profile Image (hidden by default) -->
+                        <img id="profileImage" src="" alt="Profile" class="profile-image" />
+                    </div>
+                </div>
+                <div class="profile-identity">
+                    <h1 class="neon-name" id="profileName">
+                        <span class="name-text" id="fullNameText">Loading...</span>
+                        <span class="name-glow"></span>
+                    </h1>
+                    <div class="identity-tags">
+                        <div class="tag tag-neural">
+                            <i class="bi bi-cpu"></i>
+                            <span id="profileDesignation">Loading...</span>
+                        </div>
+                        <div class="tag tag-holo">
+                            <i class="bi bi-grid-3x3"></i>
+                            <span id="profileDepartment">Loading...</span>
+                        </div>
+                        <div class="tag tag-pulse">
+                            <i class="bi bi-activity"></i>
+                            <span id="statusBadge" class="status-active">Active</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Core Identity Card (Always Visible) -->
+        <div class="data-grid core-identity-section">
+            <div class="data-card core-card">
+                <div class="card-halo"></div>
+                <div class="card-header">
+                    <div class="header-icon">
+                        <i class="bi bi-fingerprint"></i>
+                    </div>
+                    <h3>Core Identity</h3>
+                    <div class="header-line"></div>
+                </div>
+                <div class="card-content">
+                    <div class="data-point">
+                        <div class="point-label">
+                            <i class="bi bi-qr-code"></i>
+                            <span class="label-text">Employee ID</span>
+                        </div>
+                        <div class="point-value neon-text" id="employeeId">Loading...</div>
+                    </div>
+                    <div class="data-point">
+                        <div class="point-label">
+                            <i class="bi bi-envelope-at"></i>
+                            <span class="label-text">Email</span>
+                        </div>
+                        <div class="point-value email-text" id="employeeEmail">Loading...</div>
+                        <button class="data-action copy-action" onclick="copyToClipboard('email')" title="Copy email">
+                            <i class="bi bi-copy"></i>
+                        </button>
+                    </div>
+                    <div class="data-point">
+                        <div class="point-label">
+                            <i class="bi bi-phone"></i>
+                            <span class="label-text">Mobile</span>
+                        </div>
+                        <div class="point-value" id="employeeMobile">Loading...</div>
+                        <button class="data-action call-action" onclick="callNumber()" title="Call">
+                            <i class="bi bi-telephone"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- More Info Button -->
+        <div class="more-info-container">
+            <button class="more-info-btn" id="moreInfoBtn" onclick="toggleMoreInfo()">
+                <span class="btn-content">
+                    <i class="bi bi-chevron-down" id="moreInfoIcon"></i>
+                    <span id="moreInfoText">More Info</span>
+                </span>
+                <span class="btn-glow-effect"></span>
+            </button>
+        </div>
+
+        <!-- Additional Information (Hidden by Default) -->
+        <div class="additional-info" id="additionalInfo" style="display: none;">
+            <!-- Temporal Data Card -->
+            <div class="data-grid">
+                <div class="data-card temporal-card">
+                    <div class="card-halo"></div>
+                    <div class="card-header">
+                        <div class="header-icon">
+                            <i class="bi bi-clock"></i>
+                        </div>
+                        <h3>Temporal Data</h3>
+                        <div class="header-line"></div>
+                    </div>
+                    <div class="card-content">
+                        <div class="data-point">
+                            <div class="point-label">
+                                <i class="bi bi-calendar-event"></i>
+                                <span class="label-text">Date of Birth</span>
+                            </div>
+                            <div class="point-value" id="employeeDOB">Loading...</div>
+                        </div>
+                        <div class="data-point">
+                            <div class="point-label">
+                                <i class="bi bi-calendar-plus"></i>
+                                <span class="label-text">Date of Joining</span>
+                            </div>
+                            <div class="point-value" id="doj">Loading...</div>
+                        </div>
+                        <div class="data-point">
+                            <div class="point-label">
+                                <i class="bi bi-hourglass"></i>
+                                <span class="label-text">Shift Timing</span>
+                            </div>
+                            <div class="point-value" id="shiftTiming">Loading...</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Neural Stats -->
+            <div class="neural-stats">
+                <div class="stat-orb" id="ageBadge">
+                    <div class="orb-glow"></div>
+                    <div class="orb-inner">
+                        <div class="stat-icon">
+                            <i class="bi bi-person-workspace"></i>
+                        </div>
+                        <div class="stat-data">
+                            <span class="stat-value" id="ageValue">--</span>
+                            <span class="stat-label">Age</span>
+                        </div>
+                    </div>
+                    <div class="stat-ring"></div>
+                </div>
+
+                <div class="stat-orb" id="experienceBadge">
+                    <div class="orb-glow"></div>
+                    <div class="orb-inner">
+                        <div class="stat-icon">
+                            <i class="bi bi-calendar2-range"></i>
+                        </div>
+                        <div class="stat-data">
+                            <span class="stat-value" id="expValue">--</span>
+                            <span class="stat-label">Experience</span>
+                        </div>
+                    </div>
+                    <div class="stat-ring"></div>
+                </div>
+
+                <div class="stat-orb role-orb" id="roleBadge">
+                    <div class="orb-glow"></div>
+                    <div class="orb-inner">
+                        <div class="stat-icon">
+                            <i class="bi bi-shield-check"></i>
+                        </div>
+                        <div class="stat-data">
+                            <span class="stat-value" id="roleValue">Loading...</span>
+                            <span class="stat-label">Role</span>
+                        </div>
+                    </div>
+                    <div class="stat-ring"></div>
+                </div>
+            </div>
+
+            <!-- Data Matrix -->
+            <div class="data-matrix">
+                <!-- Function Matrix -->
+                <div class="matrix-card">
+                    <div class="matrix-header">
+                        <div class="matrix-icon">
+                            <i class="bi bi-diagram-3"></i>
+                        </div>
+                        <h3>Work Details</h3>
+                    </div>
+                    <div class="matrix-content">
+                        <div class="matrix-row">
+                            <div class="matrix-label">
+                                <i class="bi bi-command"></i>
+                                <span class="label-text">Designation</span>
+                            </div>
+                            <div class="matrix-value" id="designation">Loading...</div>
+                        </div>
+                        <div class="matrix-row">
+                            <div class="matrix-label">
+                                <i class="bi bi-grid-3x3-gap"></i>
+                                <span class="label-text">Department</span>
+                            </div>
+                            <div class="matrix-value" id="department">Loading...</div>
+                        </div>
+                        <div class="matrix-row">
+                            <div class="matrix-label">
+                                <i class="bi bi-cpu"></i>
+                                <span class="label-text">Shift</span>
+                            </div>
+                            <div class="matrix-value" id="shiftInfo">Loading...</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Digital Assets -->
+                <div class="matrix-card">
+                    <div class="matrix-header">
+                        <div class="matrix-icon">
+                            <i class="bi bi-database"></i>
+                        </div>
+                        <h3>Documents</h3>
+                    </div>
+                    <div class="matrix-content">
+                        <div class="asset-item" id="aadharCard">
+                            <div class="asset-icon">
+                                <i class="bi bi-file-earmark-lock"></i>
+                            </div>
+                            <div class="asset-info">
+                                <h5>Aadhar Card</h5>
+                                <p id="aadharNumber">Loading...</p>
+                            </div>
+                            <div class="asset-status" id="aadharStatus">
+                                <div class="status-indicator"></div>
+                            </div>
+                        </div>
+                        <div class="asset-item" id="panCard">
+                            <div class="asset-icon">
+                                <i class="bi bi-card-checklist"></i>
+                            </div>
+                            <div class="asset-info">
+                                <h5>PAN Card</h5>
+                                <p id="panNumber">Loading...</p>
+                            </div>
+                            <div class="asset-status" id="panStatus">
+                                <div class="status-indicator"></div>
+                            </div>
+                        </div>
+                        <div class="asset-item" id="uanCard">
+                            <div class="asset-icon">
+                                <i class="bi bi-bank"></i>
+                            </div>
+                            <div class="asset-info">
+                                <h5>UAN Number</h5>
+                                <p id="uanNumber">Loading...</p>
+                            </div>
+                            <div class="asset-status" id="uanStatus">
+                                <div class="status-indicator"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Logout Button -->
+        <div class="logout-container">
+            <button class="logout-btn" onclick="openResetPasswordModal()">
+                <span class="btn-content">
+                    <i class="bi bi-key"></i>
+                    <span>Reset Password</span>
+                </span>
+                <span class="btn-glow-effect"></span>
+            </button>
+            <button class="logout-btn" onclick="logout()">
+                <span class="btn-content">
+                    <i class="bi bi-box-arrow-right"></i>
+                    <span>Logout</span>
+                </span>
+                <span class="btn-glow-effect"></span>
+            </button>
+        </div>
+
+        <!-- Neural Footer -->
+        <div class="neural-footer">
+            <div class="footer-grid">
+                <div class="grid-line"></div>
+                <div class="grid-dot"></div>
+                <div class="grid-dot"></div>
+                <div class="grid-dot"></div>
+            </div>
+            <div class="system-status">
+                <div class="status-light" id="syncStatus"></div>
+                <span>Last Synced: <span id="syncTime">--</span></span>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Reset Password Modal -->
+<!-- Reset Password Modal -->
+<div id="resetPasswordModal" class="reset-modal" style="display: none;">
+    <div class="reset-modal-content">
+        <div class="reset-modal-header">
+            <div class="modal-icon">
+                <i class="bi bi-shield-lock"></i>
+            </div>
+            <h3>Reset Password</h3>
+            <button class="modal-close" onclick="closeResetPasswordModal()">&times;</button>
+        </div>
+        <div class="reset-modal-body">
+            <div class="input-group">
+                <label><i class="bi bi-person"></i> Username</label>
+                <input type="text" id="resetUsername" placeholder="Enter your username" autocomplete="off" />
+            </div>
+            <div class="input-group password-group">
+                <label><i class="bi bi-lock"></i> New Password</label>
+                <div class="password-wrapper">
+                    <input type="password" id="resetPassword" placeholder="Enter new password" autocomplete="off" />
+                    <i class="bi bi-eye-slash password-toggle" onclick="togglePassword('resetPassword', this)"></i>
+                </div>
+            </div>
+            <div class="input-group password-group">
+                <label><i class="bi bi-check-circle"></i> Confirm Password</label>
+                <div class="password-wrapper">
+                    <input type="password" id="confirmPassword" placeholder="Confirm new password" autocomplete="off" />
+                    <i class="bi bi-eye-slash password-toggle" onclick="togglePassword('confirmPassword', this)"></i>
+                </div>
+            </div>
+            <div id="resetErrorMsg" class="reset-error"></div>
+        </div>
+        <div class="reset-modal-footer">
+            <button class="modal-btn cancel-btn" onclick="closeResetPasswordModal()">Cancel</button>
+            <button class="modal-btn submit-btn" onclick="submitResetPassword()">Reset</button>
+        </div>
+        <div class="modal-glow"></div>
+    </div>
+</div>
+<style>
+    /* Modal Styles */
+    .reset-modal {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.7);
+        backdrop-filter: blur(8px);
+        z-index: 10001;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s ease;
+    }
+
+    .reset-modal-content {
+        background: var(--white);
+        border-radius: 28px;
+        width: 90%;
+        max-width: 420px;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        border: 1px solid rgba(241, 94, 140, 0.2);
+        animation: modalFloatIn 0.35s cubic-bezier(0.21, 1.11, 0.35, 1);
+    }
+
+    @@keyframes modalFloatIn {
+        0% {
+            opacity: 0;
+            transform: scale(0.95) translateY(15px);
+        }
+
+        100% {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+        }
+    }
+
+    .reset-modal-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 20px 24px;
+        background: linear-gradient(135deg, rgba(241, 94, 140, 0.05), rgba(253, 172, 100, 0.03));
+        border-bottom: 1px solid rgba(241, 94, 140, 0.15);
+        position: relative;
+    }
+
+    .modal-icon {
+        width: 44px;
+        height: 44px;
+        background: linear-gradient(135deg, var(--vivid-crimson), var(--orange));
+        border-radius: 18px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 24px;
+        box-shadow: 0 5px 12px rgba(241, 94, 140, 0.3);
+    }
+
+    .reset-modal-header h3 {
+        font-size: 1.4rem;
+        font-weight: 700;
+        background: linear-gradient(90deg, var(--vivid-crimson), var(--pastel-orange));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        margin: 0;
+        flex: 1;
+    }
+
+    .modal-close {
+        background: rgba(241, 94, 140, 0.1);
+        border: none;
+        font-size: 28px;
+        cursor: pointer;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--vivid-crimson);
+        transition: all 0.2s;
+    }
+
+        .modal-close:hover {
+            background: rgba(241, 94, 140, 0.2);
+            transform: scale(1.05);
+        }
+
+    .reset-modal-body {
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .input-group {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+        .input-group label {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--greyblue);
+            letter-spacing: 0.3px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+            .input-group label i {
+                color: var(--vivid-crimson);
+                font-size: 14px;
+            }
+        /* Add this to your existing CSS to make input text visible */
+        .input-group input {
+            padding: 12px 16px;
+            border-radius: 18px;
+            border: 1.5px solid rgba(241, 94, 140, 0.2);
+            background: rgba(254, 254, 254, 0.9);
+            font-size: 15px;
+            transition: all 0.2s;
+            outline: none;
+            font-family: inherit;
+            color: #1a1a2e; /* Add this - dark text color */
+            font-weight: 500; /* Add this - slightly bold for better readability */
+        }
+
+            /* For placeholder text */
+            .input-group input::placeholder {
+                color: #b0b0c0; /* Lighter color for placeholder */
+                font-weight: 400;
+            }
+
+            .input-group input[readonly] {
+                background: #f5f5f5;
+                color: #4a5568;
+                font-weight: 500;
+                cursor: not-allowed;
+            }
+
+            /* For password inputs specifically */
+            .input-group input[type="password"] {
+                color: #1a1a2e;
+                letter-spacing: 0.3px;
+            }
+
+            /* Focus state with visible text */
+            .input-group input:focus {
+                border-color: var(--vivid-crimson);
+                box-shadow: 0 0 0 3px rgba(241, 94, 140, 0.2);
+                color: #1a1a2e;
+                background: white;
+            }
+
+            .input-group input:focus {
+                border-color: var(--vivid-crimson);
+                box-shadow: 0 0 0 3px rgba(241, 94, 140, 0.2);
+            }
+
+    .reset-error {
+        color: var(--error-red);
+        font-size: 12px;
+        padding: 6px 0;
+        min-height: 32px;
+        font-weight: 500;
+    }
+
+    .reset-modal-footer {
+        display: flex;
+        gap: 12px;
+        padding: 16px 24px 24px;
+        border-top: 1px solid rgba(241, 94, 140, 0.1);
+        background: rgba(241, 94, 140, 0.02);
+    }
+
+    .modal-btn {
+        flex: 1;
+        padding: 12px 0;
+        border-radius: 40px;
+        font-weight: 700;
+        font-size: 15px;
+        cursor: pointer;
+        transition: all 0.25s;
+        border: none;
+    }
+
+    .cancel-btn {
+        background: rgba(63, 71, 82, 0.1);
+        color: var(--greyblue);
+        border: 1px solid rgba(63, 71, 82, 0.2);
+    }
+
+        .cancel-btn:hover {
+            background: rgba(63, 71, 82, 0.2);
+            transform: translateY(-2px);
+        }
+
+    .submit-btn {
+        background: linear-gradient(90deg, var(--vivid-crimson), var(--orange));
+        color: white;
+        box-shadow: 0 4px 12px rgba(241, 94, 140, 0.3);
+    }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(241, 94, 140, 0.4);
+        }
+
+    .modal-glow {
+        position: absolute;
+        top: -30%;
+        left: -30%;
+        width: 160%;
+        height: 160%;
+        background: radial-gradient(circle, rgba(241, 94, 140, 0.08), transparent 70%);
+        pointer-events: none;
+        z-index: -1;
+    }
+
+    @@media (max-width: 480px) {
+        .reset-pwd-btn, .logout-btn {
+            min-width: 130px;
+            padding: 10px 18px;
+            font-size: 13px;
+            margin: 2px !important;
+        }
+
+        .reset-modal-header h3 {
+            font-size: 1.2rem;
+        }
+
+        .input-group input {
+            padding: 10px 14px;
+        }
+    }
+    /* Password wrapper and toggle styles */
+    .password-group {
+        position: relative;
+    }
+
+    .password-wrapper {
+        position: relative;
+        width: 100%;
+    }
+
+        .password-wrapper input {
+            width: 100%;
+            padding-right: 45px !important;
+        }
+
+    .password-toggle {
+        position: absolute;
+        right: 14px;
+        top: 50%;
+        transform: translateY(-50%);
+        cursor: pointer;
+        color: #a0aec0;
+        font-size: 18px;
+        transition: all 0.2s ease;
+        z-index: 2;
+    }
+
+        .password-toggle:hover {
+            color: var(--vivid-crimson, #f15e8c);
+        }
+
+        .password-toggle.bi-eye {
+            color: var(--vivid-crimson, #f15e8c);
+        }
+
+        /* Optional: Add animation for toggle */
+        .password-toggle:active {
+            transform: translateY(-50%) scale(0.95);
+        }
+    /* ========== YOUR THEME COLOR VARIABLES ========== */
+    :root {
+        --white: #FEFEFE;
+        --vivid-crimson: #f15e8c;
+        --orange: #fdac64;
+        --pastel-orange: #fc906e;
+        --greyblue: #3f4752;
+        --card-bg: rgba(254, 254, 254, 0.95);
+        --card-border: rgba(241, 94, 140, 0.1);
+        --text-primary: #3f4752;
+        --text-secondary: #6c7280;
+        --text-accent: #f15e8c;
+        --success-green: #10b981;
+        --warning-orange: #f59e0b;
+        --error-red: #ef4444;
+    }
+
+    /* ========== RESET & BASE STYLES ========== */
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    html {
+        font-size: 16px;
+        -webkit-text-size-adjust: 100%;
+        -ms-text-size-adjust: 100%;
+    }
+
+    body {
+        overflow-x: hidden;
+        width: 100%;
+        background: var(--white);
+    }
+
+    /* ========== PROFILE STYLES ========== */
+    .ai-profile {
+        min-height: 100vh;
+        background: var(--white);
+        color: var(--text-primary);
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', Roboto, sans-serif;
+        position: relative;
+        overflow-x: hidden;
+        background-image: radial-gradient(circle at 10% 20%, rgba(241, 94, 140, 0.05) 0%, transparent 20%), radial-gradient(circle at 90% 80%, rgba(253, 172, 100, 0.05) 0%, transparent 20%);
+    }
+
+    /* Loading Animation */
+    .profile-loader {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: var(--white);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 9999;
+        backdrop-filter: blur(10px);
+    }
+
+    .loader-wrapper {
+        text-align: center;
+        position: relative;
+        padding: 20px;
+        width: 100%;
+        max-width: 300px;
+    }
+
+    .ai-loader {
+        width: 100px;
+        height: 100px;
+        position: relative;
+        margin: 0 auto 20px;
+    }
+
+    .ai-loader-inner {
+        width: 100%;
+        height: 100%;
+        position: relative;
+        animation: rotate 10s linear infinite;
+    }
+
+    .ai-particle {
+        position: absolute;
+        width: 14px;
+        height: 14px;
+        background: linear-gradient(45deg, var(--vivid-crimson), var(--orange));
+        border-radius: 50%;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%) rotate(calc(var(--i) * 36deg)) translate(45px) rotate(calc(var(--i) * -36deg));
+        animation: particle-pulse 1.5s ease-in-out infinite calc(var(--i) * 0.1s);
+        box-shadow: 0 0 8px rgba(241, 94, 140, 0.3);
+    }
+
+    .ai-glow {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: radial-gradient(circle, rgba(241, 94, 140, 0.15) 0%, transparent 70%);
+        animation: glow-pulse 2s ease-in-out infinite;
+        border-radius: 50%;
+    }
+
+    .loading-text-group {
+        position: relative;
+    }
+
+    .ai-loading-text {
+        font-size: 16px;
+        font-weight: 600;
+        background: linear-gradient(90deg, var(--vivid-crimson), var(--orange));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 12px;
+        animation: text-shimmer 3s ease-in-out infinite;
+        word-break: break-word;
+        padding: 0 10px;
+    }
+
+    .loading-dots {
+        display: flex;
+        justify-content: center;
+        gap: 6px;
+    }
+
+    .dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--vivid-crimson);
+        animation: dot-bounce 1.4s infinite ease-in-out both;
+    }
+
+        .dot:nth-child(1) {
+            animation-delay: -0.32s;
+        }
+
+        .dot:nth-child(2) {
+            animation-delay: -0.16s;
+        }
+
+    @@keyframes rotate {
+        100% {
+            transform: rotate(360deg);
+        }
+    }
+
+    @@keyframes particle-pulse {
+        0%, 100% {
+            transform: translate(-50%, -50%) rotate(calc(var(--i) * 36deg)) translate(45px) rotate(calc(var(--i) * -36deg));
+            opacity: 0.5;
+        }
+
+        50% {
+            transform: translate(-50%, -50%) rotate(calc(var(--i) * 36deg)) translate(60px) rotate(calc(var(--i) * -36deg));
+            opacity: 1;
+        }
+    }
+
+    @@keyframes glow-pulse {
+        0%, 100% {
+            opacity: 0.5;
+        }
+
+        50% {
+            opacity: 1;
+        }
+    }
+
+    @@keyframes text-shimmer {
+        0%, 100% {
+            background-position: -200% center;
+        }
+
+        50% {
+            background-position: 200% center;
+        }
+    }
+
+    @@keyframes dot-bounce {
+        0%, 80%, 100% {
+            transform: scale(0.5);
+            opacity: 0.5;
+        }
+
+        40% {
+            transform: scale(1);
+            opacity: 1;
+        }
+    }
+
+    /* Neural Navigation */
+    .neural-nav {
+        position: sticky;
+        top: 0;
+        left: 0;
+        right: 0;
+        background: rgba(254, 254, 254, 0.95);
+        backdrop-filter: blur(20px);
+        border-bottom: 1px solid rgba(241, 94, 140, 0.1);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 15px;
+        z-index: 1000;
+        min-height: 60px;
+    }
+
+    .neural-nav-left,
+    .neural-nav-right {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex: 1;
+    }
+
+    .neural-nav-right {
+        justify-content: flex-end;
+    }
+
+    .nav-wave {
+        width: 30px;
+        height: 2px;
+        background: linear-gradient(90deg, transparent, var(--vivid-crimson), transparent);
+        animation: wave-move 2s linear infinite;
+    }
+
+    .neural-title {
+        flex: 2;
+        text-align: center;
+        position: relative;
+    }
+
+    .title-text {
+        font-size: 16px;
+        font-weight: 700;
+        background: linear-gradient(90deg, var(--vivid-crimson), var(--orange));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        display: block;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        padding: 0 5px;
+    }
+
+    .title-glow {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(circle, rgba(241, 94, 140, 0.1) 0%, transparent 70%);
+        filter: blur(20px);
+        z-index: -1;
+    }
+
+    .hologram-btn {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        background: rgba(241, 94, 140, 0.1);
+        border: 1px solid rgba(241, 94, 140, 0.2);
+        color: var(--vivid-crimson);
+        font-size: 18px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        position: relative;
+        overflow: hidden;
+        transition: all 0.3s ease;
+        flex-shrink: 0;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    .btn-glow {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(45deg, transparent, rgba(241, 94, 140, 0.2), transparent);
+        transform: translateX(-100%);
+        transition: transform 0.6s ease;
+    }
+
+    .hologram-btn:hover .btn-glow,
+    .hologram-btn:active .btn-glow {
+        transform: translateX(100%);
+    }
+
+    .hologram-btn:hover,
+    .hologram-btn:active {
+        background: rgba(241, 94, 140, 0.15);
+        border-color: var(--vivid-crimson);
+        box-shadow: 0 0 15px rgba(241, 94, 140, 0.2);
+        transform: translateY(-2px);
+    }
+
+    @@keyframes wave-move {
+        0% {
+            transform: translateX(-100%);
+        }
+
+        100% {
+            transform: translateX(100%);
+        }
+    }
+
+    /* Holographic Header */
+    .holographic-header {
+        position: relative;
+        padding: 30px 15px 20px;
+        overflow: hidden;
+    }
+
+    .header-matrix {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        opacity: 0.1;
+    }
+
+    .header-glow {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: radial-gradient(circle at center, rgba(241, 94, 140, 0.05) 0%, transparent 70%);
+    }
+
+    .header-content {
+        position: relative;
+        z-index: 2;
+        text-align: center;
+        width: 100%;
+        max-width: 100%;
+    }
+
+    /* Hologram Avatar - Fixed for Mobile */
+    .hologram-avatar {
+        position: relative;
+        width: min(120px, 30vw);
+        height: min(120px, 30vw);
+        margin: 0 auto 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .avatar-ring {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        width: 100%;
+        height: 100%;
+    }
+
+    .ring-inner {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        border: 2px solid rgba(241, 94, 140, 0.2);
+        border-radius: 50%;
+        animation: ring-rotate 10s linear infinite;
+        width: 100%;
+        height: 100%;
+    }
+
+    .ring-outer {
+        position: absolute;
+        top: -5px;
+        left: -5px;
+        right: -5px;
+        bottom: -5px;
+        border: 1px solid rgba(253, 172, 100, 0.1);
+        border-radius: 50%;
+        animation: ring-rotate 15s linear infinite reverse;
+    }
+
+    .avatar-core {
+        position: absolute;
+        top: 5px;
+        left: 5px;
+        right: 5px;
+        bottom: 5px;
+        background: var(--white);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        border: 2px solid transparent;
+        background-clip: padding-box;
+        box-shadow: 0 0 20px rgba(241, 94, 140, 0.15), inset 0 0 20px rgba(253, 172, 100, 0.1);
+    }
+
+    .neural-pulse {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: conic-gradient(from 0deg, transparent, var(--vivid-crimson), transparent);
+        animation: pulse-rotate 3s linear infinite;
+        opacity: 0.3;
+        border-radius: 50%;
+    }
+
+    .avatar-initials {
+        position: relative;
+        z-index: 2;
+        font-size: clamp(24px, 8vw, 32px);
+        font-weight: 800;
+        background: linear-gradient(135deg, var(--vivid-crimson), var(--orange));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        text-shadow: 0 0 20px rgba(241, 94, 140, 0.2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        height: 100%;
+        text-align: center;
+        line-height: 1;
+    }
+
+    .profile-image {
+        display: none;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: 2;
+        border-radius: 50%;
+    }
+
+    @@keyframes ring-rotate {
+        100% {
+            transform: rotate(360deg);
+        }
+    }
+
+    @@keyframes pulse-rotate {
+        100% {
+            transform: rotate(360deg);
+        }
+    }
+
+    /* Profile Identity */
+    .profile-identity {
+        position: relative;
+        width: 100%;
+    }
+
+    .neon-name {
+        font-size: clamp(20px, 6vw, 24px);
+        font-weight: 700;
+        margin-bottom: 15px;
+        position: relative;
+        display: inline-block;
+        width: 100%;
+        padding: 0 10px;
+    }
+
+    .name-text {
+        position: relative;
+        z-index: 2;
+        background: linear-gradient(90deg, var(--vivid-crimson), var(--orange));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        display: block;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 100%;
+    }
+
+    .name-glow {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 120%;
+        height: 120%;
+        background: radial-gradient(circle, rgba(241, 94, 140, 0.1) 0%, transparent 70%);
+        filter: blur(20px);
+        z-index: 1;
+    }
+
+    .identity-tags {
+        display: flex;
+        gap: 8px;
+        justify-content: center;
+        flex-wrap: wrap;
+        padding: 0 10px;
+    }
+
+    .tag {
+        padding: 6px 12px;
+        border-radius: 16px;
+        font-size: clamp(11px, 3vw, 12px);
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        backdrop-filter: blur(10px);
+        transition: all 0.3s ease;
+        white-space: nowrap;
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+        .tag span {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+    .tag-neural {
+        background: rgba(241, 94, 140, 0.1);
+        border: 1px solid rgba(241, 94, 140, 0.2);
+        color: var(--vivid-crimson);
+    }
+
+    .tag-holo {
+        background: rgba(63, 71, 82, 0.1);
+        border: 1px solid rgba(63, 71, 82, 0.2);
+        color: var(--greyblue);
+    }
+
+    .tag-pulse {
+        background: rgba(16, 185, 129, 0.1);
+        border: 1px solid rgba(16, 185, 129, 0.2);
+        color: var(--success-green);
+        animation: pulse 2s ease-in-out infinite;
+    }
+
+    .status-active {
+        color: var(--success-green) !important;
+    }
+
+    .status-inactive {
+        color: var(--error-red) !important;
+    }
+
+    .tag:hover,
+    .tag:active {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(241, 94, 140, 0.1);
+    }
+
+    @@keyframes pulse {
+        0%, 100% {
+            opacity: 1;
+        }
+
+        50% {
+            opacity: 0.7;
+        }
+    }
+
+    /* Data Grid */
+    .data-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 15px;
+        padding: 0 15px;
+        margin-bottom: 20px;
+        width: 100%;
+    }
+
+    .core-identity-section {
+        margin-bottom: 10px;
+    }
+
+    .data-card {
+        background: var(--card-bg);
+        border: 1px solid var(--card-border);
+        border-radius: 16px;
+        padding: 20px;
+        position: relative;
+        overflow: hidden;
+        backdrop-filter: blur(10px);
+        transition: all 0.3s ease;
+        width: 100%;
+    }
+
+        .data-card:hover,
+        .data-card:active {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(241, 94, 140, 0.1), 0 0 0 1px rgba(241, 94, 140, 0.15);
+        }
+
+    .card-halo {
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        right: -50%;
+        bottom: -50%;
+        background: radial-gradient(circle, rgba(241, 94, 140, 0.05) 0%, transparent 70%);
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+
+    .data-card:hover .card-halo {
+        opacity: 0.5;
+    }
+
+    .card-header {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 15px;
+        flex-wrap: wrap;
+    }
+
+    .header-icon {
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+        background: linear-gradient(135deg, var(--vivid-crimson), var(--orange));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 18px;
+        flex-shrink: 0;
+    }
+
+    .card-header h3 {
+        font-size: 16px;
+        font-weight: 700;
+        color: var(--text-primary);
+        margin: 0;
+        flex: 1;
+        min-width: 0;
+    }
+
+    .header-line {
+        flex: 1;
+        min-width: 40px;
+        height: 1px;
+        background: linear-gradient(90deg, var(--vivid-crimson), transparent);
+    }
+
+    .card-content {
+        width: 100%;
+    }
+
+    .data-point {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px;
+        margin-bottom: 8px;
+        background: rgba(241, 94, 140, 0.03);
+        border-radius: 10px;
+        border: 1px solid rgba(241, 94, 140, 0.05);
+        transition: all 0.3s ease;
+        position: relative;
+        flex-wrap: wrap;
+        width: 100%;
+    }
+
+        .data-point:hover,
+        .data-point:active {
+            background: rgba(241, 94, 140, 0.08);
+            border-color: rgba(241, 94, 140, 0.2);
+            transform: translateX(3px);
+        }
+
+    .point-label {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 12px;
+        color: var(--text-secondary);
+        min-width: 0;
+        flex: 1;
+    }
+
+        .point-label i {
+            color: var(--vivid-crimson);
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+
+    .label-text {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        min-width: 0;
+    }
+
+    .point-value {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--text-primary);
+        text-align: right;
+        word-break: break-word;
+        flex: 1;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .email-text {
+        font-size: 12px;
+        word-break: break-all;
+        overflow-wrap: break-word;
+        hyphens: auto;
+        max-height: 3em;
+        overflow: hidden;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+    }
+
+    .neon-text {
+        background: linear-gradient(90deg, var(--vivid-crimson), var(--pastel-orange));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .data-action {
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+        background: rgba(241, 94, 140, 0.1);
+        border: 1px solid rgba(241, 94, 140, 0.2);
+        color: var(--vivid-crimson);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        flex-shrink: 0;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+        .data-action:hover,
+        .data-action:active {
+            background: rgba(241, 94, 140, 0.15);
+            border-color: var(--vivid-crimson);
+            transform: scale(1.1);
+            box-shadow: 0 0 10px rgba(241, 94, 140, 0.2);
+        }
+
+    /* More Info Button */
+    .more-info-container {
+        display: flex;
+        justify-content: center;
+        padding: 0 15px;
+        margin-bottom: 20px;
+    }
+
+    .more-info-btn {
+        position: relative;
+        background: linear-gradient(90deg, var(--vivid-crimson), var(--orange));
+        border: none;
+        border-radius: 30px;
+        padding: 12px 30px;
+        color: white;
+        font-size: clamp(14px, 4vw, 16px);
+        font-weight: 600;
+        cursor: pointer;
+        overflow: hidden;
+        transition: all 0.3s ease;
+        min-width: 150px;
+        box-shadow: 0 4px 15px rgba(241, 94, 140, 0.3);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        width: auto;
+        max-width: 90%;
+    }
+
+    .btn-glow-effect {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+        transform: translateX(-100%);
+        transition: transform 0.6s ease;
+    }
+
+    .more-info-btn:hover .btn-glow-effect,
+    .more-info-btn:active .btn-glow-effect {
+        transform: translateX(100%);
+    }
+
+    .more-info-btn:hover,
+    .more-info-btn:active {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(241, 94, 140, 0.4);
+    }
+
+    .btn-content {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        position: relative;
+        z-index: 2;
+    }
+
+        .btn-content i {
+            font-size: 18px;
+            transition: transform 0.3s ease;
+        }
+
+    .more-info-btn.expanded .btn-content i {
+        transform: rotate(180deg);
+    }
+
+    /* Additional Info Section */
+    .additional-info {
+        animation: slideDown 0.5s ease;
+    }
+
+    @@keyframes slideDown {
+        from {
+            opacity: 0;
+            transform: translateY(-20px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* Neural Stats */
+    .neural-stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        padding: 0 15px;
+        margin-bottom: 20px;
+        width: 100%;
+    }
+
+    .stat-orb {
+        position: relative;
+        aspect-ratio: 1/1;
+        width: 100%;
+        border-radius: 16px;
+        background: var(--card-bg);
+        border: 1px solid var(--card-border);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        transition: all 0.3s ease;
+    }
+
+        .stat-orb:hover,
+        .stat-orb:active {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(241, 94, 140, 0.1);
+        }
+
+    .orb-glow {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: radial-gradient(circle, rgba(241, 94, 140, 0.1) 0%, transparent 70%);
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+
+    .stat-orb:hover .orb-glow {
+        opacity: 0.5;
+    }
+
+    .orb-inner {
+        position: relative;
+        z-index: 2;
+        text-align: center;
+        width: 100%;
+        padding: 10px;
+    }
+
+    .stat-icon {
+        width: min(40px, 8vw);
+        height: min(40px, 8vw);
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--vivid-crimson), var(--orange));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 8px;
+        color: white;
+        font-size: clamp(16px, 4vw, 20px);
+    }
+
+    .role-orb .stat-icon {
+        background: linear-gradient(135deg, var(--greyblue), var(--pastel-orange));
+    }
+
+    .stat-data {
+        position: relative;
+        width: 100%;
+    }
+
+    .stat-value {
+        display: block;
+        font-size: clamp(18px, 5vw, 22px);
+        font-weight: 700;
+        margin-bottom: 4px;
+        background: linear-gradient(90deg, var(--vivid-crimson), var(--pastel-orange));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        line-height: 1.2;
+    }
+
+    .role-orb .stat-value {
+        background: linear-gradient(90deg, var(--greyblue), var(--pastel-orange));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .stat-label {
+        display: block;
+        font-size: clamp(10px, 2.5vw, 11px);
+        color: var(--text-secondary);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        line-height: 1.2;
+    }
+
+    .stat-ring {
+        position: absolute;
+        top: 8px;
+        left: 8px;
+        right: 8px;
+        bottom: 8px;
+        border: 1px solid rgba(241, 94, 140, 0.1);
+        border-radius: 12px;
+    }
+
+    /* Data Matrix */
+    .data-matrix {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 15px;
+        padding: 0 15px;
+        margin-bottom: 20px;
+        width: 100%;
+    }
+
+    .matrix-card {
+        background: var(--card-bg);
+        border: 1px solid var(--card-border);
+        border-radius: 16px;
+        overflow: hidden;
+        transition: all 0.3s ease;
+        width: 100%;
+    }
+
+        .matrix-card:hover,
+        .matrix-card:active {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(241, 94, 140, 0.1);
+        }
+
+    .matrix-header {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 15px;
+        border-bottom: 1px solid rgba(241, 94, 140, 0.1);
+        background: linear-gradient(90deg, rgba(241, 94, 140, 0.05), transparent);
+        flex-wrap: wrap;
+    }
+
+    .matrix-icon {
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+        background: rgba(241, 94, 140, 0.1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--vivid-crimson);
+        font-size: 18px;
+        flex-shrink: 0;
+    }
+
+    .matrix-header h3 {
+        font-size: 16px;
+        font-weight: 700;
+        color: var(--text-primary);
+        margin: 0;
+        flex: 1;
+        min-width: 0;
+    }
+
+    .matrix-content {
+        padding: 15px;
+        width: 100%;
+    }
+
+    .matrix-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px;
+        margin-bottom: 8px;
+        background: rgba(241, 94, 140, 0.03);
+        border-radius: 10px;
+        border: 1px solid rgba(241, 94, 140, 0.05);
+        transition: all 0.3s ease;
+        flex-wrap: wrap;
+        width: 100%;
+    }
+
+        .matrix-row:hover,
+        .matrix-row:active {
+            background: rgba(241, 94, 140, 0.08);
+            border-color: rgba(241, 94, 140, 0.2);
+            transform: translateX(3px);
+        }
+
+    .matrix-label {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 12px;
+        color: var(--text-secondary);
+        min-width: 0;
+        flex: 1;
+    }
+
+        .matrix-label i {
+            color: var(--vivid-crimson);
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+
+    .matrix-value {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--text-primary);
+        text-align: right;
+        word-break: break-word;
+        flex: 1;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    /* Asset Items */
+    .asset-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px;
+        margin-bottom: 8px;
+        background: rgba(241, 94, 140, 0.03);
+        border-radius: 10px;
+        border: 1px solid rgba(241, 94, 140, 0.05);
+        transition: all 0.3s ease;
+        width: 100%;
+    }
+
+        .asset-item:hover,
+        .asset-item:active {
+            background: rgba(241, 94, 140, 0.08);
+            border-color: rgba(241, 94, 140, 0.2);
+            transform: translateX(3px);
+        }
+
+        .asset-item.synced {
+            border-color: rgba(16, 185, 129, 0.2);
+            background: rgba(16, 185, 129, 0.05);
+        }
+
+        .asset-item.unsynced {
+            border-color: rgba(239, 68, 68, 0.2);
+            background: rgba(239, 68, 68, 0.05);
+        }
+
+    .asset-icon {
+        width: 42px;
+        height: 42px;
+        border-radius: 10px;
+        background: rgba(241, 94, 140, 0.1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--vivid-crimson);
+        font-size: 18px;
+        flex-shrink: 0;
+    }
+
+    .asset-item.synced .asset-icon {
+        background: rgba(16, 185, 129, 0.1);
+        color: var(--success-green);
+    }
+
+    .asset-item.unsynced .asset-icon {
+        background: rgba(239, 68, 68, 0.1);
+        color: var(--error-red);
+    }
+
+    .asset-info {
+        flex: 1;
+        min-width: 0;
+    }
+
+        .asset-info h5 {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 3px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .asset-info p {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin: 0;
+            word-break: break-word;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+    .asset-item.synced .asset-info p {
+        color: var(--success-green);
+    }
+
+    .asset-item.unsynced .asset-info p {
+        color: var(--error-red);
+    }
+
+    .asset-status {
+        width: 26px;
+        height: 26px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
+
+    .status-indicator {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: #6c757d;
+        position: relative;
+    }
+
+    .asset-item.synced .status-indicator {
+        background: var(--success-green);
+        box-shadow: 0 0 8px rgba(16, 185, 129, 0.3);
+        animation: status-pulse 2s ease-in-out infinite;
+    }
+
+    .asset-item.unsynced .status-indicator {
+        background: var(--error-red);
+        box-shadow: 0 0 8px rgba(239, 68, 68, 0.3);
+        animation: status-pulse 2s ease-in-out infinite;
+    }
+
+    @@keyframes status-pulse {
+        0%, 100% {
+            opacity: 1;
+        }
+
+        50% {
+            opacity: 0.7;
+        }
+    }
+
+    /* Logout Button */
+    .logout-container {
+        display: flex;
+        justify-content: center;
+        padding: 20px 15px;
+        margin-top: 10px;
+        border-top: 1px solid rgba(241, 94, 140, 0.1);
+    }
+
+    .logout-btn {
+        position: relative;
+        background: rgba(239, 68, 68, 0.1);
+        border: 1px solid rgba(239, 68, 68, 0.3);
+        border-radius: 30px;
+        padding: 12px 30px;
+        color: var(--error-red);
+        font-size: clamp(14px, 4vw, 16px);
+        font-weight: 600;
+        cursor: pointer;
+        overflow: hidden;
+        transition: all 0.3s ease;
+        min-width: 150px;
+        box-shadow: 0 4px 15px rgba(239, 68, 68, 0.1);
+        width: auto;
+        max-width: 90%;
+        margin: 2px !important;
+    }
+
+        .logout-btn .btn-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            position: relative;
+            z-index: 2;
+        }
+
+            .logout-btn .btn-content i {
+                font-size: 18px;
+            }
+
+        .logout-btn:hover,
+        .logout-btn:active {
+            background: rgba(239, 68, 68, 0.15);
+            border-color: var(--error-red);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(239, 68, 68, 0.2);
+            color: var(--error-red);
+        }
+
+        .logout-btn .btn-glow-effect {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(239, 68, 68, 0.2), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.6s ease;
+        }
+
+        .logout-btn:hover .btn-glow-effect,
+        .logout-btn:active .btn-glow-effect {
+            transform: translateX(100%);
+        }
+
+    /* Neural Footer */
+    .neural-footer {
+        padding: 15px;
+        text-align: center;
+        position: relative;
+        width: 100%;
+        margin-top: 10px;
+    }
+
+    .footer-grid {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-image: linear-gradient(rgba(241, 94, 140, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(241, 94, 140, 0.05) 1px, transparent 1px);
+        background-size: 30px 30px;
+        opacity: 0.1;
+    }
+
+    .grid-line {
+        position: absolute;
+        top: 50%;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, var(--vivid-crimson), transparent);
+        animation: line-scan 3s linear infinite;
+    }
+
+    .grid-dot {
+        position: absolute;
+        width: 3px;
+        height: 3px;
+        border-radius: 50%;
+        background: var(--vivid-crimson);
+        animation: dot-move 6s linear infinite;
+    }
+
+        .grid-dot:nth-child(1) {
+            top: 30%;
+            left: 20%;
+            animation-delay: 0s;
+        }
+
+        .grid-dot:nth-child(2) {
+            top: 60%;
+            left: 50%;
+            animation-delay: 2s;
+        }
+
+        .grid-dot:nth-child(3) {
+            top: 40%;
+            left: 80%;
+            animation-delay: 4s;
+        }
+
+    .system-status {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        font-size: 12px;
+        color: var(--text-secondary);
+        flex-wrap: wrap;
+        padding: 0 10px;
+    }
+
+    .status-light {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--success-green);
+        animation: status-blink 2s ease-in-out infinite;
+        flex-shrink: 0;
+    }
+
+        .status-light.active {
+            background: var(--success-green);
+            box-shadow: 0 0 8px rgba(16, 185, 129, 0.3);
+        }
+
+        .status-light.inactive {
+            background: var(--error-red);
+            box-shadow: 0 0 8px rgba(239, 68, 68, 0.3);
+        }
+
+    #syncTime {
+        color: var(--vivid-crimson);
+        font-weight: 500;
+    }
+
+    @@keyframes line-scan {
+        0% {
+            transform: translateX(-100%);
+        }
+
+        100% {
+            transform: translateX(100%);
+        }
+    }
+
+    @@keyframes dot-move {
+        0%, 100% {
+            transform: translate(0, 0);
+            opacity: 0;
+        }
+
+        50% {
+            transform: translate(10px, -10px);
+            opacity: 0.8;
+        }
+    }
+
+    @@keyframes status-blink {
+        0%, 100% {
+            opacity: 1;
+        }
+
+        50% {
+            opacity: 0.5;
+        }
+    }
+
+    /* Responsive Design */
+    @@media (min-width: 768px) {
+        .data-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .data-matrix {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .holographic-header {
+            padding: 50px 30px 30px;
+        }
+
+        .hologram-avatar {
+            width: 140px;
+            height: 140px;
+        }
+
+        .avatar-initials {
+            font-size: 44px;
+        }
+
+        .neon-name {
+            font-size: 32px;
+        }
+
+        .tag {
+            padding: 8px 16px;
+            font-size: 14px;
+        }
+
+        .neural-stats,
+        .data-matrix {
+            gap: 25px;
+        }
+
+        .more-info-btn,
+        .logout-btn {
+            min-width: 200px;
+            padding: 14px 35px;
+            font-size: 18px;
+        }
+    }
+
+    @@media (max-width: 767px) {
+        .hologram-avatar {
+            width: min(100px, 28vw);
+            height: min(100px, 28vw);
+        }
+
+        .avatar-initials {
+            font-size: clamp(24px, 7vw, 32px);
+        }
+
+        .neon-name {
+            font-size: clamp(18px, 5vw, 24px);
+        }
+
+        .identity-tags {
+            gap: 5px;
+        }
+
+        .tag {
+            padding: 4px 8px;
+            font-size: clamp(10px, 2.8vw, 12px);
+        }
+
+        .data-point {
+            padding: 10px;
+            gap: 8px;
+        }
+
+        .point-label {
+            font-size: 11px;
+        }
+
+        .point-value {
+            font-size: 12px;
+        }
+
+        .email-text {
+            font-size: 11px;
+        }
+
+        .stat-orb {
+            height: auto;
+        }
+
+        .stat-icon {
+            width: 35px;
+            height: 35px;
+            font-size: 16px;
+        }
+
+        .stat-value {
+            font-size: 18px;
+        }
+
+        .stat-label {
+            font-size: 10px;
+        }
+
+        .more-info-btn,
+        .logout-btn {
+            min-width: 140px;
+            padding: 10px 20px;
+            font-size: 14px;
+        }
+    }
+
+    @@media (max-width: 359px) {
+        .hologram-avatar {
+            width: min(90px, 25vw);
+            height: min(90px, 25vw);
+        }
+
+        .avatar-initials {
+            font-size: clamp(20px, 6vw, 28px);
+        }
+
+        .neon-name {
+            font-size: clamp(16px, 4.5vw, 20px);
+        }
+
+        .tag {
+            padding: 3px 6px;
+            font-size: clamp(9px, 2.5vw, 10px);
+        }
+
+        .more-info-btn,
+        .logout-btn {
+            min-width: 130px;
+            padding: 8px 16px;
+            font-size: 13px;
+        }
+    }
+
+    .logout-btn .btn-content span {
+        display: inline-block !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+    }
+    /* FIX: Ensure logout text is visible on mobile */
+    @@media (max-width: 767px) {
+        .logout-btn {
+            min-width: 120px !important;
+            padding: 10px 20px !important;
+            width: auto !important;
+            overflow: visible !important;
+        }
+
+            .logout-btn .btn-content {
+                display: flex !important;
+                width: 100% !important;
+                min-width: auto !important;
+            }
+
+                .logout-btn .btn-content span {
+                    display: inline-block !important;
+                    font-size: 14px !important;
+                    white-space: nowrap !important;
+                    visibility: visible !important;
+                    opacity: 1 !important;
+                }
+
+        .logout-container {
+            overflow: visible !important;
+            padding: 15px !important;
+        }
+    }
+
+    /* For very small devices */
+    @@media (max-width: 480px) {
+        .logout-btn {
+            min-width: 100px !important;
+            padding: 8px 15px !important;
+        }
+
+            .logout-btn .btn-content span {
+                font-size: 12px !important;
+            }
+    }
+
+    .email-text {
+        font-size: 12px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 100%;
+        display: inline-block;
+    }
+
+        /* On hover, show full email */
+        .email-text:hover {
+            overflow: visible;
+            background: white;
+            position: relative;
+            z-index: 10;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            padding: 2px 4px;
+            border-radius: 4px;
+        }
+</style>
+
+<script>
+    // Matrix background animation
+    let matrixAnimation = null;
+
+    function initMatrix() {
+        const canvas = document.getElementById('matrixCanvas');
+        if (!canvas) return null;
+
+        const ctx = canvas.getContext('2d');
+
+        function resizeCanvas() {
+            const rect = canvas.parentElement.getBoundingClientRect();
+            canvas.width = rect.width;
+            canvas.height = rect.height;
+        }
+
+        resizeCanvas();
+
+        const characters = '01';
+        const fontSize = Math.max(12, Math.floor(canvas.width / 50));
+        const columns = Math.floor(canvas.width / fontSize);
+        const drops = Array(columns).fill(1);
+
+        function drawMatrix() {
+            ctx.fillStyle = 'rgba(254, 254, 254, 0.02)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx.fillStyle = '#f15e8c';
+            ctx.font = `${fontSize}px monospace, 'Courier New', monospace`;
+            ctx.textBaseline = 'top';
+
+            for (let i = 0; i < drops.length; i++) {
+                const text = characters[Math.floor(Math.random() * characters.length)];
+                const x = i * fontSize;
+                const y = drops[i] * fontSize;
+
+                ctx.fillText(text, x, y);
+
+                if (y > canvas.height && Math.random() > 0.975) {
+                    drops[i] = 0;
+                }
+                drops[i]++;
+            }
+        }
+
+        let animationId;
+        let lastTime = 0;
+        const interval = 50;
+
+        function animateMatrix(timestamp) {
+            if (!canvas.isConnected) {
+                cancelAnimationFrame(animationId);
+                return;
+            }
+
+            if (timestamp - lastTime >= interval) {
+                drawMatrix();
+                lastTime = timestamp;
+            }
+
+            animationId = requestAnimationFrame(animateMatrix);
+        }
+
+        animationId = requestAnimationFrame(animateMatrix);
+
+        // Handle resize
+        let resizeTimeout;
+        window.addEventListener('resize', () => {
+            clearTimeout(resizeTimeout);
+            resizeTimeout = setTimeout(() => {
+                resizeCanvas();
+            }, 100);
+        });
+
+        return {
+            stop: () => {
+                if (animationId) {
+                    cancelAnimationFrame(animationId);
+                }
+            }
+        };
+    }
+
+    // Toggle More Info
+    function toggleMoreInfo() {
+        const $additionalInfo = $('#additionalInfo');
+        const $moreInfoBtn = $('#moreInfoBtn');
+        const $moreInfoIcon = $('#moreInfoIcon');
+        const $moreInfoText = $('#moreInfoText');
+
+        if ($additionalInfo.is(':visible')) {
+            $additionalInfo.slideUp(400, function() {
+                $moreInfoBtn.removeClass('expanded');
+                $moreInfoIcon.css('transform', 'rotate(0deg)');
+                $moreInfoText.text('More Info');
+            });
+        } else {
+            $additionalInfo.slideDown(400, function() {
+                $moreInfoBtn.addClass('expanded');
+                $moreInfoIcon.css('transform', 'rotate(180deg)');
+                $moreInfoText.text('Less Info');
+                // Trigger animation for newly visible elements
+                animateAdditionalElements();
+            });
+        }
+    }
+
+    // Animate elements in additional info when shown
+    function animateAdditionalElements() {
+        const elements = $('.additional-info .stat-orb, .additional-info .data-point, .additional-info .matrix-row, .additional-info .asset-item');
+        elements.each(function(index) {
+            const $element = $(this);
+            $element.css({
+                opacity: 0,
+                transform: 'translateY(10px)'
+            });
+
+            setTimeout(() => {
+                $element.css({
+                    opacity: 1,
+                    transform: 'translateY(0)',
+                    transition: 'opacity 0.4s ease, transform 0.4s ease'
+                });
+            }, 100 + (index * 50));
+        });
+    }
+
+    // Logout Function
+    function logout() {
+         localStorage.removeItem('deviceToken');
+         window.location.href = '@Url.Action("Logout", "Home")';
+    }
+
+    // Refresh Profile
+    function refreshProfile() {
+        loadProfileData();
+        showAINotification('Refreshing profile...', 'info');
+    }
+
+    // Go Back
+    function goBack() {
+        if (window.history.length > 1) {
+            window.history.back();
+        } else {
+            window.location.href = document.referrer || '/Home/UserDashboard';
+        }
+    }
+
+    // Main function to load profile data
+    function loadProfileData() {
+        try {
+            showLoading(true);
+            $.ajax({
+                url: '@Url.Action("GETPROFILE", "Masters")',
+                type: "POST",
+                dataType: "json",
+                success: function(response) {
+                    console.log("Profile response:", response);
+
+                    if (response && !response.error) {
+                        let profileData = response;
+                        if (Array.isArray(response) && response.length > 0) {
+                            profileData = response[0];
+                        } else if (response.data && Array.isArray(response.data) && response.data.length > 0) {
+                            profileData = response.data[0];
+                        }
+
+                        // Cache the data
+                        try {
+                            localStorage.setItem('profileData', JSON.stringify(profileData));
+                        } catch (e) {
+                            console.warn('Failed to cache profile data:', e);
+                        }
+
+                        // Render the data
+                        renderAIProfile(profileData);
+
+                        // Get user ID for image load
+                        const userId = profileData.UserID || profileData.userId || profileData.id || $('#userId').val();
+
+                        // Load user image separately
+                        if (userId) {
+                            loadUserProfileImage(userId);
+                        } else {
+                            console.warn("No user ID available for image load");
+                        }
+
+                        updateSyncStatus(true, 'Profile loaded successfully');
+                    } else {
+                        throw new Error(response?.message || response?.error || 'Invalid response from server');
+                    }
+                },
+                error: function(xhr, status, error) {
+                    console.error("Profile load error:", error);
+                    showAINotification('Failed to load profile data', 'error');
+                    updateSyncStatus(false, error.message);
+
+                    // Try to load from local storage as fallback
+                    const cachedData = localStorage.getItem('profileData');
+                    if (cachedData) {
+                        try {
+                            const parsedData = JSON.parse(cachedData);
+                            renderAIProfile(parsedData);
+                            showAINotification('Loaded cached profile data', 'warning');
+                        } catch (e) {
+                            console.error('Failed to load cached data:', e);
+                        }
+                    }
+                },
+                complete: function() {
+                    showLoading(false);
+                }
+            });
+
+        } catch (error) {
+            console.error("Profile load exception:", error);
+            showLoading(false);
+            showAINotification('Failed to load profile data', 'error');
+        }
+    }
+
+    // Function to load user profile image
+    function loadUserProfileImage(userId) {
+        if (!userId) {
+            console.warn("No user ID provided for image load");
+            return;
+        }
+
+        $.ajax({
+            type: "GET",
+            url: '@Url.Action("GETUSERSImage", "Masters")',
+            contentType: "application/json; charset=utf-8",
+            dataType: "json",
+            success: function(data) {
+                console.log("User images response:", data);
+
+                if (data && data.length > 0) {
+                    // Find user by ID (convert both to string for comparison)
+                    const currentUser = data.find(u => String(u.UserID) === String(userId));
+
+                    if (currentUser && currentUser.UserImage) {
+                        updateProfileAvatar(currentUser.UserImage);
+                    } else {
+                        console.log("No image found for user ID:", userId);
+                        // Keep showing initials
+                    }
+                } else {
+                    console.log("No user images data received");
+                }
+            },
+            error: function(xhr) {
+                console.error("Error loading user image:", xhr);
+                // Keep showing initials on error
+            }
+        });
+    }
+
+    // Function to update avatar with image
+    function updateProfileAvatar(base64Image) {
+        const initialsDiv = document.getElementById('avatarInitials');
+        const profileImage = document.getElementById('profileImage');
+        const neuralPulse = document.querySelector('.neural-pulse');
+
+        if (base64Image && initialsDiv && profileImage) {
+            // Hide initials, show image
+            initialsDiv.style.display = 'none';
+            profileImage.style.display = 'block';
+            profileImage.src = 'data:image/jpeg;base64,' + base64Image;
+
+            // Add error handler for image
+            profileImage.onerror = function() {
+                console.warn("Failed to load image, showing initials");
+                profileImage.style.display = 'none';
+                initialsDiv.style.display = 'flex';
+            };
+
+            // Add load handler for successful image load
+            profileImage.onload = function() {
+                console.log("Profile image loaded successfully");
+                // Enhance neural pulse for image
+                if (neuralPulse) {
+                    neuralPulse.style.background = 'conic-gradient(from 0deg, transparent, #f15e8c, #fdac64, transparent)';
+                    neuralPulse.style.opacity = '0.4';
+                }
+            };
+        }
+    }
+
+    // Render profile data
+    function renderAIProfile(data) {
+        if (!data) {
+            console.error('No data to render');
+            return;
+        }
+
+        console.log("Rendering profile data:", data);
+
+        // Set avatar initials as fallback
+        const name = data.FullName || data.Username || data.name || data.UserName || 'User';
+        const initials = name.split(' ').map(n => n && n[0] ? n[0].toUpperCase() : '').join('').substring(0, 2) || 'U';
+
+        const $initialsText = $('#initialsText');
+        if ($initialsText.length) {
+            $initialsText.text(initials);
+        }
+
+        // Set full name
+        const $fullNameText = $('#fullNameText');
+        if ($fullNameText.length) {
+            $fullNameText.text(name);
+        }
+
+        // Set designation
+        const $designation = $('#profileDesignation');
+        if ($designation.length) {
+            $designation.text(data.Designation || data.designation || 'Employee');
+        }
+
+        // Set department
+        const $department = $('#profileDepartment');
+        if ($department.length) {
+            $department.text(data.DepartmentName);
+        }
+
+        // Set status badge
+        const $statusBadge = $('#statusBadge');
+        if ($statusBadge.length) {
+            const isActive = data.IsActive === true || data.IsActive === 'true' || data.IsActive === 1 ||
+                           data.isActive === true || data.status === 'active' || data.Status === 'Active';
+            $statusBadge.text(isActive ? 'Active' : 'Inactive');
+            $statusBadge.toggleClass('status-active', isActive);
+            $statusBadge.toggleClass('status-inactive', !isActive);
+        }
+
+        // Set role
+        const $roleValue = $('#roleValue');
+        if ($roleValue.length) {
+            const role = data.Role || data.role;
+            if (role === 'A' || role === 'admin' || role === 'Admin') {
+                $roleValue.text('Admin');
+            } else if (role === 'E' || role === 'employee' || role === 'Employee') {
+                $roleValue.text('Employee');
+            } else {
+                $roleValue.text('User');
+            }
+        }
+
+        // Set core identity
+        const $employeeId = $('#employeeId');
+        const $employeeEmail = $('#employeeEmail');
+        const $employeeMobile = $('#employeeMobile');
+
+        if ($employeeId.length) {
+            $employeeId.text(data.UserCode || data.employeeId || data.id || data.UserID || 'N/A');
+        }
+
+        if ($employeeEmail.length) {
+            $employeeEmail.text(data.Email || data.email || 'N/A');
+        }
+
+        if ($employeeMobile.length) {
+            $employeeMobile.text(data.MobileNo || data.mobile || data.phone || 'N/A');
+        }
+
+        // Format and set dates
+        function formatDate(dateString) {
+            if (!dateString || dateString === 'N/A' || dateString === 'null' || dateString === 'undefined') return 'N/A';
+
+            try {
+                // Remove time part if exists
+                dateString = dateString.split('T')[0];
+
+                let date;
+                if (dateString.includes('-')) {
+                    const parts = dateString.split('-');
+                    if (parts.length === 3) {
+                        // Handle DD-MM-YYYY format (common in Indian dates)
+                        if (parts[0].length === 2 && parts[2].length === 4) {
+                            // DD-MM-YYYY format
+                            date = new Date(parts[2], parts[1] - 1, parts[0]);
+                        } else if (parts[0].length === 4 && parts[2].length === 2) {
+                            // YYYY-MM-DD format
+                            date = new Date(parts[0], parts[1] - 1, parts[2]);
+                        }
+                    }
+                } else if (dateString.includes('/')) {
+                    const parts = dateString.split('/');
+                    if (parts.length === 3) {
+                        // MM/DD/YYYY or DD/MM/YYYY format
+                        if (parts[2].length === 4) {
+                            // Assuming DD/MM/YYYY format
+                            date = new Date(parts[2], parts[1] - 1, parts[0]);
+                        }
+                    }
+                }
+
+                if (!date || isNaN(date.getTime())) {
+                    date = new Date(dateString);
+                }
+
+                if (isNaN(date.getTime())) return dateString;
+
+                return date.toLocaleDateString('en-IN', {
+                    day: '2-digit',
+                    month: 'short',
+                    year: 'numeric'
+                });
+            } catch (e) {
+                console.warn('Date formatting error:', e);
+                return dateString;
+            }
+        }
+
+        const $employeeDOB = $('#employeeDOB');
+        const $doj = $('#doj');
+
+        if ($employeeDOB.length) {
+            $employeeDOB.text(formatDate(data.DOB || data.dob || data.dateOfBirth || 'N/A'));
+        }
+
+        if ($doj.length) {
+            $doj.text(formatDate(data.DOJ || data.doj || data.dateOfJoining || 'N/A'));
+        }
+
+        // Format and set shift timing
+        function formatTime(timeString) {
+            if (!timeString || timeString === 'N/A' || timeString === 'null') return 'N/A';
+            try {
+                // Remove milliseconds if present
+                timeString = timeString.split('.')[0];
+
+                const [hours, minutes, seconds] = timeString.split(':');
+                const hour = parseInt(hours);
+                const minute = minutes ? parseInt(minutes) : 0;
+                const period = hour >= 12 ? 'PM' : 'AM';
+                const displayHour = hour % 12 || 12;
+                const displayMinute = minute.toString().padStart(2, '0');
+                return `${displayHour}:${displayMinute} ${period}`;
+            } catch (e) {
+                return timeString;
+            }
+        }
+
+        const $shiftTiming = $('#shiftTiming');
+        if ($shiftTiming.length) {
+            const inTime = data.InTime || data.inTime || data.startTime;
+            const outTime = data.OutTime || data.outTime || data.endTime;
+
+            if (inTime && outTime) {
+                const formattedInTime = formatTime(inTime);
+                const formattedOutTime = formatTime(outTime);
+                $shiftTiming.text(`${formattedInTime} - ${formattedOutTime}`);
+            } else {
+                $shiftTiming.text('N/A');
+            }
+        }
+
+        // Set work details
+        const $designationField = $('#designation');
+        const $departmentField = $('#department');
+        const $shiftInfo = $('#shiftInfo');
+
+        if ($designationField.length) {
+            $designationField.text(data.Designation || data.designation || 'N/A');
+        }
+
+        if ($departmentField.length) {
+            $departmentField.text(data.DepartmentName ||'N/A');
+        }
+
+        if ($shiftInfo.length) {
+            const shiftName = data.ShiftName || data.shiftName;
+            const shiftId = data.Shift || data.shift;
+            $shiftInfo.text(shiftName || (shiftId ? 'Shift ' + shiftId : 'N/A'));
+        }
+
+        // Calculate and set stats
+        function calculateAge(dobString) {
+            if (!dobString || dobString === 'N/A' || dobString === 'null') return '--';
+            try {
+                let dob;
+                if (dobString.includes('-')) {
+                    const parts = dobString.split('-');
+                    if (parts.length === 3 && parts[0].length === 2 && parts[2].length === 4) {
+                        // DD-MM-YYYY format
+                        dob = new Date(parts[2], parts[1] - 1, parts[0]);
+                    }
+                }
+
+                if (!dob || isNaN(dob.getTime())) {
+                    dob = new Date(dobString);
+                }
+
+                if (isNaN(dob.getTime())) return '--';
+
+                const today = new Date();
+                let age = today.getFullYear() - dob.getFullYear();
+                const monthDiff = today.getMonth() - dob.getMonth();
+
+                if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < dob.getDate())) {
+                    age--;
+                }
+
+                return age;
+            } catch (e) {
+                console.warn('Age calculation error:', e);
+                return '--';
+            }
+        }
+
+        function calculateExperience(dojString) {
+            if (!dojString || dojString === 'N/A' || dojString === 'null') return '--';
+            try {
+                let doj;
+                if (dojString.includes('-')) {
+                    const parts = dojString.split('-');
+                    if (parts.length === 3 && parts[0].length === 2 && parts[2].length === 4) {
+                        // DD-MM-YYYY format
+                        doj = new Date(parts[2], parts[1] - 1, parts[0]);
+                    }
+                }
+
+                if (!doj || isNaN(doj.getTime())) {
+                    doj = new Date(dojString);
+                }
+
+                if (isNaN(doj.getTime())) return '--';
+
+                const today = new Date();
+                let years = today.getFullYear() - doj.getFullYear();
+                let months = today.getMonth() - doj.getMonth();
+
+                if (months < 0) {
+                    years--;
+                    months += 12;
+                }
+
+                if (today.getDate() < doj.getDate()) {
+                    months--;
+                    if (months < 0) {
+                        years--;
+                        months += 12;
+                    }
+                }
+
+                if (years === 0 && months === 0) return 'New';
+                if (years === 0) return `${months}m`;
+                if (months === 0) return `${years}y`;
+                return `${years}y ${months}m`;
+            } catch (e) {
+                console.warn('Experience calculation error:', e);
+                return '--';
+            }
+        }
+
+        const $ageValue = $('#ageValue');
+        const $expValue = $('#expValue');
+
+        if ($ageValue.length) {
+            const age = calculateAge(data.DOB || data.dob);
+            $ageValue.text(age === '--' ? age : age + 'y');
+        }
+
+        if ($expValue.length) {
+            $expValue.text(calculateExperience(data.DOJ || data.doj));
+        }
+
+        // Update document status
+        function updateAssetStatus(type, value) {
+            const item = $('#' + type + 'Card');
+            const text = $('#' + type + 'Number');
+            const status = $('#' + type + 'Status .status-indicator');
+
+            if (item.length && text.length && status.length) {
+                if (value && value.trim() !== '' && value !== 'N/A' && value !== 'null' && value !== 'undefined') {
+                    item.addClass('synced').removeClass('unsynced');
+                    text.text(value);
+                    status.css('background', '#10b981');
+                } else {
+                    item.removeClass('synced').addClass('unsynced');
+                    text.text('Not provided');
+                    status.css('background', '#ef4444');
+                }
+            }
+        }
+
+        updateAssetStatus('aadhar', data.AdharNo || data.aadharNo || data.aadhar || data.AadharNo);
+        updateAssetStatus('pan', data.PanNo || data.panNo || data.pan || data.PANNo);
+        updateAssetStatus('uan', data.UANNo || data.uanNo || data.uan);
+
+        // Update sync time
+        const $syncTime = $('#syncTime');
+        if ($syncTime.length) {
+            const now = new Date();
+            $syncTime.text(now.toLocaleTimeString('en-IN', {
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit'
+            }));
+        }
+
+        // Add animations
+        animateElements();
+    }
+
+    function updateSyncStatus(isSuccess, message) {
+        const $syncStatus = $('#syncStatus');
+        const $syncTime = $('#syncTime');
+
+        if ($syncStatus.length) {
+            $syncStatus.removeClass('active inactive');
+            $syncStatus.addClass(isSuccess ? 'active' : 'inactive');
+        }
+
+        if ($syncTime.length) {
+            $syncTime.text(new Date().toLocaleTimeString('en-IN', {
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit'
+            }));
+        }
+    }
+
+    function showLoading(show) {
+        const $loading = $('#profileLoading');
+        const $container = $('#profileContainer');
+
+        if (show) {
+            $container.fadeOut(300);
+            $loading.fadeIn(300);
+        } else {
+            $loading.fadeOut(300);
+            $container.fadeIn(300);
+        }
+    }
+
+    function animateElements() {
+        const elements = $('.core-identity-section .stat-orb, .core-identity-section .data-point, .core-identity-section .matrix-row, .core-identity-section .asset-item');
+        elements.each(function(index) {
+            const $element = $(this);
+            $element.css({
+                opacity: 0,
+                transform: 'translateY(10px)'
+            });
+
+            setTimeout(() => {
+                $element.css({
+                    opacity: 1,
+                    transform: 'translateY(0)',
+                    transition: 'opacity 0.4s ease, transform 0.4s ease'
+                });
+            }, 100 + (index * 50));
+        });
+    }
+
+    function copyToClipboard(type) {
+        let text = '';
+        if (type === 'email') {
+            const $email = $('#employeeEmail');
+            if ($email.length) {
+                text = $email.text();
+            }
+        }
+
+        if (text && text !== 'N/A' && text !== '-' && text !== 'Loading...') {
+            navigator.clipboard.writeText(text).then(() => {
+                showAINotification('Copied to clipboard!', 'success');
+            }).catch(() => {
+                // Fallback for older browsers
+                const textarea = document.createElement('textarea');
+                textarea.value = text;
+                textarea.style.position = 'fixed';
+                textarea.style.opacity = '0';
+                document.body.appendChild(textarea);
+                textarea.select();
+
+                try {
+                    document.execCommand('copy');
+                    showAINotification('Copied to clipboard!', 'success');
+                } catch (err) {
+                    showAINotification('Copy failed', 'error');
+                }
+
+                document.body.removeChild(textarea);
+            });
+        }
+    }
+
+    function callNumber() {
+        const $mobile = $('#employeeMobile');
+        if ($mobile.length) {
+            const number = $mobile.text();
+            if (number !== 'N/A' && number !== '-' && number !== 'Loading...' && number.trim() !== '') {
+                const cleanNumber = number.replace(/\D/g, '');
+                if (cleanNumber.length >= 10) {
+                    window.location.href = 'tel:' + cleanNumber;
+                }
+            }
+        }
+    }
+
+    function showAINotification(message, type = 'info') {
+        const colors = {
+            success: '#10b981',
+            error: '#ef4444',
+            warning: '#f59e0b',
+            info: '#f15e8c'
+        };
+
+        $('.ai-notification').remove();
+
+        const notification = document.createElement('div');
+        notification.className = 'ai-notification';
+        notification.setAttribute('aria-live', 'polite');
+        notification.innerHTML = `
+            <div class="notification-content">
+                <i class="bi bi-${type === 'success' ? 'check-circle' : type === 'error' ? 'x-circle' : type === 'warning' ? 'exclamation-circle' : 'info-circle'}"></i>
+                <span>${message}</span>
+            </div>
+            <div class="notification-glow"></div>
+        `;
+
+        document.body.appendChild(notification);
+
+        notification.style.cssText = `
+            position: fixed;
+            bottom: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(254, 254, 254, 0.95);
+            border: 1px solid ${colors[type]}40;
+            border-radius: 12px;
+            padding: 12px 20px;
+            color: ${colors[type]};
+            font-size: 14px;
+            font-weight: 500;
+            z-index: 10000;
+            backdrop-filter: blur(20px);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            max-width: calc(100% - 30px);
+            width: max-content;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            opacity: 0;
+            transform: translateX(-50%) translateY(20px);
+            pointer-events: none;
+        `;
+
+        setTimeout(() => {
+            notification.style.transition = 'all 0.3s ease';
+            notification.style.opacity = '1';
+            notification.style.transform = 'translateX(-50%) translateY(0)';
+        }, 10);
+
+        setTimeout(() => {
+            notification.style.opacity = '0';
+            notification.style.transform = 'translateX(-50%) translateY(-20px)';
+            setTimeout(() => {
+                if (notification.parentNode) {
+                    notification.parentNode.removeChild(notification);
+                }
+            }, 300);
+        }, 3000);
+    }
+
+    // Document ready
+    $(document).ready(function() {
+        // Start matrix animation
+        setTimeout(() => {
+            matrixAnimation = initMatrix();
+        }, 1000);
+
+        // Initialize More Info button state
+        $('#additionalInfo').hide();
+        $('#moreInfoIcon').css('transform', 'rotate(0deg)');
+        $('#moreInfoText').text('More Info');
+
+        // Load profile data
+        setTimeout(function() {
+            loadProfileData();
+        }, 500);
+
+        // Handle visibility change for matrix animation
+        document.addEventListener('visibilitychange', function() {
+            if (matrixAnimation) {
+                if (document.hidden) {
+                    matrixAnimation.stop();
+                } else {
+                    matrixAnimation = initMatrix();
+                }
+            }
+        });
+
+        // Handle window resize for matrix canvas
+        let resizeTimer;
+        window.addEventListener('resize', function() {
+            clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(function() {
+                const canvas = document.getElementById('matrixCanvas');
+                if (canvas && matrixAnimation) {
+                    matrixAnimation.stop();
+                    matrixAnimation = initMatrix();
+                }
+            }, 250);
+        });
+    });
+</script>
+<script>
+    // ===================== RESET PASSWORD FUNCTIONS =====================
+    // Toggle password visibility
+    function togglePassword(inputId, iconElement) {
+        const input = document.getElementById(inputId);
+        if (input.type === 'password') {
+            input.type = 'text';
+            iconElement.classList.remove('bi-eye-slash');
+            iconElement.classList.add('bi-eye');
+        } else {
+            input.type = 'password';
+            iconElement.classList.remove('bi-eye');
+            iconElement.classList.add('bi-eye-slash');
+        }
+    }
+
+    function openResetPasswordModal() {
+        const modal = document.getElementById('resetPasswordModal');
+        if (modal) {
+            modal.style.display = 'flex';
+            // Clear all fields and error
+            const usernameInput = document.getElementById('resetUsername');
+            const passwordInput = document.getElementById('resetPassword');
+            const confirmInput = document.getElementById('confirmPassword');
+            const errorDiv = document.getElementById('resetErrorMsg');
+
+            // Pre-fill username from profile data if available
+            const profileData = localStorage.getItem('profileData');
+            if (profileData && usernameInput) {
+                try {
+                    const data = JSON.parse(profileData);
+                    const username = data.Username || data.username || data.UserName || '';
+                    if (username) {
+                        usernameInput.value = username;
+                        usernameInput.readOnly = true;
+                        usernameInput.style.background = '#f5f5f5';
+                        usernameInput.style.cursor = 'not-allowed';
+                    }
+                } catch (e) {
+                    console.warn('Failed to load username from cache:', e);
+                }
+            }
+
+            if (passwordInput) passwordInput.value = '';
+            if (confirmInput) confirmInput.value = '';
+            if (errorDiv) {
+                errorDiv.innerHTML = '';
+                errorDiv.style.color = '#ef4444';
+            }
+        }
+    }
+
+    function closeResetPasswordModal() {
+        const modal = document.getElementById('resetPasswordModal');
+        if (modal) {
+            modal.style.display = 'none';
+        }
+    }
+
+    // Submit reset password - Use existing profile data for verification
+    function submitResetPassword() {
+        const username = document.getElementById('resetUsername')?.value.trim();
+        const newPassword = document.getElementById('resetPassword')?.value;
+        const confirmPwd = document.getElementById('confirmPassword')?.value;
+        const errorDiv = document.getElementById('resetErrorMsg');
+
+        // Validation
+        if (!username) {
+            errorDiv.innerHTML = '<i class="bi bi-exclamation-triangle"></i> Username is required.';
+            return;
+        }
+        if (!newPassword) {
+            errorDiv.innerHTML = '<i class="bi bi-exclamation-triangle"></i> New password is required.';
+            return;
+        }
+        if (newPassword.length < 4) {
+            errorDiv.innerHTML = '<i class="bi bi-exclamation-triangle"></i> Password must be at least 4 characters.';
+            return;
+        }
+        if (newPassword !== confirmPwd) {
+            errorDiv.innerHTML = '<i class="bi bi-exclamation-triangle"></i> Passwords do not match.';
+            return;
+        }
+
+        // Disable submit button to prevent multiple requests
+        const submitBtn = document.querySelector('#resetPasswordModal .submit-btn');
+        const originalText = submitBtn?.innerHTML;
+        if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="bi bi-hourglass-split"></i> Processing...';
+        }
+
+        // Get user data from localStorage (already cached profile data)
+        const cachedProfile = localStorage.getItem('profileData');
+
+        if (!cachedProfile) {
+            errorDiv.innerHTML = '<i class="bi bi-x-circle"></i> No profile data found. Please refresh the page.';
+            errorDiv.style.color = '#ef4444';
+            if (submitBtn) {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalText;
+            }
+            return;
+        }
+
+        try {
+            const profileData = JSON.parse(cachedProfile);
+
+            // Get username from profile data
+            const profileUsername = profileData.Username || profileData.username || profileData.UserName;
+
+            // Validate username matches
+            if (!profileUsername || profileUsername.toLowerCase() !== username.toLowerCase()) {
+                errorDiv.innerHTML = '<i class="bi bi-x-circle"></i> Username not found or does not match.';
+                errorDiv.style.color = '#ef4444';
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = originalText;
+                }
+                return;
+            }
+
+            // Get user ID from profile data
+            const userId = profileData.UserID || profileData.userId || profileData.id;
+
+            if (!userId) {
+                errorDiv.innerHTML = '<i class="bi bi-x-circle"></i> User ID not found in profile.';
+                errorDiv.style.color = '#ef4444';
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = originalText;
+                }
+                return;
+            }
+
+            // Proceed to verify existing password
+            showExistingPasswordPrompt(profileUsername, userId, newPassword, submitBtn, originalText, errorDiv);
+
+        } catch (e) {
+            console.error("Error parsing profile data:", e);
+            errorDiv.innerHTML = '<i class="bi bi-x-circle"></i> Invalid profile data. Please refresh the page.';
+            errorDiv.style.color = '#ef4444';
+            if (submitBtn) {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalText;
+            }
+        }
+    }
+
+    // Function to show prompt for existing password
+    function showExistingPasswordPrompt(username, userId, newPassword, submitBtn, originalText, errorDiv) {
+        // Create modal overlay for password verification
+        const existingPasswordModal = `
+            <div id="verifyPasswordModal" class="reset-modal" style="display: flex; z-index: 10005;">
+                <div class="reset-modal-content" style="max-width: 400px;">
+                    <div class="reset-modal-header">
+                        <div class="modal-icon">
+                            <i class="bi bi-shield-lock"></i>
+                        </div>
+                        <h3>Verify Existing Password</h3>
+                        <button class="modal-close" onclick="closeVerifyPasswordModal()">&times;</button>
+                    </div>
+                    <div class="reset-modal-body">
+                        <div class="input-group">
+                            <label><i class="bi bi-person"></i> Username</label>
+                            <input type="text" id="verifyUsername" value="${username.replace(/"/g, '&quot;')}" readonly style="background: #f5f5f5;" />
+                        </div>
+                        <div class="input-group">
+                            <label><i class="bi bi-lock"></i> Existing Password</label>
+                            <input type="password" id="existingPassword" placeholder="Enter your current password" autocomplete="off" />
+                        </div>
+                        <div id="verifyErrorMsg" class="reset-error"></div>
+                    </div>
+                    <div class="reset-modal-footer">
+                        <button class="modal-btn cancel-btn" onclick="closeVerifyPasswordModal()">Cancel</button>
+                        <button class="modal-btn submit-btn" onclick="verifyAndResetPassword('${userId}', '${newPassword.replace(/'/g, "\\'")}')">Verify & Reset</button>
+                    </div>
+                    <div class="modal-glow"></div>
+                </div>
+            </div>
+        `;
+
+        // Remove existing if any
+        if (document.getElementById('verifyPasswordModal')) {
+            document.getElementById('verifyPasswordModal').remove();
+        }
+
+        $('body').append(existingPasswordModal);
+
+        // Store references
+        window.verifySubmitBtn = submitBtn;
+        window.verifyOriginalText = originalText;
+        window.verifyErrorDiv = errorDiv;
+
+        // Auto-focus the password field
+        setTimeout(() => {
+            const pwdField = document.getElementById('existingPassword');
+            if (pwdField) pwdField.focus();
+        }, 100);
+    }
+
+    function closeVerifyPasswordModal() {
+        const modal = document.getElementById('verifyPasswordModal');
+        if (modal) {
+            modal.remove();
+        }
+        // Re-enable the main reset button
+        if (window.verifySubmitBtn) {
+            window.verifySubmitBtn.disabled = false;
+            window.verifySubmitBtn.innerHTML = window.verifyOriginalText;
+        }
+    }
+
+    function verifyAndResetPassword(userId, newPassword) {
+        const username = document.getElementById('resetUsername')?.value.trim();
+        const existingPassword = document.getElementById('existingPassword')?.value;
+        const verifyErrorDiv = document.getElementById('verifyErrorMsg');
+
+        if (!existingPassword) {
+            verifyErrorDiv.innerHTML = '<i class="bi bi-exclamation-triangle"></i> Please enter your existing password.';
+            return;
+        }
+
+        // Disable verify button
+        const verifyBtn = document.querySelector('#verifyPasswordModal .submit-btn');
+        const originalVerifyText = verifyBtn?.innerHTML;
+        if (verifyBtn) {
+            verifyBtn.disabled = true;
+            verifyBtn.innerHTML = '<i class="bi bi-hourglass-split"></i> Verifying...';
+        }
+
+        $.ajax({
+            url: '@Url.Action("ResetPassword", "Masters")',
+            type: 'POST',
+            contentType: 'application/json',
+            data: JSON.stringify({
+                username: username,
+                existingPassword: existingPassword,
+                newPassword: newPassword
+            }),
+            dataType: 'json',
+            success: function (response) {
+                if (response && response.success === true) {
+                    if (verifyErrorDiv) {
+                        verifyErrorDiv.innerHTML = '<i class="bi bi-check-circle"></i> Password reset successfully!';
+                        verifyErrorDiv.style.color = '#10b981';
+                    }
+                    setTimeout(function () {
+                        closeVerifyPasswordModal();
+                        closeResetPasswordModal();
+                        showNotification('Password updated successfully!', 'success');
+                        if (window.verifySubmitBtn) {
+                            window.verifySubmitBtn.disabled = false;
+                            window.verifySubmitBtn.innerHTML = window.verifyOriginalText;
+                        }
+                    }, 1500);
+                } else {
+                    const errorMsg = response.message || 'Invalid existing password. Please try again.';
+                    if (verifyErrorDiv) {
+                        verifyErrorDiv.innerHTML = '<i class="bi bi-x-circle"></i> ' + errorMsg;
+                        verifyErrorDiv.style.color = '#ef4444';
+                    }
+                    if (verifyBtn) {
+                        verifyBtn.disabled = false;
+                        verifyBtn.innerHTML = originalVerifyText;
+                    }
+                }
+            },
+            error: function (xhr, status, error) {
+                console.error("Reset password error:", error);
+                let errorMsg = 'Server error. Could not reset password.';
+                if (xhr.responseJSON && xhr.responseJSON.message) {
+                    errorMsg = xhr.responseJSON.message;
+                }
+                if (verifyErrorDiv) {
+                    verifyErrorDiv.innerHTML = '<i class="bi bi-x-circle"></i> ' + errorMsg;
+                    verifyErrorDiv.style.color = '#ef4444';
+                }
+                if (verifyBtn) {
+                    verifyBtn.disabled = false;
+                    verifyBtn.innerHTML = originalVerifyText;
+                }
+            }
+        });
+    }
+
+    // Helper notification function
+    function showNotification(message, type) {
+        $('.custom-notification').remove();
+        const notif = $('<div class="custom-notification">' +
+            '<div class="notif-content"><i class="bi ' + (type === 'success' ? 'bi-check-circle-fill' : 'bi-info-circle-fill') + '"></i> ' + message + '</div>' +
+            '</div>');
+        notif.css({
+            position: 'fixed',
+            bottom: '100px',
+            left: '50%',
+            transform: 'translateX(-50%)',
+            background: type === 'success' ? '#10b981' : '#f15e8c',
+            color: 'white',
+            padding: '10px 20px',
+            borderRadius: '40px',
+            fontSize: '14px',
+            fontWeight: '500',
+            zIndex: '10002',
+            boxShadow: '0 4px 12px rgba(0,0,0,0.15)',
+            whiteSpace: 'nowrap',
+            fontFamily: 'inherit'
+        });
+        $('body').append(notif);
+        setTimeout(() => { notif.fadeOut(300, function () { $(this).remove(); }); }, 2500);
+    }
+</script>

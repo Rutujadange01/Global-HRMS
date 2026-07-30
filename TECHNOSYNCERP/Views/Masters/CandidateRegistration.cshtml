@@ -1,0 +1,2426 @@
+﻿<section id="MasterSection">
+    <div class="container-fluid py-2 py-md-2">
+        <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+            <!-- Header -->
+            <div class="card-header bg-gradient-primary text-white py-2" style="background: linear-gradient(135deg, #f15e8c 0%,#fdac64 100%);">
+                <div class="row g-2 align-items-center">
+                    <div class="col-12">
+                        <div class="d-flex align-items-center">
+                            <div class="icon-container bg-white bg-opacity-25 rounded-circle p-2 me-2">
+                                <i class="bi bi-person-badge fs-5"></i>
+                            </div>
+                            <div class="d-flex flex-column">
+                                <h2 class="h5 mb-0 fw-bold text-truncate">Candidate Registration Management</h2>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- List View (Default) -->
+            <div id="listView" class="card-body p-2 p-md-3">
+                <!-- Search Bar and Add Button -->
+                <div class="row g-2 mb-3 align-items-center">
+                    <div class="col-12 col-md-6">
+                        <div class="input-group input-group-sm">
+                            <span class="input-group-text bg-light border-end-0">
+                                <i class="bi bi-search text-muted"></i>
+                            </span>
+                            <input type="text" id="searchCandidate" class="form-control form-control-sm border-start-0" placeholder="Search candidates by name, email, mobile...">
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6 d-flex justify-content-md-end">
+                        <button id="btnAddNew" class="btn btn-orange btn-sm">
+                            <i class="bi bi-person-plus me-1"></i> <span class="d-none d-sm-inline">Add Candidate</span>
+                            <span class="d-inline d-sm-none">Add</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Filters Row -->
+                <div class="row g-2 mb-3">
+                    <div class="col-12 col-md-4">
+                        <select id="filterCompany" class="form-select form-select-sm companydropdown">
+                            <option value="">All Companies</option>
+                        </select>
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <select id="filterDepartment" class="form-select form-select-sm">
+                            <option value="">All Departments</option>
+                        </select>
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <select id="filterGender" class="form-select form-select-sm">
+                            <option value="">All Genders</option>
+                            <option value="M">Male</option>
+                            <option value="F">Female</option>
+                            <option value="O">Other</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Candidates Grid -->
+                <div class="table-responsive mb-5">
+                    <table class="table table-hover table-sm align-middle mb-0" id="candidatesTable">
+                        <thead class="table-light sticky-top" style="top: -1px;">
+                            <tr>
+                                <th class="text-center" style="width:50px;">Sr</th>
+                                <th class="text-center" style="width:90px;">Actions</th>
+                                <th class="text-center">Company</th>
+                                <th class="text-center">Full Name</th>
+                                <th class="text-center">Department</th>
+                                <th class="text-center">Designation</th>
+                                <th class="text-center">Email</th>
+                                <th class="text-center">Mobile No</th>
+                                <th class="text-center">Gender</th>
+                                <th class="text-center">Location</th>
+                                <th class="text-center">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="candidatesTableBody">
+                            <!-- Data will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- No Data Message -->
+                <div id="noDataMessage" class="text-center py-5 d-none">
+                    <i class="bi bi-person-x text-muted" style="font-size: 3rem;"></i>
+                    <h5 class="text-muted mt-3">No candidates found</h5>
+                    <p class="text-muted">Click "Add Candidate" to create a new registration</p>
+                </div>
+            </div>
+
+            <!-- Form View - Candidate Registration Fields -->
+            <div id="formView" class="card-body p-2 p-md-3 d-none">
+                <form id="candidateForm">
+                    <input type="hidden" id="CandidateID" name="CandidateID">
+
+                    <!-- SECTION 1: BASIC INFORMATION -->
+                    <div class="row mb-3">
+                        <div class="col-12">
+                            <h6 class="fw-bold text-orange border-bottom pb-2">Candidate Information</h6>
+                        </div>
+                    </div>
+
+                    <div class="row g-2 mb-3">
+                        <div class="col-12 col-md-4">
+                            <label class="form-label small fw-semibold mb-1"> <span class="text-orange">*</span> Select Company</label>
+                            <select class="form-select companydropdown" id="CompanyID" name="CompanyID">
+                                <option value="">Select Company</option>
+                            </select>
+                        </div>
+
+                        <div class="col-12 col-md-4">
+                            <label for="DepartmentID" class="form-label small fw-semibold mb-1">Department</label>
+                            <select id="DepartmentID" name="DepartmentID" class="form-select form-select-sm">
+                                <option value="">Select Department</option>
+                            </select>
+                        </div>
+
+                        <div class="col-12 col-md-4">
+                            <label for="Designation" class="form-label small fw-semibold mb-1">Designation</label>
+                            <input type="text" class="form-control form-control-sm" id="Designation" name="Designation" placeholder="Enter designation" maxlength="150">
+                        </div>
+
+                        <div class="col-12 col-md-4">
+                            <label for="FullName" class="form-label small fw-semibold mb-1">
+                                <span class="text-orange">*</span> Full Name
+                            </label>
+                            <input type="text" class="form-control form-control-sm" id="FullName" name="FullName" placeholder="Enter full name" required maxlength="100">
+                        </div>
+
+                        <div class="col-12 col-md-4">
+                            <label for="Email" class="form-label small fw-semibold mb-1">Email</label>
+                            <input type="email" class="form-control form-control-sm" id="Email" name="Email" placeholder="e.g., john.doe@example.com" maxlength="100">
+                        </div>
+
+                        <div class="col-12 col-md-4">
+                            <label for="MobileNo" class="form-label small fw-semibold mb-1">Mobile Number</label>
+                            <input type="tel" class="form-control form-control-sm" id="MobileNo" name="MobileNo" placeholder="Enter mobile number" maxlength="15">
+                        </div>
+
+                        <div class="col-12 col-md-4">
+                            <label for="Gender" class="form-label small fw-semibold mb-1">Gender</label>
+                            <select class="form-select form-select-sm" id="Gender" name="Gender">
+                                <option value="">Select Gender</option>
+                                <option value="M">Male</option>
+                                <option value="F">Female</option>
+                                <option value="O">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="col-12 col-md-4">
+                            <label for="Location" class="form-label small fw-semibold mb-1">Location</label>
+                            <input type="text" class="form-control form-control-sm" id="Location" name="Location" placeholder="City/Location">
+                        </div>
+                        <div class="col-12 col-md-4">
+                            <label for="Status" class="form-label small fw-semibold mb-1">Status</label>
+                            <select class="form-select form-select-sm" id="Status" name="Status">
+                                <option value="">Select Status</option>
+                                <option value="S">Selected</option>
+                                <option value="R">Rejected</option>
+                                <option value="P">Pending</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="row g-2 mt-4">
+                        <div class="col-12">
+                            <div class="d-flex justify-content-end gap-2 border-top pt-3">
+                                <button type="button" id="btnCancel" class="btn btn-sm btn-orange px-3">
+                                    <i class="bi bi-x-circle me-1"></i> Cancel
+                                </button>
+                                <button type="button" id="btnReset" class="btn btn-secondary btn-sm px-3">
+                                    <i class="bi bi-arrow-counterclockwise me-1"></i> Reset
+                                </button>
+                                <button type="submit" id="btnSave" class="btn btn-orange btn-sm px-3">
+                                    <i class="bi bi-save me-1"></i> Save
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+        <!-- ==================== SECOND SECTION: CANDIDATE COMPONENTS (Salary Breakdown) ==================== -->
+        <div id="salaryComponentCard" class="card border-0 shadow-lg rounded-4 overflow-hidden mt-4 d-none">
+            <div class="card-header bg-gradient-primary text-white py-2" style="background: linear-gradient(135deg, #f15e8c 0%,#fdac64 100%);">
+                <div class="d-flex align-items-center">
+                    <i class="bi bi-calculator-fill fs-5 me-2"></i>
+                    <h5 class="mb-0 fw-bold">💰 Candidate Salary Components</h5>
+                </div>
+            </div>
+            <div class="card-body p-3">
+                <!-- Responsive Filter Row -->
+                <div class="row g-2 g-md-3 align-items-end mb-4">
+                    <div class="col-12 col-md-3">
+                        <label class="form-label small fw-semibold mb-1"> <span class="text-orange">*</span> Select Company</label>
+                        <select class="form-select form-select-sm companydropdown" id="compSalaryFilter" name="CompanyID">
+                            <option value="">Select Company</option>
+                        </select>
+                    </div>
+                    <div class="col-12 col-md-3">
+                        <label class="form-label small fw-semibold mb-1">Candidate</label>
+                        <select id="statusSalaryFilter" class="form-select form-select-sm">
+                            <option value="">Select Candidate</option>
+                        </select>
+                    </div>
+                    <div class="col-12 col-md-3">
+                        <label class="form-label small fw-semibold mb-1">💰 Monthly Salary (₹)</label>
+                        <input type="number" id="monthlySalaryInput" class="form-control form-control-sm" placeholder="Enter monthly salary">
+                        <input type="hidden" id="CSalaryId" name="CSalaryId" value="0">
+                    </div>
+                    <div class="col-12 col-md-3">
+                        <label class="form-label small fw-semibold mb-1">📅 Date</label>
+                        <input type="date" class="form-control form-control-sm" id="EffectiveFrom">
+                    </div>
+                </div>
+
+                <!-- ====== RESPONSIVE SALARY TABLE WRAPPER ====== -->
+                <div class="salary-table-wrapper" style="overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 12px;">
+                    <table class="table table-bordered table-sm align-middle salary-component-table" id="salaryComponentTable" style="min-width: 520px; width: 100%;">
+                        <thead class="table-light">
+                            <tr class="text-center">
+                                <th style="width: 50%">Particular</th>
+                                <th style="width: 25%">Annual (₹)</th>
+                                <th style="width: 25%">Monthly (₹)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="salaryTableBody">
+                            <!-- Dynamic rows injected -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Bottom actions: switch + buttons row (fully responsive inline) -->
+                <!-- Bottom actions: switch + 3 buttons inline -->
+                <div class="row mt-3 align-items-center g-1 g-sm-2">
+                    <div class="col-4 col-sm-4 col-md-4">
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" id="IsActive" checked>
+                            <label class="form-check-label" for="IsActive">Active</label>
+                        </div>
+                    </div>
+                    <div class="col-8 col-sm-8 col-md-8">
+                        <div class="salary-action-buttons">
+                            <button type="button" id="btnSaveSalary" class="btn btn-orange btn-sm">
+                                <i class="bi bi-save"></i> <span>Save</span>
+                            </button>
+                            <button type="button" id="btnGenerateOfferLetter" class="btn btn-orange btn-sm">
+                                <i class="bi bi-file-text"></i> <span>Offer Letter</span>
+                            </button>
+                            <button type="button" id="btnGenerateAppointmentLetter" class="btn btn-orange btn-sm">
+                                <i class="bi bi-file-person"></i> <span>Appointment</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-2 text-muted small fst-italic text-end">
+                    <i class="bi bi-info-circle"></i> Based on employee gross salary structure | PF, ESIC as per norms
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Modal for Company & Status dropdown (as demanded: model open, company dropdown + status dropdown) -->
+<div class="modal fade" id="salaryInfoModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content rounded-4">
+            <div class="modal-header" style="background: linear-gradient(135deg, #f15e8c 0%,#fdac64 100%); color: white;">
+                <h6 class="modal-title fw-bold"><i class="bi bi-building me-2"></i> Filter Salary Components</h6>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="CSalaryId" name="CSalaryId" value="0">
+                <input type="hidden" id="SalaryId" name="SalaryId" value="0">
+                <input type="hidden" id="EffectiveFrom" name="EffectiveFrom">
+                <input type="hidden" id="EffectiveTo" name="EffectiveTo">
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Company</label>
+                    <select id="modalCompanyFilter" class="form-select">
+                        <option value="">Select Company</option>
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Candidate</label>
+                    <select id="modalCandidateFilter" class="form-select">
+                        <option value="">Select Candidate</option>
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Monthly Salary (₹)</label>
+                    <input type="number" id="modalSalaryInput" class="form-control" placeholder="Enter monthly salary">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="button" id="applyModalSalaryBtn" class="btn btn-orange">Apply & Update Table</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* ===== CSS VARIABLES ===== */
+    :root {
+        --primary: #f15e8c;
+        --secondary: #fdac64;
+        --accent: #f15e8c;
+        --background: #FEFEFE;
+        --card-bg: #FFFFFF;
+        --text-primary: #3f4752;
+        --text-secondary: #6c757d;
+        --border: #e2e8f0;
+        --shadow: rgba(63, 71, 82, 0.08);
+        --hover: #f15e8c;
+        --gradient-primary: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+        --gradient-accent: linear-gradient(135deg, var(--accent) 0%, var(--secondary) 100%);
+        --shadow-sm: 0 2px 8px var(--shadow);
+        --shadow-md: 0 4px 12px var(--shadow);
+        --radius-sm: 0.375rem;
+        --radius-md: 0.5rem;
+        --radius-lg: 0.75rem;
+        --radius-xl: 1rem;
+    }
+        #MasterSection .container-fluid,
+        #MasterSection .card {
+            height: auto;
+        }
+
+        #MasterSection .card-header {
+            background: linear-gradient(135deg, #f15e8c 0%, #fdac64 100%) !important;
+        }
+
+    #candidatesTable thead th {
+        font-size: 13.8px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.64px;
+        color: #3f4752;
+        background-color: #f9fafb !important;
+    }
+
+    .table-responsive::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+    }
+
+    .table-responsive::-webkit-scrollbar-track {
+        background: #f1f1f1;
+        border-radius: 10px;
+    }
+
+    .table-responsive::-webkit-scrollbar-thumb {
+        background: linear-gradient(135deg, #f15e8c 0%, #fdac64 100%);
+        border-radius: 10px;
+    }
+
+    .btn-orange {
+        background: var(--primary) !important;
+        border: 1px solid var(--primary) !important;
+        color: white !important;
+        font-weight: 600;
+        padding: 0.375rem 1rem;
+        border-radius: var(--radius-md);
+        transition: all 0.2s ease;
+        border-radius: 10px;
+    }
+
+        .btn-orange:hover {
+            background: var(--hover) !important;
+            color: white !important;
+            filter: brightness(0.95);
+            border-color: #e04a7a !important;
+        }
+
+    .action-btn {
+        width: 32px;
+        height: 32px;
+        padding: 5px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 3px;
+        border-radius: 5px;
+        border: 1px solid var(--border);
+        background: var(--background);
+        color: var(--text-secondary);
+        transition: all 0.2s ease;
+    }
+
+        .action-btn:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-sm);
+        }
+
+    .form-control:focus,
+    .form-select:focus {
+        border-color: #f15e8c;
+        box-shadow: 0 0 0 0.15rem rgba(241, 94, 140, 0.15);
+    }
+
+    .table td, .table th {
+        vertical-align: middle;
+    }
+
+    .text-orange {
+        color: #f15e8c !important;
+    }
+    #candidatesTable th,
+    #candidatesTable td {
+        white-space: nowrap;
+    }
+
+        #candidatesTable th:nth-child(1) {
+            width: 80px;
+        }
+    /* Mobile styles - Keep salary buttons inline */
+    @@media (max-width: 576px) {
+        /* This targets salary buttons only (inside salaryComponentCard) */
+        #salaryComponentCard .d-flex.justify-content-end.gap-2 {
+            flex-wrap: nowrap !important;
+            justify-content: center !important;
+            gap: 4px !important;
+        }
+
+            #salaryComponentCard .d-flex.justify-content-end.gap-2 .btn {
+                font-size: 0.7rem !important;
+                padding: 5px 8px !important;
+                white-space: nowrap !important;
+            }
+
+                #salaryComponentCard .d-flex.justify-content-end.gap-2 .btn i {
+                    font-size: 0.7rem;
+                    margin-right: 2px !important;
+                }
+    }
+
+
+    /* ===== RESPONSIVE MEDIA QUERIES - ADD THIS TO YOUR EXISTING CSS ===== */
+
+    /* Mobile Devices (up to 768px) */
+    @@media (max-width: 768px) {
+        .card-body {
+            padding: 12px !important;
+        }
+
+        .card-header h2, .card-header .h5 {
+            font-size: 0.9rem !important;
+        }
+
+        .btn-orange, .btn-sm {
+            font-size: 0.7rem !important;
+            padding: 0.3rem 0.7rem !important;
+        }
+
+        .form-label {
+            font-size: 0.7rem !important;
+            margin-bottom: 2px !important;
+        }
+
+        .form-control-sm, .form-select-sm {
+            font-size: 0.75rem !important;
+            padding: 0.35rem 0.5rem !important;
+        }
+        /* Table horizontal scroll */
+        .table-responsive {
+            overflow-x: auto !important;
+            -webkit-overflow-scrolling: touch !important;
+        }
+
+        #candidatesTable {
+            min-width: 850px !important;
+        }
+
+            #candidatesTable th,
+            #candidatesTable td {
+                font-size: 11px !important;
+                padding: 6px 4px !important;
+                white-space: nowrap !important;
+            }
+        /* Action buttons in table */
+        .action-btn {
+            width: 28px !important;
+            height: 28px !important;
+            padding: 3px !important;
+            margin: 0 1px !important;
+        }
+
+            .action-btn i {
+                font-size: 12px !important;
+            }
+        /* Salary section buttons - inline on mobile */
+        #salaryComponentCard .d-flex.justify-content-end {
+            flex-wrap: nowrap !important;
+            justify-content: center !important;
+            gap: 4px !important;
+        }
+
+            #salaryComponentCard .d-flex.justify-content-end .btn {
+                font-size: 0.65rem !important;
+                padding: 5px 8px !important;
+                white-space: nowrap !important;
+            }
+
+                #salaryComponentCard .d-flex.justify-content-end .btn i {
+                    font-size: 0.65rem !important;
+                    margin-right: 2px !important;
+                }
+        /* Salary table */
+        #salaryComponentTable {
+            min-width: 500px !important;
+        }
+
+            #salaryComponentTable td,
+            #salaryComponentTable th {
+                padding: 6px 4px !important;
+                font-size: 0.7rem !important;
+            }
+        /* Form action buttons */
+        #formView .d-flex.justify-content-end {
+            justify-content: center !important;
+            flex-wrap: wrap !important;
+        }
+
+            #formView .d-flex.justify-content-end .btn {
+                padding: 0.4rem 0.8rem !important;
+                font-size: 0.7rem !important;
+            }
+        /* Modal on mobile */
+        .modal-dialog {
+            margin: 10px !important;
+        }
+
+        .modal-body {
+            padding: 15px !important;
+        }
+        /* Badge size */
+        .badge {
+            font-size: 10px !important;
+            padding: 3px 6px !important;
+        }
+    }
+
+    /* Small Mobile Devices (up to 480px) */
+    @@media (max-width: 480px) {
+        .card-header .d-flex {
+            flex-direction: row !important;
+            align-items: center !important;
+        }
+
+        .btn-orange, .btn-sm {
+            font-size: 0.65rem !important;
+            padding: 0.25rem 0.6rem !important;
+        }
+
+        h6.fw-bold {
+            font-size: 0.8rem !important;
+        }
+        /* Stack salary buttons if needed */
+        #salaryComponentCard .d-flex.justify-content-end {
+            gap: 3px !important;
+        }
+
+            #salaryComponentCard .d-flex.justify-content-end .btn {
+                font-size: 0.6rem !important;
+                padding: 4px 6px !important;
+            }
+
+        .form-check-label {
+            font-size: 0.7rem !important;
+        }
+    }
+
+    /* Tablet Devices (769px to 1024px) */
+    @@media (min-width: 769px) and (max-width: 1024px) {
+
+        #candidatesTable {
+            min-width: auto !important;
+        }
+
+        .table-responsive {
+            overflow-x: auto !important;
+        }
+    }
+
+
+    /* Fix for iOS touch scrolling */
+    .table-responsive {
+        -webkit-overflow-scrolling: touch;
+        scroll-behavior: smooth;
+    }
+    /* ===== RESPONSIVE SALARY COMPONENT FIXES ===== */
+/* Mobile devices (up to 768px) */
+@@media (max-width: 768px) {
+    /* Salary section filter row - stack properly */
+    #salaryComponentCard .row.g-2.g-md-3 {
+        row-gap: 12px !important;
+    }
+
+    #salaryComponentCard .form-label {
+        font-size: 0.7rem !important;
+        font-weight: 600;
+        margin-bottom: 3px !important;
+    }
+
+    #salaryComponentCard .form-select-sm,
+    #salaryComponentCard .form-control-sm {
+        font-size: 0.75rem !important;
+        padding: 0.4rem 0.5rem !important;
+        height: auto !important;
+    }
+
+    /* Make table scrollable but with better touch */
+    .salary-table-wrapper {
+        overflow-x: auto !important;
+        margin: 0 -4px;
+        padding: 0 2px;
+    }
+
+    #salaryComponentTable {
+        min-width: 520px !important;
+        font-size: 11px !important;
+    }
+
+    #salaryComponentTable th,
+    #salaryComponentTable td {
+        padding: 8px 6px !important;
+        vertical-align: middle;
+        font-size: 0.7rem !important;
+        word-break: break-word;
+    }
+
+    #salaryComponentTable th {
+        font-size: 0.7rem !important;
+        white-space: nowrap;
+    }
+
+    /* action buttons row - keep horizontally scrollable if needed but inline */
+    .salary-action-buttons {
+        flex-wrap: wrap !important;
+        justify-content: flex-end !important;
+        gap: 6px !important;
+    }
+
+    .salary-action-buttons .btn {
+        font-size: 0.65rem !important;
+        padding: 5px 10px !important;
+        white-space: nowrap;
+    }
+
+    .salary-action-buttons .btn i {
+        font-size: 0.7rem;
+        margin-right: 3px;
+    }
+
+    /* active switch label */
+    #salaryComponentCard .form-check-label {
+        font-size: 0.75rem !important;
+    }
+}
+
+/* Small mobile (max-width: 480px) */
+@@media (max-width: 480px) {
+    #salaryComponentCard .card-body {
+        padding: 12px !important;
+    }
+
+    #salaryComponentTable {
+        min-width: 480px !important;
+        font-size: 10px !important;
+    }
+
+    #salaryComponentTable th,
+    #salaryComponentTable td {
+        padding: 6px 4px !important;
+        font-size: 0.65rem !important;
+    }
+
+    .salary-action-buttons .btn {
+        font-size: 0.6rem !important;
+        padding: 4px 8px !important;
+    }
+
+    .salary-action-buttons .btn i {
+        font-size: 0.6rem;
+    }
+
+    /* Reduce table min width for very small devices but still scroll */
+    #salaryComponentTable {
+        min-width: 420px;
+    }
+}
+
+/* Tablet (769px - 1024px) fine tuning */
+@@media (min-width: 769px) and (max-width: 1024px) {
+    #salaryComponentTable {
+        min-width: auto !important;
+        font-size: 0.75rem;
+    }
+
+    .salary-action-buttons {
+        gap: 8px;
+    }
+}
+
+/* Ensure horizontal scroll is smooth on all devices */
+.salary-table-wrapper {
+    scrollbar-width: thin;
+    scrollbar-color: #f15e8c #e9ecef;
+    border-radius: 12px;
+}
+
+.salary-table-wrapper::-webkit-scrollbar {
+    height: 5px;
+    width: 5px;
+}
+
+.salary-table-wrapper::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+.salary-table-wrapper::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, #f15e8c, #fdac64);
+    border-radius: 10px;
+}
+/* ===== FIXED: 3 BUTTONS INLINE ON MOBILE - PROPERLY VISIBLE ===== */
+.salary-action-buttons {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+}
+
+.salary-action-buttons .btn {
+    flex: 1 1 auto;
+    min-width: 0;
+    white-space: nowrap;
+    padding: 6px 12px;
+    font-size: 0.75rem;
+    border-radius: 8px;
+    text-align: center;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+}
+
+.salary-action-buttons .btn i {
+    font-size: 0.8rem;
+    margin-right: 0;
+}
+
+/* Mobile specific - keep all 3 buttons inline and properly sized */
+@@media (max-width: 768px) {
+    .salary-action-buttons {
+        gap: 6px;
+    }
+
+    .salary-action-buttons .btn {
+        padding: 5px 8px;
+        font-size: 0.7rem;
+        flex: 1;
+    }
+
+    .salary-action-buttons .btn i {
+        font-size: 0.7rem;
+    }
+
+    /* Ensure button text doesn't wrap */
+    .salary-action-buttons .btn span {
+        display: inline-block;
+        white-space: nowrap;
+    }
+}
+
+/* Extra small devices (375px - 480px) */
+@@media (max-width: 480px) {
+    .salary-action-buttons {
+        gap: 5px;
+    }
+
+    .salary-action-buttons .btn {
+        padding: 5px 6px;
+        font-size: 0.65rem;
+    }
+
+    .salary-action-buttons .btn i {
+        font-size: 0.65rem;
+    }
+}
+
+/* Very small devices (under 375px) */
+@@media (max-width: 374px) {
+    .salary-action-buttons {
+        gap: 4px;
+    }
+
+    .salary-action-buttons .btn {
+        padding: 4px 5px;
+        font-size: 0.6rem;
+    }
+
+    .salary-action-buttons .btn i {
+        font-size: 0.6rem;
+    }
+}
+
+/* Desktop normal view */
+@@media (min-width: 769px) {
+    .salary-action-buttons {
+        gap: 12px;
+    }
+
+    .salary-action-buttons .btn {
+        padding: 6px 16px;
+        font-size: 0.85rem;
+    }
+
+    .salary-action-buttons .btn i {
+        font-size: 0.9rem;
+    }
+}
+
+/* Fix for the row layout to give enough space */
+#salaryComponentCard .row.mt-3 {
+    margin-left: 0;
+    margin-right: 0;
+}
+
+#salaryComponentCard .col-7,
+#salaryComponentCard .col-sm-8,
+#salaryComponentCard .col-md-8 {
+    padding-left: 5px;
+    padding-right: 5px;
+}
+
+/* Active switch label alignment */
+#salaryComponentCard .form-check {
+    margin-bottom: 0;
+    white-space: nowrap;
+}
+
+#salaryComponentCard .form-check-label {
+    font-size: 0.8rem;
+    white-space: nowrap;
+}
+
+@@media (max-width: 480px) {
+    #salaryComponentCard .form-check-label {
+        font-size: 0.7rem;
+    }
+    .btn i{
+        display:none;
+    }
+}
+</style>
+<script>
+    $(document).ready(function () {
+        let companiesData = [];
+        let departmentsData = [];
+        let candidatesData = [];
+        const $salaryComponentCard = $('#salaryComponentCard');
+        let componentIdMap = {};
+        // ========== LOAD DEPARTMENTS ==========
+        function loadDepartments() {
+            $.ajax({
+                url: '/Masters/GETDEPARTMENT',
+                type: 'GET',
+                success: function (res) {
+                    departmentsData = res;
+                    populateDepartmentDropdowns();
+                },
+                error: function () {
+                    Swal.fire("Error", "Failed to load departments", "error");
+                }
+            });
+        }
+
+        // ========== POPULATE DEPARTMENT DROPDOWNS ==========
+        function populateDepartmentDropdowns() {
+            let deptOpts = '<option value="">Select Department</option>';
+            departmentsData.forEach(d => {
+                deptOpts += `<option value="${d.DepartmentID}">${d.DepartmentName}</option>`;
+            });
+            $('#DepartmentID, #filterDepartment').html(deptOpts);
+        }
+
+        // ========== FILTER DEPARTMENTS BY COMPANY ==========
+        $('#CompanyID').on('change', function () {
+            let companyId = $(this).val();
+            let filtered = departmentsData.filter(d => d.CompanyID == companyId);
+            let deptOpts = '<option value="">Select Department</option>';
+            filtered.forEach(d => {
+                deptOpts += `<option value="${d.DepartmentID}">${d.DepartmentName}</option>`;
+            });
+            $('#DepartmentID').html(deptOpts);
+        });
+
+        // ========== LOAD CANDIDATES BY COMPANY FOR SALARY SECTION ==========
+        // ========== LOAD CANDIDATES BY COMPANY FOR SALARY SECTION ==========
+        $('#compSalaryFilter').on('change', function () {
+            var companyId = $(this).val();
+            var $candidateDropdown = $('#statusSalaryFilter');
+
+            // Store company email (you'll need to modify GETCOMPANY to return email)
+            window.currentCompanyEmail = '';
+
+            if (companyId) {
+                // Fetch company email - Create a new API endpoint or modify existing one
+                $.ajax({
+                    url: '/Masters/GETCEMAIL', // You need to create this endpoint
+                    type: 'GET',
+                    data: { companyId: companyId },
+                    success: function (response) {
+                        if (response.success) {
+                            window.currentCompanyEmail = response.email;
+                        }
+                    },
+                    error: function () {
+                        console.log('Could not fetch company email');
+                    }
+                });
+
+                // Load candidates for this company
+                $candidateDropdown.html('<option value="">Loading...</option>');
+                $.ajax({
+                    url: '/Masters/GETCANDIDATESBYCOMPANY',
+                    type: 'GET',
+                    data: { companyId: companyId },
+                    success: function (response) {
+                        var options = '<option value="">Select Candidate</option>';
+                        if (response && response.length > 0) {
+                            for (var i = 0; i < response.length; i++) {
+                                options += '<option value="' + response[i].CandidateID + '">' + response[i].FullName + '</option>';
+                            }
+                        } else {
+                            options = '<option value="">No candidates found</option>';
+                        }
+                        $candidateDropdown.html(options);
+                    },
+                    error: function () {
+                        $candidateDropdown.html('<option value="">Error loading candidates</option>');
+                    }
+                });
+            } else {
+                $candidateDropdown.html('<option value="">Select Candidate</option>');
+                window.currentCompanyEmail = '';
+            }
+        });
+        // Load existing salary data when candidate is selected
+        // Load existing salary data when candidate is selected
+        $('#statusSalaryFilter').on('change', function () {
+            let candidateId = $(this).val();
+            let companyId = $('#compSalaryFilter').val();
+
+            if (!candidateId || !companyId) {
+                resetSalaryFormFields();
+                // Enable all fields for new entry
+                $('#monthlySalaryInput').prop('disabled', false);
+                $('#EffectiveFrom').prop('disabled', false);
+                $('.salary-checkbox').prop('disabled', false);
+                return;
+            }
+
+            // Show loading
+
+
+            // Fetch existing salary data
+            $.ajax({
+                url: '/Masters/GETCANDIDATESALARY',
+                type: 'GET',
+                data: { candidateId: candidateId },
+                success: function (response) {
+                    console.log("exi:", response);
+                    Swal.close();
+
+                    if (response.success && response.data && response.data.cSalaryId > 0) {
+                        // CASE 1: Data exists - bind to form, keep fields ENABLED for editing
+                        let salaryData = response.data;
+
+                        // Bind data to form
+                        if (salaryData.monthlySalary) {
+                            $('#monthlySalaryInput').val(salaryData.monthlySalary);
+                            updateSalaryTable(salaryData.monthlySalary);
+                        }
+
+                        if (salaryData.effectiveFrom) {
+                            $('#EffectiveFrom').val(UniversalDate.getToday());
+                        }
+
+                        $('#IsActive').prop('checked', salaryData.isActive === true || salaryData.isActive === 1);
+                        $('#CSalaryId').val(salaryData.cSalaryId || 0);
+
+                        // Reset all checkboxes
+                        $('.salary-checkbox').prop('checked', false);
+
+                        // Check boxes based on existing components
+                        if (salaryData.salaryComponents && salaryData.salaryComponents.length > 0) {
+                            $('.salary-checkbox').each(function () {
+                                let componentKey = $(this).data('component-id');
+                                let component = window.salaryComponents[componentKey];
+
+                                if (component) {
+                                    let found = salaryData.salaryComponents.some(comp =>
+                                        Math.abs(comp.comValueMonthly - component.monthly) < 10 && component.monthly > 0
+                                    );
+
+                                    if (found) {
+                                        $(this).prop('checked', true);
+                                        $(`.annual-value-${componentKey} .annual-display`).text(component.annual.toLocaleString('en-IN'));
+                                        $(`.monthly-value-${componentKey} .monthly-display`).text(component.monthly.toLocaleString('en-IN'));
+                                    }
+                                }
+                            });
+
+                            updateCalculatedTotals();
+                        }
+
+                        // KEEP fields ENABLED for editing (not disabled)
+                        $('#monthlySalaryInput').prop('disabled', false);
+                        $('#EffectiveFrom').prop('disabled', false);
+                        $('.salary-checkbox').prop('disabled', false);
+
+                        // Optional: Show brief success message (can remove if not needed)
+                        Swal.fire({
+                            icon: 'success',
+                            title: 'Loaded',
+                            text: 'Salary data loaded successfully',
+                            timer: 1500,
+                            showConfirmButton: false
+                        });
+                    } else {
+                        // CASE 2: No data exists - enable form for new entry, NO ALERT
+                        resetSalaryFormFields();
+
+                        // ENABLE all fields for new entry
+                        $('#monthlySalaryInput').prop('disabled', false);
+                        $('#EffectiveFrom').prop('disabled', false);
+                        $('.salary-checkbox').prop('disabled', false);
+
+                        // Set default values
+                        $('#CSalaryId').val('0');
+                        if (!$('#EffectiveFrom').val()) {
+                            $('#EffectiveFrom').val(UniversalDate.getToday());
+                        }
+
+                        // Reset table with default values
+                        updateSalaryTable(12000);
+                        updateCalculatedTotals();
+
+                        // NO alert message here
+                    }
+                },
+                error: function () {
+                    Swal.close();
+                    // On error, enable form for new entry
+                    resetSalaryFormFields();
+                    $('#monthlySalaryInput').prop('disabled', false);
+                    $('#EffectiveFrom').prop('disabled', false);
+                    $('.salary-checkbox').prop('disabled', false);
+                    $('#CSalaryId').val('0');
+                    updateSalaryTable(12000);
+                    updateCalculatedTotals();
+
+                    // Brief error message only
+                    Swal.fire({
+                        icon: 'warning',
+                        title: 'Connection Error',
+                        text: 'Could not fetch data. You can create new salary structure.',
+                        timer: 2000,
+                        showConfirmButton: false
+                    });
+                }
+            });
+        });
+
+        // ========== RENDER CANDIDATES TABLE ==========
+        function renderCandidatesTable(filtered = candidatesData) {
+            let tbody = $('#candidatesTableBody');
+            tbody.empty();
+            if (!filtered.length) {
+                tbody.append('<tr><td colspan="11" class="text-center text-muted">No candidates found</td></tr>');
+                $('#noDataMessage').removeClass('d-none');
+                return;
+            }
+            $('#noDataMessage').addClass('d-none');
+            filtered.forEach((c, idx) => {
+                let genderText = { M: 'Male', F: 'Female', O: 'Other' }[c.Gender] || c.Gender;
+                let statusText = { P: 'Pending', S: 'Selected', R: 'Rejected' }[c.Status] || c.Status;
+                let statusClass = { P: 'bg-warning text-dark', S: 'bg-success', R: 'bg-danger' }[c.Status] || 'bg-secondary';
+
+                let row = `<tr data-id="${c.CandidateID}">
+                    <td class="text-center">${idx + 1}</td>
+                    <td class="text-center">
+                        <button class="action-btn btn-edit"><i class="bi bi-pencil"></i></button>
+                        <button class="action-btn btn-delete"><i class="bi bi-trash"></i></button>
+                    </td>
+                    <td class="text-center">${c.CompanyName || ''}</td>
+                    <td class="text-center">${c.FullName || ''}</td>
+                     <td class="text-center">${c.DepartmentName || ''}</td>
+                     <td class="text-center">${c.Designation || ''}</td>
+                    <td class="text-center">${c.Email || ''}</td>
+                    <td class="text-center">${c.MobileNo || ''}</td>
+                    <td class="text-center">${genderText}</td>
+                    <td class="text-center">${c.Location || ''}</td>
+                    <td class="text-center"><span class="badge ${statusClass}">${statusText || ''}</span></td>
+                </tr>`;
+                tbody.append(row);
+            });
+        }
+
+        // ========== LOAD CANDIDATES ==========
+        function loadCandidates() {
+            $.ajax({
+                url: '/Masters/GETCANDIDATE',
+                type: 'GET',
+                success: function (res) {
+                    if (res.success === true) {
+                        candidatesData = res.data || [];
+                        renderCandidatesTable(candidatesData);
+                    } else {
+                        Swal.fire("Error", res.message || "Failed to load candidates", "error");
+                        candidatesData = [];
+                        renderCandidatesTable(candidatesData);
+                    }
+                },
+                error: function (xhr, status, error) {
+                    console.error("AJAX Error:", error);
+                    Swal.fire("Error", "Failed to load candidates: " + error, "error");
+                }
+            });
+        }
+
+        // ========== APPLY FILTERS ==========
+        function applyFiltersAndRender() {
+            let search = $('#searchCandidate').val().toLowerCase();
+            let comp = $('#filterCompany').val();
+            let dept = $('#filterDepartment').val();
+            let gen = $('#filterGender').val();
+            let filtered = candidatesData.filter(c => {
+                let matchSearch = !search || (c.FullName?.toLowerCase().includes(search) || c.Email?.toLowerCase().includes(search) || c.MobileNo?.includes(search));
+                let matchComp = !comp || c.CompanyID == comp;
+                let matchDept = !dept || c.DepartmentID == dept;
+                let matchGen = !gen || c.Gender == gen;
+                return matchSearch && matchComp && matchDept && matchGen;
+            });
+            renderCandidatesTable(filtered);
+        }
+
+        // ========== SHOW/HIDE FORM VIEW ==========
+        function showFormView() {
+            $('#listView').addClass('d-none');
+            $('#formView').removeClass('d-none');
+            $salaryComponentCard.removeClass('d-none').show();
+        }
+
+        function showListView() {
+            $('#formView').addClass('d-none');
+            $('#listView').removeClass('d-none');
+            $('#candidateForm')[0].reset();
+            $('#CandidateID').val('');
+            $salaryComponentCard.addClass('d-none').hide();
+            // Reset salary form fields
+            resetSalaryFormFields();
+        }
+
+        // ========== LOAD CANDIDATE FOR EDIT ==========
+        window.loadCandidateForEdit = function (id) {
+            let c = candidatesData.find(c => c.CandidateID == id);
+            if (c) {
+                $('#CandidateID').val(c.CandidateID);
+                $('#CompanyID').val(c.CompanyID).trigger('change');
+                setTimeout(() => {
+                    $('#DepartmentID').val(c.DepartmentID);
+                }, 100);
+                $('#Designation').val(c.Designation);
+                $('#FullName').val(c.FullName);
+                $('#Email').val(c.Email);
+                $('#MobileNo').val(c.MobileNo);
+                $('#Gender').val(c.Gender);
+                $('#Location').val(c.Location);
+                $('#Status').val(c.Status);
+                showFormView();
+            }
+        };
+
+        // ========== SAVE CANDIDATE ==========
+        window.saveCandidate = function () {
+            if (!$('#FullName').val()) {
+                Swal.fire("Error", "Full name required", "error");
+                return;
+            }
+            let formData = {
+                CandidateID: $('#CandidateID').val() || "0",
+                CompanyID: $('#CompanyID').val(),
+                DepartmentID: $('#DepartmentID').val(),
+                Designation: $('#Designation').val(),
+                FullName: $('#FullName').val(),
+                Email: $('#Email').val(),
+                MobileNo: $('#MobileNo').val(),
+                Gender: $('#Gender').val(),
+                Location: $('#Location').val(),
+                Status: $('#Status').val() || 'P',
+            };
+            $.ajax({
+                url: '/Masters/SAVECANDIDATE',
+                type: 'POST',
+                contentType: 'application/json',
+                data: JSON.stringify(formData),
+                success: function (res) {
+                    if (res.success) {
+                        Swal.fire("Success", res.Message, "success");
+                        loadCandidates();
+                        showListView();
+                    } else {
+                        Swal.fire("Error", res.Message, "error");
+                    }
+                },
+                error: function () {
+                    Swal.fire("Error", "Save failed", "error");
+                }
+            });
+        };
+
+        // ========== DELETE CANDIDATE ==========
+        window.confirmDeleteCandidate = function (id) {
+            Swal.fire({
+                title: 'Delete?',
+                text: 'Candidate will be removed',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#f15e8c'
+            }).then(res => {
+                if (res.isConfirmed) {
+                    $.ajax({
+                        url: '/Masters/DELETECANDIDATE?id=' + id,
+                        type: 'POST',
+                        success: function (res) {
+                            if (res.Success) {
+                                Swal.fire('Deleted', res.Message, 'success');
+                                loadCandidates();
+                            } else {
+                                Swal.fire('Error', res.Message, 'error');
+                            }
+                        },
+                        error: function (xhr, status, error) {
+                            Swal.fire('Error', 'Delete failed: ' + error, 'error');
+                        }
+                    });
+                }
+            });
+        };
+
+        // ========== SALARY COMPONENT TABLE UPDATE ==========
+        function updateSalaryTable(monthlyGross = 12000) {
+            let monthly = parseFloat(monthlyGross);
+            if (isNaN(monthly)) monthly = 12000;
+
+            let basicDA = Math.round(monthly * 0.5);
+            let hra = Math.round(monthly * 0.25);
+            let conveyance = Math.round(monthly * 0.25);
+            let fixedGross = basicDA + hra + conveyance;
+            let employerPF = Math.round(basicDA * 0.13);
+            let bonus = Math.round(monthly * (1000 / 12000));
+            let leaveEncash = Math.round(monthly * (600 / 12000));
+            let employeePF = Math.round(basicDA * 0.12);
+            let profTaxMonthly = 200;
+            let profTaxAnnual = (200 * 11) + 300;
+            let profTax = (profTaxAnnual - 100) / 12;
+            let esicEmployer = 0;
+            let esicEmployee = 0;
+
+            if (monthly <= 21000) {
+                esicEmployer = Math.round(fixedGross * 0.0325);
+                esicEmployee = Math.round(fixedGross * 0.0075);
+            }
+
+            window.salaryComponents = {
+                basicDA: { annual: basicDA * 12, monthly: basicDA, name: "Basic + DA (50% of gross)", componentCode: "BASIC" },
+                hra: { annual: hra * 12, monthly: hra, name: "HRA (25% of gross)", componentCode: "HRA" },
+                conveyance: { annual: conveyance * 12, monthly: conveyance, name: "Conveyance Allowance (25% of gross)", componentCode: "CONVEYANCE" },
+                employerPF: { annual: employerPF * 12, monthly: employerPF, name: "Employer's Contribution to Provident Fund @@ 13% of basic", componentCode: "EPF_EMPLOYER" },
+                esicEmployer: { annual: esicEmployer * 12, monthly: esicEmployer, name: "ESIC (3.25% on Gross salary)", componentCode: "ESIC_EMPLOYER" },
+                bonus: { annual: bonus * 12, monthly: bonus, name: "Bonus", componentCode: "BONUS" },
+                leaveEncash: { annual: leaveEncash * 12, monthly: leaveEncash, name: "Leave Encashment", componentCode: "LEAVE_ENCASH" },
+                employeePF: { annual: employeePF * 12, monthly: employeePF, name: "Employee's Contribution to Provident Fund @@ 12% of basic", componentCode: "EPF_EMPLOYEE" },
+                profTax: { annual: profTaxAnnual, monthly: profTax, name: "Professional Tax (₹200/month, ₹300 in February)", componentCode: "PROFESSIONAL_TAX" },
+                esicEmployee: { annual: esicEmployee * 12, monthly: esicEmployee, name: "ESIC (0.75% on Gross salary)", componentCode: "ESIC_EMPLOYEE" }
+            };
+
+            let rows = [
+                { id: "basicDA", particular: "Basic + DA (50% of gross)", isEditable: true },
+                { id: "hra", particular: "HRA (25% of gross)", isEditable: true },
+                { id: "conveyance", particular: "Conveyance Allowance (25% of gross)", isEditable: true },
+                { id: "employerPF", particular: "Employer's Contribution to Provident Fund @@ 13% of basic", isEditable: true },
+                { id: "esicEmployer", particular: "ESIC (3.25% on Gross salary)", isEditable: true },
+                { id: "bonus", particular: "Bonus", isEditable: true },
+                { id: "leaveEncash", particular: "Leave Encashment", isEditable: true },
+                { id: "employeePF", particular: "Employee's Contribution to Provident Fund @@ 12% of basic", isEditable: true },
+                { id: "profTax", particular: "Professional Tax (₹200/month, ₹300 in Feb)", isEditable: true },
+                { id: "esicEmployee", particular: "ESIC (0.75% on Gross salary)", isEditable: true },
+                { id: "subTotalDedB", particular: "<strong>Sub total Deduction (B)</strong>", isEditable: false },
+                { id: "totalCTC", particular: "<strong>Total CTC Per Annum</strong>", isEditable: false },
+                { id: "fixedGross", particular: "<strong>Fixed Gross Salary</strong>", isEditable: false },
+                { id: "subTotalDedC", particular: "<strong>Sub total Deduction (C)</strong>", isEditable: false },
+                { id: "takeHome", particular: "<strong>Take home salary</strong>", isEditable: false }
+            ];
+
+            let tbody = $('#salaryTableBody');
+            tbody.empty();
+
+            rows.forEach((r) => {
+                if (r.isEditable) {
+                    tbody.append(`
+                        <tr data-component-id="${r.id}">
+                            <td><input type="checkbox" class="salary-checkbox" data-component-id="${r.id}"> <span>${r.particular}</span></td>
+                            <td class="text-end annual-value-${r.id}">₹ <span class="annual-display">0</span></td>
+                            <td class="text-end monthly-value-${r.id}">₹ <span class="monthly-display">0</span></td>
+                        </tr>
+                    `);
+                } else {
+                    tbody.append(`
+                        <tr class="calculated-row" data-calc-type="${r.id}">
+                            <td class="fw-bold">${r.particular}</td>
+                            <td class="text-end calculated-annual-${r.id}">₹ <span class="annual-calc">0</span></td>
+                            <td class="text-end calculated-monthly-${r.id}">₹ <span class="monthly-calc">0</span></td>
+                        </tr>
+                    `);
+                }
+            });
+
+            $('.salary-checkbox').off('change').on('change', function () {
+                updateCalculatedTotals();
+            });
+        }
+
+        function updateCalculatedTotals() {
+            let monthlySalary = Math.round(parseFloat($('#monthlySalaryInput').val()) || 0);
+            let selected = {};
+            $('.salary-checkbox').each(function () {
+                let componentId = $(this).data('component-id');
+                let isChecked = $(this).is(':checked');
+                selected[componentId] = isChecked;
+                if (window.salaryComponents[componentId]) {
+                    if (isChecked) {
+                        $(`.annual-value-${componentId} .annual-display`).text(Math.round(window.salaryComponents[componentId].annual).toLocaleString('en-IN'));
+                        $(`.monthly-value-${componentId} .monthly-display`).text(Math.round(window.salaryComponents[componentId].monthly).toLocaleString('en-IN'));
+                    } else {
+                        $(`.annual-value-${componentId} .annual-display`).text('0');
+                        $(`.monthly-value-${componentId} .monthly-display`).text('0');
+                    }
+                }
+            });
+
+            const getVal = (id) => selected[id] ? window.salaryComponents[id]?.monthly || 0 : 0;
+            let employerPF = getVal('employerPF');
+            let bonus = getVal('bonus');
+            let leaveEncash = getVal('leaveEncash');
+            let employeePF = getVal('employeePF');
+            let profTax = getVal('profTax');
+            let esicEmployer = getVal('esicEmployer');
+            let esicEmployee = getVal('esicEmployee');
+
+            if (monthlySalary >= 21000) {
+                esicEmployer = 0;
+                esicEmployee = 0;
+            }
+
+            let subTotalDBMonthly = employerPF + esicEmployer + bonus + leaveEncash;
+            let subTotalDBAnnual = subTotalDBMonthly * 12;
+            let totalCTCMonthly = monthlySalary + employerPF + esicEmployer + bonus + leaveEncash;
+            let totalCTCAnnual = totalCTCMonthly * 12;
+            let subTotalDCMonthly = employeePF + esicEmployee + profTax;
+
+            // Only add extra 100 for Professional Tax if profTax is selected and monthly salary > 0
+            let extraProfTax = (profTax > 0 && monthlySalary > 0) ? 100 : 0;
+            let subTotalDCAnnual = (subTotalDCMonthly * 12) + extraProfTax;
+
+            let basicDA = getVal('basicDA');
+            let hra = getVal('hra');
+            let conveyance = getVal('conveyance');
+            let fixedGrossMonthly = basicDA + hra + conveyance;
+            let fixedGrossAnnual = fixedGrossMonthly * 12;
+            let takeHomeMonthly = monthlySalary + bonus + leaveEncash - employeePF - esicEmployee - profTax;
+
+            // Only subtract extra 100 for Professional Tax if profTax is selected and monthly salary > 0
+            let takeHomeAnnual = (takeHomeMonthly * 12) - extraProfTax;
+
+            $('.calculated-annual-subTotalDedB .annual-calc').text(Math.round(subTotalDBAnnual).toLocaleString('en-IN'));
+            $('.calculated-monthly-subTotalDedB .monthly-calc').text(Math.round(subTotalDBMonthly).toLocaleString('en-IN'));
+            $('.calculated-annual-totalCTC .annual-calc').text(Math.round(totalCTCAnnual).toLocaleString('en-IN'));
+            $('.calculated-monthly-totalCTC .monthly-calc').text(Math.round(totalCTCMonthly).toLocaleString('en-IN'));
+            $('.calculated-annual-takeHome .annual-calc').text(Math.round(takeHomeAnnual).toLocaleString('en-IN'));
+            $('.calculated-monthly-takeHome .monthly-calc').text(Math.round(takeHomeMonthly).toLocaleString('en-IN'));
+            $('.calculated-annual-subTotalDedC .annual-calc').text(Math.round(subTotalDCAnnual).toLocaleString('en-IN'));
+            $('.calculated-monthly-subTotalDedC .monthly-calc').text(Math.round(subTotalDCMonthly).toLocaleString('en-IN'));
+            $('.calculated-annual-fixedGross .annual-calc').text(Math.round(fixedGrossAnnual).toLocaleString('en-IN'));
+            $('.calculated-monthly-fixedGross .monthly-calc').text(Math.round(fixedGrossMonthly).toLocaleString('en-IN'));
+        }
+
+        // ========== LOAD SALARY COMPONENTS FROM DB ==========
+        function loadSalaryComponentsFromDB() {
+            return $.ajax({
+                url: '/Masters/GetSalaryComponents',
+                type: 'GET',
+                dataType: 'json',
+                success: function (response) {
+                    let components = [];
+                    if (response && response.success === true && response.data) {
+                        components = response.data;
+                    } else if (Array.isArray(response)) {
+                        components = response;
+                    } else if (response && response.Data && Array.isArray(response.Data)) {
+                        components = response.Data;
+                    }
+                    if (components && components.length > 0) {
+                        components.forEach(comp => {
+                            let code = comp.ComponentCode ? comp.ComponentCode.toUpperCase() : '';
+                            switch (code) {
+                                case 'BASIC': componentIdMap.basicDA = comp.SalaryComponentId; break;
+                                case 'HRA': componentIdMap.hra = comp.SalaryComponentId; break;
+                                case 'CONVEYANCE': componentIdMap.conveyance = comp.SalaryComponentId; break;
+                                case 'EPF_EMPLOYER': componentIdMap.employerPF = comp.SalaryComponentId; break;
+                                case 'ESIC_EMPLOYER': componentIdMap.esicEmployer = comp.SalaryComponentId; break;
+                                case 'BONUS': componentIdMap.bonus = comp.SalaryComponentId; break;
+                                case 'LEAVE_ENCASH': componentIdMap.leaveEncash = comp.SalaryComponentId; break;
+                                case 'EPF_EMPLOYEE': componentIdMap.employeePF = comp.SalaryComponentId; break;
+                                case 'PROFESSIONAL_TAX': componentIdMap.profTax = comp.SalaryComponentId; break;
+                                case 'ESIC_EMPLOYEE': componentIdMap.esicEmployee = comp.SalaryComponentId; break;
+                            }
+                        });
+                    }
+                },
+                error: function (xhr, status, error) {
+                    console.error("Failed to load salary components:", error);
+                }
+            });
+        }
+
+        function getSalaryComponentId(componentKey) {
+            return componentIdMap[componentKey] || null;
+        }
+
+        // ========== RESET SALARY FORM ==========
+        function resetSalaryFormFields() {
+            $('#monthlySalaryInput').val('');
+            $('#EffectiveFrom').val(UniversalDate.getToday());
+            $('#IsActive').prop('checked', true);
+            $('#CSalaryId').val('0');
+            $('.salary-checkbox').prop('checked', false);
+            $('.annual-display').text('0');
+            $('.monthly-display').text('0');
+            $('.annual-calc').text('0');
+            $('.monthly-calc').text('0');
+            updateSalaryTable(0);
+            updateCalculatedTotals();  // This will now calculate correctly with 0 values
+        }
+        // ========== SAVE SALARY ==========
+        $('#btnSaveSalary').off('click').on('click', function (e) {
+            e.preventDefault();
+            let candidateId = $('#statusSalaryFilter').val();
+            let companyId = $('#compSalaryFilter').val();
+            let monthlySalary = parseFloat($('#monthlySalaryInput').val()) || 0;
+
+            if (!candidateId) {
+                Swal.fire("Error", "Please select a candidate from the dropdown", "error");
+                return;
+            }
+            if (!companyId) {
+                Swal.fire("Error", "Please select a company from the dropdown", "error");
+                return;
+            }
+            if (monthlySalary <= 0) {
+                Swal.fire("Error", "Please enter valid monthly salary", "error");
+                return;
+            }
+
+            let salaryComponents = [];
+            $('.salary-checkbox:checked').each(function () {
+                let componentId = $(this).data('component-id');
+                if (window.salaryComponents[componentId]) {
+                    let monthlyValue = Math.round(window.salaryComponents[componentId].monthly);
+                    let annualValue = Math.round(window.salaryComponents[componentId].annual);
+                    if ((componentId === 'esicEmployer' || componentId === 'esicEmployee') && monthlySalary >= 21000) {
+                        monthlyValue = 0;
+                        annualValue = 0;
+                    }
+                    if (componentId === 'profTax') {
+                        annualValue = Math.round((monthlyValue * 12) + 100);
+                    }
+                    let salaryComponentId = getSalaryComponentId(componentId);
+                    if (salaryComponentId) {
+                        salaryComponents.push({
+                            PESCId: 0,
+                            SalaryComponentId: salaryComponentId,
+                            ComValueYearly: annualValue,
+                            ComValueMonthly: monthlyValue,
+                            CSalaryId: parseInt($('#CSalaryId').val()) || 0,
+                            GrossSalary: Math.round(monthlySalary)
+                        });
+                    }
+                }
+            });
+
+            let totalCTCMonthly = 0, totalDeductionMonthly = 0;
+            $('.calculated-row').each(function () {
+                let calcType = $(this).data('calc-type');
+                let monthlyText = $(this).find('.monthly-calc').text().replace(/,/g, '');
+                let monthlyVal = parseFloat(monthlyText) || 0;
+                if (calcType === 'totalCTC') totalCTCMonthly = monthlyVal;
+                else if (calcType === 'subTotalDedC') totalDeductionMonthly = monthlyVal;
+            });
+
+            let postData = {
+                CSalaryId: parseInt($('#CSalaryId').val()) || 0,
+                CandidateID: parseInt(candidateId),
+                CompanyID: parseInt(companyId),
+                EffectiveFrom: $('#EffectiveFrom').val() || UniversalDate.getToday(),
+                EffectiveTo: $('#EffectiveTo').val() || null,
+                IsActive: $('#IsActive').is(':checked'),
+                GrossSalary: Math.round(monthlySalary * 12),
+                MonthlySalary: Math.round(monthlySalary),
+                TotalDeduction: Math.round(totalDeductionMonthly),
+                TotalCTC: Math.round(totalCTCMonthly),
+                SalaryComponents: salaryComponents
+            };
+
+            Swal.fire({ title: 'Saving Salary...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+            console.log("Post Data Object:", postData);
+            $.ajax({
+                url: '/Masters/SaveCandidateSalary',
+                type: 'POST',
+                contentType: 'application/json',
+                data: JSON.stringify(postData),
+                success: function (response) {
+                    if (response.success === true) {
+                        Swal.fire({
+                            title: 'Success!',
+                            text: response.message || 'Salary saved successfully',
+                            icon: 'success',
+                            confirmButtonColor: '#f15e8c',
+                            timer: 1500
+                        });
+                        $('#CSalaryId').val(response.data?.cSalaryId || 0);
+
+                        // ========== RESET ALL DROPDOWNS AND CHECKBOXES AFTER SUCCESS ==========
+                        // Reset company dropdown
+                        $('#compSalaryFilter').val('');
+                        // Reset candidate dropdown
+                        $('#statusSalaryFilter').html('<option value="">Select Candidate</option>');
+                        // Reset monthly salary input
+                        $('#monthlySalaryInput').val('');
+                        // Reset date
+                        $('#EffectiveFrom').val(UniversalDate.getToday());
+                        // Reset active checkbox
+                        $('#IsActive').prop('checked', true);
+                        // Reset CSalaryId
+                        $('#CSalaryId').val('0');
+                        // Uncheck all salary checkboxes
+                        $('.salary-checkbox').prop('checked', false);
+                        // Reset all display values
+                        $('.annual-display').text('0');
+                        $('.monthly-display').text('0');
+                        $('.annual-calc').text('0');
+                        $('.monthly-calc').text('0');
+                        // Reset salary table with default values
+                        updateSalaryTable(0);
+                        updateCalculatedTotals();
+
+                        // Disable and re-enable fields appropriately (set to enabled for new entry)
+                        $('#monthlySalaryInput').prop('disabled', false);
+                        $('#EffectiveFrom').prop('disabled', false);
+                        $('.salary-checkbox').prop('disabled', false);
+
+                    } else {
+                        Swal.fire({ title: 'Error!', text: response.message || response.Message || 'Failed to save salary', icon: 'error', confirmButtonColor: '#f15e8c' });
+                    }
+                },
+                error: function (xhr) {
+                    Swal.fire({ title: 'Error!', text: 'Something went wrong', icon: 'error', confirmButtonColor: '#f15e8c' });
+                }
+            });
+        });
+
+        // ========== FETCH SALARY DATA FOR LETTERS ==========
+        // ========== FETCH SALARY DATA FOR LETTERS ==========
+        function fetchSalaryData(candidateId, companyId, effectiveDate, onSuccess) {
+            $.ajax({
+                url: '/Masters/GETCANDIDATESALARY',
+                type: 'GET',
+                data: { candidateId: candidateId },
+                success: function (response) {
+                    console.log("API Response:", response);
+                    if (response.success && response.data) {
+                        let salaryData = response.data;
+                        salaryData.effectiveFrom = UniversalDate.formatDisplay(effectiveDate);
+
+                        // Get company name from dropdown
+                        let companyName = $('#compSalaryFilter option:selected').text();
+
+                        // Use data directly from API response (not from dropdown)
+                        let candidateName = salaryData.fullName || $('#statusSalaryFilter option:selected').text();
+                        let designation = salaryData.designation || '';
+                        let location = salaryData.location || '';
+                        let mobileNo = salaryData.mobileNo || '';
+
+                        salaryData.fullName = candidateName;
+                        salaryData.designation = designation;
+                        salaryData.location = location;
+                        salaryData.mobileNo = mobileNo;
+
+                        console.log("Processed Salary Data:", salaryData);
+                        onSuccess(salaryData, companyName, candidateName, effectiveDate);
+                    } else {
+                        Swal.fire('Error', response.message || 'No salary data found for this candidate', 'error');
+                    }
+                },
+                error: function (xhr, status, error) {
+                    console.error("AJAX Error:", error);
+                    Swal.fire('Error', 'Failed to fetch candidate salary data. Please check if salary is configured.', 'error');
+                }
+            });
+        }
+
+        // ========== GENERATE OFFER LETTER ==========
+        $('#btnGenerateOfferLetter').on('click', function () {
+            let candidateId = $('#statusSalaryFilter').val();
+            let companyId = $('#compSalaryFilter').val();
+            let effectiveDate = $('#EffectiveFrom').val();
+
+            if (!candidateId) { Swal.fire('Error', 'Please select a candidate', 'error'); return; }
+            if (!effectiveDate) { Swal.fire('Error', 'Please select effective date', 'error'); return; }
+
+            Swal.fire({ title: 'Fetching Salary Data...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+            fetchSalaryData(candidateId, companyId, effectiveDate, function (salaryData, companyName, candidateName, effectiveDate) {
+                generateOfferLetterPDF(salaryData, companyName, candidateName, effectiveDate);
+            });
+        });
+
+        // ========== GENERATE APPOINTMENT LETTER ==========
+        // ========== GENERATE APPOINTMENT LETTER ==========
+        $('#btnGenerateAppointmentLetter').on('click', function () {
+            let candidateId = $('#statusSalaryFilter').val();
+            let companyId = $('#compSalaryFilter').val();
+            let effectiveDate = $('#EffectiveFrom').val();
+
+            if (!candidateId) { Swal.fire('Error', 'Please select a candidate', 'error'); return; }
+            if (!effectiveDate) { Swal.fire('Error', 'Please select effective date', 'error'); return; }
+
+            Swal.fire({ title: 'Fetching Salary Data...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+            fetchSalaryData(candidateId, companyId, effectiveDate, function (salaryData, companyName, candidateName, effectiveDate) {
+                generateAppointmentLetterPDF(salaryData, companyName, candidateName, effectiveDate);
+            });
+        });
+
+        // ========== OFFER LETTER PDF GENERATION ==========
+        // Helper function to send email after PDF generation
+        function sendLetterViaEmail(pdfBlob, candidateEmail, candidateName, companyName, companyEmail, documentType) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onloadend = function () {
+                    const base64String = reader.result.split(',')[1];
+
+                    const emailData = {
+                        CandidateEmail: candidateEmail,
+                        CandidateName: candidateName,
+                        CompanyEmail: companyEmail,
+                        CompanyName: companyName,
+                        PdfBase64: base64String,
+                        DocumentType: documentType
+                    };
+
+                    $.ajax({
+                        url: '/Masters/SendLetterViaEmail', // Change to your actual controller
+                        type: 'POST',
+                        contentType: 'application/json',
+                        data: JSON.stringify(emailData),
+                        success: function (response) {
+                            if (response.success) {
+                                resolve(response);
+                            } else {
+                                reject(response.message);
+                            }
+                        },
+                        error: function (xhr, status, error) {
+                            reject(error);
+                        }
+                    });
+                };
+                reader.onerror = function (error) {
+                    reject(error);
+                };
+                reader.readAsDataURL(pdfBlob);
+            });
+        }
+
+        // Reset function
+        function resetSalaryFormFieldsAfterLetter() {
+            $('#compSalaryFilter').val('');
+            $('#statusSalaryFilter').html('<option value="">Select Candidate</option>');
+            $('#monthlySalaryInput').val('');
+            $('#EffectiveFrom').val(UniversalDate.getToday());
+            $('#IsActive').prop('checked', true);
+            $('#CSalaryId').val('0');
+            $('.salary-checkbox').prop('checked', false);
+            $('.annual-display').text('0');
+            $('.monthly-display').text('0');
+            $('.annual-calc').text('0');
+            $('.monthly-calc').text('0');
+            updateSalaryTable(0);
+            updateCalculatedTotals();
+            $('#monthlySalaryInput').prop('disabled', false);
+            $('#EffectiveFrom').prop('disabled', false);
+            $('.salary-checkbox').prop('disabled', false);
+        }
+        function generateOfferLetterPDF(salaryData, companyName, candidateName, effectiveDate) {
+
+            Swal.fire({
+                title: 'Generating Offer Letter...',
+                text: 'Please wait while we create your PDF',
+                allowOutsideClick: false,
+                didOpen: () => Swal.showLoading()
+            });
+
+            const startDate = effectiveDate
+                ? UniversalDate.formatDisplay(effectiveDate)
+                : UniversalDate.getToday();
+
+            const firstName = (salaryData.fullName || candidateName).split(' ')[0];
+            const monthlySalary = salaryData.monthlySalary || 0;
+
+            // ================= DYNAMIC COMPONENT MAP =================
+            const componentMap = {};
+            if (salaryData.salaryComponents && salaryData.salaryComponents.length > 0) {
+                salaryData.salaryComponents.forEach(comp => {
+                    componentMap[comp.salaryComponentId] = {
+                        monthly: comp.comValueMonthly,
+                        yearly: comp.comValueYearly,
+                        pescId: comp.pescId
+                    };
+                });
+            }
+
+            function getVal(compId, type = 'monthly') {
+                if (componentMap[compId]) {
+                    return type === 'monthly' ? componentMap[compId].monthly : componentMap[compId].yearly;
+                }
+                return 0;
+            }
+
+            // Identify components dynamically
+            const componentIds = Object.keys(componentMap).map(id => parseInt(id));
+            let basicId = null, hraId = null, conveyanceId = null, employerPFId = null;
+            let employeePFId = null, profTaxId = null, bonusId = null, leaveEncashId = null;
+
+            componentIds.forEach(id => {
+                const monthlyVal = getVal(id, 'monthly');
+                const yearlyVal = getVal(id, 'yearly');
+
+                if (monthlyVal === 175 || monthlyVal === 200 || yearlyVal === 2500) {
+                    profTaxId = id;
+                }
+                else if (Math.abs(monthlyVal - (monthlySalary * 0.08333)) < 20 && monthlyVal > 0) {
+                    bonusId = id;
+                }
+                else if (Math.abs(monthlyVal - (monthlySalary * 0.05)) < 20 && monthlyVal > 0) {
+                    leaveEncashId = id;
+                }
+                else if (!basicId && monthlyVal > monthlySalary * 0.4 && monthlyVal < monthlySalary * 0.6) {
+                    basicId = id;
+                }
+            });
+
+            componentIds.forEach(id => {
+                const monthlyVal = getVal(id, 'monthly');
+                if (basicId) {
+                    if (!hraId && monthlyVal > getVal(basicId, 'monthly') * 0.4 && monthlyVal < getVal(basicId, 'monthly') * 0.6) {
+                        hraId = id;
+                    }
+                    else if (!conveyanceId && monthlyVal > getVal(basicId, 'monthly') * 0.4 && monthlyVal < getVal(basicId, 'monthly') * 0.6) {
+                        conveyanceId = id;
+                    }
+                    else if (!employeePFId && Math.abs(monthlyVal - (getVal(basicId, 'monthly') * 0.12)) < 10 && monthlyVal > 0) {
+                        employeePFId = id;
+                    }
+                    else if (!employerPFId && Math.abs(monthlyVal - (getVal(basicId, 'monthly') * 0.13)) < 10 && monthlyVal > 0) {
+                        employerPFId = id;
+                    }
+                }
+            });
+
+            // Get component values
+            const basicMonthly = basicId ? getVal(basicId, 'monthly') : Math.round(monthlySalary * 0.5);
+            const basicAnnual = basicId ? getVal(basicId, 'yearly') : basicMonthly * 12;
+            const hraMonthly = hraId ? getVal(hraId, 'monthly') : Math.round(monthlySalary * 0.25);
+            const hraAnnual = hraId ? getVal(hraId, 'yearly') : hraMonthly * 12;
+            const conveyanceMonthly = conveyanceId ? getVal(conveyanceId, 'monthly') : Math.round(monthlySalary * 0.25);
+            const conveyanceAnnual = conveyanceId ? getVal(conveyanceId, 'yearly') : conveyanceMonthly * 12;
+            const employerPFMonthly = employerPFId ? getVal(employerPFId, 'monthly') : Math.round(basicMonthly * 0.13);
+            const employerPFAnnual = employerPFId ? getVal(employerPFId, 'yearly') : employerPFMonthly * 12;
+            const employeePFMonthly = employeePFId ? getVal(employeePFId, 'monthly') : Math.round(basicMonthly * 0.12);
+            const employeePFAnnual = employeePFId ? getVal(employeePFId, 'yearly') : employeePFMonthly * 12;
+            const profTaxMonthly = profTaxId ? getVal(profTaxId, 'monthly') : 200;
+            const profTaxAnnual = profTaxId ? getVal(profTaxId, 'yearly') : 2500;
+            const bonusMonthly = bonusId ? getVal(bonusId, 'monthly') : Math.round(monthlySalary * 0.08333);
+            const bonusAnnual = bonusId ? getVal(bonusId, 'yearly') : bonusMonthly * 12;
+            const leaveEncashMonthly = leaveEncashId ? getVal(leaveEncashId, 'monthly') : Math.round(monthlySalary * 0.05);
+            const leaveEncashAnnual = leaveEncashId ? getVal(leaveEncashId, 'yearly') : leaveEncashMonthly * 12;
+
+            // Calculate totals
+            const fixedGrossMonthly = basicMonthly + hraMonthly + conveyanceMonthly;
+            const fixedGrossAnnual = fixedGrossMonthly * 12;
+            const subTotalDBMonthly = employerPFMonthly + bonusMonthly + leaveEncashMonthly;
+            const subTotalDBAnnual = subTotalDBMonthly * 12;
+
+            // ESIC calculations
+            let esicEmployerMonthly = 0, esicEmployerAnnual = 0;
+            let esicEmployeeMonthly = 0, esicEmployeeAnnual = 0;
+            if (monthlySalary <= 21000) {
+                esicEmployerMonthly = Math.round(monthlySalary * 0.0325);
+                esicEmployerAnnual = esicEmployerMonthly * 12;
+                esicEmployeeMonthly = Math.round(monthlySalary * 0.0075);
+                esicEmployeeAnnual = esicEmployeeMonthly * 12;
+            }
+
+            const totalCTCMonthly = fixedGrossMonthly + subTotalDBMonthly + esicEmployerMonthly;
+            const totalCTCAnnual = fixedGrossAnnual + subTotalDBAnnual + esicEmployerAnnual;
+            const subTotalDCMonthly = employeePFMonthly + profTaxMonthly + esicEmployeeMonthly;
+            const subTotalDCAnnual = employeePFAnnual + profTaxAnnual + esicEmployeeAnnual;
+            const takeHomeMonthly = monthlySalary + bonusMonthly + leaveEncashMonthly - employeePFMonthly - esicEmployeeMonthly - profTaxMonthly;
+            const takeHomeAnnual = (takeHomeMonthly * 12) - 100;
+
+            // ================= EXACT TABLE ROWS =================
+            const tableRows = `
+<tr style="background:#f0f0f0;">
+    <td colspan="3" style="border:1px solid #000; padding:4px 8px;">
+        <div style="display:flex; justify-content:space-between; width:100%;">
+            <span><strong>Particular</strong></span>
+            <span><strong>In INR</strong></span>
+        </div>
+    </td>
+</tr>
+<tr>
+    <th style="border:1px solid #000; padding:4px 8px; text-align:left;"></th>
+    <th style="border:1px solid #000; padding:4px 8px; text-align:right;">Annual</th>
+    <th style="border:1px solid #000; padding:4px 8px; text-align:right;">Monthly</th>
+</tr>
+<tr><td style="border:1px solid #000; padding:4px 8px;">Basic + DA (50% of gross)</td>
+<td style="border:1px solid #000; padding:4px 8px; text-align:right;">${basicAnnual.toLocaleString('en-IN')}</td>
+<td style="border:1px solid #000; padding:4px 8px; text-align:right;">${basicMonthly.toLocaleString('en-IN')}</td></tr>
+<tr><td style="border:1px solid #000; padding:4px 8px;">HRA (25% of gross)</td>
+<td style="border:1px solid #000; padding:4px 8px; text-align:right;">${hraAnnual.toLocaleString('en-IN')}</td>
+<td style="border:1px solid #000; padding:4px 8px; text-align:right;">${hraMonthly.toLocaleString('en-IN')}</td></tr>
+<tr><td style="border:1px solid #000; padding:4px 8px;">Conveyance Allowance (25% of gross)</td>
+<td style="border:1px solid #000; padding:4px 8px; text-align:right;">${conveyanceAnnual.toLocaleString('en-IN')}</td>
+<td style="border:1px solid #000; padding:4px 8px; text-align:right;">${conveyanceMonthly.toLocaleString('en-IN')}</td></tr>
+<tr style="font-weight:bold;"><td style="border:1px solid #000; padding:4px 8px;">Fixed Gross Salary</td>
+<td style="border:1px solid #000; padding:4px 8px; text-align:right;">${fixedGrossAnnual.toLocaleString('en-IN')}</td>
+<td style="border:1px solid #000; padding:4px 8px; text-align:right;">${fixedGrossMonthly.toLocaleString('en-IN')}</td></tr>
+<tr><td style="border:1px solid #000; padding:4px 8px;">Employer's Contribution to Provident Fund @@ 13% of basic</td>
+<td style="border:1px solid #000; padding:4px 8px; text-align:right;">${employerPFAnnual.toLocaleString('en-IN')}</td>
+<td style="border:1px solid #000; padding:4px 8px; text-align:right;">${employerPFMonthly.toLocaleString('en-IN')}</td></tr>
+<tr><td style="border:1px solid #000; padding:4px 8px;">ESIC (3.25% on Gross salary)</td>
+<td style="border:1px solid #000; padding:4px 8px; text-align:right;">${esicEmployerAnnual.toLocaleString('en-IN')}</td>
+<td style="border:1px solid #000; padding:4px 8px; text-align:right;">${esicEmployerMonthly.toLocaleString('en-IN')}</td></tr>
+<tr><td style="border:1px solid #000; padding:4px 8px;">Bonus</td>
+<td style="border:1px solid #000; padding:4px 8px; text-align:right;">${bonusAnnual.toLocaleString('en-IN')}</td>
+<td style="border:1px solid #000; padding:4px 8px; text-align:right;">${bonusMonthly.toLocaleString('en-IN')}</td></tr>
+<tr><td style="border:1px solid #000; padding:4px 8px;">Leave Encashment</td>
+<td style="border:1px solid #000; padding:4px 8px; text-align:right;">${leaveEncashAnnual.toLocaleString('en-IN')}</td>
+<td style="border:1px solid #000; padding:4px 8px; text-align:right;">${leaveEncashMonthly.toLocaleString('en-IN')}</td></tr>
+<tr style="font-weight:bold;"><td style="border:1px solid #000; padding:4px 8px;">Sub total Deduction (B)</td>
+<td style="border:1px solid #000; padding:4px 8px; text-align:right;">${(subTotalDBAnnual + esicEmployerAnnual).toLocaleString('en-IN')}</td>
+<td style="border:1px solid #000; padding:4px 8px; text-align:right;">${(subTotalDBMonthly + esicEmployerMonthly).toLocaleString('en-IN')}</td></tr>
+<tr style="font-weight:bold; background:#f5f5f5;"><td style="border:1px solid #000; padding:4px 8px;">Total CTC Per Annum</td>
+<td style="border:1px solid #000; padding:4px 8px; text-align:right;">${totalCTCAnnual.toLocaleString('en-IN')}</td>
+<td style="border:1px solid #000; padding:4px 8px; text-align:right;">${totalCTCMonthly.toLocaleString('en-IN')}</td></tr>
+<tr><td style="border:1px solid #000; padding:4px 8px;">Employee's Contribution to Provident Fund @@ 12% of basic</td>
+<td style="border:1px solid #000; padding:4px 8px; text-align:right;">${employeePFAnnual.toLocaleString('en-IN')}</td>
+<td style="border:1px solid #000; padding:4px 8px; text-align:right;">${employeePFMonthly.toLocaleString('en-IN')}</td></tr>
+<tr><td style="border:1px solid #000; padding:4px 8px;">Professional Tax (Feb 200+100)</td>
+<td style="border:1px solid #000; padding:4px 8px; text-align:right;">${profTaxAnnual.toLocaleString('en-IN')}</td>
+<td style="border:1px solid #000; padding:4px 8px; text-align:right;">${profTaxMonthly.toLocaleString('en-IN')}</td></tr>
+<tr><td style="border:1px solid #000; padding:4px 8px;">ESIC (0.75% on Gross salary)</td>
+<td style="border:1px solid #000; padding:4px 8px; text-align:right;">${esicEmployeeAnnual.toLocaleString('en-IN')}</td>
+<td style="border:1px solid #000; padding:4px 8px; text-align:right;">${esicEmployeeMonthly.toLocaleString('en-IN')}</td></tr>
+<tr style="font-weight:bold;"><td style="border:1px solid #000; padding:4px 8px;">Sub total Deduction (B)</td>
+<td style="border:1px solid #000; padding:4px 8px; text-align:right;">${subTotalDCAnnual.toLocaleString('en-IN')}</td>
+<td style="border:1px solid #000; padding:4px 8px; text-align:right;">${subTotalDCMonthly.toLocaleString('en-IN')}</td></tr>
+<tr style="font-weight:bold; background:#f5f5f5;"><td style="border:1px solid #000; padding:4px 8px;">Take home salary</td>
+<td style="border:1px solid #000; padding:4px 8px; text-align:right;">${takeHomeAnnual.toLocaleString('en-IN')}</td>
+<td style="border:1px solid #000; padding:4px 8px; text-align:right;">${takeHomeMonthly.toLocaleString('en-IN')}</td></tr>
+`;
+
+            // ================= OFFER LETTER HTML CONTENT =================
+            const content = `
+<div style="width:210mm; min-height:297mm; background:#ffffff; padding:12mm 18mm; font-family:'Calibri', Arial, sans-serif; font-size:11pt; line-height:1.45; color:#000000; box-sizing:border-box;">
+
+    <p style="margin-bottom:0px;">
+    <strong>Date: ${startDate}</strong>
+    </p>
+
+    <p style="margin:5px 0; font-size:12pt; font-weight:bold;">${salaryData.fullName || candidateName}</p>
+    <p style="margin:5px 0;">${salaryData.location || "-"},</p>
+
+    <p style="margin:15px 0 5px 0;text-align:center;text-decoration:underline;"><strong>SUB: OFFER LETTER</strong></p>
+    <hr style="width:50px; margin:0 0 15px auto; border:0.5px solid #000;">
+
+    <p style="margin:8px 0;">This is in reference to your application and subsequent interview with the authorized personnel at our organization <strong>${companyName}</strong>.</p>
+
+    <p style="margin:8px 0;">We are pleased to offer you the position of <strong>${salaryData.designation || "-"}</strong> at <strong>${companyName}</strong> from the date <strong>${startDate}</strong> and compensation, as discussed and agreed between us & will be as per details attached to this letter and marked as Annexure 1.</p>
+
+    <p style="margin:8px 0;">In case you fail to join on the date as discussed and agreed, then this offer will be treated as invalid.</p>
+
+    <p style="margin:12px 0 5px 0;"><strong>You are also requested to submit the following documents on or before joining the company:</strong></p>
+
+    <ol style="margin:5px 0 10px 20px; padding-left:0;">
+        <li><strong>Resume</strong> (<u>Updated</u>) **1 copies</li>
+        <li><strong>ID Proof</strong> (<u>Pan Card</u>) **1 copies mandatory</li>
+        <li><strong>Address Proof</strong> (<u>Aadhar Card with complete D.O.B</u>) **1 copies mandatory</li>
+        <li><strong>Education Certificates</strong> (10th, 12th, ITI, Diploma, UG, PG) **1 copies each</li>
+        <li><strong>Self-Photos</strong> (ID size) **1 pieces</li>
+        <li><strong>Bank Account Proof</strong>, (front Bank Passbook/Cancelled Cheque/Bank Statement) **1 copies</li>
+        <li>Previous Company <strong>Resignation</strong>, <strong>Relieving</strong> or <strong>Experience letter</strong> copy.</li>
+    </ol>
+
+    <p style="margin:10px 0;">Further details about the job will be furnished after joining the company.</p>
+
+    <p style="margin:12px 0;">Kindly provide your acceptance on same.</p>
+
+    <p style="margin:25px 0 5px 0;">Thanks & Regards,</p>
+    <p style="margin:15px 0 5px 0; font-weight:bold;">For ${companyName}</p>
+
+    <div style="margin-top:50px;"></div>
+
+    <div style="display:flex; justify-content:space-between; margin-top:10px;">
+        <span>Authorized Signatory</span>
+        <span>RECEIVED &amp; ACCEPTED</span>
+    </div>
+
+    <div style="page-break-before:always; margin-top:60px; padding-top:60px;">
+        <p style="font-size:14pt; font-weight:bold; text-align:center; margin-bottom:10px; text-decoration:underline;">ANNEXURE - 1</p>
+
+        <p><strong>Name:</strong> ${salaryData.fullName || candidateName}</p>
+        <p><strong>Designation:</strong> ${salaryData.designation || "-"}</p>
+        <hr style="margin:10px 0;">
+
+        <table style="width:100%; border-collapse:collapse; font-size:9pt;">
+            ${tableRows}
+        </table>
+
+        <p style="margin:20px 0 10px 0;">I, <strong>.......................</strong> do hereby confirm that I have read understood and accepted the aforesaid terms and conditions and agree to abide by the same.</p>
+
+        <p style="margin:20px 0 5px 0;">Name: ____________________</p>
+        <p style="margin:5px 0;">Sign: ____________________</p>
+    </div>
+</div>
+`;
+
+            const element = document.createElement('div');
+            element.innerHTML = content;
+            element.style.width = '210mm';
+            element.style.background = '#ffffff';
+            element.style.margin = '0 auto';
+            document.body.appendChild(element);
+
+            const opt = {
+                margin: [5, 5, 5, 5],
+                filename: 'OFFER_LETTER_' + (salaryData.fullName || candidateName).replace(/\s/g, '_') + '_' + new Date().toISOString().split('T')[0] + '.pdf',
+                image: { type: 'jpeg', quality: 1 },
+                html2canvas: { scale: 2, useCORS: true, scrollY: 0 },
+                jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+            };
+
+            setTimeout(() => {
+                html2pdf().set(opt).from(element).save()
+                    .then(async () => {
+                        document.body.removeChild(element);
+
+                        // Get candidate email from salaryData
+                        const candidateEmail = salaryData.email || '';
+                        const companyEmail = window.currentCompanyEmail || ''; // You need to store this when company is selected
+                        const documentType = 'Offer Letter';
+
+                        if (candidateEmail) {
+                            Swal.fire({
+                                title: 'Sending email...',
+                                text: `Sending ${documentType} to ${candidateEmail}`,
+                                allowOutsideClick: false,
+                                didOpen: () => Swal.showLoading()
+                            });
+
+                            try {
+                                // Generate PDF blob for email
+                                const pdfBlob = await new Promise((resolve) => {
+                                    html2pdf().set(opt).from(element).outputPdf('blob').then(resolve);
+                                });
+
+                                // Send email
+                                await sendLetterViaEmail(pdfBlob, candidateEmail, salaryData.fullName || candidateName, companyName, companyEmail, documentType);
+
+                                Swal.fire({
+                                    icon: 'success',
+                                    title: 'Success!',
+                                    text: `${documentType} generated and sent to ${candidateEmail}`,
+                                    timer: 3000,
+                                    timerProgressBar: true
+                                }).then(() => {
+                                    resetSalaryFormFieldsAfterLetter();
+                                });
+                            } catch (error) {
+                                Swal.fire({
+                                    icon: 'warning',
+                                    title: 'Partial Success',
+                                    text: `PDF generated but email failed: ${error}`,
+                                    confirmButtonColor: '#f15e8c'
+                                }).then(() => {
+                                    resetSalaryFormFieldsAfterLetter();
+                                });
+                            }
+                        } else {
+                            Swal.fire({
+                                icon: 'success',
+                                title: 'Success!',
+                                text: 'Offer letter generated successfully! (No email sent - candidate email missing)',
+                                timer: 2000,
+                                timerProgressBar: true
+                            }).then(() => {
+                                resetSalaryFormFieldsAfterLetter();
+                            });
+                        }
+                    })
+                    .catch((err) => {
+                        console.error(err);
+                        document.body.removeChild(element);
+                        Swal.close();
+                        Swal.fire('Error', 'Failed to generate PDF', 'error');
+                    });
+            }, 500);
+        }
+
+        // ========== APPOINTMENT LETTER PDF GENERATION ==========
+        function generateAppointmentLetterPDF(salaryData, companyName, candidateName, effectiveDate) {
+
+            Swal.fire({
+                title: 'Generating Appointment Letter...',
+                text: 'Please wait while we create your PDF',
+                allowOutsideClick: false,
+                didOpen: () => Swal.showLoading()
+            });
+
+            const startDate = effectiveDate
+                ? UniversalDate.formatDisplay(effectiveDate)
+                : UniversalDate.getToday();
+
+            const firstName = (salaryData.fullName || candidateName).split(' ')[0];
+            const monthlySalary = salaryData.monthlySalary || 0;
+
+            // ================= DYNAMIC COMPONENT MAP =================
+            const componentMap = {};
+            if (salaryData.salaryComponents && salaryData.salaryComponents.length > 0) {
+                salaryData.salaryComponents.forEach(comp => {
+                    componentMap[comp.salaryComponentId] = {
+                        monthly: comp.comValueMonthly,
+                        yearly: comp.comValueYearly,
+                        pescId: comp.pescId
+                    };
+                });
+            }
+
+            function getVal(compId, type = 'monthly') {
+                if (componentMap[compId]) {
+                    return type === 'monthly' ? componentMap[compId].monthly : componentMap[compId].yearly;
+                }
+                return 0;
+            }
+
+            const componentIds = Object.keys(componentMap).map(id => parseInt(id));
+            let basicId = null, hraId = null, conveyanceId = null, employerPFId = null;
+            let employeePFId = null, profTaxId = null, bonusId = null, leaveEncashId = null;
+
+            componentIds.forEach(id => {
+                const monthlyVal = getVal(id, 'monthly');
+                const yearlyVal = getVal(id, 'yearly');
+
+                if (monthlyVal === 175 || monthlyVal === 200 || yearlyVal === 2500) {
+                    profTaxId = id;
+                }
+                else if (Math.abs(monthlyVal - (monthlySalary * 0.08333)) < 20 && monthlyVal > 0) {
+                    bonusId = id;
+                }
+                else if (Math.abs(monthlyVal - (monthlySalary * 0.05)) < 20 && monthlyVal > 0) {
+                    leaveEncashId = id;
+                }
+                else if (!basicId && monthlyVal > monthlySalary * 0.4 && monthlyVal < monthlySalary * 0.6) {
+                    basicId = id;
+                }
+            });
+
+            componentIds.forEach(id => {
+                const monthlyVal = getVal(id, 'monthly');
+                if (basicId) {
+                    if (!hraId && monthlyVal > getVal(basicId, 'monthly') * 0.4 && monthlyVal < getVal(basicId, 'monthly') * 0.6) {
+                        hraId = id;
+                    }
+                    else if (!conveyanceId && monthlyVal > getVal(basicId, 'monthly') * 0.4 && monthlyVal < getVal(basicId, 'monthly') * 0.6) {
+                        conveyanceId = id;
+                    }
+                    else if (!employeePFId && Math.abs(monthlyVal - (getVal(basicId, 'monthly') * 0.12)) < 10 && monthlyVal > 0) {
+                        employeePFId = id;
+                    }
+                    else if (!employerPFId && Math.abs(monthlyVal - (getVal(basicId, 'monthly') * 0.13)) < 10 && monthlyVal > 0) {
+                        employerPFId = id;
+                    }
+                }
+            });
+
+            const basicMonthly = basicId ? getVal(basicId, 'monthly') : 0;
+            const basicAnnual = basicId ? getVal(basicId, 'yearly') : 0;
+            const hraMonthly = hraId ? getVal(hraId, 'monthly') : 0;
+            const hraAnnual = hraId ? getVal(hraId, 'yearly') : 0;
+            const conveyanceMonthly = conveyanceId ? getVal(conveyanceId, 'monthly') : 0;
+            const conveyanceAnnual = conveyanceId ? getVal(conveyanceId, 'yearly') : 0;
+            const employerPFMonthly = employerPFId ? getVal(employerPFId, 'monthly') : 0;
+            const employerPFAnnual = employerPFId ? getVal(employerPFId, 'yearly') : 0;
+            const employeePFMonthly = employeePFId ? getVal(employeePFId, 'monthly') : 0;
+            const employeePFAnnual = employeePFId ? getVal(employeePFId, 'yearly') : 0;
+            const profTaxMonthly = profTaxId ? getVal(profTaxId, 'monthly') : 0;
+            const profTaxAnnual = profTaxId ? getVal(profTaxId, 'yearly') : 0;
+            const bonusMonthly = bonusId ? getVal(bonusId, 'monthly') : 0;
+            const bonusAnnual = bonusId ? getVal(bonusId, 'yearly') : 0;
+            const leaveEncashMonthly = leaveEncashId ? getVal(leaveEncashId, 'monthly') : 0;
+            const leaveEncashAnnual = leaveEncashId ? getVal(leaveEncashId, 'yearly') : 0;
+
+            const fixedGrossMonthly = basicMonthly + hraMonthly + conveyanceMonthly;
+            const fixedGrossAnnual = basicAnnual + hraAnnual + conveyanceAnnual;
+
+            let subTotalDBMonthly = employerPFMonthly + bonusMonthly + leaveEncashMonthly;
+            let subTotalDBAnnual = employerPFAnnual + bonusAnnual + leaveEncashAnnual;
+            let subTotalDCMonthly = employeePFMonthly + profTaxMonthly;
+            let subTotalDCAnnual = employeePFAnnual + profTaxAnnual;
+
+            let esicEmployerMonthly = 0, esicEmployerAnnual = 0;
+            let esicEmployeeMonthly = 0, esicEmployeeAnnual = 0;
+
+            if (monthlySalary <= 21000) {
+                esicEmployerMonthly = Math.round(monthlySalary * 0.0325);
+                esicEmployerAnnual = esicEmployerMonthly * 12;
+                esicEmployeeMonthly = Math.round(monthlySalary * 0.0075);
+                esicEmployeeAnnual = esicEmployeeMonthly * 12;
+                subTotalDBMonthly += esicEmployerMonthly;
+                subTotalDBAnnual += esicEmployerAnnual;
+                subTotalDCMonthly += esicEmployeeMonthly;
+                subTotalDCAnnual += esicEmployeeAnnual;
+            }
+
+            const totalCTCMonthly = fixedGrossMonthly + subTotalDBMonthly;
+            const totalCTCAnnual = fixedGrossAnnual + subTotalDBAnnual;
+            const takeHomeMonthly = monthlySalary + bonusMonthly + leaveEncashMonthly - employeePFMonthly - esicEmployeeMonthly - profTaxMonthly;
+            const takeHomeAnnual = (takeHomeMonthly * 12) - 100;
+
+            // Build table rows
+            let earningsRows = '';
+            let deductionRows = '';
+
+            earningsRows += `
+    <tr><td style="border:1px solid #000; padding:2px 8px;">Basic + DA (50% of gross)</td><td style="border:1px solid #000; padding:2px 8px; text-align:right;">${basicAnnual.toLocaleString('en-IN')}</td><td style="border:1px solid #000; padding:2px 8px; text-align:right;">${basicMonthly.toLocaleString('en-IN')}</td></tr>
+    <tr><td style="border:1px solid #000; padding:2px 8px;">HRA (25% of gross)</td><td style="border:1px solid #000; padding:2px 8px; text-align:right;">${hraAnnual.toLocaleString('en-IN')}</td><td style="border:1px solid #000; padding:2px 8px; text-align:right;">${hraMonthly.toLocaleString('en-IN')}</td></tr>
+    <tr><td style="border:1px solid #000; padding:2px 8px;">Conveyance Allowance (25% of gross)</td><td style="border:1px solid #000; padding:2px 8px; text-align:right;">${conveyanceAnnual.toLocaleString('en-IN')}</td><td style="border:1px solid #000; padding:2px 8px; text-align:right;">${conveyanceMonthly.toLocaleString('en-IN')}</td></tr>
+    <tr style="font-weight:bold;"><td style="border:1px solid #000; padding:2px 8px;">Fixed Gross Salary</td><td style="border:1px solid #000; padding:2px 8px; text-align:right;">${fixedGrossAnnual.toLocaleString('en-IN')}</td><td style="border:1px solid #000; padding:2px 8px; text-align:right;">${fixedGrossMonthly.toLocaleString('en-IN')}</td></tr>
+    `;
+
+            if (employerPFMonthly > 0) {
+                earningsRows += `<tr><td style="border:1px solid #000; padding:2px 8px;">Employer's Contribution to Provident Fund @@ 13% of basic</td><td style="border:1px solid #000; padding:2px 8px; text-align:right;">${employerPFAnnual.toLocaleString('en-IN')}</td><td style="border:1px solid #000; padding:2px 8px; text-align:right;">${employerPFMonthly.toLocaleString('en-IN')}</td></tr>`;
+            }
+            if (esicEmployerMonthly >= 0) {
+                earningsRows += `<tr><td style="border:1px solid #000; padding:2px 8px;">ESIC (3.25% on Gross salary)</td><td style="border:1px solid #000; padding:2px 8px; text-align:right;">${esicEmployerAnnual.toLocaleString('en-IN')}</td><td style="border:1px solid #000; padding:2px 8px; text-align:right;">${esicEmployerMonthly.toLocaleString('en-IN')}</td></tr>`;
+            }
+            if (bonusMonthly > 0) {
+                earningsRows += `<tr><td style="border:1px solid #000; padding:2px 8px;">Bonus</td><td style="border:1px solid #000; padding:2px 8px; text-align:right;">${bonusAnnual.toLocaleString('en-IN')}</td><td style="border:1px solid #000; padding:2px 8px; text-align:right;">${bonusMonthly.toLocaleString('en-IN')}</td></tr>`;
+            }
+            if (leaveEncashMonthly > 0) {
+                earningsRows += `<tr><td style="border:1px solid #000; padding:2px 8px;">Leave Encashment</td><td style="border:1px solid #000; padding:2px 8px; text-align:right;">${leaveEncashAnnual.toLocaleString('en-IN')}</td><td style="border:1px solid #000; padding:2px 8px; text-align:right;">${leaveEncashMonthly.toLocaleString('en-IN')}</td></tr>`;
+            }
+
+            earningsRows += `
+    <tr style="font-weight:bold;"><td style="border:1px solid #000; padding:2px 8px;">Sub total Deduction (B)</td><td style="border:1px solid #000; padding:2px 8px; text-align:right;">${subTotalDBAnnual.toLocaleString('en-IN')}</td><td style="border:1px solid #000; padding:2px 8px; text-align:right;">${subTotalDBMonthly.toLocaleString('en-IN')}</td></tr>
+    <tr style="font-weight:bold; background:#f5f5f5;"><td style="border:1px solid #000; padding:2px 8px;">Total CTC Per Annum</td><td style="border:1px solid #000; padding:2px 8px; text-align:right;">${totalCTCAnnual.toLocaleString('en-IN')}</td><td style="border:1px solid #000; padding:2px 8px; text-align:right;">${totalCTCMonthly.toLocaleString('en-IN')}</td></tr>
+    `;
+
+            if (employeePFMonthly > 0) {
+                deductionRows += `<tr><td style="border:1px solid #000; padding:2px 8px;">Employee's Contribution to Provident Fund @@ 12% of basic</td><td style="border:1px solid #000; padding:2px 8px; text-align:right;">${employeePFAnnual.toLocaleString('en-IN')}</td><td style="border:1px solid #000; padding:2px 8px; text-align:right;">${employeePFMonthly.toLocaleString('en-IN')}</td></tr>`;
+            }
+            if (profTaxMonthly > 0) {
+                deductionRows += `<tr><td style="border:1px solid #000; padding:2px 8px;">Professional Tax (Feb 200+100)</td><td style="border:1px solid #000; padding:2px 8px; text-align:right;">${profTaxAnnual.toLocaleString('en-IN')}</td><td style="border:1px solid #000; padding:2px 8px; text-align:right;">${profTaxMonthly.toLocaleString('en-IN')}</td></tr>`;
+            }
+            if (esicEmployeeMonthly >= 0) {
+                deductionRows += `<tr><td style="border:1px solid #000; padding:2px 8px;">ESIC (0.75% on Gross salary)</td><td style="border:1px solid #000; padding:2px 8px; text-align:right;">${esicEmployeeAnnual.toLocaleString('en-IN')}</td><td style="border:1px solid #000; padding:2px 8px; text-align:right;">${esicEmployeeMonthly.toLocaleString('en-IN')}</td></tr>`;
+            }
+
+            deductionRows += `
+    <tr style="font-weight:bold;"><td style="border:1px solid #000; padding:2px 8px;">Sub total Deduction (B)</td><td style="border:1px solid #000; padding:2px 8px; text-align:right;">${subTotalDCAnnual.toLocaleString('en-IN')}</td><td style="border:1px solid #000; padding:2px 8px; text-align:right;">${subTotalDCMonthly.toLocaleString('en-IN')}</td></tr>
+    <tr style="font-weight:bold; background:#f5f5f5;"><td style="border:1px solid #000; padding:2px 8px;">Take home salary</td><td style="border:1px solid #000; padding:2px 8px; text-align:right;">${takeHomeAnnual.toLocaleString('en-IN')}</td><td style="border:1px solid #000; padding:2px 8px; text-align:right;">${takeHomeMonthly.toLocaleString('en-IN')}</td></tr>
+    `;
+
+            const content = `
+<div style="width:210mm; min-height:297mm; background:#ffffff; padding:12mm 18mm; font-family:'Calibri', Arial, sans-serif; font-size:11pt; line-height:1.45; color:#000000; box-sizing:border-box;">
+
+    <!-- ==================== PAGE 1 ==================== -->
+    <div style="page-break-after:always; padding-top: 40px;">
+        <p style="font-size:14pt; font-weight:bold; text-align:center; margin:0 0 5px 0; text-decoration:underline;">APPOINTMENT LETTER</p>
+        <p style="text-align:right; margin:15px 0 10px 0;"><strong>Date:</strong> - ${startDate}</p>
+        <p style="margin:5px 0;"><strong>To,</strong></p>
+        <p style="margin:1px 0; font-size:12pt; font-weight:bold;">${salaryData.fullName || candidateName}</p>
+        <p style="margin:1px 0;">${salaryData.location || "Ahilyanagar, 414003"}</p>
+        <p style="margin:1px 0;"><strong>MOB:</strong> - ${salaryData.mobileNo || "7499860814"}</p>
+        <p style="margin:18px 0 5px 0;"><strong>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SUB:</strong> - Appointment Letter for the Post of <strong>${salaryData.designation || "Warehouse Operations- Executive"}</strong>.</p>
+        <p style="margin:8px 0 5px 0;">Dear <strong>${firstName}</strong>,</p>
+        <p style="margin:5px 0 8px 10px;"><strong>Congratulations</strong> on your appointment at our company <strong>${companyName}</strong>.</p>
+        <p style="margin:5px 0;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;You will be working with us as <strong>${salaryData.designation || "Warehouse Operations- Executive"}</strong> Starting From <strong>${startDate}</strong>. Your Timings, benefits, job description, employment terms and the company policies are attached with this letter.</p>
+        <p style="margin:8px 0 5px 0;"><strong>PROBATION PERIOD:</strong> Your Appointment will be subject to probationary period of 3/4 months.</p>
+        <p style="margin:5px 0;">As per the rules, there is no any leave policy for the employees. Paid holidays will be declared during Diwali Festival in each year.</p>
+        <p style="margin:8px 0 5px 0;"><strong>Salary:</strong> Your salary, allowances and reimbursements of expenses will be as per details attached to this letter and marked as Annexure 1. <strong>(wef ${startDate})</strong></p>
+        <p style="margin:5px 0;">The Company may in its discretion, review, adjust, withdraw certain components mentioned in the Annexure at any time without any prior intimation</p>
+        <p style="margin:8px 0 5px 0;"><strong>Please Note That</strong></p>
+        <p style="margin:2px 0;">a) Management reserves that right to bifurcate the salary, merging or bifurcation with any other allowance or allowances.</p>
+        <p style="margin:2px 0;">b) Management reserves the right to make all the statutory and necessary deductions from your monthly salary.</p>
+        <p style="margin:8px 0 5px 0;"><strong>Salary Increase</strong></p>
+        <p style="margin:5px 0;">Increase in your salary will be reviewed periodically as per the policy of the Company. Increments in the salary range will be on the basis of demonstrated results and effectiveness of performance during review.</p>
+        <p style="margin:8px 0 5px 0;"><strong>WORKING HOURS:</strong> There will be 6 days working in a week and 1 weekly off. The <strong>working hours</strong> will be from 09 AM to 07 PM (10 HOURS including 1Hr lunch break.).</p>
+        <p style="margin:8px 0 5px 0;"><strong>DUTIES:</strong> - You will carry out duties entrusted to you by the Head of the Department and will work under direction and supervision. You shall obey the orders and directions of your superiors.</p>
+        <p style="margin:5px 0;">Management reserves the right to allot you any type of duties consistent with your job profile.</p>
+    </div>
+
+    <!-- ==================== PAGE 2 ==================== -->
+    <div style="page-break-after:always; padding-top: 60px;">
+        <p style="margin:40px 0 5px 0;"><strong>BIOMETRIC ATTENDANCE:</strong> - When you come to duty, Biometric punching is compulsory and need to do proper in-out punching daily on time. If found not doing biometric punch (check in & check Out) then absent duty will be considered and calculated accordingly. Three Times late mark in a month will be considered as half day deduction from total salary.</p>
+        <p style="margin:8px 0 5px 0;"><strong>WORK AND DISCIPLINE:</strong> - You shall abide by the terms and conditions of the rules of the company as in force from time to time.</p>
+        <p style="margin:8px 0 5px 0;"><strong>DRESS CODE & ID CARD.:</strong> Dress code & id card are compulsory and should be wear during duty timings. Any misuse of ID card or Dress Code may lead to termination of employment.</p>
+        <p style="margin:8px 0 5px 0;"><strong>OTHER WORK EMPLOYMENT:</strong> - Your appointment is on full-Time basis with the company and accordingly you will not take up any other work, part time or otherwise. Without written prior permission of the management.</p>
+        <p style="margin:8px 0 5px 0;"><strong>DOUBLE EMPLOYMENT</strong> is strictly prohibited and your services shall be terminated in case of violation of this condition. However, you may contribute articles to newspapers, journals and magazines.</p>
+        <p style="margin:8px 0 5px 0;"><strong>EDUCATION:</strong> In the event you desire to take any educational course it shall be binding on you to inform the company regarding the same in writing, and obtain written permission for the same.</p>
+        <p style="margin:8px 0 5px 0;"><strong>COMPANY PROPERTY:</strong> - You shall be responsible for the safekeeping of the property of the company and will return the same in good condition and order. The company reserves the right to deduct the money value of all such items from your emoluments and / or can take such action as it deems proper in the event of your failure to account for them to the satisfaction of the management.</p>
+        <p style="margin:8px 0 5px 0;"><strong>PAST RECORD:</strong> - If it is found at any time hereafter that your past record is objectionable or if any declaration given by you or statement made by you to the Management proves false or if you have willfully suppressed any material information your services will be liable for termination forthwith without any notice.</p>
+        <p style="margin:8px 0 5px 0;"><strong>CONFIDENTIAL INFORMATION:</strong> You will not without the written consent of management will disclose or divulge or make public except on legal obligation, any information regarding company matters and administration or research carried out whether the same be confined to you or become known to you in the course of your services or otherwise. You shall observe strict secrecy regarding the Company business and shall not divulge directly or indirectly or disclose to any person on affairs or any information regarding the Company. You shall not publish any written articles or deliver any talk or give any interview on any subject related to the Company.</p>
+        <p style="margin:8px 0 5px 0;"><strong>RETIREMENT:</strong> - You will retire on completion of the age 60 Years or on being declared medically unfit for service by the Company Board.</p>
+        <p style="margin:8px 0 5px 0;"><strong>TERMINATION:</strong> - This appointment may be terminated by either side by giving 15 Days' notice or 15 Days salary in lieu of notice period.</p>
+        <p style="margin:5px 0;">the Company will have the option to accept your resignation either with immediate effect, and pay you 15 Days salary in lieu of notice period or accept it effective any day up to the end of the notice period and pay you salary for the remaining period from the acceptance of resignation till the end of the notice period.</p>
+        <p style="margin:5px 0;">If you fail to serve notice period, then the company reserves the right to recover the cost of notice period from your salary accordingly.</p>
+    </div>
+
+    <!-- ==================== PAGE 3 ==================== -->
+    <div style="page-break-after:always; padding-top: 60px;">
+        <p style="margin:5px 0;">On notice period, all department related your duty performance clearance is compulsory. Clearance procedure as per company management /policy.</p>
+        <p style="margin:8px 0 5px 0;">The Company reserves the right to terminate your service summarily, without any notice period or payment in lieu of the notice period, if you are proved guilty of gross misconduct or gross negligence, or if you have committed a fundamental breach. In such an event, the company reserves the right to take suitable action against you including initiating criminal proceeding to make good the loss.</p>
+        <p style="margin:10px 0 5px 0;">Without prejudice to the generality of the above, misconduct shall include:</p>
+        <ul style="margin:5px 0 10px 25px; padding-left:0;">
+            <li>Acting against the interest of the company</li>
+            <li>Insubordination</li>
+            <li>Remaining absent without prior intimation and approval permission</li>
+            <li>Not performing your duties to the standards which can be reasonably expected, by the company</li>
+            <li>Causing any loss, financial or otherwise, to the company.</li>
+            <li>Breaching the rules of the company.</li>
+            <li>Loss of confidence</li>
+            <li>Committing any offence whether pertaining to your employment or otherwise</li>
+        </ul>
+        <p style="margin:8px 0 5px 0;">Your appointment is made on the basis of information given by you in your application/interview for employment. In case any information given by you is incorrect or found to be concealed at any time during the course of employment, your services are liable to be terminated without any notice or salary lieu of thereof.</p>
+        <p style="margin:8px 0 5px 0;">The above terms and conditions are based on Company Policy, Procedures and other Rules and Regulations currently applicable to the Company's employees and are subject to amendments and adjustments from time to time.</p>
+        <p style="margin:8px 0 5px 0;">Please sign a copy of this letter in token of your acceptance of the terms and conditions of service as indicated above together</p>
+        <p style="margin:15px 0 5px 0;">Wishing you a long and successful career with us</p>
+        <p style="margin:15px 0 0 0;">Sincerely,</p>
+        <p style="margin:5px 0 80px 0;">For <strong>${companyName}.</strong></p>
+        <p style="margin:5px 0;">AUTHORIZED SIGNATORY</p>
+    </div>
+
+    <!-- ==================== PAGE 4 - ANNEXURE 1 ==================== -->
+    <div style="margin-top: 10px; padding-top: 60px;">
+        <p style="font-size:14pt; font-weight:bold; text-align:center; margin-bottom:10px; text-decoration:underline;">ANNEXURE - 1</p>
+        <p><strong>Name:</strong> ${salaryData.fullName || candidateName}</p>
+        <p><strong>Designation:</strong> ${salaryData.designation || "Warehouse Operations- Executive"}</p>
+        <hr style="margin:10px 0;">
+
+        <table style="width:100%; border-collapse:collapse; margin-top:10px; font-size:10pt;">
+            <thead>
+                <tr style="background:#f0f0f0;">
+                    <th colspan="3" style="border:1px solid #000; padding:2px 6px;">
+                        <div style="display:flex; justify-content:space-between; width:100%;">
+                            <span>Particular</span>
+                            <span>In INR</span>
+                        </div>
+                    </th>
+                </tr>
+                <tr>
+                    <th style="border:1px solid #000; padding:2px 8px; text-align:left;"></th>
+                    <th style="border:1px solid #000; padding:2px 8px; text-align:right;">Annual</th>
+                    <th style="border:1px solid #000; padding:2px 8px; text-align:right;">Monthly</th>
+                </tr>
+            </thead>
+            <tbody>
+                ${earningsRows}
+                ${deductionRows}
+            </tbody>
+        </table>
+
+        <p style="margin:20px 0 10px 0;">I, <strong>${salaryData.fullName || candidateName}</strong> do hereby confirm that I have read understood and accepted the aforesaid terms and conditions and agree to abide by the same.</p>
+        <p style="margin:25px 0 5px 0;">Name : ____________________</p>
+        <p style="margin:5px 0;">Sign : ____________________</p>
+    </div>
+</div>
+`;
+
+            const element = document.createElement('div');
+            element.innerHTML = content;
+            element.style.width = '210mm';
+            element.style.background = '#ffffff';
+            element.style.margin = '0 auto';
+            document.body.appendChild(element);
+
+            const opt = {
+                margin: [5, 5, 5, 5],
+                filename: 'AppointmentLetter_' + (salaryData.fullName || candidateName).replace(/\s/g, '_') + '_' + new Date().toISOString().split('T')[0] + '.pdf',
+                image: { type: 'jpeg', quality: 1 },
+                html2canvas: { scale: 2, useCORS: true, scrollY: 0 },
+                jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+            };
+
+            setTimeout(() => {
+                html2pdf().set(opt).from(element).save()
+                    .then(async () => {
+                        document.body.removeChild(element);
+
+                        // Get candidate email from salaryData
+                        const candidateEmail = salaryData.email || '';
+                        const companyEmail = window.currentCompanyEmail || '';
+                        const documentType = 'Appointment Letter';
+
+                        if (candidateEmail) {
+                            Swal.fire({
+                                title: 'Sending email...',
+                                text: `Sending ${documentType} to ${candidateEmail}`,
+                                allowOutsideClick: false,
+                                didOpen: () => Swal.showLoading()
+                            });
+
+                            try {
+                                // Generate PDF blob for email
+                                const pdfBlob = await new Promise((resolve) => {
+                                    html2pdf().set(opt).from(element).outputPdf('blob').then(resolve);
+                                });
+
+                                // Send email
+                                await sendLetterViaEmail(pdfBlob, candidateEmail, salaryData.fullName || candidateName, companyName, companyEmail, documentType);
+
+                                Swal.fire({
+                                    icon: 'success',
+                                    title: 'Success!',
+                                    text: `${documentType} generated and sent to ${candidateEmail}`,
+                                    timer: 3000,
+                                    timerProgressBar: true
+                                }).then(() => {
+                                    resetSalaryFormFieldsAfterLetter();
+                                });
+                            } catch (error) {
+                                Swal.fire({
+                                    icon: 'warning',
+                                    title: 'Partial Success',
+                                    text: `PDF generated but email failed: ${error}`,
+                                    confirmButtonColor: '#f15e8c'
+                                }).then(() => {
+                                    resetSalaryFormFieldsAfterLetter();
+                                });
+                            }
+                        } else {
+                            Swal.fire({
+                                icon: 'success',
+                                title: 'Success!',
+                                text: 'Appointment letter generated successfully! (No email sent - candidate email missing)',
+                                timer: 2000,
+                                timerProgressBar: true
+                            }).then(() => {
+                                resetSalaryFormFieldsAfterLetter();
+                            });
+                        }
+                    })
+                    .catch((err) => {
+                        console.error(err);
+                        document.body.removeChild(element);
+                        Swal.close();
+                        Swal.fire('Error', 'Failed to generate PDF', 'error');
+                    });
+            }, 500);
+        }
+
+        // ========== EVENT HANDLERS ==========
+        $(document).on('click', '.btn-edit', function () { let id = $(this).closest('tr').data('id'); loadCandidateForEdit(id); });
+        $(document).on('click', '.btn-delete', function () { let id = $(this).closest('tr').data('id'); confirmDeleteCandidate(id); });
+        $('#btnAddNew').click(() => { showFormView(); });
+        $('#btnCancel').click(() => { showListView(); });
+        $('#btnReset').click(() => { $('#candidateForm')[0].reset(); Swal.fire("Reset", "Form cleared", "info"); });
+        $('#candidateForm').submit(function (e) { e.preventDefault(); saveCandidate(); });
+        $('#searchCandidate').on('keyup', applyFiltersAndRender);
+        $('#filterCompany, #filterDepartment, #filterGender').on('change', applyFiltersAndRender);
+        $('#monthlySalaryInput').on('input', function () { let val = parseFloat($(this).val()) || 0; updateSalaryTable(val); updateCalculatedTotals(); });
+
+        // ========== INITIALIZATION ==========
+        loadDepartments();
+        loadCandidates();
+        loadSalaryComponentsFromDB().then(() => {
+            updateSalaryTable(12000);
+            updateCalculatedTotals();
+        });
+        $('#EffectiveFrom').val(UniversalDate.getToday());
+        $salaryComponentCard.addClass('d-none').hide();
+    });
+</script>
+

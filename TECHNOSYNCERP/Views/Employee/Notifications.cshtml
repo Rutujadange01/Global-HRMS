@@ -1,0 +1,3778 @@
+﻿<style>
+    /* ================= ROOT VARIABLES ================= */
+    :root {
+        --vivid-crimson: #f15e8c;
+        --orange: #fdac64;
+        --pastel-orange: #fc906e;
+        --text-greyblue: #2c3e50;
+        --white: #ffffff;
+        --off-white: #f8faff;
+        --primary-gradient: linear-gradient(135deg, #f15e8c 0%, #fdac64 100%);
+        --secondary-gradient: linear-gradient(135deg, #fc906e 0%, #f15e8c 100%);
+        --light-bg: #fff5f8;
+        --medium-bg: #ffefeb;
+        --border-color: #ffe4e0;
+        --text-dark: #2c3e50;
+        --text-medium: #6c7a8d;
+        --text-light: #95a5b6;
+        --pending: #ffb74d;
+        --approved: #4caf50;
+        --rejected: #f44336;
+        --in-progress: #2196f3;
+        --card-shadow: 0 8px 20px rgba(241, 94, 140, 0.08);
+        --card-shadow-hover: 0 15px 30px rgba(241, 94, 140, 0.15);
+        --border-radius-sm: 12px;
+        --border-radius-md: 16px;
+        --border-radius-lg: 24px;
+        --header-height: 70px;
+        --nav-height: 70px;
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    body {
+        background: var(--off-white);
+        min-height: 100vh;
+        overflow-x: hidden;
+    }
+    /* ================= APP CONTAINER ================= */
+    .app-container {
+        max-width: 1400px;
+        margin: 0 auto;
+        background: var(--off-white);
+        position: relative;
+        min-height: 100vh;
+        width: 100%;
+        padding-bottom: var(--nav-height);
+    }
+    /* ================= HEADER ================= */
+    .app-header {
+        background: var(--white);
+        padding: 16px 20px;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        backdrop-filter: blur(10px);
+        background: rgba(255,255,255,0.95);
+        border-bottom: 1px solid var(--border-color);
+        box-shadow: 0 2px 10px rgba(241,94,140,0.05);
+    }
+
+    .header-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 16px;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .header-title h1 {
+        font-size: clamp(20px, 5vw, 24px);
+        font-weight: 700;
+        background: var(--primary-gradient);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        letter-spacing: -0.5px;
+    }
+
+    .header-title p {
+        font-size: clamp(11px, 3vw, 13px);
+        color: var(--text-medium);
+        margin-top: 2px;
+    }
+
+    .header-actions {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+
+    .header-btn {
+        width: clamp(38px, 8vw, 44px);
+        height: clamp(38px, 8vw, 44px);
+        border-radius: 50%;
+        background: var(--light-bg);
+        border: 1px solid var(--border-color);
+        color: var(--vivid-crimson);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: clamp(16px, 4vw, 18px);
+        cursor: pointer;
+        transition: all 0.3s;
+        position: relative;
+    }
+
+        .header-btn .badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: var(--vivid-crimson);
+            color: white;
+            font-size: 10px;
+            padding: 2px 6px;
+            border-radius: 12px;
+            min-width: 18px;
+        }
+    /* ================= SEARCH BAR ================= */
+    .search-container {
+        padding: 0 4px;
+    }
+
+    .search-box {
+        background: var(--off-white);
+        border-radius: 30px;
+        padding: clamp(8px, 2vw, 10px) clamp(12px, 3vw, 16px);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        border: 1px solid var(--border-color);
+        transition: all 0.3s;
+    }
+
+        .search-box:focus-within {
+            border-color: var(--vivid-crimson);
+            box-shadow: 0 0 0 4px rgba(241,94,140,0.1);
+            background: var(--white);
+        }
+
+        .search-box i {
+            color: var(--text-light);
+            font-size: clamp(14px, 3vw, 16px);
+        }
+
+        .search-box input {
+            flex: 1;
+            border: none;
+            background: none;
+            outline: none;
+            font-size: clamp(13px, 3.5vw, 14px);
+            color: var(--text-dark);
+            min-width: 120px;
+        }
+
+            .search-box input::placeholder {
+                color: var(--text-light);
+            }
+
+        .search-box .clear-search {
+            background: none;
+            border: none;
+            color: var(--text-light);
+            cursor: pointer;
+            display: none;
+        }
+
+    /* ================= FILTER CHIPS ================= */
+    .filter-section {
+        padding: clamp(8px, 2vw, 12px) clamp(12px, 3vw, 16px);
+    }
+
+    .filter-chips {
+        display: flex;
+        gap: 8px;
+        overflow-x: auto;
+        padding-bottom: 4px;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        scroll-snap-type: x mandatory;
+    }
+
+        .filter-chips::-webkit-scrollbar {
+            display: none;
+        }
+
+    .chip {
+        padding: clamp(4px, 1.5vw, 6px) clamp(8px, 2vw, 12px);
+        background: var(--white);
+        border: 1px solid var(--border-color);
+        border-radius: 30px;
+        font-size: clamp(11px, 2.5vw, 12px);
+        font-weight: 500;
+        color: var(--text-medium);
+        white-space: nowrap;
+        transition: all 0.3s;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        scroll-snap-align: start;
+    }
+
+        .chip i {
+            font-size: clamp(11px, 2.5vw, 12px);
+        }
+
+        .chip.active {
+            background: var(--primary-gradient);
+            color: white;
+            border-color: transparent;
+            box-shadow: 0 4px 12px rgba(241,94,140,0.3);
+        }
+
+        .chip .count {
+            background: rgba(255,255,255,0.2);
+            padding: 2px 4px;
+            border-radius: 20px;
+            font-size: 10px;
+            margin-left: 2px;
+        }
+
+    /* ================= STATS CARDS ================= */
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+        gap: 8px;
+        padding: 0 clamp(12px, 3vw, 16px) 12px;
+    }
+
+    .stat-card {
+        background: var(--white);
+        border-radius: var(--border-radius-sm);
+        padding: clamp(8px, 2vw, 12px);
+        box-shadow: var(--card-shadow);
+        border: 1px solid var(--border-color);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        transition: all 0.3s;
+        cursor: pointer;
+    }
+
+        .stat-card:active {
+            transform: scale(0.98);
+        }
+
+    .stat-icon {
+        width: clamp(32px, 6vw, 40px);
+        height: clamp(32px, 6vw, 40px);
+        border-radius: clamp(8px, 2vw, 12px);
+        background: var(--light-bg);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: clamp(16px, 3.5vw, 18px);
+        color: var(--vivid-crimson);
+        flex-shrink: 0;
+    }
+
+    .stat-info {
+        min-width: 0;
+        flex: 1;
+    }
+
+        .stat-info h3 {
+            font-size: clamp(16px, 3.5vw, 18px);
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 2px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .stat-info p {
+            font-size: clamp(10px, 2vw, 11px);
+            color: var(--text-medium);
+            font-weight: 500;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+    .stat-trend {
+        margin-left: auto;
+        font-size: 10px;
+        padding: 2px 6px;
+        border-radius: 20px;
+        background: #e8f5e9;
+        color: var(--approved);
+        white-space: nowrap;
+    }
+
+    /* ================= TABS CONTAINER ================= */
+    .tabs-container {
+        padding: 0 clamp(12px, 3vw, 16px);
+        margin-bottom: 12px;
+    }
+
+    .tabs-header {
+        display: flex;
+        gap: 6px;
+        background: var(--white);
+        padding: 4px;
+        border-radius: 40px;
+        border: 1px solid var(--border-color);
+        box-shadow: var(--card-shadow);
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        scroll-snap-type: x mandatory;
+    }
+
+        .tabs-header::-webkit-scrollbar {
+            display: none;
+        }
+
+    .tab-btn {
+        flex: 0 0 auto;
+        padding: clamp(6px, 2vw, 8px) clamp(10px, 3vw, 14px);
+        border: none;
+        background: transparent;
+        border-radius: 30px;
+        font-size: clamp(11px, 2.5vw, 12px);
+        font-weight: 600;
+        color: var(--text-medium);
+        cursor: pointer;
+        transition: all 0.3s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        white-space: nowrap;
+        scroll-snap-align: start;
+    }
+
+        .tab-btn i {
+            font-size: clamp(11px, 2.5vw, 12px);
+        }
+
+        .tab-btn.active {
+            background: var(--primary-gradient);
+            color: white;
+            box-shadow: 0 4px 12px rgba(241,94,140,0.3);
+        }
+
+        .tab-btn .count {
+            background: rgba(255,255,255,0.2);
+            padding: 2px 4px;
+            border-radius: 20px;
+            font-size: 9px;
+        }
+
+    /* ================= REQUEST GRID ================= */
+    .request-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: clamp(8px, 2vw, 12px);
+        padding: 0 clamp(12px, 3vw, 16px) calc(var(--nav-height) + 20px);
+    }
+
+    /* ================= REQUEST CARD ================= */
+    .request-card {
+        background: var(--white);
+        border-radius: var(--border-radius-md);
+        overflow: hidden;
+        box-shadow: var(--card-shadow);
+        border: 1px solid var(--border-color);
+        transition: all 0.3s;
+        animation: slideIn 0.4s ease-out;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        height: fit-content;
+    }
+
+    .card-header {
+        padding: clamp(8px, 2vw, 12px);
+        background: var(--primary-gradient);
+        color: white;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        position: relative;
+        overflow: hidden;
+    }
+
+        .card-header::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.1) 50%, transparent 70%);
+            animation: shine 3s infinite;
+        }
+
+    .module-icon {
+        width: clamp(32px, 6vw, 40px);
+        height: clamp(32px, 6vw, 40px);
+        background: rgba(255,255,255,0.2);
+        border-radius: clamp(8px, 2vw, 12px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: clamp(16px, 3.5vw, 18px);
+        backdrop-filter: blur(5px);
+        border: 1px solid rgba(255,255,255,0.3);
+        flex-shrink: 0;
+    }
+
+    .module-info {
+        flex: 1;
+        min-width: 0;
+    }
+
+        .module-info h2 {
+            font-size: clamp(14px, 3.5vw, 16px);
+            font-weight: 700;
+            margin-bottom: 2px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .module-info .table-name {
+            font-size: clamp(10px, 2vw, 11px);
+            opacity: 0.9;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+    .card-menu {
+        width: clamp(24px, 5vw, 28px);
+        height: clamp(24px, 5vw, 28px);
+        border-radius: 50%;
+        background: rgba(255,255,255,0.2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        backdrop-filter: blur(5px);
+        flex-shrink: 0;
+    }
+
+    /* ===== REQUEST METRICS ===== */
+    .request-metrics {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 4px;
+        padding: clamp(6px, 1.5vw, 10px);
+        background: var(--off-white);
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    .metric-item {
+        text-align: center;
+    }
+
+    .metric-value {
+        font-size: clamp(14px, 3vw, 16px);
+        font-weight: 700;
+        color: var(--vivid-crimson);
+        margin-bottom: 2px;
+    }
+
+    .metric-label {
+        font-size: clamp(9px, 2vw, 10px);
+        color: var(--text-medium);
+        font-weight: 500;
+    }
+
+    /* ===== REQUEST LIST ===== */
+    .request-list {
+        max-height: min(300px, 45vh);
+        overflow-y: auto;
+        padding: 8px;
+        background: var(--white);
+    }
+
+        .request-list::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .request-list::-webkit-scrollbar-track {
+            background: var(--off-white);
+        }
+
+        .request-list::-webkit-scrollbar-thumb {
+            background: var(--vivid-crimson);
+            border-radius: 4px;
+        }
+
+    .request-item {
+        background: var(--off-white);
+        border-radius: 12px;
+        padding: clamp(8px, 2vw, 10px);
+        margin-bottom: 6px;
+        border: 1px solid var(--border-color);
+        transition: all 0.3s;
+        position: relative;
+        animation: itemAppear 0.3s ease-out;
+        cursor: pointer;
+    }
+
+        .request-item:active {
+            transform: scale(0.98);
+        }
+
+        .request-item:last-child {
+            margin-bottom: 0;
+        }
+
+    .request-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 6px;
+        flex-wrap: wrap;
+        gap: 4px;
+    }
+
+    .employee-info {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        min-width: 0;
+        flex: 1;
+    }
+
+    .employee-avatar {
+        width: clamp(28px, 6vw, 32px);
+        height: clamp(28px, 6vw, 32px);
+        border-radius: clamp(8px, 2vw, 10px);
+        background: var(--primary-gradient);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: clamp(11px, 2.5vw, 12px);
+        font-weight: 600;
+        flex-shrink: 0;
+    }
+
+    .employee-details {
+        min-width: 0;
+        flex: 1;
+    }
+
+        .employee-details h4 {
+            font-size: clamp(12px, 2.5vw, 13px);
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 2px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .employee-details span {
+            font-size: 9px;
+            color: var(--text-medium);
+        }
+
+    .request-badge {
+        padding: 2px 6px;
+        border-radius: 20px;
+        font-size: 9px;
+        font-weight: 700;
+        text-transform: uppercase;
+        white-space: nowrap;
+    }
+
+    .badge-pending, .badge-p {
+        background: var(--pending);
+        color: white;
+    }
+
+    .badge-approved, .badge-a {
+        background: var(--approved);
+        color: white;
+    }
+
+    .badge-rejected, .badge-r {
+        background: var(--rejected);
+        color: white;
+    }
+
+    .request-details-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+        gap: 6px;
+        margin-bottom: 6px;
+    }
+
+    .detail-chip {
+        background: var(--white);
+        padding: 4px;
+        border-radius: 6px;
+        border: 1px solid var(--border-color);
+        min-width: 0;
+    }
+
+        .detail-chip .label {
+            font-size: 8px;
+            color: var(--text-medium);
+            text-transform: uppercase;
+            margin-bottom: 2px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .detail-chip .value {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-dark);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+    .reason-text {
+        background: var(--white);
+        padding: 6px;
+        border-radius: 6px;
+        font-size: 10px;
+        color: var(--text-dark);
+        border-left: 3px solid var(--vivid-crimson);
+        margin: 6px 0;
+        word-break: break-word;
+    }
+
+    .request-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 6px;
+        padding-top: 4px;
+        border-top: 1px dashed var(--border-color);
+        font-size: 9px;
+        color: var(--text-light);
+        flex-wrap: wrap;
+        gap: 4px;
+    }
+
+    .footer-left i {
+        margin-right: 4px;
+    }
+
+    .footer-right {
+        display: flex;
+        gap: 8px;
+        font-size: 9px;
+    }
+
+    /* ===== CARD ACTIONS ===== */
+    .card-actions {
+        display: flex;
+        gap: 8px;
+        padding: clamp(8px, 2vw, 12px);
+        background: var(--off-white);
+        border-top: 1px solid var(--border-color);
+        flex-wrap: wrap;
+    }
+
+    .action-btn {
+        flex: 1;
+        min-width: 100px;
+        padding: clamp(8px, 2vw, 10px);
+        border: none;
+        border-radius: 10px;
+        font-size: clamp(11px, 2.5vw, 12px);
+        font-weight: 600;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        transition: all 0.3s;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .btn-accept {
+        background: var(--approved);
+        color: white;
+    }
+
+    .btn-reject {
+        background: var(--rejected);
+        color: white;
+    }
+
+    .btn-view {
+        background: var(--white);
+        color: var(--vivid-crimson);
+        border: 1px solid var(--vivid-crimson);
+    }
+
+    /* ===== LOADING SKELETON ===== */
+    .skeleton-card {
+        background: var(--white);
+        border-radius: var(--border-radius-lg);
+        padding: 12px;
+        margin-bottom: 12px;
+    }
+
+    .skeleton-header {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 12px;
+    }
+
+    .skeleton-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+        background-size: 200% 100%;
+        animation: loading 1.5s infinite;
+    }
+
+    .skeleton-text {
+        height: 14px;
+        background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+        background-size: 200% 100%;
+        animation: loading 1.5s infinite;
+        border-radius: 6px;
+        margin-bottom: 6px;
+    }
+
+    /* ===== ANIMATIONS ===== */
+    @@keyframes slideIn {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @@keyframes itemAppear {
+        from {
+            opacity: 0;
+            transform: translateX(-20px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+
+    @@keyframes shine {
+        from {
+            transform: translateX(-100%) rotate(45deg);
+        }
+
+        to {
+            transform: translateX(100%) rotate(45deg);
+        }
+    }
+
+    @@keyframes loading {
+        0% {
+            background-position: 200% 0;
+        }
+
+        100% {
+            background-position: -200% 0;
+        }
+    }
+
+    /* ===== MODAL ===== */
+    .modal-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0,0,0,0.5);
+        backdrop-filter: blur(5px);
+        z-index: 1001;
+        display: none;
+        opacity: 0;
+        transition: opacity 0.3s;
+    }
+
+        .modal-overlay.active {
+            display: block;
+            opacity: 1;
+        }
+
+    .modal-container {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: var(--white);
+        border-top-left-radius: 24px;
+        border-top-right-radius: 24px;
+        padding: 16px;
+        transform: translateY(100%);
+        transition: transform 0.3s;
+        z-index: 1002;
+        max-height: 80vh;
+        overflow-y: auto;
+    }
+
+        .modal-container.active {
+            transform: translateY(0);
+        }
+
+    .modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 16px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid var(--border-color);
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+        .modal-header h3 {
+            font-size: clamp(15px, 3.5vw, 16px);
+        }
+
+    .modal-close {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: var(--light-bg);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        flex-shrink: 0;
+    }
+
+    /* ===== RIGHT PANEL STYLES - COMPACT ===== */
+    .right-panel-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0,0,0,0.5);
+        backdrop-filter: blur(5px);
+        z-index: 1001;
+        display: none;
+        opacity: 0;
+        transition: opacity 0.3s;
+    }
+
+        .right-panel-overlay.active {
+            display: block;
+            opacity: 1;
+        }
+
+    .right-panel {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 100%;
+        max-width: 400px;
+        height: 100vh;
+        background: var(--white);
+        box-shadow: -5px 0 30px rgba(0,0,0,0.2);
+        z-index: 1002;
+        transition: right 0.3s ease-in-out;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+    }
+
+        .right-panel.active {
+            right: 0;
+        }
+
+    /* COMPACT FIXED HEADER */
+    .right-panel-header {
+        flex-shrink: 0;
+        padding: 12px 16px;
+        background: var(--primary-gradient);
+        color: white;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        position: relative;
+        z-index: 10;
+    }
+
+    .panel-header-icon {
+        width: 36px;
+        height: 36px;
+        background: rgba(255,255,255,0.2);
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+        backdrop-filter: blur(5px);
+        border: 1px solid rgba(255,255,255,0.3);
+        flex-shrink: 0;
+    }
+
+    .panel-header-text {
+        flex: 1;
+        min-width: 0;
+    }
+
+        .panel-header-text h3 {
+            font-size: 16px;
+            font-weight: 700;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            margin-bottom: 2px;
+        }
+
+        .panel-header-text p {
+            font-size: 11px;
+            opacity: 0.9;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+    .right-panel-close {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: rgba(255,255,255,0.2);
+        border: none;
+        color: white;
+        font-size: 16px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s;
+        flex-shrink: 0;
+    }
+
+    /* SCROLLABLE CONTENT - COMPACT */
+    .right-panel-content {
+        flex: 1;
+        overflow-y: auto;
+        padding: 16px;
+        background: var(--off-white);
+    }
+
+        /* COMPACT DETAILS */
+        .right-panel-content .status-badge {
+            padding: 3px 8px;
+            font-size: 10px;
+        }
+
+        .right-panel-content h2 {
+            font-size: 18px !important;
+            margin-bottom: 2px !important;
+        }
+
+        .right-panel-content p {
+            font-size: 12px !important;
+        }
+
+        .right-panel-content .dynamic-detail-item {
+            padding: 6px 8px;
+            margin-bottom: 6px;
+        }
+
+        .right-panel-content .dynamic-detail-label {
+            font-size: 9px;
+        }
+
+        .right-panel-content .dynamic-detail-value {
+            font-size: 12px;
+        }
+
+    .rejection-reason-container {
+        margin: 16px 0;
+        padding: 12px;
+        background: #fff3f0;
+        border-radius: 8px;
+        border-left: 4px solid var(--rejected);
+    }
+
+        .rejection-reason-container textarea {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 12px;
+            margin-top: 8px;
+            resize: vertical;
+        }
+
+    .panel-actions {
+        display: flex;
+        gap: 8px;
+        margin-top: 16px;
+        flex-wrap: wrap;
+    }
+
+        .panel-actions .action-btn {
+            flex: 1;
+            min-width: 100px;
+            padding: 10px;
+            font-size: 12px;
+        }
+
+    /* MOBILE FIX: BUTTONS IN ONE ROW */
+    @@media (max-width: 575.98px) {
+        .panel-actions {
+            flex-direction: row !important;
+            flex-wrap: wrap;
+        }
+
+            .panel-actions .action-btn {
+                flex: 1 1 0px;
+                min-width: 100px;
+            }
+    }
+
+    .action-btn:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+        pointer-events: none;
+    }
+
+    .dynamic-detail-item {
+        background: var(--white);
+        padding: 8px;
+        border-radius: 6px;
+        border: 1px solid var(--border-color);
+        margin-bottom: 6px;
+        word-break: break-word;
+    }
+
+    .dynamic-detail-label {
+        font-size: 9px;
+        color: var(--text-medium);
+        text-transform: uppercase;
+        margin-bottom: 2px;
+    }
+
+    .dynamic-detail-value {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--text-dark);
+        word-break: break-word;
+    }
+
+    .status-badge {
+        display: inline-block;
+        padding: 3px 8px;
+        border-radius: 20px;
+        font-size: 10px;
+        font-weight: 600;
+    }
+
+    .status-pending {
+        background: var(--pending);
+        color: white;
+    }
+
+    .status-approved {
+        background: var(--approved);
+        color: white;
+    }
+
+    .status-rejected {
+        background: var(--rejected);
+        color: white;
+    }
+
+    /* ===== EMPTY STATES ===== */
+    .empty-state {
+        text-align: center;
+        padding: clamp(30px, 8vw, 40px) 16px;
+        background: var(--white);
+        border-radius: var(--border-radius-lg);
+        border: 1px solid var(--border-color);
+        grid-column: 1 / -1;
+    }
+
+        .empty-state i {
+            font-size: clamp(50px, 12vw, 60px);
+            color: var(--vivid-crimson);
+            margin-bottom: 16px;
+            opacity: 0.3;
+        }
+
+        .empty-state h3 {
+            font-size: clamp(16px, 4vw, 18px);
+            color: var(--text-dark);
+            margin-bottom: 8px;
+        }
+
+        .empty-state p {
+            font-size: clamp(12px, 3vw, 13px);
+            color: var(--text-medium);
+        }
+
+    /* ===== RESPONSIVE BREAKPOINTS ===== */
+    @@media (max-width: 575.98px) {
+        : root {
+            --nav-height: 65px;
+        }
+
+        .stats-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .request-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .card-actions {
+            flex-direction: column;
+        }
+
+        .action-btn {
+            width: 100%;
+        }
+
+        .modal-container {
+            padding: 12px;
+        }
+    }
+
+    @@media (min-width: 576px) and (max-width: 767.98px) {
+        .stats-grid {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .request-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .card-actions {
+            flex-direction: row;
+        }
+    }
+
+    @@media (min-width: 768px) and (max-width: 991.98px) {
+        .stats-grid {
+            grid-template-columns: repeat(4, 1fr);
+        }
+
+        .request-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @@media (min-width: 992px) and (max-width: 1199.98px) {
+        .request-grid {
+            grid-template-columns: repeat(3, 1fr);
+        }
+    }
+
+    @@media (min-width: 1200px) {
+        .request-grid {
+            grid-template-columns: repeat(4, 1fr);
+        }
+    }
+
+    @@media (max-height: 600px) and (orientation: landscape) {
+        .mobile-bottom-nav {
+            padding: 4px 16px 8px;
+        }
+
+        .nav-item i {
+            font-size: 18px;
+        }
+
+        .request-list {
+            max-height: 150px;
+        }
+
+        .right-panel {
+            max-width: 380px;
+        }
+    }
+
+    @@media (min-width: 1600px) {
+        .app-container {
+            max-width: 1600px;
+        }
+
+        .request-grid {
+            grid-template-columns: repeat(5, 1fr);
+        }
+    }
+
+    @@media print {
+        .mobile-bottom-nav, .card-actions, .panel-actions, .right-panel-close, .modal-close {
+            display: none !important;
+        }
+
+        .request-card {
+            break-inside: avoid;
+            page-break-inside: avoid;
+        }
+    }
+
+    @@media (hover: none) and (pointer: coarse) {
+        .chip, .tab-btn, .action-btn, .request-item {
+            -webkit-tap-highlight-color: transparent;
+        }
+
+            .chip:active, .tab-btn:active, .action-btn:active, .request-item:active {
+                opacity: 0.7;
+            }
+    }
+    /* ===== FIX RIGHT PANEL OVERLAPPING ISSUES ===== */
+
+    /* Fix right panel header layout */
+    .right-panel-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 16px;
+        background: var(--primary-gradient);
+        color: white;
+        position: relative;
+        z-index: 10;
+        min-width: 0; /* Allow shrinking */
+    }
+
+    .panel-header-icon {
+        width: 40px;
+        height: 40px;
+        background: rgba(255,255,255,0.2);
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        backdrop-filter: blur(5px);
+        border: 1px solid rgba(255,255,255,0.3);
+        flex-shrink: 0; /* Prevent icon from shrinking */
+    }
+
+    .panel-header-text {
+        flex: 1;
+        min-width: 0; /* Allow text truncation */
+        overflow: hidden;
+    }
+
+        .panel-header-text h3 {
+            font-size: 16px;
+            font-weight: 700;
+            margin: 0 0 4px 0;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            color: white;
+        }
+
+        .panel-header-text p {
+            font-size: 12px;
+            margin: 0;
+            opacity: 0.9;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            color: white;
+        }
+
+    .right-panel-close {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: rgba(255,255,255,0.2);
+        border: none;
+        color: white;
+        font-size: 16px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s;
+        flex-shrink: 0; /* Prevent close button from shrinking */
+    }
+
+        .right-panel-close:hover {
+            background: rgba(255,255,255,0.3);
+            transform: scale(1.05);
+        }
+
+    /* Fix right panel overall width and positioning */
+    .right-panel {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 100%;
+        max-width: 450px; /* Slightly wider for better readability */
+        height: 100vh;
+        background: var(--white);
+        box-shadow: -5px 0 30px rgba(0,0,0,0.2);
+        z-index: 1002;
+        transition: right 0.3s ease-in-out;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+    }
+
+        .right-panel.active {
+            right: 0;
+        }
+
+    /* Ensure content area doesn't cause overflow */
+    .right-panel-content {
+        flex: 1;
+        overflow-y: auto;
+        padding: 20px;
+        background: var(--off-white);
+    }
+
+    /* Fix for long text in dynamic detail items */
+    .dynamic-detail-item {
+        background: var(--white);
+        padding: 12px;
+        border-radius: 8px;
+        border: 1px solid var(--border-color);
+        margin-bottom: 8px;
+        word-break: break-word;
+        overflow-wrap: break-word;
+    }
+
+    .dynamic-detail-label {
+        font-size: 10px;
+        color: var(--text-medium);
+        text-transform: uppercase;
+        margin-bottom: 4px;
+        letter-spacing: 0.5px;
+    }
+
+    .dynamic-detail-value {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--text-dark);
+        word-break: break-word;
+        line-height: 1.4;
+    }
+
+    /* Fix for the rejection reason container */
+    .rejection-reason-container {
+        margin: 16px 0;
+        padding: 12px;
+        background: #fff3f0;
+        border-radius: 8px;
+        border-left: 4px solid var(--rejected);
+    }
+
+        .rejection-reason-container textarea {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 12px;
+            margin-top: 8px;
+            resize: vertical;
+            font-family: inherit;
+        }
+
+    /* Fix panel actions button layout */
+    .panel-actions {
+        display: flex;
+        gap: 12px;
+        margin-top: 20px;
+        flex-wrap: wrap;
+    }
+
+        .panel-actions .action-btn {
+            flex: 1;
+            min-width: 120px;
+            padding: 12px;
+            font-size: 13px;
+            font-weight: 600;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+
+            .panel-actions .action-btn i {
+                font-size: 14px;
+            }
+
+    /* Desktop specific fixes */
+    @@media (min-width: 768px) {
+        .right-panel {
+            max-width: 500px;
+        }
+
+        .panel-header-text h3 {
+            font-size: 18px;
+        }
+
+        .panel-header-text p {
+            font-size: 13px;
+        }
+
+        .dynamic-detail-value {
+            font-size: 14px;
+        }
+    }
+
+    /* Fix for very small desktop screens */
+    @@media (min-width: 1024px) and (max-width: 1366px) {
+        .right-panel {
+            max-width: 420px;
+        }
+    }
+    /* ===== USER FILTER MODAL - ENHANCED DESIGN ===== */
+.user-filter-modal .modal-content {
+    border-radius: 16px;
+    border: none;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+    max-height: 90vh;
+}
+
+.user-filter-modal .modal-header {
+    background: linear-gradient(135deg, #f15e8c 0%, #fdac64 100%);
+    color: white;
+    border-bottom: none;
+    padding: 16px 24px;
+    flex-shrink: 0;
+}
+
+.user-filter-modal .modal-header .modal-title {
+    color: white;
+    font-weight: 600;
+    font-size: 18px;
+}
+
+.user-filter-modal .modal-header .btn-close {
+    filter: brightness(0) invert(1);
+    opacity: 0.8;
+}
+
+.user-filter-modal .modal-body {
+    padding: 20px 24px;
+    background: #f8faff;
+    overflow-y: auto;
+    max-height: calc(90vh - 140px);
+}
+
+/* ===== FILTER ROW - ALL FILTERS INLINE ===== */
+.filter-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: flex-end;
+    padding: 16px;
+    background: white;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    margin-bottom: 12px;
+}
+
+.filter-group {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 140px;
+}
+
+.filter-group label {
+    font-size: 11px;
+    font-weight: 600;
+    color: #2c3e50;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.filter-group label i {
+    font-size: 12px;
+}
+
+.filter-group .form-select-sm {
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+    padding: 6px 10px;
+    font-size: 13px;
+    background-color: white;
+    transition: all 0.3s;
+    height: 34px;
+}
+
+.filter-group .form-select-sm:focus {
+    border-color: #f15e8c;
+    box-shadow: 0 0 0 3px rgba(241, 94, 140, 0.1);
+}
+
+.filter-group.filter-actions {
+    flex: 0 0 auto;
+    flex-direction: row;
+    align-items: flex-end;
+    gap: 8px;
+    min-width: auto;
+}
+
+.btn-filter-apply {
+    background: linear-gradient(135deg, #f15e8c 0%, #fdac64 100%);
+    color: white;
+    border: none;
+    padding: 6px 16px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 13px;
+    transition: all 0.3s;
+    height: 34px;
+}
+
+.btn-filter-apply:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(241, 94, 140, 0.3);
+    color: white;
+}
+
+.btn-filter-clear {
+    background: #f1f1f1;
+    color: #6c7a8d;
+    border: none;
+    padding: 6px 16px;
+    border-radius: 8px;
+    font-weight: 500;
+    font-size: 13px;
+    transition: all 0.3s;
+    height: 34px;
+}
+
+.btn-filter-clear:hover {
+    background: #e1e1e1;
+}
+
+/* ===== ACTIVE FILTER INFO ===== */
+.active-filter-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    background: #fff5f8;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    font-size: 12px;
+    color: #2c3e50;
+}
+
+.active-filter-info i {
+    color: #f15e8c;
+}
+
+.clear-filter-btn {
+    background: none;
+    border: none;
+    color: #f15e8c;
+    font-size: 12px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-left: auto;
+    font-weight: 500;
+    padding: 2px 8px;
+}
+
+.clear-filter-btn:hover {
+    background: rgba(241, 94, 140, 0.1);
+    border-radius: 4px;
+}
+
+/* ===== USER TABLE ===== */
+.user-table-container {
+    background: white;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    overflow: hidden;
+}
+
+.user-table-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    background: #f8faff;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.table-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #2c3e50;
+}
+
+.total-count {
+    font-size: 12px;
+    color: #6c7a8d;
+    font-weight: 500;
+}
+
+.user-filter-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.user-filter-table thead {
+    background: #f8faff;
+    border-bottom: 2px solid #e2e8f0;
+}
+
+.user-filter-table thead th {
+    padding: 10px 12px;
+    text-align: left;
+    font-weight: 600;
+    color: #2c3e50;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.user-filter-table tbody td {
+    padding: 8px 12px;
+    border-bottom: 1px solid #f1f1f1;
+    vertical-align: middle;
+}
+
+.user-filter-table tbody tr:hover {
+    background: #fff5f8;
+}
+
+.user-filter-table tbody tr.selected-row {
+    background: linear-gradient(135deg, rgba(241, 94, 140, 0.08) 0%, rgba(253, 172, 100, 0.08) 100%);
+    border-left: 3px solid #f15e8c;
+}
+
+.user-filter-table .user-avatar-table {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #f15e8c 0%, #fdac64 100%);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.user-filter-table .user-name-cell {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.user-filter-table .user-name-cell .name-text {
+    font-weight: 600;
+    color: #2c3e50;
+}
+
+.user-filter-table .count-badge {
+    display: inline-block;
+    padding: 2px 12px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 12px;
+    text-align: center;
+    min-width: 30px;
+}
+
+.count-badge.leave1 {
+    background: #e3f2fd;
+    color: #1976d2;
+}
+
+.count-badge.leave2 {
+    background: #f3e5f5;
+    color: #7b1fa2;
+}
+
+.count-badge.total {
+    background: linear-gradient(135deg, #f15e8c 0%, #fdac64 100%);
+    color: white;
+}
+
+.count-badge.zero {
+    background: #f5f5f5;
+    color: #999;
+}
+
+/* Radio button styling */
+.user-filter-table input[type="radio"] {
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+    accent-color: #f15e8c;
+}
+
+.user-filter-table input[type="radio"]:checked {
+    border-color: #f15e8c;
+}
+
+/* ===== RESPONSIVE ===== */
+@@media (max-width: 768px) {
+    .user-filter-modal .modal-dialog {
+        margin: 10px;
+        max-width: 100%;
+    }
+
+    .filter-row {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+    }
+
+    .filter-group {
+        min-width: 100%;
+    }
+
+    .filter-group.filter-actions {
+        flex-direction: row;
+        justify-content: flex-end;
+    }
+
+    .user-filter-table {
+        font-size: 12px;
+    }
+
+    .user-filter-table thead th,
+    .user-filter-table tbody td {
+        padding: 6px 8px;
+    }
+
+    .user-filter-table .user-avatar-table {
+        width: 28px;
+        height: 28px;
+        font-size: 10px;
+    }
+}
+
+@@media (max-width: 576px) {
+    .user-filter-modal .modal-body {
+        padding: 12px;
+    }
+
+    .filter-group label {
+        font-size: 10px;
+    }
+
+    .btn-filter-apply,
+    .btn-filter-clear {
+        font-size: 12px;
+        padding: 4px 12px;
+    }
+}
+</style>
+<!-- Add this in your <head> section -->
+<div class="app-container mt-4">
+
+    <!-- Header -->
+    <div class="app-header">
+        <div class="header-top">
+            <div class="header-title">
+                <h1>Request Hub</h1>
+                <p>Manage employee requests</p>
+            </div>
+            <div class="header-actions">
+                <button class="header-btn" id="btnUserFilter" onclick="openUserFilterModal()" aria-label="User Filter">
+                    <i class="fas fa-users"></i>
+                    <span class="filter-dot" style="display: none;"></span>
+                </button>
+                <button class="header-btn" id="btnDateFilter" onclick="openDateFilterModal()" aria-label="Date Filter">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span class="filter-dot" style="display: none;"></span>
+                </button>
+                <button class="header-btn" id="btnSearch">
+                    <i class="fas fa-search"></i>
+                </button>
+                <button class="header-btn" id="btnRefresh">
+                    <i class="fas fa-sync-alt"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="search-container" id="searchContainer" style="display: none;">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" placeholder="Search by employee, reason, ID...">
+                <button class="clear-search" id="clearSearch">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Filter Chips -->
+    <div class="filter-section">
+        <div class="filter-chips" id="filterChips">
+            <!-- Dynamic chips will be inserted here -->
+        </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tabs-container">
+        <div class="tabs-header" id="tabsHeader">
+            <!-- Dynamic tabs will be inserted here -->
+        </div>
+    </div>
+
+    <!-- Request Grid -->
+    <div class="request-grid" id="requestGrid"></div>
+
+    <!-- Modal -->
+    <div class="modal-overlay" id="modalOverlay"></div>
+    <div class="modal-container" id="modalContainer">
+        <div class="modal-header">
+            <h3>Request Details</h3>
+            <div class="modal-close" id="modalClose">
+                <i class="fas fa-times"></i>
+            </div>
+        </div>
+        <div id="modalContent"></div>
+    </div>
+</div>
+<script>
+// ========================
+// Advanced Request Manager with MissPunch Support
+// ========================
+
+$(document).ready(function() {
+    window.requestManager = new AdvancedRequestManager();
+    window.requestManager.dateFilter = null;
+
+    // Set default date filter to current month's first date to today
+    const today = new Date();
+    const firstDayOfMonth = new Date(today.getFullYear(), today.getMonth(), 1);
+    const todayStr = formatDateForInput(today);
+    const firstDayStr = formatDateForInput(firstDayOfMonth);
+
+    window.requestManager.dateFilter = {
+        from: firstDayStr,
+        to: todayStr
+    };
+
+    setTimeout(() => {
+        window.requestManager.loadRequests();
+    }, 100);
+});
+
+class AdvancedRequestManager {
+    constructor() {
+        this.allRequests = [];
+        this.filteredRequests = [];
+        this.currentTab = 'all';
+        this.currentFilter = 'all';
+        this.searchTerm = '';
+        this.currentRequest = null;
+        this.isPanelOpen = false;
+        this.moduleTypes = new Set();
+        this.tableConfigs = new Map();
+        this.pendingActions = new Map();
+
+        const today = new Date();
+        const firstDayOfMonth = new Date(today.getFullYear(), today.getMonth(), 1);
+        this.dateFilter = {
+            from: formatDateForInput(firstDayOfMonth),
+            to: formatDateForInput(today)
+        };
+        this.bindEvents();
+        this.init();
+    }
+    // Add to AdvancedRequestManager class
+
+    applyUserFilters() {
+        if (!this.userFilter) {
+            this.filterData();
+            return;
+        }
+
+        let filtered = this.allRequests || [];
+
+        // Filter by user
+        if (this.userFilter.userId) {
+            filtered = filtered.filter(req => {
+                // Check multiple possible user ID fields
+                return req.UserID == this.userFilter.userId ||
+                    req.CreatedByUId == this.userFilter.userId ||
+                    req.CreatedBy == this.userFilter.userId;
+            });
+        }
+
+        // Apply month filter
+        if (this.userFilter.month) {
+            const month = parseInt(this.userFilter.month);
+            filtered = filtered.filter(req => {
+                const reqDate = new Date(req.date);
+                return reqDate.getMonth() + 1 === month;
+            });
+        }
+
+        // Apply year filter
+        if (this.userFilter.year) {
+            const year = parseInt(this.userFilter.year);
+            filtered = filtered.filter(req => {
+                const reqDate = new Date(req.date);
+                return reqDate.getFullYear() === year;
+            });
+        }
+
+        // Apply date filter if present
+        if (this.dateFilter) {
+            if (this.dateFilter.from) {
+                const fromDate = new Date(this.dateFilter.from);
+                fromDate.setHours(0, 0, 0, 0);
+                filtered = filtered.filter(req => {
+                    const reqDate = new Date(req.date);
+                    return reqDate >= fromDate;
+                });
+            }
+            if (this.dateFilter.to) {
+                const toDate = new Date(this.dateFilter.to);
+                toDate.setHours(23, 59, 59, 999);
+                filtered = filtered.filter(req => {
+                    const reqDate = new Date(req.date);
+                    return reqDate <= toDate;
+                });
+            }
+        }
+
+        this.filteredRequests = filtered;
+        this.renderRequests();
+        this.updateTabCounts();
+        this.updateFilterCounts();
+    }
+
+    clearUserFilters() {
+        this.userFilter = null;
+        this.filterData();
+    }
+    bindEvents() {
+        $('#btnRefresh').on('click', () => this.refreshData());
+        $('#btnSearch').on('click', () => {
+            $('#searchContainer').slideToggle(200);
+            $('#searchInput').focus();
+        });
+        $('#searchInput').on('input', (e) => {
+            this.searchTerm = e.target.value.toLowerCase();
+            $('#clearSearch').toggle(this.searchTerm.length > 0);
+            this.filterData();
+        });
+        $('#clearSearch').on('click', () => {
+            $('#searchInput').val('');
+            this.searchTerm = '';
+            $('#clearSearch').hide();
+            this.filterData();
+        });
+        $(document).on('click', '.chip', (e) => {
+            $('.chip').removeClass('active');
+            $(e.currentTarget).addClass('active');
+            this.currentFilter = $(e.currentTarget).data('filter');
+            this.filterData();
+        });
+        $(document).on('click', '.tab-btn', (e) => {
+            $('.tab-btn').removeClass('active');
+            $(e.currentTarget).addClass('active');
+            this.currentTab = $(e.currentTarget).data('tab');
+            this.filterData();
+        });
+        $('.nav-item').on('click', (e) => {
+            $('.nav-item').removeClass('active');
+            $(e.currentTarget).addClass('active');
+            const tab = $(e.currentTarget).data('tab');
+            if (tab === 'requests') this.currentTab = 'all';
+            else if (tab === 'pending') this.currentTab = 'pending';
+            else if (tab === 'approved') this.currentTab = 'approved';
+            else if (tab === 'stats') this.showStatsModal();
+            this.filterData();
+        });
+        $('#modalClose, #modalOverlay').on('click', () => this.closeModal());
+        $(document).on('click', '.stat-card', (e) => {
+            const stat = $(e.currentTarget).data('stat');
+            this.currentFilter = stat;
+            $('.chip').removeClass('active');
+            $(`.chip[data-filter="${stat}"]`).addClass('active');
+            this.filterData();
+        });
+        $(document).on('click', '.request-item', (e) => {
+            if ($(e.target).closest('button').length) return;
+            const requestId = $(e.currentTarget).data('id');
+            this.showRequestDetails(requestId);
+        });
+
+        $('#btnDateFilter').on('click', function() {
+            openDateFilterModal();
+        });
+    }
+
+    async init() {
+        this.injectRightPanel();
+    }
+
+    injectRightPanel() {
+        if ($('#rightPanel').length) return;
+        const panelHtml = `
+            <div class="right-panel-overlay" id="rightPanelOverlay"></div>
+            <div class="right-panel" id="rightPanel">
+                <div class="right-panel-header">
+                    <div class="panel-header-icon"><i class="fas fa-file-alt"></i></div>
+                    <div class="panel-header-text">
+                        <h3 id="panelHeaderName">Request Details</h3>
+                        <p id="panelHeaderSub">Employee name</p>
+                    </div>
+                    <button class="right-panel-close" id="rightPanelClose"><i class="fas fa-times"></i></button>
+                </div>
+                <div class="right-panel-content" id="rightPanelContent"></div>
+            </div>
+        `;
+        $('body').append(panelHtml);
+        $('#rightPanelClose, #rightPanelOverlay').off('click').on('click', () => this.closeRightPanel());
+    }
+
+    async loadRequests() {
+        this.showSkeletonLoading();
+        try {
+            let url = '@Url.Action("GETNOTIFICATIONS", "Employee")';
+            const params = new URLSearchParams();
+
+            let fromDate = this.dateFilter?.from || formatDateForInput(new Date());
+            let toDate = this.dateFilter?.to || formatDateForInput(new Date());
+
+            params.append('fromDate', fromDate);
+            params.append('toDate', toDate);
+
+            url += '?' + params.toString();
+
+            const response = await $.ajax({
+                url: url,
+                method: 'GET',
+                timeout: 120000
+            });
+
+            if (response && response.success === true && response.data) {
+                const dataArray = response.data[0]?.["notifcationData"];
+                if (dataArray && Array.isArray(dataArray)) {
+                    this.processRequests(dataArray);
+                    this.renderDynamicFilters();
+                    this.renderDynamicTabs();
+                    this.filterData();
+                    this.updateStats();
+                    this.updateBadges();
+
+                    if (this.dateFilter && this.dateFilter.from) {
+                        updateHeaderFilterBadge(true);
+                        updateActiveFilterInfo();
+                    }
+                } else {
+                    this.showEmptyState();
+                }
+            } else {
+                this.showEmptyState();
+            }
+        } catch (error) {
+            console.error('Error loading requests:', error);
+            this.showError('Unable to load requests. Please try again.');
+        }
+    }
+
+    processRequests(dataArray) {
+        this.allRequests = [];
+        this.moduleTypes.clear();
+        this.tableConfigs.clear();
+
+        dataArray.forEach(item => {
+            const tableName = item.tableName;
+            const jsonData = item.jsonData;
+            const moduleName = item.moduleName;
+
+            if (tableName && tableName.toLowerCase().includes('skill')) return;
+
+            if (!this.tableConfigs.has(tableName)) {
+                this.tableConfigs.set(tableName, {
+                    tableName: tableName,
+                    moduleName: moduleName,
+                    displayName: this.getModuleDisplayName(this.getModuleTypeFromTable(tableName))
+                });
+            }
+
+            if (jsonData && Array.isArray(jsonData) && jsonData.length > 0) {
+                const moduleType = this.getModuleTypeFromTable(tableName);
+                this.moduleTypes.add(moduleType);
+
+                jsonData.forEach(record => {
+                    if (record && !this.hasSkillFields(record)) {
+                        const id = record.ID || record.OutPassID || record.TicketID || record.CLRID || record.DeploymentID || `temp_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
+                        const uniqueId = `${tableName}_${id}`;
+                        const employeeName = record.CreatedByUName || record.Username || record.FullName || record.CreatedBy || `Employee`;
+                        const companyName = record.CompanyName || '';
+                        let approvedByName = this.getApprovedByName(record);
+
+                        if (moduleType === 'expense' && record.Payment_Status) {
+                            const cleanedStatus = String(record.Payment_Status).trim();
+                            if (cleanedStatus === 'P') record.Payment_Status_Cleaned = 'Pending';
+                            else if (cleanedStatus === 'PA') record.Payment_Status_Cleaned = 'Paid Within Salary';
+                            else if (cleanedStatus === 'CA') record.Payment_Status_Cleaned = 'Cancelled';
+                            else record.Payment_Status_Cleaned = cleanedStatus;
+                        }
+
+                        if (moduleType === 'misspunch') {
+                            record.MissPunch_type = record.MissPunch_type || record.correction_type;
+                            record.Requested_Time = record.Requested_Time || '';
+                        }
+
+                        const request = {
+                            ...record,
+                            moduleName: moduleType,
+                            tableName: tableName,
+                            originalId: id,
+                            id: uniqueId,
+                            status: this.getStatus(record),
+                            employeeName: employeeName,
+                            companyName: companyName,
+                            approvedByName: approvedByName,
+                            date: record.CreatedDate || record.Date || new Date().toISOString(),
+                            importantFields: this.getImportantFields(record, moduleType, companyName, approvedByName),
+                            allFields: this.extractAllFields(record, moduleType)
+                        };
+                        this.allRequests.push(request);
+                    }
+                });
+            }
+        });
+    }
+
+    getApprovedByName(record) {
+        if (record.ApprovedByName && record.ApprovedByName !== '0' && record.ApprovedByName !== 0 && record.ApprovedByName !== null) return record.ApprovedByName;
+        if (record.Approved_By && record.Approved_By !== 0 && record.Approved_By !== '0') {
+            if (record.ApprovedByNameFromJoin && record.ApprovedByNameFromJoin !== '0') return record.ApprovedByNameFromJoin;
+            return String(record.Approved_By);
+        }
+        if (record.ApprovedBy && record.ApprovedBy !== 0 && record.ApprovedBy !== '0') return String(record.ApprovedBy);
+        return null;
+    }
+
+    hasSkillFields(record) {
+        if (!record) return false;
+        const skillFields = ['SkillPID', 'SkillName', 'SkillID', 'SkillLevel', 'SkillCategory'];
+        return Object.keys(record).some(key => skillFields.includes(key) || key.toLowerCase().includes('skill'));
+    }
+
+    getCorrectionTypeDisplay(correctionType) {
+        if (!correctionType) return 'Not Specified';
+        if (correctionType === 'I') return 'Miss Punch In';
+        if (correctionType === 'O') return 'Miss Punch Out';
+        if (correctionType === 'B') return 'Both Correction';
+        return correctionType;
+    }
+
+    getPassTypeDisplay(passType) {
+        if (!passType) return 'Not Specified';
+        if (passType === 'ER') return 'Early Going';
+        if (passType === 'GP') return 'Gate Pass';
+        return passType;
+    }
+
+    getImportantFields(record, moduleType, companyName, approvedByName) {
+        const importantFields = [];
+        if (companyName) importantFields.push({ label: 'Company', value: companyName });
+
+        switch(moduleType) {
+            case 'misspunch':
+                if (record.MissPunch_Date) importantFields.push({ label: 'Missed Date', value: UniversalDate.formatDisplay(record.MissPunch_Date) });
+                let correctionTypeText = this.getCorrectionTypeDisplay(record.MissPunch_type);
+                if (correctionTypeText) importantFields.push({ label: 'Miss Type', value: correctionTypeText });
+                if (record.Requested_Time && record.Requested_Time !== '00:00:00') importantFields.push({ label: 'Requested Time', value: record.Requested_Time });
+                if (record.Reason) importantFields.push({ label: 'Reason', value: this.truncate(record.Reason, 50) });
+                if (record.Rejection_Reason) importantFields.push({ label: 'Rejected Reason', value: this.truncate(record.Rejection_Reason, 50) });
+                if (approvedByName && approvedByName !== '0') importantFields.push({ label: 'Approved By', value: approvedByName });
+                if (record.Approved_Date) importantFields.push({ label: 'Approved Date', value: UniversalDate.formatDisplay(record.Approved_Date) });
+                break;
+
+            case 'attendance':
+                if (record.Original_Date) importantFields.push({ label: 'Original Date', value: UniversalDate.formatDisplay(record.Original_Date) });
+                if (record.Correction_Date) importantFields.push({ label: 'Correction Date', value: UniversalDate.formatDisplay(record.Correction_Date) });
+                let attCorrectionType = this.getCorrectionTypeDisplay(record.correction_type);
+                if (attCorrectionType) importantFields.push({ label: 'Correction Type', value: attCorrectionType });
+                if (record.correction_type === 'I' && record.AddedCheckIn) importantFields.push({ label: 'Added Check In', value: record.AddedCheckIn });
+                if (record.correction_type === 'O' && record.AddedCheckOut) importantFields.push({ label: 'Added Check Out', value: record.AddedCheckOut });
+                if (record.correction_type === 'B') {
+                    if (record.AddedCheckIn) importantFields.push({ label: 'Added Check In', value: record.AddedCheckIn });
+                    if (record.AddedCheckOut) importantFields.push({ label: 'Added Check Out', value: record.AddedCheckOut });
+                }
+                if (record.RequestedCheckIn) importantFields.push({ label: 'Requested Check In', value: record.RequestedCheckIn });
+                if (record.RequestedCheckOut) importantFields.push({ label: 'Requested Check Out', value: record.RequestedCheckOut });
+                if (record.Reason) importantFields.push({ label: 'Reason', value: this.truncate(record.Reason, 50) });
+                if (approvedByName && approvedByName !== '0') importantFields.push({ label: 'Approved By', value: approvedByName });
+                break;
+
+            case 'expense':
+                if (record.Expense_Desc) importantFields.push({ label: 'Description', value: this.truncate(record.Expense_Desc) });
+                if (record.Total_Amount) importantFields.push({ label: 'Amount', value: '₹' + record.Total_Amount });
+                if (record.Expense_Date) importantFields.push({ label: 'Date', value: UniversalDate.formatDisplay(record.Expense_Date) });
+                if (record.Category) importantFields.push({ label: 'Category', value: record.Category });
+                if (record.Payment_Status_Cleaned) importantFields.push({ label: 'Payment Status', value: record.Payment_Status_Cleaned });
+                if (approvedByName && approvedByName !== '0') importantFields.push({ label: 'Approved By', value: approvedByName });
+                break;
+
+            case 'shift':
+                if (record.CurrentShiftName) importantFields.push({ label: 'Current Shift', value: record.CurrentShiftName });
+                if (record.RequestedShiftName) importantFields.push({ label: 'Requested Shift', value: record.RequestedShiftName });
+                if (record.FromDate) importantFields.push({ label: 'From', value: UniversalDate.formatDisplay(record.FromDate) });
+                if (record.ToDate) importantFields.push({ label: 'To', value: UniversalDate.formatDisplay(record.ToDate) });
+                if (record.Reason) importantFields.push({ label: 'Reason', value: this.truncate(record.Reason) });
+                if (approvedByName && approvedByName !== '0') importantFields.push({ label: 'Approved By', value: approvedByName });
+                break;
+
+            case 'outpass':
+                let passTypeDisplay = this.getPassTypeDisplay(record.PassType);
+                if (passTypeDisplay) importantFields.push({ label: 'Pass Type', value: passTypeDisplay });
+                if (record.OutDate) importantFields.push({ label: 'Out Date', value: UniversalDate.formatDisplay(record.OutDate) });
+                if (record.OutTime) importantFields.push({ label: 'Out Time', value: record.OutTime });
+                if (record.Reason) importantFields.push({ label: 'Reason', value: this.truncate(record.Reason) });
+                if (approvedByName && approvedByName !== '0') importantFields.push({ label: 'Approved By', value: approvedByName });
+                break;
+
+            case 'work':
+                let requestTypeDisplay = '';
+                if (record.request_type) {
+                    const type = record.request_type.trim();
+                    if (type === 'WFH') requestTypeDisplay = 'Work From Home';
+                    else if (type === 'OT') requestTypeDisplay = 'Over Time';
+                    else requestTypeDisplay = type;
+                }
+                if (requestTypeDisplay) importantFields.push({ label: 'Type', value: requestTypeDisplay });
+                if (record.WFH_FromDate && record.WFH_FromDate !== '1900-01-01') importantFields.push({ label: 'From', value: UniversalDate.formatDisplay(record.WFH_FromDate) });
+                if (record.WFH_ToDate && record.WFH_ToDate !== '1900-01-01') importantFields.push({ label: 'To', value: UniversalDate.formatDisplay(record.WFH_ToDate) });
+                if (record.Days && record.Days > 0) importantFields.push({ label: 'Days', value: record.Days });
+                if (record.Reason) importantFields.push({ label: 'Reason', value: this.truncate(record.Reason) });
+                if (approvedByName && approvedByName !== '0') importantFields.push({ label: 'Approved By', value: approvedByName });
+                break;
+
+            case 'leave':
+                if (record.LeaveName) importantFields.push({ label: 'Leave Type', value: record.LeaveName });
+                if (record.FromDate) importantFields.push({ label: 'From', value: UniversalDate.formatDisplay(record.FromDate) });
+                if (record.Todate) importantFields.push({ label: 'To', value: UniversalDate.formatDisplay(record.Todate) });
+                if (record.LeaveDays) importantFields.push({ label: 'Days', value: record.LeaveDays });
+                if (record.Reason) importantFields.push({ label: 'Reason', value: this.truncate(record.Reason) });
+                if (approvedByName && approvedByName !== '0') importantFields.push({ label: 'Approved By', value: approvedByName });
+                break;
+
+            case 'helpdesk':
+                if (record.TicketNumber) importantFields.push({ label: 'Ticket #', value: record.TicketNumber });
+                if (record.Category) importantFields.push({ label: 'Category', value: record.Category });
+                if (record.Priority) importantFields.push({ label: 'Priority', value: record.Priority });
+                if (record.Subject) importantFields.push({ label: 'Subject', value: this.truncate(record.Subject) });
+                break;
+
+            default:
+                let count = 0;
+                Object.entries(record).forEach(([key, value]) => {
+                    if (count < 3 && value && !this.isIdField(key) && !key.toLowerCase().includes('skill') && !['ID', 'UserID', 'CreatedByUId', 'CreatedByUName', 'Username', 'CreatedDate', 'UpdatedDate', 'Status', 'IsActive', 'Approved_By', 'ApprovedBy'].includes(key)) {
+                        importantFields.push({ label: this.formatFieldName(key), value: this.formatFieldValue(key, value).toString().substring(0, 30) });
+                        count++;
+                    }
+                });
+        }
+
+        const uniqueFields = [];
+        const labels = new Set();
+        importantFields.forEach(field => {
+            if (!labels.has(field.label)) {
+                labels.add(field.label);
+                uniqueFields.push(field);
+            }
+        });
+        return uniqueFields.slice(0, 4);
+    }
+
+    isIdField(fieldName) {
+        const idPatterns = ['ID', 'Id', 'UserID', 'UserId', 'CLRID', 'DeploymentID', 'AssetID', 'TicketID', 'OutPassID', 'ApprovedByID', 'AssignedTo', 'CompanyID', 'DepartmentID', 'Approved_By', 'ApprovedBy'];
+        return idPatterns.some(pattern => fieldName === pattern || fieldName.endsWith('ID') || fieldName.endsWith('Id'));
+    }
+
+    truncate(text, length = 30) {
+        if (!text) return '';
+        return text.length > length ? text.substring(0, length) + '...' : text;
+    }
+
+    extractAllFields(record, moduleType) {
+        const fields = [];
+        const excludeFields = ['ID', 'UserID', 'CreatedByUId', 'CreatedByUName', 'Username', 'CreatedDate', 'UpdatedDate', 'UpdatedByUId', 'UpdatedByUName', 'Status', 'status', 'IsActive', 'CompanyID'];
+        let reasonAdded = false;
+
+        Object.entries(record).forEach(([key, value]) => {
+            if (this.isIdField(key) || excludeFields.includes(key)) return;
+            if (key.toLowerCase().includes('skill')) return;
+            if (value === null || value === '' || value === '1900-01-01' || value === '00:00:00') return;
+
+            let fieldLabel = this.formatFieldName(key);
+
+            if (moduleType === 'work' && (key === 'Reason' || key === 'Reason_Reason')) {
+                if (reasonAdded) return;
+                reasonAdded = true;
+            }
+
+            let displayValue = value;
+
+            if (key === 'Payment_Status' && value) {
+                const cleanedStatus = String(value).trim();
+                if (cleanedStatus === 'P') displayValue = 'Pending';
+                else if (cleanedStatus === 'PA') displayValue = 'Paid Within Salary';
+                else if (cleanedStatus === 'CA') displayValue = 'Cancelled';
+                else displayValue = cleanedStatus;
+            }
+
+            if (key === 'correction_type' && moduleType === 'attendance') {
+                displayValue = this.getCorrectionTypeDisplay(value);
+            }
+
+            if (key === 'MissPunch_type' && moduleType === 'misspunch') {
+                displayValue = this.getCorrectionTypeDisplay(value);
+            }
+
+            fields.push({ label: fieldLabel, key: key, value: this.formatFieldValue(key, displayValue, moduleType), rawValue: value });
+        });
+
+        return fields;
+    }
+
+    formatFieldName(key) {
+        if (key === 'MissPunch_Date') return 'Missed Date';
+        if (key === 'MissPunch_type') return 'Miss Type';
+        if (key === 'Requested_Time') return 'Requested Time';
+        if (key === 'Rejection_Reason') return 'Rejection Reason';
+        if (key === 'Approved_Date') return 'Approved Date';
+        if (key === 'Approved_By') return 'Approved By';
+        if (key === 'WFH_FromDate') return 'WFH From Date';
+        if (key === 'WFH_ToDate') return 'WFH To Date';
+        if (key === 'Overtime_FromDate') return 'OT From Date';
+        if (key === 'Overtime_ToDate') return 'OT To Date';
+        if (key === 'Overtime_FromTime') return 'OT From Time';
+        if (key === 'Overtime_ToTime') return 'OT To Time';
+        if (key === 'Payment_Status') return 'Payment Status';
+        if (key === 'request_type') return 'Request Type';
+        if (key === 'Request_Date') return 'Request Date';
+        if (key === 'ApprovedBy') return 'Approved By';
+        if (key === 'PassType') return 'Pass Type';
+        if (key === 'correction_type') return 'Correction Type';
+        if (key === 'AddedCheckIn') return 'Added Check In';
+        if (key === 'AddedCheckOut') return 'Added Check Out';
+        if (key === 'RequestedCheckIn') return 'Requested Check In';
+        if (key === 'RequestedCheckOut') return 'Requested Check Out';
+        return key.replace(/([A-Z])/g, ' $1').replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase()).trim();
+    }
+
+    formatFieldValue(key, value, moduleType) {
+        if (typeof value === 'boolean') return value ? 'Yes' : 'No';
+        if (key.toLowerCase().includes('date') && value && value !== '1900-01-01') return UniversalDate.formatDisplay(value);
+        if (key.toLowerCase().includes('amount') || key.toLowerCase().includes('total')) return '₹' + (typeof value === 'number' ? value.toLocaleString() : value);
+        if (key.toLowerCase().includes('time') && value && value !== '00:00:00') return value;
+        if (key === 'PassType') return this.getPassTypeDisplay(value);
+        if (key === 'correction_type' && moduleType === 'attendance') return this.getCorrectionTypeDisplay(value);
+        if (key === 'MissPunch_type' && moduleType === 'misspunch') return this.getCorrectionTypeDisplay(value);
+        return value;
+    }
+
+    renderDynamicFilters() {
+        const filterChips = $('#filterChips');
+        filterChips.empty();
+        filterChips.append(`<div class="chip active" data-filter="all"><i class="fas fa-list"></i> All<span class="count" id="filterAllCount">0</span></div>`);
+
+        const icons = this.getModuleIcons();
+        const sortedModules = Array.from(this.moduleTypes).sort();
+
+        sortedModules.forEach(module => {
+            filterChips.append(`<div class="chip" data-filter="${module}"><i class="fas ${icons[module] || 'fa-file'}"></i> ${this.getModuleDisplayName(module)}<span class="count" id="filter${module}Count">0</span></div>`);
+        });
+    }
+
+    renderDynamicTabs() {
+        const tabsHeader = $('.tabs-header');
+        tabsHeader.empty();
+        const tabs = [
+            { name: 'all', icon: 'fa-list', label: 'All' },
+            { name: 'pending', icon: 'fa-hourglass-half', label: 'Pending' },
+            { name: 'approved', icon: 'fa-check-circle', label: 'Approved' },
+            { name: 'rejected', icon: 'fa-times-circle', label: 'Rejected' },
+            { name: 'cancelled', icon: 'fa-ban', label: 'Cancelled' }
+        ];
+
+        tabs.forEach((tab, index) => {
+            tabsHeader.append(`<button class="tab-btn ${index === 0 ? 'active' : ''}" data-tab="${tab.name}"><i class="fas ${tab.icon}"></i> ${tab.label}<span class="count" id="tab${tab.label}Count">0</span></button>`);
+        });
+    }
+
+    getModuleTypeFromTable(tableName) {
+        const mapping = {
+            'Attendance_CorrectionRequests': 'attendance',
+            'Emp_ExpenseClaims': 'expense',
+            'Emp_ShiftRequests': 'shift',
+            'Emp_OutPass': 'outpass',
+            'Emp_WorkRequest': 'work',
+            'Leave_Application': 'leave',
+            'Emp_CancelleaveRequests': 'leave',
+            'Emp_Helpdesk_Ticket': 'helpdesk',
+            'Master_AssetDeployment': 'asset',
+            'Emp_MissPunch': 'misspunch'
+        };
+        return mapping[tableName] || 'other';
+    }
+
+    getModuleDisplayName(moduleType) {
+        const names = {
+            'attendance': 'Attendance',
+            'expense': 'Expense',
+            'shift': 'Shift',
+            'outpass': 'OutPass',
+            'work': 'Work',
+            'leave': 'Leave',
+            'helpdesk': 'Helpdesk',
+            'asset': 'Asset',
+            'misspunch': 'Miss Punch',
+            'other': 'Other'
+        };
+        return names[moduleType] || moduleType;
+    }
+
+    getModuleIcons() {
+        return {
+            'attendance': 'fa-clock',
+            'expense': 'fa-wallet',
+            'shift': 'fa-exchange-alt',
+            'outpass': 'fa-door-open',
+            'work': 'fa-briefcase',
+            'leave': 'fa-calendar-alt',
+            'helpdesk': 'fa-headset',
+            'asset': 'fa-laptop',
+            'misspunch': 'fa-fingerprint',
+            'other': 'fa-file'
+        };
+    }
+
+    getStatus(record) {
+        const status = record.Status || record.status || 'P';
+        if (status === 'P' || status === 'Pending') return 'pending';
+        if (status === 'A' || status === 'Approved') return 'approved';
+        if (status === 'R' || status === 'Rejected') return 'rejected';
+        if (status === 'C' || status === 'Cancelled' || status === '2') return 'cancelled';
+        return 'pending';
+    }
+
+    filterData() {
+        let filtered = this.allRequests || [];
+
+        if (this.currentFilter !== 'all') {
+            filtered = filtered.filter(r => r.moduleName === this.currentFilter);
+        }
+
+        if (this.currentTab !== 'all') {
+            filtered = filtered.filter(r => r.status === this.currentTab);
+        }
+
+        if (this.searchTerm) {
+            filtered = filtered.filter(r =>
+                (r.employeeName && r.employeeName.toLowerCase().includes(this.searchTerm)) ||
+                (r.Reason && r.Reason.toLowerCase().includes(this.searchTerm)) ||
+                (r.companyName && r.companyName.toLowerCase().includes(this.searchTerm))
+            );
+        }
+
+        if (this.dateFilter) {
+            if (this.dateFilter.from) {
+                const fromDate = new Date(this.dateFilter.from);
+                fromDate.setHours(0, 0, 0, 0);
+                filtered = filtered.filter(req => {
+                    const reqDate = new Date(req.date);
+                    return reqDate >= fromDate;
+                });
+            }
+            if (this.dateFilter.to) {
+                const toDate = new Date(this.dateFilter.to);
+                toDate.setHours(23, 59, 59, 999);
+                filtered = filtered.filter(req => {
+                    const reqDate = new Date(req.date);
+                    return reqDate <= toDate;
+                });
+            }
+        }
+
+        this.filteredRequests = filtered;
+        this.renderRequests();
+        this.updateTabCounts();
+        this.updateFilterCounts();
+    }
+
+    applyDateFilter(dateFilter) {
+        this.dateFilter = dateFilter;
+        this.loadRequests();
+    }
+
+    clearDateFilter() {
+        const today = new Date();
+        const firstDayOfMonth = new Date(today.getFullYear(), today.getMonth(), 1);
+        this.dateFilter = {
+            from: formatDateForInput(firstDayOfMonth),
+            to: formatDateForInput(today)
+        };
+        this.loadRequests();
+    }
+
+    renderRequests() {
+        const grid = $('#requestGrid');
+        grid.empty();
+
+        if (!this.filteredRequests || this.filteredRequests.length === 0) {
+            this.showEmptyState();
+            return;
+        }
+
+        const grouped = {};
+        this.filteredRequests.forEach(req => {
+            if (!grouped[req.moduleName]) grouped[req.moduleName] = {
+                moduleName: req.moduleName,
+                displayName: this.getModuleDisplayName(req.moduleName),
+                requests: []
+            };
+            grouped[req.moduleName].requests.push(req);
+        });
+
+        Object.values(grouped).forEach((group, index) => {
+            grid.append(this.createRequestCard(group, index));
+        });
+    }
+
+    createRequestCard(group, index) {
+        const icons = this.getModuleIcons();
+        const icon = icons[group.moduleName] || 'fa-file';
+        const pendingCount = group.requests.filter(r => r.status === 'pending').length;
+
+        return `
+            <div class="request-card" data-module="${group.moduleName}" style="animation-delay: ${index * 0.1}s">
+                <div class="card-header">
+                    <div class="module-icon"><i class="fas ${icon}"></i></div>
+                    <div class="module-info"><h2>${group.displayName}</h2><div class="table-name"><i class="fas fa-layer-group"></i> ${group.requests.length} requests</div></div>
+                    <div class="card-menu" onclick="requestManager.showModuleMenu('${group.moduleName}')"><i class="fas fa-ellipsis-v"></i></div>
+                </div>
+                <div class="request-metrics">
+                    <div class="metric-item"><div class="metric-value">${group.requests.length}</div><div class="metric-label">Total</div></div>
+                    <div class="metric-item"><div class="metric-value" style="color: var(--pending);">${pendingCount}</div><div class="metric-label">Pending</div></div>
+                </div>
+                <div class="request-list" id="list-${group.moduleName}">${this.renderRequestItems(group.requests.slice(0, 3), group.moduleName)}</div>
+                ${group.requests.length > 3 ? `<div style="text-align: center; padding: 8px; color: var(--vivid-crimson); font-size: 11px; cursor: pointer;" onclick="requestManager.showAllRequests('${group.moduleName}')"><i class="fas fa-chevron-down"></i> View ${group.requests.length - 3} more</div>` : ''}
+            </div>
+        `;
+    }
+
+    renderRequestItems(requests, moduleName) {
+        let html = '';
+        requests.forEach(req => {
+            const statusClass = req.status;
+            const avatar = this.getInitials(req.employeeName);
+            const importantFields = req.importantFields || [];
+            const safeId = req.id.replace(/[^a-zA-Z0-9]/g, '_');
+
+            html += `
+                <div class="request-item" data-id="${req.id}" data-module="${moduleName}" data-table="${req.tableName}" id="request_${safeId}">
+                    <div class="request-header">
+                        <div class="employee-info"><div class="employee-avatar">${avatar}</div><div class="employee-details"><h4>${req.employeeName}</h4><span>${req.companyName || ''}</span></div></div>
+                        <div class="request-badge badge-${statusClass}">${req.status.toUpperCase()}</div>
+                    </div>
+                    <div class="request-details-grid">${this.renderImportantFields(importantFields)}</div>
+                    <div class="request-footer"><span class="footer-left"><i class="far fa-calendar-alt"></i> ${this.formatTimeAgo(req.date)}</span><span class="footer-right"><i class="fas fa-eye"></i> View Details</span></div>
+                </div>
+            `;
+        });
+        return html;
+    }
+
+    renderImportantFields(fields) {
+        let html = '';
+        fields.forEach(field => {
+            html += `<div class="detail-chip"><div class="label">${field.label}</div><div class="value">${field.value}</div></div>`;
+        });
+        for (let i = fields.length; i < 3; i++) {
+            html += `<div class="detail-chip" style="opacity: 0.3;"><div class="label">-</div><div class="value">-</div></div>`;
+        }
+        return html;
+    }
+
+    showRequestDetails(requestId) {
+        const request = this.allRequests.find(r => r.id == requestId);
+        if (!request) return;
+
+        this.currentRequest = request;
+        const icons = this.getModuleIcons();
+        const icon = icons[request.moduleName] || 'fa-file';
+        const displayName = this.getModuleDisplayName(request.moduleName);
+        const safeId = request.id.replace(/[^a-zA-Z0-9]/g, '_');
+
+        const isActionPending = this.pendingActions.get(request.id);
+
+        $('#panelHeaderIcon').html(`<i class="fas ${icon}"></i>`);
+        $('#panelHeaderName').text(`${displayName} Request`);
+        $('#panelHeaderSub').text(request.employeeName + (request.companyName ? ` · ${request.companyName}` : ''));
+
+        let actionButtonsHtml = '';
+        if (request.status === 'pending') {
+            if (isActionPending === 'reject') {
+                actionButtonsHtml = `
+                    <button class="action-btn btn-accept" disabled style="opacity:0.5; cursor:not-allowed;"><i class="fas fa-check-circle"></i> Accept</button>
+                    <button class="action-btn btn-reject" id="submitRejectPanel_${safeId}"><i class="fas fa-paper-plane"></i> Submit Rejection</button>
+                `;
+            } else if (isActionPending === 'accept') {
+                actionButtonsHtml = `
+                    <button class="action-btn btn-accept" disabled style="opacity:0.5; cursor:not-allowed;"><i class="fas fa-check-circle"></i> Accepting...</button>
+                    <button class="action-btn btn-reject" id="rejectPanel_${safeId}"><i class="fas fa-times-circle"></i> Reject</button>
+                `;
+            } else {
+                actionButtonsHtml = `
+                    <button class="action-btn btn-accept" id="acceptPanel_${safeId}"><i class="fas fa-check-circle"></i> Accept</button>
+                    <button class="action-btn btn-reject" id="rejectPanel_${safeId}"><i class="fas fa-times-circle"></i> Reject</button>
+                `;
+            }
+        } else if (request.status === 'approved') {
+            actionButtonsHtml = `<button class="action-btn btn-accept" disabled style="opacity: 0.5;"><i class="fas fa-check-circle"></i> Already Accepted</button>`;
+        } else if (request.status === 'rejected') {
+            actionButtonsHtml = `<button class="action-btn btn-reject" disabled style="opacity: 0.5;"><i class="fas fa-times-circle"></i> Already Rejected</button>`;
+        }
+
+        let detailsHtml = `
+            <div style="background: var(--off-white); border-radius: 16px; padding: 16px; margin-bottom: 16px;">
+                <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 12px;">
+                    <div><div style="font-size: 10px; color: var(--text-medium); margin-bottom: 4px;">Status</div><span class="status-badge status-${request.status}">${request.status.toUpperCase()}</span></div>
+                    <div><div style="font-size: 10px; color: var(--text-medium); margin-bottom: 4px;">Request Type</div><div style="font-weight: 600; font-size: 13px;">${this.getRequestTypeDisplay(request)}</div></div>
+                </div>
+                <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 16px;">${this.renderAllDynamicDetails(request)}</div>
+            </div>
+            <div class="rejection-reason-container" id="rejectionReasonContainer_${safeId}" style="display: ${isActionPending === 'reject' ? 'block' : 'none'};">
+                <label style="font-weight: 600; color: var(--rejected); font-size: 12px;">Rejection Reason <span style="color: red;">*</span></label>
+                <textarea id="rejectionReason_${safeId}" rows="2" placeholder="Please provide reason for rejection..."></textarea>
+            </div>
+            <div class="panel-actions" id="panelActions_${safeId}">
+                ${actionButtonsHtml}
+            </div>
+        `;
+
+        $('#rightPanelContent').html(detailsHtml);
+
+        if (request.status === 'pending') {
+            if (!isActionPending) {
+                $(`#acceptPanel_${safeId}`).off('click').on('click', () => this.handlePanelAction('accept'));
+                $(`#rejectPanel_${safeId}`).off('click').on('click', () => this.handlePanelAction('reject'));
+            } else if (isActionPending === 'reject') {
+                $(`#submitRejectPanel_${safeId}`).off('click').on('click', () => {
+                    const reason = $(`#rejectionReason_${safeId}`).val().trim();
+                    if (!reason) {
+                        Swal.fire({ icon: 'error', title: 'Error', text: 'Please provide a rejection reason' });
+                        return;
+                    }
+                    Swal.fire({
+                        title: 'Reject Request',
+                        text: `Reject request from ${this.currentRequest.employeeName}?`,
+                        icon: 'warning',
+                        showCancelButton: true,
+                        confirmButtonColor: '#F44336',
+                        confirmButtonText: 'Yes, reject',
+                        preConfirm: async () => await this.rejectSingleRequest(this.currentRequest.id, reason)
+                    });
+                });
+            }
+        }
+        this.openRightPanel();
+    }
+
+    renderAllDynamicDetails(request) {
+        let html = '';
+        const addedKeys = new Set();
+        request.allFields.forEach(field => {
+            if (addedKeys.has(field.label)) return;
+            addedKeys.add(field.label);
+            html += `<div class="dynamic-detail-item"><div class="dynamic-detail-label">${field.label}</div><div class="dynamic-detail-value">${field.value}</div></div>`;
+        });
+        return html || '<div style="grid-column: span 2; text-align: center; color: var(--text-light); font-size: 12px; padding: 16px;">No additional details</div>';
+    }
+
+    getRequestTypeDisplay(request) {
+        if (request.moduleName === 'misspunch') {
+            return this.getCorrectionTypeDisplay(request.MissPunch_type);
+        } else if (request.moduleName === 'work') {
+            if (request.request_type) {
+                const type = request.request_type.trim();
+                if (type === 'WFH') return 'Work From Home';
+                if (type === 'OT') return 'Over Time';
+                return type;
+            }
+        } else if (request.moduleName === 'shift') {
+            return 'Shift Change';
+        } else if (request.moduleName === 'attendance') {
+            return this.getCorrectionTypeDisplay(request.correction_type);
+        } else if (request.moduleName === 'outpass') {
+            return this.getPassTypeDisplay(request.PassType) + ' Pass';
+        }
+        return this.getModuleDisplayName(request.moduleName);
+    }
+
+    async acceptSingleRequest(requestId) {
+        this.pendingActions.set(requestId, 'accept');
+        if (this.currentRequest && this.currentRequest.id == requestId) {
+            this.showRequestDetails(requestId);
+        }
+
+        try {
+            const request = this.allRequests.find(r => r.id == requestId);
+            if (!request) {
+                this.showNotification('error', 'Request not found');
+                this.pendingActions.delete(requestId);
+                if (this.currentRequest && this.currentRequest.id == requestId) this.showRequestDetails(requestId);
+                return false;
+            }
+
+            Swal.fire({ title: 'Processing...', text: 'Please wait', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+
+            const apiPayload = {
+                TableName: request.tableName,
+                RequestId: parseInt(request.originalId),
+                Status: 'A',
+                RejectionReason: ''
+            };
+
+            const response = await $.ajax({
+                url: '@Url.Action("UPDATENOTIFICATION", "Employee")',
+                type: 'POST',
+                contentType: 'application/json',
+                data: JSON.stringify(apiPayload)
+            });
+
+            if (response && response.success === true) {
+                request.Status = 'A';
+                request.status = 'approved';
+                this.filterData();
+                this.updateStats();
+                this.updateBadges();
+                this.pendingActions.delete(requestId);
+                if (this.currentRequest && this.currentRequest.id == requestId) {
+                    this.showRequestDetails(requestId);
+                }
+                Swal.fire({ icon: 'success', title: 'Success', text: response.message || 'Request approved successfully', timer: 1500, showConfirmButton: false });
+                return true;
+            } else {
+                throw new Error(response.message || "Update failed");
+            }
+        } catch (error) {
+            Swal.fire({ icon: 'error', title: 'Error', text: error.responseJSON?.message || error.message || "Error accepting request" });
+            this.pendingActions.delete(requestId);
+            if (this.currentRequest && this.currentRequest.id == requestId) this.showRequestDetails(requestId);
+            return false;
+        }
+    }
+
+    async rejectSingleRequest(requestId, rejectionReason) {
+        this.pendingActions.set(requestId, 'reject');
+        if (this.currentRequest && this.currentRequest.id == requestId) {
+            this.showRequestDetails(requestId);
+        }
+
+        try {
+            const request = this.allRequests.find(r => r.id == requestId);
+            if (!request) {
+                this.showNotification('error', 'Request not found');
+                this.pendingActions.delete(requestId);
+                if (this.currentRequest && this.currentRequest.id == requestId) this.showRequestDetails(requestId);
+                return false;
+            }
+
+            if (!rejectionReason) {
+                this.showNotification('error', 'Rejection reason is required');
+                this.pendingActions.delete(requestId);
+                if (this.currentRequest && this.currentRequest.id == requestId) this.showRequestDetails(requestId);
+                return false;
+            }
+
+            Swal.fire({ title: 'Processing...', text: 'Please wait', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+
+            const apiPayload = {
+                TableName: request.tableName,
+                RequestId: parseInt(request.originalId),
+                Status: 'R',
+                RejectionReason: rejectionReason
+            };
+
+            const response = await $.ajax({
+                url: '@Url.Action("UPDATENOTIFICATION", "Employee")',
+                type: 'POST',
+                contentType: 'application/json',
+                data: JSON.stringify(apiPayload)
+            });
+
+            if (response && response.success === true) {
+                request.Status = 'R';
+                request.status = 'rejected';
+                request.Rejection_Reason = rejectionReason;
+                this.filterData();
+                this.updateStats();
+                this.updateBadges();
+                this.pendingActions.delete(requestId);
+                if (this.currentRequest && this.currentRequest.id == requestId) {
+                    this.showRequestDetails(requestId);
+                }
+                Swal.fire({ icon: 'success', title: 'Success', text: response.message || 'Request rejected successfully', timer: 1500, showConfirmButton: false });
+                return true;
+            } else {
+                throw new Error(response.message || "Update failed");
+            }
+        } catch (error) {
+            Swal.fire({ icon: 'error', title: 'Error', text: error.responseJSON?.message || error.message || "Error rejecting request" });
+            this.pendingActions.delete(requestId);
+            if (this.currentRequest && this.currentRequest.id == requestId) this.showRequestDetails(requestId);
+            return false;
+        }
+    }
+
+    handlePanelAction(action) {
+        if (!this.currentRequest) return;
+
+        if (action === 'accept') {
+            Swal.fire({
+                title: 'Accept Request',
+                text: `Accept request from ${this.currentRequest.employeeName}?`,
+                icon: 'question',
+                showCancelButton: true,
+                confirmButtonColor: '#4CAF50',
+                confirmButtonText: 'Yes, accept',
+                preConfirm: async () => await this.acceptSingleRequest(this.currentRequest.id)
+            });
+        } else if (action === 'reject') {
+            this.pendingActions.set(this.currentRequest.id, 'reject');
+            this.showRequestDetails(this.currentRequest.id);
+        }
+    }
+
+    closeRightPanel() {
+        if (this.currentRequest && this.currentRequest.id) {
+            this.pendingActions.delete(this.currentRequest.id);
+        }
+        $('#rightPanelOverlay, #rightPanel').removeClass('active');
+        $('body').css('overflow', 'auto');
+        this.isPanelOpen = false;
+        this.currentRequest = null;
+    }
+
+    showAllRequests(moduleName) {
+        const moduleRequests = this.allRequests.filter(r => r.moduleName === moduleName);
+        const listContainer = $(`#list-${moduleName}`);
+        if (listContainer.children().length > 3) listContainer.html(this.renderRequestItems(moduleRequests.slice(0, 3), moduleName));
+        else listContainer.html(this.renderRequestItems(moduleRequests, moduleName));
+    }
+
+    showModuleMenu(moduleName) {
+        const displayName = this.getModuleDisplayName(moduleName);
+        const moduleRequests = this.allRequests.filter(r => r.moduleName === moduleName);
+        Swal.fire({
+            title: displayName,
+            html: `<div style="text-align: left;">
+                <p>Total: ${moduleRequests.length}</p>
+                <p>Pending: ${moduleRequests.filter(r => r.status === 'pending').length}</p>
+                <p>Approved: ${moduleRequests.filter(r => r.status === 'approved').length}</p>
+                <p>Rejected: ${moduleRequests.filter(r => r.status === 'rejected').length}</p>
+            </div>`,
+            showCancelButton: true,
+            confirmButtonText: 'View All'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                this.currentFilter = moduleName;
+                $('.chip').removeClass('active');
+                $(`.chip[data-filter="${moduleName}"]`).addClass('active');
+                this.filterData();
+            }
+        });
+    }
+
+    showStatsModal() {
+        const total = this.allRequests?.length || 0,
+              pending = this.allRequests?.filter(r => r.status === 'pending').length || 0,
+              approved = this.allRequests?.filter(r => r.status === 'approved').length || 0,
+              rejected = this.allRequests?.filter(r => r.status === 'rejected').length || 0;
+
+        Swal.fire({
+            title: 'Statistics',
+            html: `<div style="display: grid; grid-template-columns: repeat(2,1fr); gap:12px;">
+                <div style="background:var(--light-bg);padding:16px;text-align:center;"><div style="font-size:24px;font-weight:700;">${total}</div><div>Total</div></div>
+                <div style="background:#fff3e0;padding:16px;text-align:center;"><div style="font-size:24px;font-weight:700;color:var(--pending);">${pending}</div><div>Pending</div></div>
+                <div style="background:#e8f5e9;padding:16px;text-align:center;"><div style="font-size:24px;font-weight:700;color:var(--approved);">${approved}</div><div>Approved</div></div>
+                <div style="background:#ffebee;padding:16px;text-align:center;"><div style="font-size:24px;font-weight:700;color:var(--rejected);">${rejected}</div><div>Rejected</div></div>
+            </div>`,
+            confirmButtonText: 'Close'
+        });
+    }
+
+    updateStats() {
+        this.moduleTypes.forEach(module => {
+            const count = this.allRequests.filter(r => r.moduleName === module).length;
+            $(`#stat${module}`).text(count);
+        });
+    }
+
+    updateFilterCounts() {
+        const requests = this.allRequests || [];
+        $('#filterAllCount').text(requests.length);
+        this.moduleTypes.forEach(module => {
+            $(`#filter${module}Count`).text(requests.filter(r => r.moduleName === module).length);
+        });
+    }
+
+    updateBadges() {
+        const pending = (this.allRequests || []).filter(r => r.status === 'pending').length;
+        $('#mobileTotalBadge').text((this.allRequests?.length || 0) > 99 ? '99+' : (this.allRequests?.length || 0));
+        $('#mobilePendingBadge').text(pending > 99 ? '99+' : pending);
+    }
+
+    updateTabCounts() {
+        const requests = this.filteredRequests || [];
+        $('#tabAllCount').text(requests.length);
+        $('#tabPendingCount').text(requests.filter(r => r.status === 'pending').length);
+        $('#tabApprovedCount').text(requests.filter(r => r.status === 'approved').length);
+        $('#tabRejectedCount').text(requests.filter(r => r.status === 'rejected').length);
+        $('#tabCancelledCount').text(requests.filter(r => r.status === 'cancelled').length);
+    }
+
+    async refreshData() {
+        await this.loadRequests();
+        this.showNotification('success', 'Refreshed', 'Data has been updated');
+    }
+
+    openRightPanel() {
+        $('#rightPanelOverlay, #rightPanel').addClass('active');
+        $('body').css('overflow', 'hidden');
+        this.isPanelOpen = true;
+    }
+
+    closeModal() {
+        $('#modalOverlay, #modalContainer').removeClass('active');
+        $('body').css('overflow', 'auto');
+    }
+
+    formatTimeAgo(dateString) {
+        if (!dateString) return 'N/A';
+        const date = new Date(dateString);
+        if (isNaN(date.getTime())) return 'N/A';
+        const diff = new Date() - date;
+        const minutes = Math.floor(diff / 60000), hours = Math.floor(minutes / 60), days = Math.floor(hours / 24);
+        if (days > 0) return `${days}d ago`;
+        if (hours > 0) return `${hours}h ago`;
+        if (minutes > 0) return `${minutes}m ago`;
+        return 'Just now';
+    }
+
+    getInitials(name) {
+        if (!name) return '?';
+        return name.split(' ').map(word => word[0]).join('').toUpperCase().substring(0, 2);
+    }
+
+    showSkeletonLoading() {
+        let skeleton = '';
+        for (let i = 0; i < 3; i++) skeleton += `<div class="skeleton-card"><div class="skeleton-header"><div class="skeleton-icon"></div><div style="flex:1;"><div class="skeleton-text" style="width:60%;"></div><div class="skeleton-text" style="width:40%;"></div></div></div><div class="skeleton-text" style="width:100%;"></div><div class="skeleton-text" style="width:90%;"></div><div class="skeleton-text" style="width:80%;"></div></div>`;
+        $('#requestGrid').html(skeleton);
+    }
+
+    showEmptyState() {
+        $('#requestGrid').html(`<div class="empty-state"><i class="fas fa-inbox"></i><h3>No Requests Found</h3><p>There are no requests matching your criteria</p></div>`);
+    }
+
+    showError(message) {
+        $('#requestGrid').html(`<div class="empty-state"><i class="fas fa-exclamation-triangle" style="color: var(--rejected);"></i><h3>Failed to Load</h3><p>${message}</p><button class="action-btn btn-accept" onclick="requestManager.refreshData()" style="margin:16px auto;width:auto;padding:10px 24px;"><i class="fas fa-redo"></i> Retry</button></div>`);
+    }
+
+    showNotification(icon, title, message, timer = 3000) {
+        Swal.fire({ icon: icon, title: title, text: message, toast: true, position: 'top-end', showConfirmButton: false, timer: timer });
+    }
+}
+// ============================================================
+// USER FILTER MODAL FUNCTIONS
+// ============================================================
+// Global variables for user filter
+let selectedUserFilter = null;
+let userFilterData = [];
+
+function openUserFilterModal() {
+        // Get current values from the main form
+        const companySelect = document.getElementById('CompanyID');
+        const currentCompanyId = companySelect && companySelect.value ? companySelect.value : null;
+
+        // Get current month and year
+        const currentMonth = new Date().getMonth() + 1;
+        const currentYear = new Date().getFullYear();
+
+        // Check if modal already exists
+        let modal = document.getElementById('userFilterModal');
+
+        if (modal) {
+            // Update existing modal values
+            populateCompanyDropdown(currentCompanyId);
+            populateMonthDropdown(currentMonth);  // Pass current month
+            populateYearDropdown(currentYear);    // Pass current year
+            loadUserList();
+
+            const bsModal = bootstrap.Modal.getInstance(modal);
+            if (bsModal) {
+                bsModal.show();
+            } else {
+                new bootstrap.Modal(modal, { backdrop: true, keyboard: true }).show();
+            }
+            return;
+        }
+
+        // Create the modal HTML dynamically
+        const modalHtml = `
+    <div class="modal fade user-filter-modal" id="userFilterModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg" style="max-width: 950px;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="fas fa-users me-2"></i> Filter by User
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <!-- Filter Row - All Filters Inline -->
+                    <div class="filter-row">
+                        <!-- Company Filter -->
+                        <div class="filter-group">
+                            <label><i class="fas fa-building"></i> Company</label>
+                            <select id="filterCompany" class="form-select form-select-sm">
+                                <option value="">Select Company</option>
+                            </select>
+                        </div>
+
+                        <!-- Month Filter -->
+                        <div class="filter-group">
+                            <label><i class="fas fa-calendar-alt"></i> Month</label>
+                            <select id="filterMonth" class="form-select form-select-sm">
+                                <option value="">Select Month</option>
+                            </select>
+                        </div>
+
+                        <!-- Year Filter -->
+                        <div class="filter-group">
+                            <label><i class="fas fa-calendar-year"></i> Year</label>
+                            <select id="filterYear" class="form-select form-select-sm">
+                                <option value="">Select Year</option>
+                            </select>
+                        </div>
+
+                        <!-- Apply/Clear Buttons Inline -->
+                        <div class="filter-group filter-actions">
+                            <button type="button" class="btn btn-filter-clear btn-sm" id="clearUserFilterBtnModal">
+                                <i class="fas fa-undo-alt me-1"></i> Clear
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Active Filter Info -->
+                    <div id="activeUserFilterInfo" class="active-filter-info" style="display: none;">
+                        <i class="fas fa-filter"></i>
+                        <span id="userFilterInfoText">Filtering by user</span>
+                        <button class="clear-filter-btn" id="clearUserFilterBtn">
+                            <i class="fas fa-times"></i> Clear
+                        </button>
+                    </div>
+
+                    <!-- User Table -->
+                    <div class="user-table-container">
+                        <div class="user-table-header">
+                            <div class="table-title">
+                                <i class="fas fa-user-check me-2" style="color:#f15e8c;"></i>
+                                Users & Requests
+                            </div>
+                            <span class="total-count" id="totalUserCount">Total: 0 users</span>
+                        </div>
+
+                        <div class="table-responsive">
+                            <table class="user-filter-table" id="userFilterTable">
+                                <thead>
+                                    <tr>
+                                        <th>Sr.</th>
+                                        <th class="text-nowrap">User Name</th>
+                                        <th class="text-nowrap">Leave Requests</th>
+                                        <th class="text-nowrap">OutPass Requests</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="userTableBody">
+                                    <tr>
+                                        <td colspan="4" class="text-center py-4">
+                                            <i class="fas fa-spinner fa-spin me-2"></i> Loading users...
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+`;
+
+        // Append modal to body
+        document.body.insertAdjacentHTML('beforeend', modalHtml);
+        modal = document.getElementById('userFilterModal');
+
+        // Populate dropdowns with current values
+        populateCompanyDropdown(currentCompanyId);
+        populateMonthDropdown(currentMonth);  // Pass current month
+        populateYearDropdown(currentYear);    // Pass current year
+
+        // Load user list with default values
+        loadUserList();
+
+        // Clear button event
+        const clearBtnModal = document.getElementById('clearUserFilterBtnModal');
+        if (clearBtnModal) {
+            clearBtnModal.addEventListener('click', function () {
+                clearUserFilter();
+            });
+        }
+
+        const clearBtn = document.getElementById('clearUserFilterBtn');
+        if (clearBtn) {
+            clearBtn.addEventListener('click', function () {
+                clearUserFilter();
+            });
+        }
+
+        // Filter change events to reload user list
+        const filterCompany = document.getElementById('filterCompany');
+        const filterMonth = document.getElementById('filterMonth');
+        const filterYear = document.getElementById('filterYear');
+
+        if (filterCompany) filterCompany.addEventListener('change', loadUserList);
+        if (filterMonth) filterMonth.addEventListener('change', loadUserList);
+        if (filterYear) filterYear.addEventListener('change', loadUserList);
+
+        // Show modal
+        const bsModal = new bootstrap.Modal(modal, { backdrop: true, keyboard: true });
+        bsModal.show();
+    }
+
+function populateCompanyDropdown() {
+    const select = document.getElementById('filterCompany');
+    if (!select) return;
+
+    // Use companies data if available
+    if (typeof companiesData !== 'undefined' && companiesData && companiesData.length > 0) {
+        select.innerHTML = '<option value="">All Companies</option>';
+        companiesData.forEach(company => {
+            select.innerHTML += `<option value="${company.CompanyID}">${company.CompanyName}</option>`;
+        });
+    } else {
+        // Load companies via AJAX
+        $.ajax({
+            type: "GET",
+            url: '/Masters/GETCOMPANY',
+            success: function(data) {
+                if (data && data.length > 0) {
+                    window.companiesData = data;
+                    select.innerHTML = '<option value="">All Companies</option>';
+                    data.forEach(company => {
+                        select.innerHTML += `<option value="${company.CompanyID}">${company.CompanyName}</option>`;
+                    });
+                }
+            }
+        });
+    }
+}
+
+function populateMonthDropdown(selectedMonth) {
+        const select = document.getElementById('filterMonth');
+        if (!select) return;
+
+        const months = [
+            { value: '', label: 'Select Month' },
+            { value: '1', label: 'January' },
+            { value: '2', label: 'February' },
+            { value: '3', label: 'March' },
+            { value: '4', label: 'April' },
+            { value: '5', label: 'May' },
+            { value: '6', label: 'June' },
+            { value: '7', label: 'July' },
+            { value: '8', label: 'August' },
+            { value: '9', label: 'September' },
+            { value: '10', label: 'October' },
+            { value: '11', label: 'November' },
+            { value: '12', label: 'December' }
+        ];
+
+        select.innerHTML = '';
+        months.forEach(month => {
+            const selected = month.value == selectedMonth ? 'selected' : '';
+            select.innerHTML += `<option value="${month.value}" ${selected}>${month.label}</option>`;
+        });
+    }
+
+function populateYearDropdown(selectedYear) {
+        const select = document.getElementById('filterYear');
+        if (!select) return;
+
+        const currentYear = new Date().getFullYear();
+        const startYear = currentYear - 5;
+
+        select.innerHTML = '<option value="">Select Year</option>';
+        for (let year = currentYear; year >= startYear; year--) {
+            const selected = year == selectedYear ? 'selected' : '';
+            select.innerHTML += `<option value="${year}" ${selected}>${year}</option>`;
+        }
+    }
+
+function loadUserList() {
+    const tbody = document.getElementById('userTableBody');
+    if (!tbody) return;
+
+    // Get filter values - these must be provided
+    const companyId = document.getElementById('filterCompany')?.value;
+    const month = document.getElementById('filterMonth')?.value;
+    const year = document.getElementById('filterYear')?.value;
+
+    // Validate that all parameters are provided
+    if (!companyId || !month || !year) {
+        tbody.innerHTML = `
+            <tr>
+                <td colspan="4" class="text-center py-4 text-muted">
+                    <i class="fas fa-exclamation-triangle me-2" style="color: #f44336;"></i>
+                    Please select Company, Month, and Year
+                </td>
+            </tr>
+        `;
+        return;
+    }
+
+    // Show loading
+    tbody.innerHTML = `
+        <tr>
+            <td colspan="4" class="text-center py-4">
+                <i class="fas fa-spinner fa-spin me-2"></i> Loading users...
+            </td>
+        </tr>
+    `;
+
+    // Build URL with required parameters
+    let url = '/Masters/GETUSERWITHDETAILS';
+    const params = new URLSearchParams();
+    params.append('companyId', companyId);
+    params.append('month', month);
+    params.append('year', year);
+    url += '?' + params.toString();
+
+    $.ajax({
+        type: "GET",
+        url: url,
+        success: function (response) {
+            console.log("res:", response);
+            if (response && response.success && response.data) {
+                userFilterData = response.data;
+                renderUserTable(userFilterData);
+
+                // Update total count
+                const totalCount = document.getElementById('totalUserCount');
+                if (totalCount) {
+                    totalCount.textContent = `Total: ${userFilterData.length} users`;
+                }
+            } else {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="4" class="text-center py-4 text-muted">
+                            <i class="fas fa-users-slash me-2"></i>
+                            No users found
+                        </td>
+                    </tr>
+                `;
+                const totalCount = document.getElementById('totalUserCount');
+                if (totalCount) totalCount.textContent = 'Total: 0 users';
+            }
+        },
+        error: function(xhr, status, error) {
+            console.error('Error loading users:', error);
+            tbody.innerHTML = `
+                <tr>
+                    <td colspan="4" class="text-center py-4 text-muted">
+                        <i class="fas fa-exclamation-triangle me-2" style="color: #f44336;"></i>
+                        Error loading users. Please try again.
+                    </td>
+                </tr>
+            `;
+            const totalCount = document.getElementById('totalUserCount');
+            if (totalCount) totalCount.textContent = 'Total: 0 users';
+        }
+    });
+}
+
+function renderUserTable(users) {
+        const tbody = document.getElementById('userTableBody');
+        if (!tbody) return;
+
+        if (!users || users.length === 0) {
+            tbody.innerHTML = `
+            <tr>
+                <td colspan="7" class="text-center py-4 text-muted">
+                    <i class="fas fa-users-slash me-2"></i>
+                    No users found
+                </td>
+            </tr>
+        `;
+            return;
+        }
+
+        let html = '';
+        users.forEach((user, index) => {
+            const initials = getInitials(user.fullName || user.FullName || 'User');
+            const isSelected = selectedUserFilter && selectedUserFilter.userId == user.userID;
+
+            // Correct property names from your API response
+            const leaveCount = user.leaveRequests || 0;
+            const outPassCount = user.outPassRequests || 0;
+            const totalCount = user.totalRequests || 0;
+
+            // Get company name - API मध्ये companyName येतोय
+            const companyName = user.companyName || '-';
+
+            html += `
+            <tr class="${isSelected ? 'selected-row' : ''}"
+                data-userid="${user.userID}">
+                <td class="text-nowrap">${index + 1}</td>
+
+                <td class="text-nowrap">
+                    <div class="user-name-cell">
+                        <span class="user-avatar-table">${initials}</span>
+                        <span class="name-text">${user.fullName || user.FullName || 'Unknown'}</span>
+                    </div>
+                </td>
+                <td class="text-nowrap">
+                    <span class="count-badge ${leaveCount > 0 ? 'leave1' : 'zero'}">
+                        ${leaveCount}
+                    </span>
+                </td>
+                <td class="text-nowrap">
+                    <span class="count-badge ${outPassCount > 0 ? 'leave2' : 'zero'}">
+                        ${outPassCount}
+                    </span>
+                </td>
+
+            </tr>
+        `;
+        });
+
+        tbody.innerHTML = html;
+    }
+
+function selectUserFromTable(userId) {
+        // Find the user in the data
+        const user = userFilterData.find(u => u.userID == userId);
+        if (!user) return;
+
+        // Toggle selection
+        if (selectedUserFilter && selectedUserFilter.userId == userId) {
+            selectedUserFilter = null;
+        } else {
+            selectedUserFilter = {
+                userId: user.userID,
+                userName: user.fullName || user.FullName || 'Unknown',
+                companyName: user.companyName || ''
+            };
+        }
+
+        // Update table row styling
+        document.querySelectorAll('#userTableBody tr').forEach(row => {
+            row.classList.toggle('selected-row', parseInt(row.dataset.userid) == userId && selectedUserFilter !== null);
+        });
+
+        // Update active filter info
+
+    }
+
+function applyUserFilter() {
+    if (!selectedUserFilter) {
+        // If no user selected, apply all filters (company, month, year)
+        const companyId = document.getElementById('filterCompany')?.value || '';
+        const month = document.getElementById('filterMonth')?.value || '';
+        const year = document.getElementById('filterYear')?.value || '';
+
+        // Apply filters without user selection
+        if (window.requestManager) {
+            window.requestManager.userFilter = {
+                userId: null,
+                companyId: companyId,
+                month: month,
+                year: year
+            };
+            window.requestManager.applyUserFilters();
+        }
+        updateHeaderFilterBadge(true);
+        return;
+    }
+
+    if (window.requestManager) {
+        const companyId = document.getElementById('filterCompany')?.value || '';
+        const month = document.getElementById('filterMonth')?.value || '';
+        const year = document.getElementById('filterYear')?.value || '';
+
+        window.requestManager.userFilter = {
+            userId: selectedUserFilter.userId,
+            userName: selectedUserFilter.userName,
+            companyId: companyId,
+            month: month,
+            year: year
+        };
+        window.requestManager.applyUserFilters();
+        updateHeaderFilterBadge(true);
+    }
+}
+
+function clearUserFilter() {
+        selectedUserFilter = null;
+
+        // Clear selections in UI
+        document.querySelectorAll('#userTableBody tr').forEach(row => {
+            row.classList.remove('selected-row');
+        });
+        document.querySelectorAll('input[name="selectedUser"]').forEach(input => {
+            input.checked = false;
+        });
+
+        // Reset dropdowns to current values (not empty)
+        const companySelect = document.getElementById('filterCompany');
+        const monthSelect = document.getElementById('filterMonth');
+        const yearSelect = document.getElementById('filterYear');
+
+        // Get current values from main form
+        const mainCompanySelect = document.getElementById('CompanyID');
+        const currentCompanyId = mainCompanySelect && mainCompanySelect.value ? mainCompanySelect.value : null;
+        const currentMonth = new Date().getMonth() + 1;
+        const currentYear = new Date().getFullYear();
+
+        if (companySelect) {
+            companySelect.value = '';
+        }
+        if (monthSelect) {
+            monthSelect.value = currentMonth;
+        }
+        if (yearSelect) {
+            yearSelect.value = currentYear;
+        }
+
+        // Hide active filter info
+        const infoDiv = document.getElementById('activeUserFilterInfo');
+        if (infoDiv) infoDiv.style.display = 'none';
+
+        // Clear filter in request manager
+        if (window.requestManager) {
+            window.requestManager.userFilter = null;
+            window.requestManager.clearUserFilters();
+            updateHeaderFilterBadge(false);
+        }
+
+        // Reload user list with current values
+        loadUserList();
+    }
+
+function updateUserFilterModalValues() {
+    if (window.requestManager && window.requestManager.userFilter) {
+        const filter = window.requestManager.userFilter;
+        if (filter.userId) {
+            selectedUserFilter = {
+                userId: filter.userId,
+                userName: filter.userName || 'Unknown'
+            };
+        }
+
+        if (filter.companyId) {
+            const companySelect = document.getElementById('filterCompany');
+            if (companySelect) companySelect.value = filter.companyId;
+        }
+        if (filter.month) {
+            const monthSelect = document.getElementById('filterMonth');
+            if (monthSelect) monthSelect.value = filter.month;
+        }
+        if (filter.year) {
+            const yearSelect = document.getElementById('filterYear');
+            if (yearSelect) yearSelect.value = filter.year;
+        }
+        loadUserList();
+    }
+}
+
+function updateHeaderFilterBadge(hasFilter) {
+    const btn = document.getElementById('btnUserFilter');
+    if (!btn) return;
+
+    const dot = btn.querySelector('.filter-dot');
+    if (!dot) return;
+
+    if (hasFilter) {
+        dot.style.display = 'block';
+        btn.classList.add('has-filter');
+    } else {
+        dot.style.display = 'none';
+        btn.classList.remove('has-filter');
+    }
+}
+
+function getInitials(name) {
+    if (!name) return '?';
+    return name.split(' ').map(word => word[0]).join('').toUpperCase().substring(0, 2);
+}
+// ============================================================
+// DATE FILTER MODAL FUNCTIONS
+// ============================================================
+
+function openDateFilterModal() {
+    let modal = document.getElementById('dateFilterModal');
+    if (modal) {
+        updateDateFilterModalValues();
+        const bsModal = bootstrap.Modal.getInstance(modal);
+        if (bsModal) {
+            bsModal.show();
+        } else {
+            new bootstrap.Modal(modal, { backdrop: true, keyboard: true }).show();
+        }
+        return;
+    }
+
+    const modalHtml = `
+    <div class="modal fade date-filter-modal" id="dateFilterModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="true">
+        <div class="modal-dialog modal-dialog-centered" style="max-width: 420px;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="fas fa-calendar-alt me-2"></i> Filter by Date
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="filter-date-group">
+                        <label><i class="fas fa-calendar-day me-1" style="color:#f15e8c;"></i> From</label>
+                        <input type="date" id="filterFromDate" class="form-control" />
+                    </div>
+                    <div class="filter-date-group">
+                        <label><i class="fas fa-calendar-day me-1" style="color:#fdac64;"></i> To</label>
+                        <input type="date" id="filterToDate" class="form-control" />
+                    </div>
+
+                    <div class="filter-quick-options">
+                        <button class="quick-filter-btn" data-days="month">This Month</button>
+                        <button class="quick-filter-btn" data-days="7">7 Days</button>
+                        <button class="quick-filter-btn" data-days="1">Today</button>
+                    </div>
+
+                    <div id="activeFilterInfo" class="active-filter-info" style="display: none;">
+                        <i class="fas fa-filter"></i>
+                        <span id="filterInfoText">Filtering by date range</span>
+                        <button class="clear-filter-btn" id="clearFilterBtn">
+                            <i class="fas fa-times"></i> Clear
+                        </button>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-filter-clear" id="clearFilterBtnModal">
+                        <i class="fas fa-undo-alt me-1"></i> Clear
+                    </button>
+                    <button type="button" class="btn-filter-apply" id="applyFilterBtn">
+                        <i class="fas fa-check me-1"></i> Apply
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+`;
+
+    document.body.insertAdjacentHTML('beforeend', modalHtml);
+    modal = document.getElementById('dateFilterModal');
+
+    const today = new Date();
+    const firstDayOfMonth = new Date(today.getFullYear(), today.getMonth(), 1);
+    const todayStr = formatDateForInput(today);
+    const firstDayStr = formatDateForInput(firstDayOfMonth);
+
+    document.getElementById('filterFromDate').value = firstDayStr;
+    document.getElementById('filterToDate').value = todayStr;
+
+    const fromDateInput = document.getElementById('filterFromDate');
+    const toDateInput = document.getElementById('filterToDate');
+    const applyBtn = document.getElementById('applyFilterBtn');
+    const clearBtn = document.getElementById('clearFilterBtnModal');
+    const clearFilterBtn = document.getElementById('clearFilterBtn');
+    const quickBtns = document.querySelectorAll('.quick-filter-btn');
+
+    quickBtns.forEach(btn => {
+        btn.addEventListener('click', function () {
+            const days = parseInt(this.dataset.days);
+            const today = new Date();
+
+            if (this.dataset.days === 'month') {
+                const firstDayOfMonth = new Date(today.getFullYear(), today.getMonth(), 1);
+                fromDateInput.value = formatDateForInput(firstDayOfMonth);
+                toDateInput.value = formatDateForInput(today);
+            } else {
+                const fromDate = new Date(today);
+                fromDate.setDate(today.getDate() - days + 1);
+                fromDateInput.value = formatDateForInput(fromDate);
+                toDateInput.value = formatDateForInput(today);
+            }
+
+            quickBtns.forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+        });
+    });
+
+    // Mark "This Month" button as active by default
+    const monthBtn = document.querySelector('.quick-filter-btn[data-days="month"]');
+    if (monthBtn) monthBtn.classList.add('active');
+
+    applyBtn.addEventListener('click', function () {
+        applyDateFilterToRequests();
+        const bsModal = bootstrap.Modal.getInstance(modal);
+        if (bsModal) bsModal.hide();
+    });
+
+    clearBtn.addEventListener('click', function () {
+        clearDateFilterFromRequests();
+        const bsModal = bootstrap.Modal.getInstance(modal);
+        if (bsModal) bsModal.hide();
+    });
+
+    clearFilterBtn.addEventListener('click', function () {
+        clearDateFilterFromRequests();
+        const bsModal = bootstrap.Modal.getInstance(modal);
+        if (bsModal) bsModal.hide();
+    });
+
+    fromDateInput.addEventListener('change', function () {
+        quickBtns.forEach(b => b.classList.remove('active'));
+    });
+    toDateInput.addEventListener('change', function () {
+        quickBtns.forEach(b => b.classList.remove('active'));
+    });
+
+    const bsModal = new bootstrap.Modal(modal, { backdrop: true, keyboard: true });
+    bsModal.show();
+}
+
+function applyDateFilterToRequests() {
+    const fromDate = document.getElementById('filterFromDate').value;
+    const toDate = document.getElementById('filterToDate').value;
+
+    if (!fromDate && !toDate) {
+        Swal.fire({
+            icon: 'info',
+            title: 'No Date Selected',
+            text: 'Please select a date range to filter.',
+            confirmButtonColor: '#f15e8c'
+        });
+        return;
+    }
+
+    if (fromDate && toDate && fromDate > toDate) {
+        Swal.fire({
+            icon: 'error',
+            title: 'Invalid Date Range',
+            text: 'From date cannot be after To date.',
+            confirmButtonColor: '#f15e8c'
+        });
+        return;
+    }
+
+    const dateFilter = {
+        from: fromDate || '',
+        to: toDate || ''
+    };
+
+    if (window.requestManager) {
+        window.requestManager.applyDateFilter(dateFilter);
+        updateActiveFilterInfo();
+        updateHeaderFilterBadge(true);
+    }
+}
+
+function clearDateFilterFromRequests() {
+    if (window.requestManager) {
+        window.requestManager.clearDateFilter();
+        updateActiveFilterInfo();
+        updateHeaderFilterBadge(false);
+    }
+}
+
+function updateDateFilterModalValues() {
+    if (window.requestManager && window.requestManager.dateFilter) {
+        const filter = window.requestManager.dateFilter;
+        const fromInput = document.getElementById('filterFromDate');
+        const toInput = document.getElementById('filterToDate');
+        if (fromInput) fromInput.value = filter.from || '';
+        if (toInput) toInput.value = filter.to || '';
+        updateActiveFilterInfo();
+    }
+}
+
+function updateActiveFilterInfo() {
+    const infoDiv = document.getElementById('activeFilterInfo');
+    const infoText = document.getElementById('filterInfoText');
+    if (!infoDiv || !infoText) return;
+
+    const filter = window.requestManager ? window.requestManager.dateFilter : null;
+
+    if (filter && (filter.from || filter.to)) {
+        infoDiv.style.display = 'flex';
+        let text = '';
+        if (filter.from && filter.to) {
+            text = `${formatDateDisplay(filter.from)} → ${formatDateDisplay(filter.to)}`;
+        } else if (filter.from) {
+            text = `From ${formatDateDisplay(filter.from)}`;
+        } else {
+            text = `Up to ${formatDateDisplay(filter.to)}`;
+        }
+        infoText.textContent = text;
+    } else {
+        infoDiv.style.display = 'none';
+    }
+}
+
+function updateHeaderFilterBadge(hasFilter) {
+    const btn = document.getElementById('btnDateFilter');
+    if (!btn) return;
+    if (hasFilter) {
+        btn.classList.add('has-filter');
+    } else {
+        btn.classList.remove('has-filter');
+    }
+}
+
+function formatDateForInput(date) {
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = String(date.getDate()).padStart(2, '0');
+    return `${year}-${month}-${day}`;
+}
+
+function formatDateDisplay(dateStr) {
+    if (!dateStr) return '';
+    const parts = dateStr.split('-');
+    if (parts.length !== 3) return dateStr;
+    const date = new Date(parts[0], parts[1] - 1, parts[2]);
+    return date.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+}
+</script>

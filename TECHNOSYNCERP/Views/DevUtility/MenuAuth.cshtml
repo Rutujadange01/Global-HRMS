@@ -1,0 +1,716 @@
+﻿@using System.Security.Claims
+@{
+    // Get user data from claims
+    var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+}
+
+<!-- Menu Authorization Section -->
+<section id="MasterSection">
+    <div class="container-fluid py-2 py-md-2">
+        <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+            <!-- Card Header with Shift Master Gradient -->
+            <div class="card-header bg-gradient-primary text-white py-2" style="background: linear-gradient(135deg, #f15e8c 0%, #fdac64 100%);">
+                <div class="d-flex align-items-center justify-content-between">
+                    <div class="d-flex align-items-center">
+                        <div class="icon-container bg-white bg-opacity-25 rounded-circle p-2 me-2">
+                            <i class="bi bi-shield-check fs-5"></i>
+                        </div>
+                        <div>
+                            <h2 class="h5 mb-0 fw-bold">Menu Authorization</h2>
+                            <p class="mb-0 opacity-85 small">Manage user menu permissions and access control</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-body p-2 p-md-3 mb-5">
+                <!-- User Selection and Actions -->
+                <div class="row g-2 mb-3">
+                    <div class="col-12 col-md-3">
+                        <label for="CompanySelect" class="form-label small fw-semibold mb-1">Select Company</label>
+                        <select class="form-select form-select-sm" id="CompanyID">
+                            <option value="">Select Company</option>
+                        </select>
+                    </div>
+                    <div class="col-12 col-md-3">
+                        <label for="userSelect" class="form-label small fw-semibold mb-1">Select User</label>
+                        <select class="form-select form-select-sm" id="userSelect">
+                            <option value="">Select User</option>
+                        </select>
+                    </div>
+
+                    <div class="col-12 col-md-6">
+                        <div class="d-flex flex-wrap justify-content-end gap-1 align-items-center h-100">
+                            <button type="button" class="btn btn-primary btn-sm px-3" id="btnSave">
+                                <i class="fas fa-save me-1"></i>Save
+                            </button>
+                            <button type="button" class="btn btn-outline-primary btn-sm px-3" id="btnReset">
+                                <i class="fas fa-redo me-1"></i>Reset
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Menu Container -->
+                <div class="row g-2 mb-4" id="menuContainer">
+                    <div class="col-12">
+                        <div class="alert alert-info text-center py-3 mb-0">
+                            <i class="bi bi-person-check me-2"></i>Please select a user to load menu permissions
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    /* ===== SHIFT MASTER COLOR SCHEME FOR MENU AUTH ===== */
+
+    #MasterSection .container-fluid {
+        height: 100%  !important;
+    }
+
+    #MasterSection .card {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow-lg);
+        transition: var(--transition-normal);
+       
+    }
+
+    #MasterSection .card:hover {
+        box-shadow: var(--shadow-lg), 0 12px 32px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Card Header - Sticky */
+    #MasterSection .card-header.bg-gradient-primary {
+        background: var(--gradient-primary) !important;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        box-shadow: 0 4px 12px rgba(253, 172, 100, 0.2);
+        transition: var(--transition-normal);
+        padding: 0.75rem 1rem !important;
+        position: sticky;
+        top: 0;
+        z-index: 10;
+    }
+
+    #MasterSection .card-header.bg-gradient-primary:hover {
+        background: var(--gradient-accent) !important;
+    }
+
+    /* Card Body - Scrollable with hidden scrollbar */
+    #MasterSection .card-body {
+        flex: 1;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        background: var(--background);
+        padding: 1rem 1rem 5rem 1rem;
+        max-height: calc(80vh - 60px);
+        scrollbar-width: none; /* Firefox - hides scrollbar */
+        -ms-overflow-style: none; /* IE/Edge - hides scrollbar */
+    }
+
+    /* Chrome/Safari/Opera - hides scrollbar */
+    #MasterSection .card-body::-webkit-scrollbar {
+        display: none;
+        width: 0;
+        background: transparent;
+    }
+
+    /* Keep scroll functionality but completely hide the scrollbar */
+    #MasterSection .card-body {
+        -webkit-overflow-scrolling: touch; /* Smooth scrolling on iOS */
+    }
+
+    #MasterSection .icon-container {
+        background: rgba(255, 255, 255, 0.2) !important;
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        transition: var(--transition-fast);
+    }
+
+    #MasterSection .icon-container:hover {
+        background: rgba(255, 255, 255, 0.3) !important;
+        transform: translateY(-1px);
+    }
+
+    /* Button Styles */
+    #MasterSection .btn-primary {
+        background: var(--primary) !important;
+        border: 1px solid var(--primary) !important;
+        color: white !important;
+        font-weight: 600;
+        padding: 0.375rem 1rem;
+        border-radius: 0.5rem;
+        transition: var(--transition-fast);
+        box-shadow: var(--shadow-sm);
+    }
+
+    #MasterSection .btn-primary:hover {
+        background: var(--hover) !important;
+        border-color: var(--hover) !important;
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-md);
+    }
+
+    #MasterSection .btn-outline-primary {
+        color: var(--primary) !important;
+        border: 2px solid var(--primary) !important;
+        background: transparent;
+        font-weight: 600;
+        padding: 0.375rem 1rem;
+        border-radius: 0.5rem;
+        transition: var(--transition-fast);
+    }
+
+    #MasterSection .btn-outline-primary:hover {
+        background: var(--primary) !important;
+        color: white !important;
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-sm);
+    }
+
+    /* Form Controls */
+    #MasterSection .form-control,
+    #MasterSection .form-select {
+        border: 2px solid var(--border);
+        border-radius: 0.5rem;
+        padding: 0.5rem 0.75rem;
+        font-size: 0.875rem;
+        transition: var(--transition-fast);
+        background: var(--card-bg);
+        color: var(--text-primary);
+    }
+
+    #MasterSection .form-control:focus,
+    #MasterSection .form-select:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(241, 94, 140, 0.2);
+        outline: none;
+        transform: translateY(-1px);
+    }
+
+    #MasterSection .form-label {
+        color: var(--text-primary);
+        font-weight: 600;
+        font-size: 0.875rem;
+        margin-bottom: 0.25rem !important;
+    }
+
+    #MasterSection .form-control-sm {
+        height: calc(1.8rem + 2px) !important;
+        padding: 0.25rem 0.5rem !important;
+        font-size: 0.8rem !important;
+        line-height: 1.3 !important;
+    }
+
+    #MasterSection .form-select-sm {
+        height: calc(1.8rem + 2px) !important;
+        padding: 0.25rem 0.5rem 0.25rem 0.5rem !important;
+        font-size: 0.8rem !important;
+        line-height: 1.3 !important;
+    }
+
+    /* Checkbox Styles */
+    #MasterSection .menu-checkbox {
+        width: 18px;
+        height: 18px;
+        cursor: pointer;
+        margin-right: 0.5rem;
+        accent-color: var(--primary);
+    }
+
+    #MasterSection .menu-checkbox:checked {
+        background-color: var(--primary);
+        border-color: var(--primary);
+    }
+
+    #MasterSection .menu-checkbox:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 0.2rem rgba(241, 94, 140, 0.25);
+    }
+
+    #MasterSection .checkbox-label {
+        cursor: pointer;
+        user-select: none;
+        font-weight: 500;
+        font-size: 0.875rem;
+        margin-bottom: 0;
+        color: var(--text-primary);
+    }
+
+    /* Menu Cards */
+    #MasterSection .card .card-header {
+        transition: var(--transition-normal);
+    }
+
+    #MasterSection .card .card-header:hover {
+        transform: translateY(-2px);
+        filter: brightness(1.05);
+    }
+
+    #MasterSection .card .card-body {
+        background: var(--card-bg);
+    }
+
+    #MasterSection .alert-info {
+        background-color: #e7f1ff;
+        border-color: #d0e3ff;
+        color: #0c5460;
+        font-size: 0.875rem;
+    }
+
+    #MasterSection #menuContainer {
+        flex: 1;
+        overflow-y: visible;
+    }
+
+    /* Responsive Styles */
+    @@media (max-width: 768px) {
+        #MasterSection .container-fluid {
+            height: auto !important;
+            padding: 0 !important;
+        }
+
+        #MasterSection .card {
+            height: auto !important;
+            min-height: auto !important;
+        }
+
+        #MasterSection .card-body {
+            max-height: calc(70vh - 60px);
+            overflow-y: auto;
+            padding: 0.75rem 0.75rem 4rem 0.75rem;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+
+        #MasterSection .card-body::-webkit-scrollbar {
+            display: none;
+        }
+
+        #MasterSection .card-header {
+            padding: 0.5rem !important;
+        }
+
+        #MasterSection .btn-sm {
+            padding: 0.2rem 0.5rem !important;
+            font-size: 0.75rem !important;
+        }
+
+        #MasterSection .form-control-sm,
+        #MasterSection .form-select-sm {
+            height: calc(1.7rem + 2px) !important;
+            font-size: 0.75rem !important;
+        }
+    }
+
+    @@media (max-width: 576px) {
+        #MasterSection .btn {
+            width: 100%;
+            margin-bottom: 0.25rem;
+        }
+
+        #MasterSection .card-body {
+            padding: 0.5rem 0.5rem 3rem 0.5rem;
+        }
+    }
+
+    @@media (min-width: 769px) {
+        #MasterSection {
+            margin-left: 1rem !important;
+        }
+    }
+</style>
+
+<script>
+    $(document).ready(function(){
+        let menuData = [];
+        let companiesData = [];
+        let currentUserId = '';
+        let employeesData = [];
+
+        // Load menu data
+        function loadMenu() {
+            currentUserId = $("#userSelect").val();
+            if(currentUserId) {
+                $.ajax({
+                    type: "GET",
+                    url: '@Url.Action("GETUSERSAUTH", "DevUtility")',
+                    data: {userId: currentUserId},
+                    contentType: "application/json; charset=utf-8",
+                    cache: true,
+                    success: function (data) {
+                        if(data.length) {
+                            menuData = data;
+                            renderMenu();
+                        } else {
+                            resetMenuUI();
+                        }
+                    },
+                    error: function (xhr) {
+                        const errorMessage = xhr.responseJSON?.error || 'Error loading menu';
+                        showToast('error', 'Error', errorMessage);
+                    }
+                });
+            } else {
+                resetMenuUI();
+            }
+        }
+
+        // Load companies
+        function loadCompanies() {
+            $.ajax({
+                type: "GET",
+                url: '@Url.Action("GETCOMPANYY", "Masters")',
+                contentType: "application/json; charset=utf-8",
+                success: function (data) {
+                    companiesData = data || [];
+                    populateCompanyDropdown();
+                },
+                error: function (xhr) {
+                    const errorMessage = xhr.responseJSON?.error || 'Error loading companies';
+                    showToast('error', 'Error', errorMessage);
+                }
+            });
+        }
+
+        // Populate company dropdown
+        function populateCompanyDropdown() {
+            const $select = $('#CompanyID');
+            $select.empty();
+            $select.append('<option value="">Select Company</option>');
+            companiesData.forEach(company => {
+                $select.append(`<option value="${company.CompanyID}">${company.CompanyName}</option>`);
+            });
+        }
+
+        // Load employees by company
+        function loadEmployees(companyId) {
+            if (!companyId) {
+                $('#userSelect').empty().append('<option value="">Select User</option>');
+                return;
+            }
+
+            $.ajax({
+                type: "GET",
+                url: '@Url.Action("GETUSERBYCOMPANYY", "Masters")',
+                data: { companyId: companyId },
+                contentType: "application/json; charset=utf-8",
+                success: function (data) {
+                    employeesData = data || [];
+                    const $select = $('#userSelect');
+                    $select.empty();
+                    $select.append('<option value="">Select User</option>');
+                    employeesData.forEach(emp => {
+                        const fullName = [emp.FullName || emp.FristName, emp.MiddleName, emp.LastName].filter(Boolean).join(' ');
+                        $select.append(`<option value="${emp.UserID}">${fullName}</option>`);
+                    });
+                    resetMenuUI();
+                    menuData = [];
+                    currentUserId = '';
+                },
+                error: function (xhr) {
+                    const errorMessage = xhr.responseJSON?.error || 'Error loading employees';
+                    showToast('error', 'Error', errorMessage);
+                }
+            });
+        }
+
+        // Generate color for menu headers
+        function stringToColor(str) {
+            let hash = 0;
+            for (let i = 0; i < str.length; i++) {
+                hash = str.charCodeAt(i) + ((hash << 5) - hash);
+            }
+            const hue = (hash % 60) + 340;
+            return `hsl(${hue}, 70%, 65%)`;
+        }
+
+        // Reset UI
+        function resetMenuUI() {
+            $('#menuContainer').html(`
+                <div class="col-12">
+                    <div class="alert alert-info text-center py-3 mb-0">
+                        <i class="bi bi-person-check me-2"></i>Please select a user to load menu permissions
+                    </div>
+                </div>
+            `);
+            menuData = [];
+        }
+
+        // Render menu
+        function renderMenu() {
+            const $container = $('#menuContainer');
+            $container.empty();
+
+            if (menuData.length > 0) {
+                const parentMenus = menuData.filter(menu => menu.ParentID === "0");
+                parentMenus.sort((a, b) => parseInt(a.MenuOrderID) - parseInt(b.MenuOrderID));
+
+                parentMenus.forEach(parentMenu => {
+                    const headerColor = stringToColor(parentMenu.MenuName);
+
+                    const $card = $(`
+                        <div class='col-12 col-md-6 col-lg-4'>
+                            <div class="card shadow-sm rounded h-100 border-0">
+                                <div class="card-header text-white py-2" style="background-color: ${headerColor}; border-radius: 0.5rem 0.5rem 0 0;">
+                                    <div class="d-flex align-items-center">
+                                        <div class="form-check me-2 mb-0">
+                                            <input type="checkbox" class="form-check-input menu-checkbox parent-checkbox"
+                                                   id="parent_${parentMenu.MenuID}"
+                                                   data-menuid="${parentMenu.MenuID}"
+                                                   ${parentMenu.Auth === 'Y' ? 'checked' : ''} />
+                                        </div>
+                                        <label for="parent_${parentMenu.MenuID}" class="form-check-label checkbox-label mb-0 flex-grow-1">
+                                            ${parentMenu.MenuName}
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="card-body p-2" id="childContainer_${parentMenu.MenuID}">
+                                    <div class="row g-2"></div>
+                                </div>
+                            </div>
+                        </div>
+                    `);
+
+                    $container.append($card);
+
+                    const childMenus = menuData.filter(menu => menu.ParentID === parentMenu.MenuID);
+                    childMenus.sort((a, b) => parseInt(a.MenuOrderID) - parseInt(b.MenuOrderID));
+
+                    const $childRow = $(`#childContainer_${parentMenu.MenuID} .row`);
+
+                    childMenus.forEach(childMenu => {
+                        $childRow.append(`
+                            <div class="col-12 col-sm-6">
+                                <div class="d-flex align-items-center mb-2">
+                                    <div class="form-check me-2 mb-0">
+                                        <input type="checkbox" class="form-check-input menu-checkbox child-checkbox"
+                                               id="child_${childMenu.MenuID}"
+                                               data-parentid="${parentMenu.MenuID}"
+                                               data-menuid="${childMenu.MenuID}"
+                                               ${childMenu.Auth === 'Y' ? 'checked' : ''} />
+                                    </div>
+                                    <label for="child_${childMenu.MenuID}" class="form-check-label checkbox-label mb-0">
+                                        ${childMenu.MenuName}
+                                    </label>
+                                </div>
+                            </div>
+                        `);
+                    });
+
+                    if (childMenus.length === 0) {
+                        $childRow.append('<div class="col-12 text-muted text-center py-2 small">No submenus available</div>');
+                    }
+                });
+
+                setupCheckboxHandlers();
+            } else {
+                resetMenuUI();
+            }
+        }
+
+        // Setup checkbox handlers
+        function setupCheckboxHandlers() {
+            $(document).off('change', '.child-checkbox').on('change', '.child-checkbox', function() {
+                const parentId = $(this).data('parentid');
+                const menuId = $(this).data('menuid');
+                const isChecked = $(this).is(':checked');
+
+                updateMenuAuth(menuId, isChecked);
+
+                const allChildren = $(`.child-checkbox[data-parentid="${parentId}"]`);
+                const checkedChildren = allChildren.filter(':checked');
+                const parentCheckbox = $(`#parent_${parentId}`);
+
+                if (isChecked) {
+                    parentCheckbox.prop('checked', true);
+                    updateMenuAuth(parentId, true);
+                } else {
+                    if (checkedChildren.length === 0) {
+                        parentCheckbox.prop('checked', false);
+                        updateMenuAuth(parentId, false);
+                    }
+                }
+            });
+
+            $(document).off('change', '.parent-checkbox').on('change', '.parent-checkbox', function() {
+                const parentId = $(this).data('menuid');
+                const isChecked = $(this).is(':checked');
+                const allChildren = $(`.child-checkbox[data-parentid="${parentId}"]`);
+
+                allChildren.prop('checked', isChecked);
+                updateMenuAuth(parentId, isChecked);
+                allChildren.each(function() {
+                    const menuId = $(this).data('menuid');
+                    updateMenuAuth(menuId, isChecked);
+                });
+            });
+        }
+
+        // Update menu auth
+        function updateMenuAuth(menuId, isChecked) {
+            const menu = menuData.find(m => m.MenuID === menuId);
+            if (menu) {
+                menu.Auth = isChecked ? 'Y' : 'N';
+            }
+        }
+
+        // Company change
+        $("#CompanyID").change(function() {
+            const companyId = $(this).val();
+            if(companyId) {
+                loadEmployees(companyId);
+            } else {
+                $('#userSelect').empty().append('<option value="">Select User</option>');
+                resetMenuUI();
+                menuData = [];
+                currentUserId = '';
+            }
+        });
+
+        // User change
+        $("#userSelect").change(function() {
+            menuData = [];
+            currentUserId = $(this).val();
+            if(currentUserId) {
+                loadMenu();
+            } else {
+                resetMenuUI();
+            }
+        });
+
+        // Save
+        $('#btnSave').click(function() {
+            if (!currentUserId) {
+                showToast('error', 'Error', 'Please select a user');
+                return;
+            }
+
+            const checkedMenus = [];
+            $('input[type="checkbox"]').each(function() {
+                const menuId = $(this).data('menuid');
+                if (menuId !== undefined && menuId !== null) {
+                    checkedMenus.push({
+                        MenuId: menuId.toString(),
+                        Auth: $(this).is(":checked") ? "Y" : "N",
+                        UserId: currentUserId,
+                    });
+                }
+            });
+
+            const $saveBtn = $(this);
+            const originalText = $saveBtn.html();
+            $saveBtn.prop('disabled', true).html('<i class="fas fa-spinner fa-spin me-1"></i>Saving...');
+
+            $.ajax({
+                type: "POST",
+                url: '@Url.Action("SAVEAUTH", "DevUtility")',
+                contentType: "application/json; charset=utf-8",
+                data: JSON.stringify({
+                    Data: checkedMenus,
+                    UserId: currentUserId
+                }),
+                success: function(response) {
+                    $saveBtn.prop('disabled', false).html(originalText);
+                    if(response.success){
+                        showToast('success', 'Success', response.message || 'Permissions saved successfully!');
+                    } else {
+                        showToast('error', 'Error', response.message || 'Failed to save permissions');
+                    }
+                },
+                error: function(xhr) {
+                    $saveBtn.prop('disabled', false).html(originalText);
+                    showToast('error', 'Error', xhr.responseJSON?.error || 'Error saving menu permissions');
+                }
+            });
+        });
+
+        // Reset
+        $('#btnReset').click(function() {
+            $('#CompanyID').val('').trigger('change');
+            $('#userSelect').empty().append('<option value="">Select User</option>');
+            currentUserId = '';
+            menuData = [];
+            resetMenuUI();
+            employeesData = [];
+            showToast('info', 'Reset', 'All selections and permissions have been reset.');
+        });
+
+        // Toast function
+        function showToast(type, title, message) {
+            if ($('#toastContainer').length === 0) {
+                $('body').append('<div id="toastContainer" style="position: fixed; top: 20px; right: 20px; z-index: 9999;"></div>');
+            }
+
+            const toastId = 'toast_' + Date.now();
+            let bgColor, iconClass;
+
+            switch(type) {
+                case 'success':
+                    bgColor = 'linear-gradient(135deg, #86efac 0%, #4ade80 100%)';
+                    iconClass = 'fa-check-circle';
+                    break;
+                case 'error':
+                    bgColor = 'linear-gradient(135deg, #fca5a5 0%, #f87171 100%)';
+                    iconClass = 'fa-exclamation-circle';
+                    break;
+                default:
+                    bgColor = 'linear-gradient(135deg, #f15e8c 0%, #fdac64 100%)';
+                    iconClass = 'fa-info-circle';
+            }
+
+            const toastHtml = `
+                <div id="${toastId}" class="toast-notification" style="background: ${bgColor}; color: white; padding: 12px 20px; margin-bottom: 10px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); display: flex; align-items: center; min-width: 300px; animation: slideIn 0.3s ease; cursor: pointer;">
+                    <i class="fas ${iconClass} me-2" style="font-size: 18px;"></i>
+                    <div style="flex: 1;">
+                        <strong style="font-size: 14px;">${title}</strong>
+                        <div style="font-size: 13px; margin-top: 2px;">${message}</div>
+                    </div>
+                    <i class="fas fa-times ms-2" style="cursor: pointer; opacity: 0.8; font-size: 12px;"></i>
+                </div>
+            `;
+
+            $('#toastContainer').append(toastHtml);
+
+            $(`#${toastId} .fa-times`).click(function() {
+                $(`#${toastId}`).fadeOut(300, function() { $(this).remove(); });
+            });
+
+            $(`#${toastId}`).click(function(e) {
+                if (!$(e.target).hasClass('fa-times')) {
+                    $(`#${toastId}`).fadeOut(300, function() { $(this).remove(); });
+                }
+            });
+
+            setTimeout(function() {
+                $(`#${toastId}`).fadeOut(300, function() { $(this).remove(); });
+            }, 5000);
+        }
+
+        // Add animation styles
+        if (!$('#toastStyles').length) {
+            $('head').append(`
+                <style id="toastStyles">
+                    @@keyframes slideIn {
+                        from { transform: translateX(100%); opacity: 0; }
+                        to { transform: translateX(0); opacity: 1; }
+                    }
+                    .toast-notification:hover {
+                        transform: translateY(-2px);
+                        transition: transform 0.2s ease;
+                    }
+                </style>
+            `);
+        }
+
+        // Initialize
+        loadCompanies();
+    });
+</script>

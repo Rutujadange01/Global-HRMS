@@ -1,0 +1,1085 @@
+﻿<!-- Shift Group Master Section -->
+<section id="MasterSection">
+    <div class="container-fluid py-2 py-md-2">
+        <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+            <!-- Header -->
+            <div class="card-header bg-gradient-primary text-white py-2">
+                <div class="row g-2 align-items-center">
+                    <div class="col-12">
+                        <div class="d-flex align-items-center">
+                            <div class="icon-container bg-white bg-opacity-25 rounded-circle p-2 me-2">
+                                <i class="bi bi-clock fs-5"></i>
+                            </div>
+                            <div class="d-flex flex-column">
+                                <h2 class="h5 mb-0 fw-bold text-truncate">Shift Group</h2>
+                             </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- List View (Default) -->
+            <div id="listView" class="card-body p-2 p-md-3">
+                <!-- Search Bar and Add Button -->
+                <div class="row g-2 mb-3 align-items-center">
+                    <div class="col-12 col-md-6">
+                        <div class="input-group input-group-sm">
+                            <span class="input-group-text bg-light border-end-0" >
+                                <i class="bi bi-search text-muted"></i>
+                            </span>
+                            <input type="text" id="Search" class="form-control form-control-sm border-start-0"
+                                   placeholder="Search by shift group name, shift, or status...">
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6 d-flex justify-content-md-end">
+                        <button id="btnAddNew" class="btn btn-orange btn-sm">
+                            <i class="bi bi-plus-circle me-1"></i> <span class="d-none d-sm-inline">Add</span>
+                            <span class="d-inline d-sm-none">Add New</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Shift Groups Grid -->
+                <div class="table-responsive" style="overflow-y: auto;">
+                    <table class="table table-hover table-sm align-middle mb-0" id="MainTable">
+                        <thead class="table-light sticky-top">
+                            <tr>
+                                <th class="text-center">SR NO</th>
+                                <th class="text-center">ACTIONS</th>
+                                <th>Shift Group Name</th>
+                                <th>Shift Name</th>
+                                <th>Short Name</th>
+                                <th class="text-center">Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="TableBody">
+                            <!-- Data will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- No Data Message -->
+                <div id="noDataMessage" class="text-center py-5 d-none">
+                    <i class="bi bi-clock text-muted" style="font-size: 3rem;"></i>
+                    <h5 class="text-muted mt-3">No shift groups found</h5>
+                    <p class="text-muted">Click "Add New" to create your first shift group</p>
+                </div>
+            </div>
+
+            <!-- Form View (Hidden by default) -->
+            <div id="formView" class="card-body p-2 p-md-3 d-none">
+                <form id="shiftGroupForm">
+
+                    <!-- ===== HIDDEN FIELDS ===== -->
+                    <input type="hidden" id="ShiftGroupID" name="ShiftGroupID" value="0">
+
+                    <!-- ===== VISIBLE FIELDS ===== -->
+                    <div class="row g-3 mb-3">
+
+                        
+
+                        <!-- Shift Dropdown -->
+                        <div class="col-12 col-md-4">
+                            <label class="form-label small fw-semibold mb-1">
+                                <span class="text-orange">*</span> Shift
+                            </label>
+                            <select id="ShiftID" name="ShiftID" class="form-select form-select-sm" required>
+                                <option value="">-- Select Shift --</option>
+                            </select>
+                        </div>
+
+
+                        <!-- Shift Group Name -->
+                        <div class="col-12 col-md-4">
+                            <label class="form-label small fw-semibold mb-1">
+                                <span class="text-orange">*</span> Shift Group Name
+                            </label>
+                            <input type="text"
+                                   class="form-control form-control-sm"
+                                   id="ShiftGroupName"
+                                   name="ShiftGroupName"
+                                   maxlength="100"
+                                   required>
+                        </div>
+
+                        <!-- Short Name -->
+                        <div class="col-12 col-md-4">
+                            <label class="form-label small fw-semibold mb-1">
+                                Short Name
+                            </label>
+                            <input type="text"
+                                   class="form-control form-control-sm"
+                                   id="ShortName"
+                                   name="ShortName"
+                                   maxlength="50">
+                        </div>
+
+                        <!-- Status -->
+                        <div class="col-12 col-md-4">
+                            <label class="form-label small fw-semibold mb-1">
+                                Status
+                            </label>
+                            <div class="form-check form-switch mt-1">
+                                <input class="form-check-input"
+                                       type="checkbox"
+                                       role="switch"
+                                       id="IsActive"
+                                       name="IsActive"
+                                       checked>
+                                <label class="form-check-label small ms-2" for="IsActive">
+                                    <span class="switch-label-off">Inactive</span>
+                                    <span class="switch-label-on">Active</span>
+                                </label>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- ===== ACTION BUTTONS ===== -->
+                    <div class="row g-2">
+                        <div class="col-12">
+                            <div class="d-flex justify-content-end gap-2 border-top pt-3">
+
+                                <button type="button"
+                                        id="btnCancel"
+                                        class="btn btn-outline-orange btn-sm px-3">
+                                    <i class="bi bi-x-circle me-1"></i> Cancel
+                                </button>
+
+                                <button type="button" id="btnReset" class="btn btn-secondary btn-sm px-3">
+                                    <i class="bi bi-arrow-counterclockwise me-1"></i> Reset
+                                </button>
+
+                                <button type="submit"
+                                        id="btnSave"
+                                        class="btn btn-orange btn-sm px-3">
+                                    <i class="bi bi-save me-1"></i> Save
+                                </button>
+
+                                
+
+                            </div>
+                        </div>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index:9999">
+    <div id="successToast"
+         class="toast align-items-center text-bg-success border-0 shadow-lg"
+         role="alert">
+        <div class="d-flex">
+            <div class="toast-body fw-semibold" id="successToastMsg">
+                ✅ Saved successfully
+            </div>
+            <button type="button"
+                    class="btn-close btn-close-white me-2 m-auto"
+                    data-bs-dismiss="toast"></button>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* ===== CSS VARIABLES ===== */
+    :root {
+        /* Color Theme */
+        --primary: #f15e8c;
+        --secondary: #fdac64;
+        --accent: #f15e8c;
+        --background: #FEFEFE;
+        --card-bg: #FFFFFF;
+        --text-primary: #3f4752;
+        --text-secondary: #6c757d;
+        --border: #e2e8f0;
+        --shadow: rgba(63, 71, 82, 0.08);
+        --hover: #f15e8c;
+        /* Gradients */
+        --gradient-primary: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+        --gradient-accent: linear-gradient(135deg, var(--accent) 0%, var(--secondary) 100%);
+        --gradient-light: linear-gradient(135deg, rgba(253, 172, 100, 0.1) 0%, rgba(252, 144, 110, 0.1) 100%);
+        /* Shadows */
+        --shadow-sm: 0 2px 8px var(--shadow);
+        --shadow-md: 0 4px 12px var(--shadow);
+        --shadow-lg: 0 8px 24px var(--shadow);
+        --shadow-inner: inset 0 2px 4px rgba(0, 0, 0, 0.06);
+        /* Transitions */
+        --transition-fast: all 0.2s ease;
+        --transition-normal: all 0.3s ease;
+        --transition-slow: all 0.4s ease;
+        /* Border Radius */
+        --radius-sm: 0.375rem;
+        --radius-md: 0.5rem;
+        --radius-lg: 0.75rem;
+        --radius-xl: 1rem;
+    }
+
+        #MasterSection .container-fluid {
+            height: 100%;
+        }
+
+        #MasterSection .card {
+             display: flex;
+            flex-direction: column;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-lg);
+            transition: var(--transition-normal);
+            height:auto; /* full height of container */
+            min-height: 480px; /* optional */
+        }
+
+
+
+
+    #listView {
+        display: flex;
+        flex-direction: column;
+        flex: 1 1 auto;
+        overflow: hidden; /* table handles scroll */
+    }
+
+
+        #listView .table-responsive {
+            flex: 1 1 auto;
+            overflow-y: auto;
+            max-height: calc(100vh - 250px); /* adjust 250px for header + search + padding */
+        }
+
+
+    /* Table header sticky */
+    #MainTable thead.sticky-top th {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        background: #f8fafc; /* or match your theme */
+    }
+
+    /* Mobile adjustments */
+    @@media (max-width: 768px) {
+        #listView .table-responsive
+
+    {
+        max-height: 300px; /* smaller height on mobile */
+    }
+
+    }
+       
+
+            #MasterSection .card:hover {
+                box-shadow: var(--shadow-lg), 0 12px 32px rgba(0, 0, 0, 0.1);
+            }
+
+        #MasterSection .card-body {
+            flex: 1 1 auto;
+            overflow: visible; /* no scroll here */
+            background: var(--background);
+            flex-direction: column;
+        }
+
+
+ 
+
+    /* ===== HEADER STYLES ===== */
+    .card-header.bg-gradient-primary {
+        background: var(--gradient-primary) !important;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        box-shadow: 0 4px 12px rgba(253, 172, 100, 0.2);
+        transition: var(--transition-normal);
+    }
+
+    .card-header:hover {
+        background: var(--gradient-accent) !important;
+    }
+
+    .icon-container {
+        background: rgba(255, 255, 255, 0.2) !important;
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        transition: var(--transition-fast);
+    }
+
+        .icon-container:hover {
+            background: rgba(255, 255, 255, 0.3) !important;
+            transform: translateY(-1px);
+        }
+
+    .btn-secondary {
+        background: #6c757d !important;
+        border: 1px solid #6c757d !important;
+        color: #fff !important;
+         border-radius: var(--radius-md);
+        transition: var(--transition-fast);
+    }
+
+        .btn-secondary:hover {
+            background: #5a6268 !important;
+            border-color: #5a6268 !important;
+            color: #fff !important;
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-sm);
+        }
+
+
+    /* ===== BUTTON STYLES ===== */
+    .btn-orange {
+        background: var(--primary) !important;
+        border: 1px solid var(--primary) !important;
+        color: var(--text-primary) !important;
+        font-weight: 600;
+        padding: 0.375rem 1rem;
+        border-radius: var(--radius-md);
+        transition: var(--transition-fast);
+        box-shadow: var(--shadow-sm);
+    }
+
+        .btn-orange:hover {
+            background: var(--hover) !important;
+            border-color: var(--hover) !important;
+            color: white !important;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+    .btn-outline-orange {
+        color: var(--primary) !important;
+        border: 2px solid var(--primary) !important;
+        background: transparent;
+        font-weight: 600;
+        padding: 0.375rem 1rem;
+        border-radius: var(--radius-md);
+        transition: var(--transition-fast);
+    }
+
+        .btn-outline-orange:hover {
+            background: var(--primary) !important;
+            color: var(--text-primary) !important;
+            border-color: var(--primary) !important;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-sm);
+        }
+
+    .btn-danger {
+        background: linear-gradient(135deg, #ff6b6b 0%, #ff5252 100%);
+        border: none;
+        color: white;
+        font-weight: 600;
+        padding: 0.375rem 1rem;
+        border-radius: var(--radius-md);
+        transition: var(--transition-fast);
+        box-shadow: var(--shadow-sm);
+    }
+
+        .btn-danger:hover {
+            background: linear-gradient(135deg, #ff5252 0%, #ff3838 100%);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+    /* ===== TABLE STYLES ===== */
+    .table {
+        color: var(--text-primary);
+        border-collapse: separate;
+        border-spacing: 0;
+    }
+
+        .table th {
+            background: linear-gradient(to bottom, #f8fafc, #f1f5f9) !important;
+            color: var(--text-primary);
+            font-weight: 700;
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border-bottom: 2px solid var(--border);
+            padding: 0.75rem 0.5rem !important;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            backdrop-filter: blur(10px);
+        }
+
+        .table td {
+            padding: 0.75rem 0.5rem !important;
+            border-bottom: 1px solid var(--border);
+            vertical-align: middle;
+            transition: var(--transition-fast);
+        }
+
+    .table-hover tbody tr {
+        transition: var(--transition-fast);
+    }
+
+        .table-hover tbody tr:hover {
+            background: var(--gradient-light) !important;
+            transform: translateX(2px);
+            box-shadow: inset 4px 0 0 var(--primary);
+        }
+
+    /* ===== FORM STYLES ===== */
+    .form-control, .form-select {
+        border: 2px solid var(--border);
+        border-radius: var(--radius-md);
+        padding: 0.5rem 0.75rem;
+        font-size: 0.875rem;
+        transition: var(--transition-fast);
+        background: var(--card-bg);
+        color: var(--text-primary);
+    }
+
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(253, 172, 100, 0.2);
+            outline: none;
+            transform: translateY(-1px);
+        }
+
+    .form-label {
+        color: var(--text-primary);
+        font-weight: 600;
+        font-size: 0.875rem;
+    }
+
+    /* ===== SWITCH STYLES ===== */
+    .form-switch .form-check-input {
+        height: 1.5rem;
+        width: 3rem;
+        background-color: var(--border);
+        border: 2px solid var(--border);
+        cursor: pointer;
+        transition: var(--transition-normal);
+    }
+
+        .form-switch .form-check-input:checked {
+            background-color: var(--primary);
+            border-color: var(--primary);
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='white'/%3e%3c/svg%3e");
+        }
+
+        .form-switch .form-check-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(253, 172, 100, 0.25);
+        }
+
+    .switch-label-off {
+        color: var(--text-secondary);
+        font-weight: 500;
+    }
+
+    .switch-label-on {
+        color: var(--primary);
+        font-weight: 600;
+        display: none;
+    }
+
+    .form-check-input:checked ~ .form-check-label .switch-label-off {
+        display: none;
+    }
+
+    .form-check-input:checked ~ .form-check-label .switch-label-on {
+        display: inline;
+    }
+
+    /* ===== CUSTOM SCROLLBAR ===== */
+    .table-responsive::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+    }
+
+    .table-responsive::-webkit-scrollbar-track {
+        background: var(--background);
+        border-radius: 10px;
+    }
+
+    .table-responsive::-webkit-scrollbar-thumb {
+        background: linear-gradient(to bottom, var(--primary), var(--secondary));
+        border-radius: 10px;
+        border: 2px solid var(--background);
+    }
+
+        .table-responsive::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(to bottom, var(--secondary), var(--accent));
+        }
+
+    /* ===== BADGE STYLES ===== */
+    .badge-active {
+        background: linear-gradient(135deg, #86efac, #4ade80) !important;
+        color: #000000 !important;
+        font-weight: 700 !important;
+        padding: 0.25rem 0.75rem;
+        border-radius: 2rem;
+        font-size: 0.75rem;
+        box-shadow: var(--shadow-sm);
+        border: 1px solid rgba(0, 0, 0, 0.1);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        min-width: 80px;
+        display: inline-block;
+        text-align: center;
+    }
+
+    .badge-inactive {
+        background: linear-gradient(135deg, #fca5a5, #f87171) !important;
+        color: #000000 !important;
+        font-weight: 700 !important;
+        padding: 0.25rem 0.75rem;
+        border-radius: 2rem;
+        font-size: 0.75rem;
+        box-shadow: var(--shadow-sm);
+        border: 1px solid rgba(0, 0, 0, 0.1);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        min-width: 80px;
+        display: inline-block;
+        text-align: center;
+    }
+
+    /* ===== REMARK STYLES ===== */
+    .remark-text {
+        max-width: 150px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        display: inline-block;
+    }
+
+        .remark-text:hover {
+            white-space: normal;
+            overflow: visible;
+            position: absolute;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            padding: 0.5rem;
+            border-radius: var(--radius-sm);
+            box-shadow: var(--shadow-md);
+            z-index: 100;
+            max-width: 300px;
+        }
+
+    /* ===== ACTION BUTTONS ===== */
+    .action-btn {
+        width: 32px;
+        height: 32px;
+        padding: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 3px;
+        border-radius: var(--radius-md);
+        border: 1px solid var(--border);
+        background: var(--background);
+        color: var(--text-secondary);
+        transition: var(--transition-fast);
+    }
+
+        .action-btn:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-sm);
+        }
+
+    /* ===== NO DATA MESSAGE ===== */
+    #noDataMessage i {
+        color: var(--border);
+        font-size: 4rem;
+        opacity: 0.7;
+    }
+
+    #noDataMessage h5 {
+        color: var(--text-secondary);
+        font-weight: 600;
+    }
+
+    #noDataMessage p {
+        color: var(--text-secondary);
+        font-size: 0.875rem;
+    }
+
+    /* ===== SEARCH INPUT ===== */
+    .input-group {
+        border-radius: var(--radius-md);
+        overflow: hidden;
+        box-shadow: var(--shadow-sm);
+        transition: var(--transition-fast);
+    }
+
+        .input-group:focus-within {
+            box-shadow: var(--shadow-md);
+            transform: translateY(-1px);
+        }
+
+    .input-group-text {
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        color: var(--text-secondary);
+        padding: 0.375rem 0.75rem;
+    }
+
+    /* ===== RESPONSIVE DESIGN ===== */
+    @@media (max-width: 768px) {
+
+            #MasterSection .card-body {
+                max-height: none;
+            }
+
+        .container-fluid {
+            padding-left: 5px !important;
+            padding-right: 5px !important;
+        }
+
+        .table-responsive {
+    overflow-y: auto;
+    max-height: 400px; /* adjust height as needed */
+}
+
+         
+
+        .table th,
+        .table td {
+            padding: 0.5rem 0.25rem !important;
+            font-size: 0.75rem;
+        }
+
+        .card-header {
+            padding: 0.75rem !important;
+        }
+
+            .card-header h2 {
+                font-size: 1rem !important;
+            }
+
+            .card-header p {
+                font-size: 0.75rem !important;
+            }
+
+        .badge-active,
+        .badge-inactive {
+            font-size: 0.7rem;
+            padding: 0.2rem 0.5rem;
+            min-width: 70px;
+        }
+    }
+
+    @@media (max-width: 576px) {
+        .table th:nth-child(6),
+        .table td:nth-child(6) {
+            display: none;
+        }
+
+        .table th:nth-child(1),
+        .table td:nth-child(1) {
+            width: 40px !important;
+            min-width: 40px !important;
+        }
+
+        .table th:nth-child(2),
+        .table td:nth-child(2) {
+            width: 80px !important;
+            min-width: 80px !important;
+        }
+
+        .d-flex.justify-content-end.gap-2 {
+            flex-direction: column !important;
+            gap: 0.5rem !important;
+        }
+
+            .d-flex.justify-content-end.gap-2 .btn {
+                width: 100%;
+            }
+
+        .badge-active,
+        .badge-inactive {
+            min-width: 60px;
+            font-size: 0.65rem;
+            padding: 0.15rem 0.4rem;
+        }
+    }
+
+    @@media (min-width: 577px) and (max-width: 768px) {
+        .table th, .table td {
+            padding: 0.5rem 0.375rem !important;
+            font-size: 0.8rem;
+        }
+
+        .action-btn {
+            width: 30px;
+            height: 30px;
+        }
+
+        .badge-active,
+        .badge-inactive {
+            font-size: 0.75rem;
+            padding: 0.2rem 0.5rem;
+        }
+    }
+
+    /* ===== FORM VALIDATION ===== */
+    .form-control.is-invalid,
+    .form-select.is-invalid {
+        border-color: #dc3545;
+        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' width='12' height='12' fill='none' stroke='%23dc3545'%3e%3ccircle cx='6' cy='6' r='4.5'/%3e%3cpath stroke-linejoin='round' d='M5.8 3.6h.4L6 6.5z'/%3e%3ccircle cx='6' cy='8.2' r='.6' fill='%23dc3545' stroke='none'/%3e%3c/svg%3e");
+        background-repeat: no-repeat;
+        background-position: right calc(0.375em + 0.125rem) center;
+        background-size: calc(0.75em + 0.25rem) calc(0.75em + 0.25rem);
+    }
+
+    .invalid-feedback {
+        color: #dc3545;
+        font-size: 0.75rem;
+        margin-top: 0.25rem;
+    }
+
+    /* ===== ANIMATIONS ===== */
+    @@keyframes highlightPulse {
+        0% {
+            background-color: rgba(253, 172, 100, 0.1);
+        }
+
+        50% {
+            background-color: rgba(253, 172, 100, 0.2);
+        }
+
+        100% {
+            background-color: rgba(253, 172, 100, 0.1);
+        }
+    }
+
+    .search-match-row {
+        background-color: rgba(253, 172, 100, 0.1);
+        border-left: 4px solid var(--primary) !important;
+        animation: highlightPulse 1.5s ease-in-out;
+    }
+
+    .highlight {
+        background-color: rgba(253, 172, 100, 0.3);
+        color: var(--text-primary);
+        font-weight: 700;
+        border-radius: 2px;
+        padding: 0 2px;
+    }
+
+    /* ===== LOADING ANIMATION ===== */
+    .btn-loading {
+        position: relative;
+        color: transparent !important;
+    }
+
+        .btn-loading::after {
+            content: '';
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            top: 50%;
+            left: 50%;
+            margin-left: -8px;
+            margin-top: -8px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s linear infinite;
+        }
+
+    @@keyframes spin {
+        to {
+            transform: rotate(360deg);
+        }
+    }
+
+    /* ===== SMOOTH TRANSITIONS ===== */
+    .table-responsive,
+    .btn,
+    .form-control,
+    .form-select,
+    .action-btn,
+    .table-hover tbody tr {
+        transition: var(--transition-fast);
+    }
+
+    /* ===== ENHANCED VISIBILITY FOR STATUS BADGES ===== */
+    .badge-active:hover {
+        background: linear-gradient(135deg, #a7f3d0, #6ee7b7) !important;
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(72, 222, 128, 0.3);
+    }
+
+    .badge-inactive:hover {
+        background: linear-gradient(135deg, #fecaca, #fca5a5) !important;
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(248, 113, 113, 0.3);
+    }
+
+    /* ===== FINAL TABLE SPACING FIX ===== */
+    #MainTable {
+        table-layout: fixed;
+    }
+
+        #MainTable th,
+        #MainTable td {
+            vertical-align: middle !important;
+            padding: 10px 12px !important;
+            white-space: nowrap;
+        }
+
+            #MainTable td:nth-child(3),
+            #MainTable td:nth-child(4),
+            #MainTable td:nth-child(5) {
+                white-space: normal;
+                word-break: break-word;
+            }
+
+        /* Row height same */
+        #MainTable tbody tr {
+            height: 50px;
+        }
+
+        /* Actions perfectly center */
+        #MainTable td:nth-child(2) {
+            text-align: center;
+        }
+
+        /* Status badge column center */
+        #MainTable td:nth-child(6) {
+            text-align: center;
+        }
+</style>
+
+
+<script>
+    $(document).ready(function () {
+
+        // Load shift data on page load
+        loadShiftFromMaster();
+
+        // Load shift group table data
+        loadShiftGroupList();
+
+        // ADD NEW CLICK
+        $('#btnAddNew').on('click', function () {
+            resetShiftGroupForm();
+            $('#listView').addClass('d-none');
+            $('#formView').removeClass('d-none');
+            $('#btnDelete').addClass('d-none');
+        });
+
+        // CANCEL CLICK
+        $('#btnCancel').on('click', function () {
+            $('#formView').addClass('d-none');
+            $('#listView').removeClass('d-none');
+        });
+
+    });
+
+    // RESET FORM
+    function resetShiftGroupForm() {
+        $('#ShiftGroupID').val(0);
+        $('#ShiftGroupName').val('');
+        $('#ShiftID').val('');
+        $('#ShortName').val('');
+        $('#IsActive').prop('checked', true);
+    }
+
+    /* ================= SHIFT ================= */
+    function loadShiftFromMaster() {
+        $.get('@Url.Action("GETSHIFT", "Masters")', function (res) {
+            bindShiftDropdown(res || []);
+        });
+    }
+
+    function bindShiftDropdown(data) {
+        let ddl = $("#ShiftID"); // Match with HTML select id
+        ddl.empty().append(`<option value="">-- Select Shift --</option>`);
+
+        $.each(data, function (i, v) {
+            // Only show active shifts
+            if (v.IsActive == 1) {
+                ddl.append(`<option value="${v.ShiftID}">${v.ShiftName}</option>`);
+            }
+        });
+    }
+
+    /* ================= SHIFT GROUP LIST ================= */
+    function loadShiftGroupList() {
+        $.get('@Url.Action("GetShiftGroupList", "Masters")', function(data) {
+            renderShiftGroupTable(data || []);
+        }).fail(function(err){
+            console.error("Error loading shift group list:", err);
+        });
+    }
+
+    function renderShiftGroupTable(data) {
+        let tbody = $("#TableBody");
+        tbody.empty();
+
+        if (!data || data.length === 0) {
+            $('#noDataMessage').removeClass('d-none');
+            $('#MainTable').hide();
+            return;
+        }
+
+        $('#noDataMessage').addClass('d-none');
+        $('#MainTable').show();
+
+        $.each(data, function(i, group){
+            let isActiveBadge = group.IsActive == 1
+                ? '<span class="badge-active">Active</span>'
+                : '<span class="badge-inactive">Inactive</span>';
+
+            let row = `<tr data-id="${group.ShiftGroupID}">
+                <td class="text-center">0</td> <!-- temporary, update later -->
+                <td class="text-center">
+                    <button class="action-btn btn-edit" title="Edit">
+                        <i class="bi bi-pencil"></i>
+                    </button>
+                    <button class="action-btn btn-delete" title="Delete">
+                        <i class="bi bi-trash"></i>
+                    </button>
+                </td>
+                <td>${group.ShiftGroupName || ''}</td>
+                <td>${group.ShiftName || ''}</td>
+                <td>${group.ShortName || ''}</td>
+                <td class="text-center">${isActiveBadge}</td>
+            </tr>`;
+
+            tbody.prepend(row);
+        });
+
+        // Update srNo after all rows prepended
+        $("#TableBody tr").each(function(index){
+            $(this).find('td:eq(0)').text(index + 1);
+        });
+
+        bindShiftGroupTableActions();
+    }
+
+    function bindShiftGroupTableActions() {
+        $(".btn-edit").off("click").on("click", function() {
+            let tr = $(this).closest("tr");
+            let id = tr.data("id");
+            editShiftGroup(id);
+        });
+
+        $(".btn-delete").off("click").on("click", function() {
+            let tr = $(this).closest("tr");
+            let id = tr.data("id");
+            deleteShiftGroup(id);
+        });
+    }
+
+        // RESET BUTTON CLICK
+    $('#btnReset').on('click', function() {
+        resetShiftGroupForm();
+    });
+
+        function deleteShiftGroup(id) {
+        Swal.fire({
+            title: 'Delete Shift Group?',
+            text: "This action cannot be undone!",
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonText: 'Delete',
+            cancelButtonText: 'Cancel',
+            confirmButtonColor: '#f15e8c',
+            cancelButtonColor: '#6c757d'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                $.ajax({
+                    url: '@Url.Action("DeleteShiftGroup", "Masters")',
+                    type: 'POST',
+                    data: { id: id },
+                    success: function(res){
+                        if(res.success){
+                            loadShiftGroupList();
+                            Swal.fire('Deleted!', 'Shift Group has been deleted.', 'success');
+                        } else {
+                            Swal.fire('Error', res.message || 'Error deleting shift group', 'error');
+                        }
+                    },
+                    error: function(err){
+                        Swal.fire('Error', 'Server error: ' + err.responseText, 'error');
+                    }
+                });
+            }
+        });
+    }
+
+          
+    /* ================= SAVE SHIFT GROUP ================= */
+    $('#shiftGroupForm').on('submit', function (e) {
+        e.preventDefault();
+
+            let payload = {
+        ShiftGroupID: $('#ShiftGroupID').val() || "0",
+        ShiftID: $('#ShiftID').val() || "",
+        ShiftGroupName: $('#ShiftGroupName').val().trim(),
+        ShortName: $('#ShortName').val().trim(),
+        IsActive: $('#IsActive').is(':checked') ? "1" : "0",
+        CreatedByUId: "1",
+        CreatedByUName: "Admin",
+        UpdatedByUId: "1",
+        UpdatedByUName: "Admin"
+    };
+
+
+        // Basic validation
+        if (!payload.ShiftGroupName || !payload.ShiftID) {
+            alert("Shift Group Name and Shift are required.");
+            return;
+        }
+
+                   $.ajax({
+                url: '@Url.Action("SaveShiftGroup", "Masters")',
+                type: 'POST',
+                contentType: 'application/json',
+                data: JSON.stringify(payload),
+                        success: function (res) {
+                if (res.success) {
+                     loadShiftGroupList();
+                    $('#formView').addClass('d-none');
+                    $('#listView').removeClass('d-none');
+                } else {
+                    alert(res.message || "Error saving shift group");
+                }
+            },
+            error: function (err) {
+                alert("Server error: " + err.responseText);
+            }
+        });
+    });
+
+    // Toast helper
+    function showToast(msg) {
+        $('#successToastMsg').text(msg);
+        var toastEl = new bootstrap.Toast(document.getElementById('successToast'));
+        toastEl.show();
+    }
+
+        function editShiftGroup(id) {
+        // Find the row in the table or fetch from server if needed
+        $.get('@Url.Action("GetShiftGroupList", "Masters")', function(data){
+            let group = data.find(x => x.ShiftGroupID == id);
+            if (!group) return alert("Shift Group not found!");
+
+            // Prefill form
+            $('#ShiftGroupID').val(group.ShiftGroupID);
+            $('#ShiftGroupName').val(group.ShiftGroupName);
+            $('#ShiftID').val(group.ShiftID);
+            $('#ShortName').val(group.ShortName);
+            $('#IsActive').prop('checked', group.IsActive == 1);
+
+            // Show form, hide list
+            $('#listView').addClass('d-none');
+            $('#formView').removeClass('d-none');
+            $('#btnDelete').removeClass('d-none'); // optional delete button on form
+        });
+    }
+     
+
+</script>
+
+
+ 

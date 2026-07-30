@@ -1,0 +1,1046 @@
+@{
+    Layout = null;
+}
+
+<html>
+<head>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        /* ========== ABOUT US - HRMS THEME ========== */
+
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #f15e8c;
+            --accent-color: #fdac64;
+            --bg-light: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #2d3748;
+            --text-muted: #718096;
+            --gradient-primary: linear-gradient(135deg, #2c3e50 0%, #1a252f 100%);
+            --gradient-accent: linear-gradient(135deg, #f15e8c 0%, #fdac64 100%);
+            --gradient-accent-light: linear-gradient(135deg, rgba(241, 94, 140, 0.08) 0%, rgba(253, 172, 100, 0.04) 100%);
+            --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.02);
+            --shadow-md: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+            --shadow-lg: 0 20px 40px -15px rgba(0, 0, 0, 0.08);
+            --shadow-hover: 0 25px 40px -12px rgba(241, 94, 140, 0.15);
+            --radius-lg: 24px;
+            --radius-md: 16px;
+            --transition-base: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg-light);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .about-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ========== HERO SECTION ========== */
+        .about-hero {
+            background: var(--gradient-primary);
+            padding: 5rem 0 4rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 4px solid var(--secondary-color);
+        }
+
+        .about-hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(241, 94, 140, 0.08) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .about-hero::after {
+            content: '';
+            position: absolute;
+            bottom: -40%;
+            left: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(253, 172, 100, 0.05) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .about-hero h1 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: #ffffff;
+            margin-bottom: 1.2rem;
+            position: relative;
+            z-index: 1;
+            line-height: 1.2;
+        }
+
+        .about-hero h1 .highlight {
+            background: var(--gradient-accent);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .about-hero p {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.85);
+            max-width: 650px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+            line-height: 1.8;
+        }
+
+        /* ========== MISSION & VISION ========== */
+        .mission-vision {
+            padding: 4rem 0;
+            background: var(--bg-light);
+        }
+
+        .mv-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .mv-card {
+            background: var(--card-bg);
+            padding: 2.5rem 2rem;
+            border-radius: var(--radius-lg);
+            text-align: center;
+            box-shadow: var(--shadow-md);
+            border: 1px solid #eef2f6;
+            transition: var(--transition-base);
+        }
+
+        .mv-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-hover);
+            border-color: rgba(241, 94, 140, 0.15);
+        }
+
+        .mv-icon {
+            width: 72px;
+            height: 72px;
+            background: var(--gradient-accent-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.2rem;
+            font-size: 2rem;
+            color: var(--secondary-color);
+            transition: var(--transition-base);
+        }
+
+        .mv-card:hover .mv-icon {
+            background: var(--gradient-accent);
+            color: #ffffff;
+            transform: scale(1.05) rotate(-6deg);
+        }
+
+        .mv-card h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 0.8rem;
+        }
+
+        .mv-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        /* ========== STORY SECTION ========== */
+        .story-section {
+            padding: 4rem 0;
+            background: var(--card-bg);
+        }
+
+        .story-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .story-content h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .story-content h2::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--gradient-accent);
+            margin-top: 0.5rem;
+            border-radius: 4px;
+        }
+
+        .story-content p {
+            color: var(--text-muted);
+            font-size: 1rem;
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+        .story-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 1rem;
+            background: var(--bg-light);
+            border-radius: var(--radius-md);
+            border: 1px solid #eef2f6;
+            transition: var(--transition-base);
+        }
+
+        .stat-item:hover {
+            transform: translateY(-3px);
+            border-color: rgba(241, 94, 140, 0.15);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--secondary-color);
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            font-weight: 600;
+            margin-top: 0.2rem;
+        }
+
+        .story-image {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            background: var(--gradient-accent-light);
+            border-radius: var(--radius-lg);
+            border: 2px dashed rgba(241, 94, 140, 0.15);
+            min-height: 300px;
+        }
+
+        .story-image i {
+            font-size: 5rem;
+            color: var(--secondary-color);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @@keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .story-image p {
+            font-weight: 600;
+            color: var(--primary-color);
+            font-size: 1.1rem;
+            margin-top: 1rem;
+        }
+
+        /* ========== VALUES SECTION ========== */
+        .values-section {
+            padding: 4rem 0;
+            background: var(--bg-light);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-header h2::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--gradient-accent);
+            margin: 0.5rem auto 0;
+            border-radius: 4px;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+        }
+
+        .value-card {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: var(--radius-md);
+            text-align: center;
+            border: 1px solid #eef2f6;
+            transition: var(--transition-base);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .value-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-hover);
+            border-color: rgba(241, 94, 140, 0.15);
+        }
+
+        .value-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--gradient-accent-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 1.5rem;
+            color: var(--secondary-color);
+            transition: var(--transition-base);
+        }
+
+        .value-card:hover .value-icon {
+            background: var(--gradient-accent);
+            color: #ffffff;
+            transform: scale(1.05) rotate(-6deg);
+        }
+
+        .value-card h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .value-card p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        /* ========== MILESTONES ========== */
+        .milestones-section {
+            padding: 4rem 0;
+            background: var(--card-bg);
+        }
+
+        .timeline {
+            position: relative;
+            padding: 2rem 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: var(--gradient-accent);
+            transform: translateX(-50%);
+            border-radius: 4px;
+        }
+
+        .timeline-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .timeline-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .timeline-item:nth-child(odd) {
+            flex-direction: row;
+        }
+
+        .timeline-item:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .timeline-year {
+            flex: 0 0 100px;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--secondary-color);
+            text-align: center;
+        }
+
+        .timeline-content {
+            flex: 1;
+            background: var(--bg-light);
+            padding: 1.5rem 2rem;
+            border-radius: var(--radius-md);
+            border: 1px solid #eef2f6;
+            transition: var(--transition-base);
+            margin: 0 2rem;
+            position: relative;
+        }
+
+        .timeline-content::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 12px;
+            height: 12px;
+            background: var(--secondary-color);
+            border-radius: 50%;
+            transform: translateY(-50%);
+            border: 2px solid var(--card_bg);
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content::before {
+            left: -18px;
+        }
+
+        .timeline-item:nth-child(even) .timeline-content::before {
+            right: -18px;
+        }
+
+        .timeline-content:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-sm);
+            border-color: rgba(241, 94, 140, 0.15);
+        }
+
+        .timeline-content h4 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 0.3rem;
+        }
+
+        .timeline-content p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin: 0;
+        }
+
+        /* ========== TEAM SECTION ========== */
+        .team-section {
+            padding: 4rem 0;
+            background: var(--bg-light);
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+        }
+
+        .team-card {
+            background: var(--card-bg);
+            padding: 2rem 1.5rem;
+            border-radius: var(--radius-md);
+            text-align: center;
+            border: 1px solid #eef2f6;
+            transition: var(--transition-base);
+            box-shadow: var(--shadow-sm);
+            cursor: pointer;
+        }
+
+        .team-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-hover);
+            border-color: rgba(241, 94, 140, 0.15);
+        }
+
+        .team-avatar {
+            width: 80px;
+            height: 80px;
+            background: var(--gradient-accent-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 2.5rem;
+            color: var(--secondary-color);
+            transition: var(--transition-base);
+        }
+
+        .team-card:hover .team-avatar {
+            background: var(--gradient-accent);
+            color: #ffffff;
+            transform: scale(1.05);
+        }
+
+        .team-card h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 0.2rem;
+        }
+
+        .team-title {
+            font-size: 0.85rem;
+            color: var(--secondary-color);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .team-bio {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        /* ========== CTA SECTION ========== */
+        .cta-about {
+            background: var(--gradient-primary);
+            padding: 4rem 2rem;
+            border-radius: var(--radius-lg);
+            text-align: center;
+            margin: 2rem 0 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-about::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(241, 94, 140, 0.08) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .cta-about::after {
+            content: '';
+            position: absolute;
+            bottom: -40%;
+            left: -10%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(253, 172, 100, 0.05) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .cta-about h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #ffffff;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-about p {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.85);
+            max-width: 550px;
+            margin: 0 auto 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn-cta {
+            background: var(--gradient-accent);
+            color: #ffffff;
+            border: none;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition-base);
+            box-shadow: 0 10px 30px rgba(241, 94, 140, 0.3);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn-cta:hover {
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 15px 40px rgba(241, 94, 140, 0.4);
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @@media (max-width: 1024px) {
+            .values-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .team-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .story-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .about-hero h1 {
+                font-size: 2.8rem;
+            }
+        }
+
+        @@media (max-width: 992px) {
+            .mv-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .mv-card:last-child {
+                grid-column: span 2;
+            }
+
+            .story-wrapper {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .story-image {
+                min-height: 200px;
+                order: -1;
+            }
+
+            .timeline::before {
+                left: 30px;
+            }
+
+            .timeline-item {
+                flex-direction: column !important;
+                align-items: flex-start;
+                padding-left: 60px;
+            }
+
+            .timeline-year {
+                flex: none;
+                font-size: 1.2rem;
+                margin-bottom: 0.5rem;
+            }
+
+            .timeline-content {
+                margin: 0;
+                width: 100%;
+            }
+
+            .timeline-content::before {
+                left: -28px !important;
+                right: auto !important;
+            }
+        }
+
+        @@media (max-width: 768px) {
+            .about-hero {
+                padding: 3rem 0;
+            }
+
+            .about-hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .about-hero p {
+                font-size: 1rem;
+            }
+
+            .mv-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .mv-card:last-child {
+                grid-column: span 1;
+            }
+
+            .values-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .team-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .story-stats {
+                grid-template-columns: 1fr 1fr;
+                gap: 1rem;
+            }
+
+            .stat-number {
+                font-size: 1.5rem;
+            }
+
+            .section-header h2 {
+                font-size: 2rem;
+            }
+
+            .cta-about h2 {
+                font-size: 2rem;
+            }
+
+            .cta-about {
+                padding: 3rem 1.5rem;
+                margin: 1rem 0 3rem;
+            }
+
+            .btn-cta {
+                padding: 0.8rem 1.8rem;
+                font-size: 0.9rem;
+            }
+        }
+
+        @@media (max-width: 480px) {
+            .about-container {
+                padding: 0 16px;
+            }
+
+            .about-hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .story-stats {
+                grid-template-columns: 1fr 1fr;
+                gap: 0.75rem;
+            }
+
+            .stat-item {
+                padding: 0.75rem;
+            }
+
+            .stat-number {
+                font-size: 1.3rem;
+            }
+
+            .stat-label {
+                font-size: 0.7rem;
+            }
+
+            .mv-card {
+                padding: 1.5rem;
+            }
+
+            .value-card {
+                padding: 1.5rem;
+            }
+
+            .timeline-content {
+                padding: 1rem 1.25rem;
+            }
+
+            .timeline-content h4 {
+                font-size: 1rem;
+            }
+
+            .timeline-content p {
+                font-size: 0.85rem;
+            }
+
+            .team-card {
+                padding: 1.5rem;
+            }
+
+            .cta-about h2 {
+                font-size: 1.6rem;
+            }
+
+            .cta-about p {
+                font-size: 0.95rem;
+            }
+
+            .btn-cta {
+                padding: 0.7rem 1.5rem;
+                font-size: 0.85rem;
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <partial name="_header" model="Model" />
+
+    <main>
+        <!-- Hero Section -->
+        <section class="about-hero">
+            <div class="about-container">
+                <h1>Empowering businesses with <span class="highlight">intelligent HRMS</span></h1>
+                <p>We're on a mission to transform how companies operate — making enterprise software accessible, intuitive, and powerful for everyone.</p>
+            </div>
+        </section>
+
+        <!-- Mission & Vision -->
+        <section class="mission-vision">
+            <div class="about-container">
+                <div class="mv-grid">
+                    <div class="mv-card">
+                        <div class="mv-icon"><i class="fas fa-bullseye"></i></div>
+                        <h3>Our Mission</h3>
+                        <p>To democratize access to enterprise-grade HRMS solutions, enabling businesses of all sizes to streamline workforce operations, make data-driven decisions, and scale with confidence.</p>
+                    </div>
+                    <div class="mv-card">
+                        <div class="mv-icon"><i class="fas fa-eye"></i></div>
+                        <h3>Our Vision</h3>
+                        <p>A world where technology eliminates operational friction, allowing entrepreneurs and leaders to focus on what truly matters — growing their impact.</p>
+                    </div>
+                    <div class="mv-card">
+                        <div class="mv-icon"><i class="fas fa-heart"></i></div>
+                        <h3>Our Promise</h3>
+                        <p>Transparent pricing, continuous innovation, and unwavering customer support. We succeed only when our customers thrive.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Our Story -->
+        <section class="story-section">
+            <div class="about-container">
+                <div class="story-wrapper">
+                    <div class="story-content">
+                        <h2>Our Story</h2>
+                        <p>TechnoHRMS was founded in 2018 by a team of seasoned software engineers and HR consultants who experienced firsthand the frustrations of legacy HR systems — bloated, expensive, and difficult to use.</p>
+                        <p>We set out to build a modern, cloud-native HRMS platform that combines enterprise-grade functionality with consumer-grade user experience. Today, thousands of businesses across manufacturing, retail, logistics, and services rely on TechnoHRMS to manage their workforce operations.</p>
+                        <p>What started as a vision to simplify human resource management has grown into a global platform trusted by industry leaders and fast-growing startups alike.</p>
+                        <div class="story-stats" style="display:flex; gap:1.5rem; flex-wrap:nowrap; align-items:center;">
+                            <div class="stat-item" style="text-align:center; white-space:nowrap;">
+                                <div class="stat-number" style="font-size:0.85rem; font-weight:700; color:#e91e63;">6+</div>
+                                <div class="stat-label" style="font-size:0.55rem; color:#64748b; font-weight:500;">Years of Excellence</div>
+                            </div>
+                            <div class="stat-item" style="text-align:center; white-space:nowrap;">
+                                <div class="stat-number" style="font-size:0.85rem; font-weight:700; color:#e91e63;">5,000+</div>
+                                <div class="stat-label" style="font-size:0.55rem; color:#64748b; font-weight:500;">Businesses Served</div>
+                            </div>
+                            <div class="stat-item" style="text-align:center; white-space:nowrap;">
+                                <div class="stat-number" style="font-size:0.85rem; font-weight:700; color:#e91e63;">50+</div>
+                                <div class="stat-label" style="font-size:0.55rem; color:#64748b; font-weight:500;">Countries</div>
+                            </div>
+                            <div class="stat-item" style="text-align:center; white-space:nowrap;">
+                                <div class="stat-number" style="font-size:0.85rem; font-weight:700; color:#e91e63;">99.9%</div>
+                                <div class="stat-label" style="font-size:0.55rem; color:#64748b; font-weight:500;">Uptime SLA</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="story-image">
+                        <i class="fas fa-chart-line"></i>
+                        <p>Global impact, local touch</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Our Values -->
+        <section class="values-section">
+            <div class="about-container">
+                <div class="section-header">
+                    <h2>Our Core Values</h2>
+                </div>
+                <div class="values-grid">
+                    <div class="value-card">
+                        <div class="value-icon"><i class="fas fa-lightbulb"></i></div>
+                        <h3>Innovation First</h3>
+                        <p>We constantly push boundaries, embracing AI and emerging technologies to deliver cutting-edge HR solutions.</p>
+                    </div>
+                    <div class="value-card">
+                        <div class="value-icon"><i class="fas fa-users"></i></div>
+                        <h3>Customer Obsession</h3>
+                        <p>Our customers are at the heart of every decision. We listen, adapt, and evolve based on real feedback.</p>
+                    </div>
+                    <div class="value-card">
+                        <div class="value-icon"><i class="fas fa-shield-alt"></i></div>
+                        <h3>Trust & Security</h3>
+                        <p>We protect your workforce data like it's our own. Enterprise-grade security is non-negotiable.</p>
+                    </div>
+                    <div class="value-card">
+                        <div class="value-icon"><i class="fas fa-handshake"></i></div>
+                        <h3>Integrity</h3>
+                        <p>Transparency in pricing, honesty in communication, and doing the right thing — always.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Milestones Timeline -->
+        <section class="milestones-section">
+            <div class="about-container">
+                <div class="section-header">
+                    <h2>Our Journey</h2>
+                </div>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-year">2018</div>
+                        <div class="timeline-content">
+                            <h4>Company Founded</h4>
+                            <p>TechnoHRMS was born in a small office with a big dream to revolutionize HR management software.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">2019</div>
+                        <div class="timeline-content">
+                            <h4>First Platform Release</h4>
+                            <p>Launched our core HRMS modules with Employee, Attendance, and Payroll management.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">2020</div>
+                        <div class="timeline-content">
+                            <h4>1,000 Customers</h4>
+                            <p>Reached the milestone of 1,000 active businesses using TechnoHRMS daily.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">2021</div>
+                        <div class="timeline-content">
+                            <h4>Series A Funding</h4>
+                            <p>Secured $15M in Series A to accelerate product development and global expansion.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">2023</div>
+                        <div class="timeline-content">
+                            <h4>AI-Powered Analytics</h4>
+                            <p>Launched AI-driven workforce insights and predictive analytics across all modules.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">2025</div>
+                        <div class="timeline-content">
+                            <h4>Global Leader</h4>
+                            <p>Serving 5,000+ businesses across 50+ countries with a 99.9% uptime guarantee.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Leadership Team -->
+        <section class="team-section">
+            <div class="about-container">
+                <div class="section-header">
+                    <h2>Meet Our Leadership</h2>
+                </div>
+                <div class="team-grid">
+                    <div class="team-card">
+                        <div class="team-avatar"><i class="fas fa-user-circle"></i></div>
+                        <h3>Sarah Johnson</h3>
+                        <div class="team-title">CEO & Co-Founder</div>
+                        <div class="team-bio">Former VP of Product at Oracle with 15+ years of enterprise software experience.</div>
+                    </div>
+                    <div class="team-card">
+                        <div class="team-avatar"><i class="fas fa-user-circle"></i></div>
+                        <h3>Michael Chen</h3>
+                        <div class="team-title">CTO & Co-Founder</div>
+                        <div class="team-bio">Cloud architect and AI specialist, previously leading engineering at Salesforce.</div>
+                    </div>
+                    <div class="team-card">
+                        <div class="team-avatar"><i class="fas fa-user-circle"></i></div>
+                        <h3>Priya Sharma</h3>
+                        <div class="team-title">Head of Product</div>
+                        <div class="team-bio">Product strategist passionate about creating intuitive HR software experiences.</div>
+                    </div>
+                    <div class="team-card">
+                        <div class="team-avatar"><i class="fas fa-user-circle"></i></div>
+                        <h3>David Rodriguez</h3>
+                        <div class="team-title">Customer Success</div>
+                        <div class="team-bio">Dedicated to ensuring every customer achieves their HR goals with TechnoHRMS.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to Action -->
+        <div class="about-container">
+            <div class="cta-about">
+                <h2>Ready to transform your workforce?</h2>
+                <p>Join thousands of companies that trust TechnoHRMS to streamline HR operations and drive employee engagement.</p>
+                <button class="btn-cta" onclick="window.location.href='@Url.Action("Register", "Home")'">
+                    Start Your Journey <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <partial name="_footer" model="Model" />
+
+    <script>
+        function startJourney() {
+            alert("🚀 Welcome to TechnoHRMS!\n\nOur team will reach out shortly to schedule a personalized demo and discuss how we can help your business succeed.");
+        }
+
+        // Team card click interaction
+        document.querySelectorAll('.team-card').forEach(card => {
+            card.addEventListener('click', () => {
+                const name = card.querySelector('h3')?.innerText || 'team member';
+                alert(`📧 Contact ${name} directly at hello@technohrms.com`);
+            });
+        });
+
+        // Animate stats on scroll
+        const observerOptions = {
+            threshold: 0.2,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const numbers = entry.target.querySelectorAll('.stat-number');
+                    numbers.forEach(num => {
+                        const text = num.innerText;
+                        const numValue = parseFloat(text.replace(/[^0-9.]/g, ''));
+                        if (!isNaN(numValue) && numValue > 0) {
+                            let current = 0;
+                            const increment = numValue / 40;
+                            const timer = setInterval(() => {
+                                current += increment;
+                                if (current >= numValue) {
+                                    num.innerText = text;
+                                    clearInterval(timer);
+                                } else {
+                                    num.innerText = Math.floor(current) + '+';
+                                }
+                            }, 25);
+                        }
+                    });
+                    statsObserver.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.story-stats').forEach(el => statsObserver.observe(el));
+    </script>
+</body>
+</html>

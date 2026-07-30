@@ -1,0 +1,1115 @@
+﻿<section id="MasterSection" class="mt-1">
+    <div class="container-fluid py-2">
+        <div class="card border-0 shadow-lg rounded-4 d-flex flex-column">
+            <!-- HEADER -->
+            <div class="card-header bg-gradient-primary text-white py-2 flex-shrink-0">
+                <div class="row g-2 align-items-center">
+                    <div class="col-12">
+                        <div class="d-flex align-items-center">
+                            <div class="icon-container bg-white bg-opacity-25 rounded-circle p-2 me-2">
+                                <i class="bi bi-file-earmark-text fs-5"></i>
+                            </div>
+                            <div class="d-flex flex-column">
+                                <h2 class="h5 mb-0 fw-bold">Payroll Reports</h2>
+                                <span id="reportTypeLabel" class="small text-white-50">Non-Compliance (NC)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card Body -->
+            <div class="card-body p-2 p-md-3 flex-grow-1" style="overflow: visible; display: flex; flex-direction: column;">
+                <!-- Report Filters - Fixed at top -->
+                <div class="row g-3 mb-4 flex-shrink-0">
+                    <div class="col-12 col-md-3">
+                        <label class="form-label small fw-semibold">Company</label>
+                        <select id="reportCompany" class="form-select form-select-sm">
+                        </select>
+                    </div>
+                    <div class="col-12 col-md-2">
+                        <label class="form-label small fw-semibold">Payroll Type</label>
+                        <select id="reportPayrollType" class="form-select form-select-sm">
+                            <option value="C">Compliance (C)</option>
+                            <option value="NC" selected>Non-Compliance (NC)</option>
+                        </select>
+                    </div>
+                    <div class="col-12 col-md-2">
+                        <label class="form-label small fw-semibold">Month</label>
+                        <select id="reportMonth" class="form-select form-select-sm">
+                            <option value="0">All</option>
+                            @for (int m = 1; m <= 12; m++)
+                            {
+                                <option value="@m">@System.Globalization.CultureInfo.CurrentCulture.DateTimeFormat.GetMonthName(m)</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="col-12 col-md-2">
+                        <label class="form-label small fw-semibold">Year</label>
+                        <select id="reportYear" class="form-select form-select-sm">
+                            @for (int y = DateTime.Now.Year - 2; y <= DateTime.Now.Year + 1; y++)
+                            {
+                                <option value="@y">@y</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="col-12 col-md-2 d-flex align-items-end">
+                        <button id="btnGenerateReport" class="btn btn-orange btn-sm w-100">
+                            <i class="bi bi-file-earmark-text me-1"></i> Generate
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Report Results - Scrollable Area -->
+                <div id="reportResults" class="flex-grow-1" style="overflow-y: visible; overflow-x: hidden; min-height: 0;">
+                    <!-- Summary Cards -->
+                    <div id="summaryCards" class="row g-3 mb-4">
+                        <div class="col-md-3">
+                            <div class="card border-0 shadow-sm bg-light">
+                                <div class="card-body text-center">
+                                    <h6 class="text-muted">Total Employees</h6>
+                                    <h3 class="fw-bold" id="totalEmp">0</h3>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card border-0 shadow-sm bg-light">
+                                <div class="card-body text-center">
+                                    <h6 class="text-muted">Total Monthly Pay</h6>
+                                    <h3 class="fw-bold" id="totalGross">₹0</h3>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card border-0 shadow-sm bg-light">
+                                <div class="card-body text-center">
+                                    <h6 class="text-muted">Total Late Penalty</h6>
+                                    <h3 class="fw-bold" id="totalDeductions">₹0</h3>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card border-0 shadow-sm bg-light">
+                                <div class="card-body text-center">
+                                    <h6 class="text-muted">Net Payable</h6>
+                                    <h3 class="fw-bold" id="totalNet">₹0</h3>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Detailed Table -->
+                    <div id="listView" class="card border-0 shadow-sm mb-2">
+                        <div class="card-header bg-light d-flex justify-content-between align-items-center flex-wrap gap-2">
+                            <h6 class="mb-0" id="tableTitle">NC Payroll Report</h6>
+                        </div>
+                        <div class="card-body p-0">
+                            <div style="overflow-x: auto; overflow-y: auto; height: 400px;">
+                                <table class="table table-hover table-sm mb-0" id="MainTable" style="min-width: 1000px; width: 100%;">
+                                    <thead style="position: sticky; top: 0; z-index: 10; background: white;" id="reportTableHeader">
+                                    </thead>
+                                    <tbody id="TableBody"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Charts Row -->
+                    <div class="row g-3 mb-4" id="chartsContainer">
+                        <div class="col-md-6">
+                            <div class="card border-0 shadow-sm h-100">
+                                <div class="card-header bg-light">
+                                    <h6 class="mb-0">Salary Distribution</h6>
+                                </div>
+                                <div class="card-body" style="height: 350px; position: relative;">
+                                    <canvas id="salaryChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card border-0 shadow-sm h-100">
+                                <div class="card-header bg-light">
+                                    <h6 class="mb-0">Hours Worked Analysis</h6>
+                                </div>
+                                <div class="card-body" style="height: 350px; position: relative;">
+                                    <canvas id="hoursChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Employee Details Modal -->
+    <div class="modal fade" id="employeeDetailsModal" tabindex="-1" aria-labelledby="employeeDetailsModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header bg-gradient-primary text-white">
+                    <h5 class="modal-title" id="employeeDetailsModalLabel">
+                        <i class="bi bi-person-badge me-2"></i> Employee NC Payroll Details
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body" id="employeeDetailsContent">
+                    <div class="text-center py-4">
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="visually-hidden">Loading...</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+        <div id="reportToast" class="toast align-items-center border-0 shadow-lg" role="alert">
+            <div class="d-flex">
+                <div class="toast-body fw-semibold" id="reportToastMsg"></div>
+                <button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast"></button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .bg-gradient-primary {
+        background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%) !important;
+    }
+
+    .btn-orange {
+        background: var(--primary) !important;
+        border: 1px solid var(--primary) !important;
+        color: white !important;
+    }
+
+    .btn-outline-orange {
+        color: var(--primary) !important;
+        border: 1px solid var(--primary) !important;
+    }
+
+        .btn-outline-orange:hover {
+            background: var(--primary) !important;
+            color: white !important;
+        }
+
+    #MainTable thead th {
+        background: linear-gradient(to bottom, #f8fafc, #f1f5f9) !important;
+        color: #3f4752;
+        font-weight: 700;
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: normal;
+        white-space: nowrap;
+        border-bottom: 2px solid #dee2e6;
+        text-align: left;
+        padding-left: 0.75rem !important;
+    }
+
+    #MainTable tbody tr {
+        cursor: pointer;
+        transition: background-color 0.2s;
+    }
+
+        #MainTable tbody tr:hover {
+            background-color: rgba(241, 94, 140, 0.1) !important;
+        }
+
+    #MainTable td {
+        white-space: nowrap;
+        vertical-align: middle;
+        text-align: left;
+        padding-left: 0.75rem !important;
+    }
+
+    #reportResults::-webkit-scrollbar,
+    div[style*="overflow"]::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+    }
+
+    #reportResults::-webkit-scrollbar-track,
+    div[style*="overflow"]::-webkit-scrollbar-track {
+        background: #f1f1f1;
+        border-radius: 4px;
+    }
+
+    #reportResults::-webkit-scrollbar-thumb,
+    div[style*="overflow"]::-webkit-scrollbar-thumb {
+        background: var(--primary);
+        border-radius: 4px;
+    }
+
+    @@media (max-width: 768px) {
+        #MasterSection {
+            width: 100% !important;
+            position: relative !important;
+        }
+
+        .card-body {
+            padding: 1rem !important;
+        }
+    }
+
+    .badge.bg-success {
+        background-color: #28a745 !important;
+    }
+
+    .badge.bg-warning {
+        background-color: #ffc107 !important;
+        color: #000;
+    }
+
+    @@keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    #reportResults {
+        animation: fadeIn 0.3s ease-in-out;
+    }
+
+    .card.border-0.shadow-sm {
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+        .card.border-0.shadow-sm:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15) !important;
+        }
+
+    .details-card {
+        background: #f8f9fa;
+        border-radius: 10px;
+        padding: 15px;
+        margin-bottom: 15px;
+    }
+
+    .details-label {
+        font-weight: 600;
+        color: var(--primary);
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        margin-bottom: 5px;
+    }
+    #MasterSection .card-body {
+        max-height: calc(100vh - 160px); /* tune to your header height */
+        overflow-y: auto;
+        overflow-x: hidden;
+    }
+</style>
+
+<script>
+    let salaryChart, hoursChart;
+    let currentPayrollData = [];
+    let currentPayrollType = 'NC';
+    let isInitialLoad = true;
+    let isLoading = false;
+
+    $(document).ready(function () {
+        // Set default month to previous month 
+        setDefaultMonthAndYear();
+
+        // Load companies first
+        loadCompanies(function() {
+            // After companies are loaded, generate report once
+            if (!isInitialLoad) {
+                generateReport();
+            }
+        });
+
+        // Bind events
+        $('#btnGenerateReport').on('click', function() {
+            if (!isLoading) {
+                generateReport();
+            }
+        });
+
+        $('#reportPayrollType').on('change', function () {
+            currentPayrollType = $('#reportPayrollType').val();
+            const labelText = currentPayrollType === 'NC' ? 'Non-Compliance (NC)' : 'Compliance (C)';
+            $('#reportTypeLabel').text(labelText);
+            $('#tableTitle').text(currentPayrollType === 'NC' ? 'NC Payroll Report' : 'Compliance Payroll Report');
+        });
+        // Set initial load flag to false after 1 second
+        setTimeout(function() {
+            isInitialLoad = false;
+        }, 1000);
+    });
+
+    // Function to set default month and year to previous month
+    function setDefaultMonthAndYear() {
+        const today = new Date();
+        let prevMonth = today.getMonth(); // getMonth() returns 0-11
+        let prevMonthYear = today.getFullYear();
+
+        // If current month is January (0), previous month is December of previous year
+        if (prevMonth === 0) {
+            prevMonth = 12; // December
+            prevMonthYear = prevMonthYear - 1;
+        }
+
+        // Set month dropdown to previous month (converting from 0-based to 1-based)
+        $('#reportMonth').val(prevMonth);
+
+        // Set year dropdown to the correct year
+        $('#reportYear').val(prevMonthYear);
+
+        console.log('Default month set to:', prevMonth, 'Year:', prevMonthYear);
+    }
+
+    function loadCompanies(callback) {
+        $.ajax({
+            url: '@Url.Action("GETCOMPANY", "Masters")',
+            type: 'GET',
+            success: function (response) {
+                const select = $('#reportCompany');
+                select.empty();
+                select.append('<option value="0">All Companies</option>');
+                if (response && response.length > 0) {
+                    response.forEach(company => {
+                        select.append(`<option value="${company.CompanyID}">${company.CompanyName}</option>`);
+                    });
+                    // Select first company by default (skip the "All Companies" option)
+                    if (response.length > 0) {
+                        select.prop('selectedIndex', 1);
+                    }
+                }
+                // Call callback after companies are loaded
+                if (callback) callback();
+            },
+            error: function () {
+                showToast('Error loading companies', 'error');
+                if (callback) callback();
+            }
+        });
+    }
+
+    function generateReport() {
+        // Prevent multiple simultaneous requests
+        if (isLoading) {
+            console.log('Report generation already in progress');
+            return;
+        }
+
+        const companyId = $('#reportCompany').val();
+        const payrollType = $('#reportPayrollType').val();
+        const month = $('#reportMonth').val();
+        const year = $('#reportYear').val();
+
+        // Check if company is loaded
+        if (!$('#reportCompany option').length > 1) {
+            console.log('Companies not loaded yet, waiting...');
+            return;
+        }
+
+        if (!companyId || companyId === '') {
+            showToast('Please select a company', 'error');
+            return;
+        }
+
+        if (!payrollType || payrollType === '') {
+            showToast('Please select a payroll type', 'error');
+            return;
+        }
+
+        if (!month || month == 0 || month === '') {
+            showToast('Please select a month', 'error');
+            return;
+        }
+
+        if (!year || year === '') {
+            showToast('Please select a year', 'error');
+            return;
+        }
+
+        // Set loading state
+        isLoading = true;
+        showLoading();
+
+        let url;
+        if (payrollType === 'NC') {
+            url = '@Url.Action("GetReportNC", "Payroll")';
+        } else {
+            url = '@Url.Action("GetPayrollData", "Payroll")';
+        }
+
+        $.ajax({
+            url: url,
+            type: 'GET',
+            data: {
+                month: parseInt(month),
+                companyId: parseInt(companyId),
+                year: parseInt(year),
+                payrollType: payrollType
+            },
+            success: function (response) {
+                if (response.success) {
+                    if (payrollType === 'NC') {
+                        processNCData(response);
+                    } else {
+                        processComplianceData(response);
+                    }
+                    showToast('Report generated successfully', 'success');
+                } else {
+                    showToast(response.message || 'Error generating report', 'error');
+                    // Clear data on error
+                    clearData();
+                }
+                hideLoading();
+                isLoading = false;
+            },
+            error: function (xhr, status, error) {
+                console.error('Error generating report:', error);
+                hideLoading();
+                showToast('Error generating report: ' + error, 'error');
+                isLoading = false;
+                clearData();
+            }
+        });
+    }
+
+    function clearData() {
+        $('#totalEmp').text('0');
+        $('#totalGross').text('₹0');
+        $('#totalDeductions').text('₹0');
+        $('#totalNet').text('₹0');
+        $('#TableBody').html('<tr><td colspan="10" class="text-center py-4">No data available</td></tr>');
+        $('#reportTableHeader').empty();
+    }
+
+    function processNCData(response) {
+        const data = response.data || [];
+        currentPayrollData = data;
+
+        // Calculate totals
+        let totalEmployees = data.length;
+        let totalMonthlyPay = 0;
+        let totalLatePenalty = 0;
+        let totalNetPayable = 0;
+
+        data.forEach(emp => {
+            totalMonthlyPay += parseFloat(emp.MonthlyPayAmt) || 0;
+            totalLatePenalty += parseFloat(emp.LateMPenalty) || 0;
+            totalNetPayable += parseFloat(emp.NetPayable) || 0;
+        });
+
+        // Update summary cards
+        $('#totalEmp').text(totalEmployees);
+        $('#totalGross').text('₹' + formatNumber(totalMonthlyPay));
+        $('#totalDeductions').text('₹' + formatNumber(totalLatePenalty));
+        $('#totalNet').text('₹' + formatNumber(totalNetPayable));
+
+        // Update table for NC data
+        updateNCTable(data);
+
+        // Update charts for NC data
+        updateNCCharts(data);
+    }
+
+    function updateNCTable(data) {
+        const thead = $('#reportTableHeader');
+        const tbody = $('#TableBody');
+
+        thead.empty();
+        tbody.empty();
+
+        thead.html(`
+            <th>Employee Name</th>
+            <th>Month</th>
+            <th>Monthly Pay (₹)</th>
+            <th>Per Day (₹)</th>
+            <th>Per Hour (₹)</th>
+            <th>Total Hours</th>
+            <th>Late Marks</th>
+            <th>Late Penalty (₹)</th>
+            <th>Net Payable (₹)</th>
+            <th>Status</th>
+        `);
+
+        if (data && data.length > 0) {
+            data.forEach((emp, index) => {
+                const monthlyPay = parseFloat(emp.MonthlyPayAmt) || 0;
+                const perDay = parseFloat(emp.PerDaySalary) || 0;
+                const perHour = parseFloat(emp.PerHourSalary) || 0;
+                const totalHours = emp.TotalHrs || '0.00';
+                const lateMarks = emp.LateMark || '0';
+                const latePenalty = parseFloat(emp.LateMPenalty) || 0;
+                const netPayable = parseFloat(emp.NetPayable) || 0;
+                const status = emp.Status === 'P' ? 'Processed' : 'Pending';
+                const statusClass = emp.Status === 'P' ? 'bg-success' : 'bg-warning';
+
+                tbody.append(`
+                <tr onclick="showNCDetails(${index})">
+                    <td class="fw-bold">${escapeHtml(emp.Username || 'N/A')}</td>
+                    <td>${emp.Months || 'N/A'}</td>
+                    <td>₹${formatNumber(monthlyPay)}</td>
+                    <td>₹${formatNumber(perDay)}</td>
+                    <td>₹${formatNumber(perHour)}</td>
+                    <td>${totalHours}</td>
+                    <td>${lateMarks}</td>
+                    <td class="text-danger">₹${formatNumber(latePenalty)}</td>
+                    <td class="fw-bold text-primary">₹${formatNumber(netPayable)}</td>
+                    <td><span class="badge ${statusClass}">${status}</span></td>
+                </tr>
+            `);
+            });
+        } else {
+            tbody.append('<tr><td colspan="10" class="text-center py-4">No data available for the selected criteria</td></tr>');
+        }
+    }
+
+    function updateNCCharts(data) {
+        // Destroy existing charts
+        if (salaryChart) {
+            salaryChart.destroy();
+            salaryChart = null;
+        }
+        if (hoursChart) {
+            hoursChart.destroy();
+            hoursChart = null;
+        }
+
+        if (!data || data.length === 0) {
+            return;
+        }
+
+        // Salary Distribution Chart
+        const topEmployees = data.slice(0, 10);
+        const salaryCtx = document.getElementById('salaryChart').getContext('2d');
+
+        salaryChart = new Chart(salaryCtx, {
+            type: 'bar',
+            data: {
+                labels: topEmployees.map(e => e.Username || 'N/A'),
+                datasets: [{
+                    label: 'Net Payable (₹)',
+                    data: topEmployees.map(e => parseFloat(e.NetPayable) || 0),
+                    backgroundColor: '#f15e8c',
+                    borderRadius: 5
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'top' },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return '₹' + formatNumber(context.raw);
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            callback: function(value) {
+                                return '₹' + value.toLocaleString();
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        // Hours Worked Chart
+        const hoursCtx = document.getElementById('hoursChart').getContext('2d');
+
+        hoursChart = new Chart(hoursCtx, {
+            type: 'pie',
+            data: {
+                labels: data.map(e => e.Username || 'N/A'),
+                datasets: [{
+                    data: data.map(e => parseFloat(e.TotalHrs) || 0),
+                    backgroundColor: ['#f15e8c', '#fdac64', '#36a2eb', '#ff6384', '#4bc0c0', '#9966ff', '#ff9f40', '#ffcd56', '#c9cbcf', '#4dc9f6']
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'bottom', labels: { font: { size: 10 } } },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                const label = context.label || '';
+                                const value = context.raw || 0;
+                                return `${label}: ${value.toFixed(2)} hours`;
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    }
+
+    function processComplianceData(response) {
+        const headerData = response.header || [];
+        const detailData = response.details || [];
+
+        currentPayrollData = detailData;
+
+        let totalEmployees = 0;
+        let totalGross = 0;
+        let totalDeductions = 0;
+        let totalNet = 0;
+
+        if (headerData && headerData.length > 0) {
+            totalEmployees = headerData[0].TotalEmployees || 0;
+            totalGross = headerData[0].TotalGrossPay || 0;
+            totalDeductions = headerData[0].TotalDeductions || 0;
+            totalNet = headerData[0].TotalNetPay || 0;
+        } else {
+            detailData.forEach(item => {
+                totalGross += parseFloat(item.GrossEarnings) || 0;
+                totalDeductions += parseFloat(item.TotalDeductions) || 0;
+                totalNet += parseFloat(item.NetPay) || 0;
+            });
+            totalEmployees = detailData.length;
+        }
+
+        $('#totalEmp').text(totalEmployees);
+        $('#totalGross').text('₹' + formatNumber(totalGross));
+        $('#totalDeductions').text('₹' + formatNumber(totalDeductions));
+        $('#totalNet').text('₹' + formatNumber(totalNet));
+
+        updateComplianceTable(detailData);
+        updateComplianceCharts(detailData);
+    }
+
+    function updateComplianceTable(data) {
+        const thead = $('#reportTableHeader');
+        const tbody = $('#TableBody');
+
+        thead.empty();
+        tbody.empty();
+
+        thead.html(`
+            <th>Employee Code</th>
+            <th>Employee Name</th>
+            <th>Department</th>
+            <th>Designation</th>
+            <th>Gross Pay (₹)</th>
+            <th>Deductions (₹)</th>
+            <th>Net Pay (₹)</th>
+            <th>Status</th>
+        `);
+
+        if (data && data.length > 0) {
+            data.forEach((emp, index) => {
+                const grossPay = parseFloat(emp.GrossEarnings) || 0;
+                const deductions = parseFloat(emp.TotalDeductions) || 0;
+                const netPay = parseFloat(emp.NetPay) || 0;
+                const isVerified = emp.IsVerified ? 'Verified' : 'Pending';
+
+                tbody.append(`
+    <tr onclick="showComplianceDetails(${index})">
+        <td class="fw-bold">${escapeHtml(emp.EmployeeCode || 'N/A')}</td>
+        <td>${escapeHtml(emp.EmployeeName || 'N/A')}</td>
+        <td>${escapeHtml(emp.DepartmentName || 'N/A')}</td>
+        <td>${escapeHtml(emp.Designation || 'N/A')}</td>
+        <td>₹${formatNumber(grossPay)}</td>
+        <td>₹${formatNumber(deductions)}</td>
+        <td class="fw-bold text-primary">₹${formatNumber(netPay)}</td>
+        <td><span class="badge ${isVerified === 'Verified' ? 'bg-success' : 'bg-warning'}">${isVerified}</span></td>
+    </tr>
+`);
+            });
+        } else {
+            tbody.append('<tr><td colspan="8" class="text-center py-4">No data available for the selected criteria</td></tr>');
+        }
+    }
+
+    function updateComplianceCharts(data) {
+        if (salaryChart) {
+            salaryChart.destroy();
+            salaryChart = null;
+        }
+        if (hoursChart) {
+            hoursChart.destroy();
+            hoursChart = null;
+        }
+
+        if (!data || data.length === 0) {
+            return;
+        }
+
+        const companyMap = new Map();
+        data.forEach(emp => {
+            const companyId = emp.CompanyID || 1;
+            if (!companyMap.has(companyId)) {
+                companyMap.set(companyId, { count: 0, netPay: 0 });
+            }
+            const comp = companyMap.get(companyId);
+            comp.count++;
+            comp.netPay += parseFloat(emp.NetPay) || 0;
+        });
+
+        const companyLabels = Array.from(companyMap.keys()).map(id => `Company ${id}`);
+        const companyNetPay = Array.from(companyMap.values()).map(v => v.netPay);
+
+        const salaryCtx = document.getElementById('salaryChart').getContext('2d');
+        salaryChart = new Chart(salaryCtx, {
+            type: 'pie',
+            data: {
+                labels: companyLabels,
+                datasets: [{
+                    data: companyNetPay,
+                    backgroundColor: ['#f15e8c', '#fdac64', '#36a2eb', '#ff6384', '#4bc0c0']
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { position: 'bottom' } }
+            }
+        });
+
+        const hoursCtx = document.getElementById('hoursChart').getContext('2d');
+        hoursChart = new Chart(hoursCtx, {
+            type: 'bar',
+            data: {
+                labels: data.slice(0, 10).map(e => e.EmployeeName || 'N/A'),
+                datasets: [{
+                    label: 'Net Pay (₹)',
+                    data: data.slice(0, 10).map(e => parseFloat(e.NetPay) || 0),
+                    backgroundColor: '#fdac64',
+                    borderRadius: 5
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: { y: { beginAtZero: true } }
+            }
+        });
+    }
+
+    function showNCDetails(index) {
+        const emp = currentPayrollData[index];
+        if (!emp) return;
+
+        const modalContent = `
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="details-card">
+                        <div class="details-label">Employee Information</div>
+                        <hr class="my-2">
+                        <div class="mb-2"><strong>Name:</strong> ${escapeHtml(emp.Username || 'N/A')}</div>
+                        <div class="mb-2"><strong>Month:</strong> ${emp.Months || 'N/A'}</div>
+                        <div class="mb-2"><strong>Status:</strong> <span class="badge ${emp.Status === 'P' ? 'bg-success' : 'bg-warning'}">${emp.Status === 'P' ? 'Processed' : 'Pending'}</span></div>
+                        <div class="mb-2"><strong>Created Date:</strong> ${emp.CreatedDate ? UniversalDate.formatDateTime(emp.CreatedDate) : 'N/A'}</div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="details-card">
+                        <div class="details-label">Salary Details</div>
+                        <hr class="my-2">
+                        <div class="mb-2"><strong>Monthly Pay:</strong> ₹${formatNumber(emp.MonthlyPayAmt)}</div>
+                        <div class="mb-2"><strong>Per Day Salary:</strong> ₹${formatNumber(emp.PerDaySalary)}</div>
+                        <div class="mb-2"><strong>Per Hour Salary:</strong> ₹${formatNumber(emp.PerHourSalary)}</div>
+                        <div class="mb-2"><strong>Total Hours Worked:</strong> ${emp.TotalHrs} hours</div>
+                    </div>
+                </div>
+                <div class="col-md-12">
+                    <div class="details-card">
+                        <div class="details-label">Attendance & Penalty</div>
+                        <hr class="my-2">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-2"><strong>Late Marks:</strong> ${emp.LateMark || '0'}</div>
+                                <div class="mb-2"><strong>Late Penalty:</strong> ₹${formatNumber(emp.LateMPenalty)}</div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-2"><strong>Net Payable:</strong> <span class="text-primary fw-bold">₹${formatNumber(emp.NetPayable)}</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-12">
+                    <div class="details-card">
+                        <div class="details-label">Remarks</div>
+                        <hr class="my-2">
+                        <div class="mb-2 small text-muted">${escapeHtml(emp.Remark || 'No remarks')}</div>
+                    </div>
+                </div>
+            </div>
+        `;
+
+        $('#employeeDetailsContent').html(modalContent);
+        $('#employeeDetailsModalLabel').text(`NC Payroll Details - ${emp.Username}`);
+        $('#employeeDetailsModal').modal('show');
+    }
+
+        function showComplianceDetails(index) {
+        const emp = currentPayrollData[index];
+        if (!emp) return;
+
+        console.log('Employee data:', emp); // For debugging
+
+        // Calculate totals for verification
+        const totalEarnings = parseFloat(emp.GrossEarnings) || 0;
+        const totalDeductions = parseFloat(emp.TotalDeductions) || 0;
+        const netPay = parseFloat(emp.NetPay) || 0;
+
+        const modalContent = `
+            <div class="row">
+                <!-- Row 1: Employee Info (Left) & Attendance (Right) -->
+                <div class="col-md-6">
+                    <!-- Employee Information -->
+                    <div class="details-card">
+                        <div class="details-label">Employee Information</div>
+                        <hr class="my-2">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-2"><strong>Code:</strong> ${escapeHtml(emp.EmployeeCode || 'N/A')}</div>
+                                <div class="mb-2"><strong>Name:</strong> ${escapeHtml(emp.EmployeeName || 'N/A')}</div>
+                                <div class="mb-2"><strong>Department:</strong> ${escapeHtml(emp.DepartmentName || 'N/A')}</div>
+                                <div class="mb-2"><strong>Designation:</strong> ${escapeHtml(emp.Designation || 'N/A')}</div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-2"><strong>DOJ:</strong> ${emp.DOJ ? new Date(emp.DOJ).toLocaleDateString() : 'N/A'}</div>
+                                <div class="mb-2"><strong>Bank:</strong> ${escapeHtml(emp.BankName || 'N/A')}</div>
+                                <div class="mb-2"><strong>Account No:</strong> ${escapeHtml(emp.BankAccountNo || 'N/A')}</div>
+                                <div class="mb-2"><strong>PAN No:</strong> ${escapeHtml(emp.PANNo || 'N/A')}</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <!-- Attendance Details -->
+                    <div class="details-card">
+                        <div class="details-label">Attendance Details</div>
+                        <hr class="my-2">
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="mb-2"><strong>Present:</strong> ${emp.PresentDays || 0}</div>
+                                <div class="mb-2"><strong>Absent:</strong> ${emp.AbsentDays || 0}</div>
+                                <div class="mb-2"><strong>Leave:</strong> ${emp.LeaveDays || 0}</div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="mb-2"><strong>Holidays:</strong> ${emp.Holidays || 0}</div>
+                                <div class="mb-2"><strong>Week Offs:</strong> ${emp.WeekOffs || 0}</div>
+                                <div class="mb-2"><strong>Working Days:</strong> ${emp.TotalWorkingDays || 0}</div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="mb-2"><strong>OT Hours:</strong> ${emp.OTHours || 0}</div>
+                                <div class="mb-2"><strong>Total Hours:</strong> ${emp.TotalHoursWorked || 0}</div>
+                                <div class="mb-2"><strong>Status:</strong> <span class="badge ${emp.IsVerified ? 'bg-success' : 'bg-warning'}">${emp.IsVerified ? 'Verified' : 'Pending'}</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Row 2: Earnings (Left) & Deductions (Right) -->
+                <div class="col-md-6">
+                    <!-- Earnings Section -->
+                    <div class="details-card">
+                        <div class="details-label">Earnings</div>
+                        <hr class="my-2">
+                        <div class="table-responsive">
+                            <table class="table table-sm table-borderless mb-0">
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Basic</strong></td>
+                                        <td class="text-end">₹${formatNumber(emp.Basic)}</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>HRA</strong></td>
+                                        <td class="text-end">₹${formatNumber(emp.HRA)}</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Conveyance</strong></td>
+                                        <td class="text-end">₹${formatNumber(emp.Conveyance)}</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Medical Allowance</strong></td>
+                                        <td class="text-end">₹${formatNumber(emp.MedicalAllowance)}</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Special Allowance</strong></td>
+                                        <td class="text-end">₹${formatNumber(emp.SpecialAllowance)}</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Bonus</strong></td>
+                                        <td class="text-end">₹${formatNumber(emp.Bonus)}</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Incentive</strong></td>
+                                        <td class="text-end">₹${formatNumber(emp.Incentive)}</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Arrears</strong></td>
+                                        <td class="text-end">₹${formatNumber(emp.Arrears)}</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Overtime Wages</strong></td>
+                                        <td class="text-end">₹${formatNumber(emp.OvertimeWages)}</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Leave Encashment</strong></td>
+                                        <td class="text-end">₹${formatNumber(emp.LeaveEncashment)}</td>
+                                    </tr>
+                                    <tr class="table-primary fw-bold">
+                                        <td><u>Total Earnings</u></td>
+                                        <td class="text-end"><u>₹${formatNumber(totalEarnings)}</u></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <!-- Deductions Section -->
+                    <div class="details-card">
+                        <div class="details-label">Deductions</div>
+                        <hr class="my-2">
+                        <div class="table-responsive">
+                            <table class="table table-sm table-borderless mb-0">
+                                <tbody>
+                                    <tr>
+                                        <td><strong>PF (Employee)</strong></td>
+                                        <td class="text-end text-danger">₹${formatNumber(emp.PFEmployee)}</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>PF (Employer)</strong></td>
+                                        <td class="text-end text-danger">₹${formatNumber(emp.PFEmployer)}</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>ESI (Employee)</strong></td>
+                                        <td class="text-end text-danger">₹${formatNumber(emp.ESIEmployee)}</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>ESI (Employer)</strong></td>
+                                        <td class="text-end text-danger">₹${formatNumber(emp.ESIEmployer)}</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Professional Tax</strong></td>
+                                        <td class="text-end text-danger">₹${formatNumber(emp.ProfessionalTax)}</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>MLWF</strong></td>
+                                        <td class="text-end text-danger">₹${formatNumber(emp.MLWF)}</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>TDS</strong></td>
+                                        <td class="text-end text-danger">₹${formatNumber(emp.TDS)}</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Loan Deduction</strong></td>
+                                        <td class="text-end text-danger">₹${formatNumber(emp.LoanDeduction)}</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Advance Deduction</strong></td>
+                                        <td class="text-end text-danger">₹${formatNumber(emp.AdvanceDeduction)}</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Other Deductions</strong></td>
+                                        <td class="text-end text-danger">₹${formatNumber(emp.OtherDeductions)}</td>
+                                    </tr>
+                                    <tr class="table-danger fw-bold">
+                                        <td><u>Total Deductions</u></td>
+                                        <td class="text-end"><u>₹${formatNumber(totalDeductions)}</u></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Row 3: Pay Summary (Full Width) -->
+                <div class="col-md-12">
+                    <div class="details-card bg-light">
+                        <div class="details-label">Pay Summary</div>
+                        <hr class="my-2">
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="text-center">
+                                    <div class="text-muted small">Gross Earnings</div>
+                                    <div class="fw-bold text-primary fs-4">₹${formatNumber(totalEarnings)}</div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="text-center">
+                                    <div class="text-muted small">Total Deductions</div>
+                                    <div class="fw-bold text-danger fs-4">₹${formatNumber(totalDeductions)}</div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="text-center">
+                                    <div class="text-muted small">Net Pay</div>
+                                    <div class="fw-bold text-success fs-3">₹${formatNumber(netPay)}</div>
+                                </div>
+                            </div>
+                        </div>
+                        <hr>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-1"><strong>Created Date:</strong> ${emp.CreatedDate ? new Date(emp.CreatedDate).toLocaleString() : 'N/A'}</div>
+                                <div class="mb-1"><strong>Month:</strong> ${emp.Months || 'N/A'}</div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-1"><strong>Status:</strong> <span class="badge ${emp.IsVerified ? 'bg-success' : 'bg-warning'} fs-6">${emp.IsVerified ? '✅ Verified' : '⏳ Pending'}</span></div>
+                                <div class="mb-1"><strong>Employee Status:</strong> ${emp.EmployeeStatus === 'P' ? 'Active' : 'Inactive'}</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+
+        $('#employeeDetailsContent').html(modalContent);
+        $('#employeeDetailsModalLabel').text(`Compliance Payroll Details - ${emp.EmployeeName}`);
+        $('#employeeDetailsModal').modal('show');
+    }
+
+    function escapeHtml(text) {
+        if (!text) return 'N/A';
+        const map = {
+            '&': '&amp;',
+            '<': '&lt;',
+            '>': '&gt;',
+            '"': '&quot;',
+            "'": '&#039;'
+        };
+        return String(text).replace(/[&<>"']/g, m => map[m]);
+    }
+
+    function showLoading() {
+        $('#btnGenerateReport').prop('disabled', true).html('<span class="spinner-border spinner-border-sm me-1"></span>Generating...');
+    }
+
+    function hideLoading() {
+        $('#btnGenerateReport').prop('disabled', false).html('<i class="bi bi-file-earmark-text me-1"></i> Generate');
+    }
+
+    function formatNumber(num) {
+        if (!num || num === 0) return '0.00';
+        return parseFloat(num).toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,');
+    }
+
+    function showToast(message, type) {
+        const toast = $('#reportToast');
+        toast.removeClass('text-bg-success text-bg-danger text-bg-info')
+             .addClass(type === 'success' ? 'text-bg-success' : type === 'error' ? 'text-bg-danger' : 'text-bg-info');
+        $('#reportToastMsg').text(message);
+        new bootstrap.Toast(toast[0]).show();
+    }
+</script>

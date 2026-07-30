@@ -1,0 +1,1363 @@
+﻿ <section id="MasterSection">
+    <div class="container-fluid py-2">
+        <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+            <!-- HEADER -->
+            <div class="card-header bg-gradient-primary text-white py-2">
+                <div class="row g-2 align-items-center">
+                    <div class="col-12">
+                        <div class="d-flex align-items-center">
+                            <div class="icon-container bg-white bg-opacity-25 rounded-circle p-2 me-2">
+                                <i class="bi bi-pc-display fs-5"></i>
+                            </div>
+                            <div class="d-flex flex-column">
+                                <h2 class="h5 mb-0 fw-bold">Asset</h2>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========== LIST VIEW ========== -->
+            <div id="listView" class="card-body p-2 p-md-3">
+                <!-- Search and Add row -->
+                <div class="row g-2 mb-3 align-items-center">
+                    <div class="col-12 col-md-6">
+                        <div class="input-group input-group-sm">
+                            <span class="input-group-text bg-light border-end-0">
+                                <i class="bi bi-search text-muted"></i>
+                            </span>
+                            <input type="text"id="assetSearch"class="form-control form-control-sm border-start-0"placeholder="Search by asset name, code, serial number, status...">
+                        </div>
+                    </div>                    
+                    <div class="col-12 col-md-6 d-flex justify-content-md-end">
+                        <button id="btnAddAsset" class="btn btn-orange btn-sm">
+                            <i class="bi bi-plus-circle me-1"></i> <span class="d-none d-sm-inline">Add</span>
+                            <span class="d-inline d-sm-none">Add</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ASSET TABLE -->
+                <div class="table-responsive asset-table-scroll">
+                    <table class="table table-hover table-sm align-middle mb-0" id="AssetTable">
+                        <thead class="table-light sticky-top text-center">
+                            <tr>
+                                <th class="text-center">SrNo.</th>
+                                <th class="text-center">ACTIONS</th>
+                                <th>Company</th>
+                                <th>Branch</th>
+                                <th>Asset Code</th>
+                                <th>Asset Name</th>
+                                <th>Category</th>
+                                <th>Type</th>
+                                <th>Model</th>
+                                <th>Brand</th>
+                                <th>Serial No</th>
+                                <th>Asset Tag</th>
+                                <th>Purchase Date</th>
+                                <th>Purchase Value</th>
+                                <th>Vendor</th>
+                                <th>Current Status</th>
+                                <th>Location</th>
+                                <th>Condition</th>
+                                <th>Warranty Expiry</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="AssetTableBody" class="text-center">
+                            <!-- Rows will be populated dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- No data message -->
+                <div id="noAssetData" class="text-center py-5 d-none">
+                    <i class="bi bi-pc-display text-muted" style="font-size: 3rem;"></i>
+                    <h5 class="text-muted mt-3">No asset records found</h5>
+                    <p class="text-muted">Click "Add Asset" to create your first asset entry</p>
+                </div>
+            </div>
+
+            <!-- ========== FORM VIEW ========== -->
+            <div id="assetFormView" class="card-body p-2 p-md-3 d-none">
+                <form id="assetForm">
+                    <input type="hidden" id="AssetID" name="AssetID" value="0">
+                    <!-- Row 1: Basic Information -->
+                    <div class="row g-3 mb-3">
+                        <div class="col-12 col-md-3">
+                            <label class="form-label small fw-semibold mb-1"> <span class="text-orange">*</span> Select Company</label>
+                            <select class="form-select companydropdown" id="CompanyID" name="CompanyID">
+                                <option value="">Select Company</option>
+                            </select>
+                        </div>
+                        <div class="col-12 col-md-3">
+                            <label class="form-label small fw-semibold mb-1"> <span class="text-orange">*</span> Select Branch</label>
+                            <select class="form-select" id="BranchID" name="BranchID">
+                                <option value="">Select Branch</option>
+                            </select>
+                        </div>
+                        <div class="col-12 col-md-3">
+                            <label class="form-label small fw-semibold mb-1">
+                                <span class="text-orange">*</span> Asset Code
+                            </label>
+                            <input type="text" class="form-control form-control-sm" id="AssetCode" name="AssetCode" maxlength="50"placeholder="Enter a unique asset code" required>
+                        </div>
+                        <div class="col-12 col-md-3">
+                            <label class="form-label small fw-semibold mb-1">
+                                <span class="text-orange">*</span> Asset Name
+                            </label>
+                            <input type="text" class="form-control form-control-sm" id="AssetName" name="AssetName" maxlength="100" required>
+                        </div>
+                    </div>
+
+                    <!-- Row 2: Model & Brand -->
+                    <div class="row g-3 mb-3">
+                        <div class="col-12 col-md-3">
+                            <label class="form-label small fw-semibold mb-1">Asset Type</label>
+                            <select id="AssetType" name="AssetType" class="form-select form-select-sm">
+                                <option value="">-- Select Type --</option>
+                                <option value="Hardware">Hardware</option>
+                                <option value="Software">Software</option>
+                                <option value="Furniture">Furniture</option>
+                                <option value="Vehicle">Vehicle</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="col-12 col-md-3">
+                            <label class="form-label small fw-semibold mb-1">Asset Category</label>
+                            <select id="AssetCategory" name="AssetCategory" class="form-select form-select-sm">
+                                <option value="">-- Select Category --</option>
+                                <option value="Laptop">Laptop</option>
+                                <option value="Desktop">Desktop</option>
+                                <option value="Printer">Printer</option>
+                                <option value="Server">Server</option>
+                                <option value="Network">Network</option>
+                                <option value="Furniture">Furniture</option>
+                                <option value="Vehicle">Vehicle</option>
+                            </select>
+                        </div>
+                        <div class="col-12 col-md-3">
+                            <label class="form-label small fw-semibold mb-1">Asset Model</label>
+                            <input type="text" class="form-control form-control-sm" id="AssetModel" name="AssetModel" maxlength="50">
+                        </div>
+                        <div class="col-12 col-md-3">
+                            <label class="form-label small fw-semibold mb-1">Brand</label>
+                            <input type="text" class="form-control form-control-sm" id="Brand" name="Brand" maxlength="50">
+                        </div>
+                    </div>
+
+                    <!-- Row 3: Purchase Details -->
+                    <div class="row g-3 mb-3">
+                        <div class="col-12 col-md-3">
+                            <label class="form-label small fw-semibold mb-1">Serial Number</label>
+                            <input type="text" class="form-control form-control-sm" id="SerialNumber" name="SerialNumber" maxlength="50">
+                        </div>
+                        <div class="col-12 col-md-3">
+                            <label class="form-label small fw-semibold mb-1">Asset Tag</label>
+                            <input type="text" class="form-control form-control-sm" id="AssetTag" name="AssetTag" maxlength="50">
+                        </div>
+                        <div class="col-12 col-md-3">
+                            <label class="form-label small fw-semibold mb-1">Purchase Date</label>
+                            <input type="date" class="form-control form-control-sm" id="PurchaseDate" name="PurchaseDate">
+                        </div>
+                        <div class="col-12 col-md-3">
+                            <label class="form-label small fw-semibold mb-1">Purchase Value</label>
+                            <input type="number" step="0.01" min="0" class="form-control form-control-sm" id="PurchaseValue" name="PurchaseValue" placeholder="0.00">
+                        </div>
+                    </div>
+
+                    <!-- Row 4: Warranty Details -->
+                    <div class="row g-3 mb-3">
+                        <div class="col-12 col-md-3">
+                            <label class="form-label small fw-semibold mb-1">Vendor Name</label>
+                            <input type="text" class="form-control form-control-sm" id="VendorName" name="VendorName" maxlength="100">
+                        </div>
+                        <div class="col-12 col-md-3">
+                            <label class="form-label small fw-semibold mb-1">Invoice Number</label>
+                            <input type="text" class="form-control form-control-sm" id="InvoiceNumber" name="InvoiceNumber" maxlength="50">
+                        </div>
+                        <div class="col-12 col-md-3">
+                            <label class="form-label small fw-semibold mb-1">Warranty Expiry Date</label>
+                            <input type="date" class="form-control form-control-sm" id="WarrantyExpiryDate" name="WarrantyExpiryDate">
+                        </div>
+                        <div class="col-12 col-md-3">
+                            <label class="form-label small fw-semibold mb-1">Warranty Details</label>
+                            <input type="text" class="form-control form-control-sm" id="WarrantyDetails" name="WarrantyDetails" maxlength="200">
+                        </div>
+                    </div>
+
+                    <!-- Row 5: Current Status -->
+                    <div class="row g-3 mb-3">
+                        <div class="col-12 col-md-3">
+                            <label class="form-label small fw-semibold mb-1">Depreciation Rate (%)</label>
+                            <input type="number" step="0.01" min="0" max="100" class="form-control form-control-sm" id="DepreciationRate" name="DepreciationRate" placeholder="0.00">
+                        </div>
+                        <div class="col-12 col-md-3">
+                            <label class="form-label small fw-semibold mb-1">Insurance Details</label>
+                            <input type="text" class="form-control form-control-sm" id="InsuranceDetails" name="InsuranceDetails" maxlength="200">
+                        </div>
+                        <div class="col-12 col-md-3">
+                            <label class="form-label small fw-semibold mb-1">Current Status</label>
+                            <select id="CurrentStatus" name="CurrentStatus" class="form-select form-select-sm">
+                                <option value="Available">Available</option>
+                                <option value="Return">Return</option>
+                            </select>
+                        </div>
+                        <div class="col-12 col-md-3">
+                            <label class="form-label small fw-semibold mb-1">Current Location</label>
+                            <input type="text" class="form-control form-control-sm" id="CurrentLocation" name="CurrentLocation" maxlength="100">
+                        </div>
+                    </div>
+
+                    <!-- Row 6: Additional Details -->
+                    <div class="row g-3 mb-3">
+                        <div class="col-12 col-md-3">
+                            <label class="form-label small fw-semibold mb-1">Condition</label>
+                            <select id="Condition" name="Condition" class="form-select form-select-sm">
+                                <option value="">-- Select Condition --</option>
+                                <option value="Excellent">Excellent</option>
+                                <option value="Good">Good</option>
+                                <option value="Fair">Fair</option>
+                                <option value="Poor">Poor</option>
+                                <option value="Damaged">Damaged</option>
+                            </select>
+                        </div>
+                        <div class="col-12 col-md-3">
+                            <label class="form-label small fw-semibold mb-1">Specifications</label>
+                            <input type="text" class="form-control form-control-sm" id="Specifications" name="Specifications" maxlength="500" placeholder="e.g., 16GB RAM, 512GB SSD">
+                        </div>
+                        <div class="col-12 col-md-3">
+                            <label class="form-label small fw-semibold mb-1">Accessories</label>
+                            <input type="text" class="form-control form-control-sm" id="Accessories" name="Accessories" maxlength="200" placeholder="e.g., Charger, Mouse, Bag">
+                        </div>
+                        <div class="col-12 col-md-3">
+                            <label class="form-label small fw-semibold mb-1">
+                                Return Date <span id="returnDateRequired" class="text-orange" style="display: none;">*</span>
+                            </label>
+                            <input type="date" class="form-control form-control-sm" id="ReturnDate" name="ReturnDate">
+                            <!-- Removed disabled and readonly from HTML, will be controlled by JS -->
+                        </div>
+                        <div class="col-12 col-md-3">
+                            <label class="form-label small fw-semibold mb-1">
+                                Return Remark <span id="returnRemarkRequired" class="text-orange" style="display: none;">*</span>
+                            </label>
+                            <input type="text" class="form-control form-control-sm" id="ReturnRemark" name="ReturnRemark" maxlength="250">
+                            <!-- Removed disabled and readonly from HTML, will be controlled by JS -->
+                        </div>
+                        <div class="col-12 col-md-3">
+                            <label class="form-label small fw-semibold mb-1">Record Status</label>
+                            <div class="form-check form-switch mt-2">
+                                <input class="form-check-input" type="checkbox" role="switch" id="IsActive" name="IsActive" checked>
+                                <label class="form-check-label small ms-2" for="IsActive">
+                                    <span class="switch-label-off">Inactive</span>
+                                    <span class="switch-label-on">Active</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Row 7: Actions -->
+                    <div class="row g-3 mb-3">
+                        <div class="col-12">
+                            <div class="d-flex justify-content-end gap-2">
+                                <button type="button" id="btnCancelAsset" class="btn btn-outline-orange btn-sm px-3">
+                                    <i class="bi bi-x-circle me-1"></i> Cancel
+                                </button>
+                                <button type="button" id="btnResetAsset" class="btn btn-outline-secondary btn-sm px-3">
+                                    <i class="bi bi-arrow-clockwise me-1"></i> Reset
+                                </button>
+                                <button type="submit" id="btnSaveAsset" class="btn btn-orange btn-sm px-4">
+                                    <i class="bi bi-save me-1"></i> Save
+                                </button>
+                                
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Hidden audit fields -->
+                    <input type="hidden" id="CreatedByUId" name="CreatedByUId">
+                    <input type="hidden" id="CreatedByUName" name="CreatedByUName">
+                    <input type="hidden" id="UpdatedByUId" name="UpdatedByUId">
+                    <input type="hidden" id="UpdatedByUName" name="UpdatedByUName">
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index:9999">
+        <div id="assetSuccessToast" class="toast align-items-center text-bg-success border-0 shadow-lg" role="alert">
+            <div class="d-flex">
+                <div class="toast-body fw-semibold" id="assetToastMsg"></div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    /* ===== ASSET MASTER STYLES ===== */
+    :root {
+        --primary: #f15e8c;
+        --secondary: #fdac64;
+        --accent: #f15e8c;
+        --background: #FEFEFE;
+        --card-bg: #FFFFFF;
+        --text-primary: #3f4752;
+        --text-secondary: #6c757d;
+        --border: #e2e8f0;
+        --hover: #f15e8c;
+    }
+    .card {
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+        border-radius: 0.75rem;
+    }
+
+    .card-header.bg-gradient-primary {
+        background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%) !important;
+    }
+
+    .btn-orange {
+        background: var(--primary) !important;
+        border: 1px solid var(--primary) !important;
+        color: white !important;
+        font-weight: 600;
+    }
+
+    .btn-orange:hover {
+        background: var(--hover) !important;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(241,94,140,0.3);
+    }
+
+    .btn-outline-orange {
+        color: var(--primary) !important;
+        border: 2px solid var(--primary) !important;
+        background: transparent;
+        font-weight: 600;
+    }
+
+    .btn-outline-orange:hover {
+        background: var(--primary) !important;
+        color: white !important;
+    }
+
+    /* Table Styles */
+    #AssetTable {
+        width: 100%;
+    }
+
+    #AssetTable th {
+        background: linear-gradient(to bottom, #f8fafc, #f1f5f9) !important;
+        color: var(--text-primary);
+        font-weight: 700;
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        padding: 0.75rem 0.5rem !important;
+        white-space: nowrap;
+    }
+
+    #AssetTable td {
+        padding: 0.75rem 0.5rem !important;
+        white-space: nowrap;
+        font-size: 0.85rem;
+    }
+
+    .asset-table-scroll {
+        overflow-x: auto;
+        overflow-y: auto;
+        max-height: calc(100vh - 280px);
+    }
+
+    /* Badge Styles */
+    .badge-active {
+        background: linear-gradient(135deg, #86efac, #4ade80) !important;
+        color: #000 !important;
+        padding: 0.25rem 0.75rem;
+        border-radius: 2rem;
+        font-size: 0.7rem;
+        font-weight: 700;
+        min-width: 70px;
+        display: inline-block;
+        text-align: center;
+    }
+
+    .badge-inactive {
+        background: linear-gradient(135deg, #fca5a5, #f87171) !important;
+        color: #000 !important;
+        padding: 0.25rem 0.75rem;
+        border-radius: 2rem;
+        font-size: 0.7rem;
+        font-weight: 700;
+        min-width: 70px;
+        display: inline-block;
+        text-align: center;
+    }
+
+    .badge-status {
+        padding: 0.25rem 0.75rem;
+        border-radius: 2rem;
+        font-size: 0.7rem;
+        font-weight: 600;
+        display: inline-block;
+    }
+
+    /* Form Styles */
+    .form-control, .form-select {
+        border: 2px solid var(--border);
+        border-radius: 0.5rem;
+        font-size: 0.875rem;
+    }
+
+    .form-control:focus, .form-select:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(241,94,140,0.1);
+    }
+
+    .text-orange {
+        color: var(--primary) !important;
+    }
+
+    /* Switch Styles */
+    .form-switch .form-check-input {
+        height: 1.5rem;
+        width: 3rem;
+        cursor: pointer;
+    }
+
+    .form-switch .form-check-input:checked {
+        background-color: var(--primary);
+        border-color: var(--primary);
+    }
+
+    .switch-label-off {
+        color: #6c757d;
+        font-weight: 500;
+    }
+
+    .switch-label-on {
+        color: var(--primary);
+        font-weight: 600;
+        display: none;
+    }
+
+    .form-check-input:checked ~ .form-check-label .switch-label-off {
+        display: none;
+    }
+
+    .form-check-input:checked ~ .form-check-label .switch-label-on {
+        display: inline;
+    }
+
+    /* Action Buttons */
+    .action-btn {
+        width: 32px;
+        height: 32px;
+        padding: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 2px;
+        border-radius: 0.5rem;
+        border: 1px solid var(--border);
+        background: var(--background);
+        color: var(--text-secondary);
+        transition: all 0.2s;
+    }
+
+    .action-btn:hover {
+        background: var(--primary);
+        color: white;
+        border-color: var(--primary);
+        transform: translateY(-2px);
+    }
+
+    /* Search Highlight */
+    .highlight {
+        background-color: #fff3cd !important;
+        color: #856404 !important;
+        padding: 0 2px;
+        border-radius: 2px;
+        font-weight: 500;
+    }
+
+    .search-match-row {
+        border-left: 3px solid var(--primary) !important;
+    }
+
+    /* Responsive */
+    @@media (max-width: 768px) {
+        .asset-table-scroll {
+            max-height: 400px !important;
+        }
+
+        #AssetTable td {
+            font-size: 0.75rem;
+            padding: 0.5rem 0.25rem !important;
+        }
+    }
+</style>
+
+<script>
+    $(document).ready(function () {
+        // ================= GLOBAL VARIABLES =================
+        let assetData = [];
+        let branchData = [];
+        let currentAssetId = 0;
+
+        // ================= INITIALIZATION =================
+        loadAssetData();
+        loadBranchByCompany();
+        // ================= LOAD ASSET DATA =================
+        function loadAssetData() {
+            $.ajax({
+                url: '@Url.Action("GETASSET", "Masters")',
+                type: 'GET',
+                dataType: 'json',
+                beforeSend: function () {
+                    $('#AssetTableBody').html('<tr><td colspan="18" class="text-center py-4"><div class="spinner-border text-orange" role="status"><span class="visually-hidden">Loading...</span></div></td></tr>');
+                },
+                success: function (data) {
+                    if (data && !data.error && Array.isArray(data)) {
+                        assetData = data;
+                        renderAssetTable(data);
+                        $('#noAssetData').addClass('d-none');
+                        $('#AssetTable').removeClass('d-none');
+                    } else {
+                        assetData = [];
+                        renderAssetTable([]);
+                        $('#noAssetData').removeClass('d-none');
+                        $('#AssetTable').addClass('d-none');
+                    }
+                },
+                error: function (xhr, status, error) {
+                    console.error("Error loading asset data:", error);
+                    assetData = [];
+                    renderAssetTable([]);
+                    $('#noAssetData').removeClass('d-none');
+                    $('#AssetTable').addClass('d-none');
+                    showToast('Error loading asset data', 'error');
+                }
+            });
+        }
+
+         function loadBranchByCompany(companyId, callback) {
+        if (!companyId) {
+            branchData = [];
+            populateBranchDropdown();
+            if (callback) callback();
+            return;
+        }
+
+        $.get('@Url.Action("GETBRANCHFORCOMPANY", "Masters")', { companyId: companyId })
+            .done(function (branch) {
+                branchData = branch || [];
+
+                // Populate the user dropdown
+                populateBranchDropdown();
+
+                if (callback) callback();
+            })
+            .fail(function(xhr) {
+                console.error('Failed to load users:', xhr.responseText);
+                branchData = [];
+                populateBranchDropdown();
+                if (callback) callback();
+            });
+    }
+
+         function populateBranchDropdown() {
+    const $ddl = $('#BranchID');
+    $ddl.empty().append('<option value="">-- Select Branch --</option>');
+
+    if (!branchData || branchData.length === 0) {
+        $ddl.append('<option value="" disabled>-- No branches available --</option>');
+        return;
+    }
+
+    const sortedBranches = [...branchData].sort((a, b) => {
+        const nameA = (a.BranchName || a.Name || '').toLowerCase();
+        const nameB = (b.BranchName || b.Name || '').toLowerCase();
+        return nameA.localeCompare(nameB);
+    });
+
+    sortedBranches.forEach(b => {
+        const branchName = b.BranchName || b.Name || `Branch ${b.BranchID}`;
+        $ddl.append(`<option value="${b.BranchID}">${escapeHtml(branchName)}</option>`);
+    });
+}
+        // ================= RENDER ASSET TABLE =================
+        function renderAssetTable(data) {
+            const $tbody = $('#AssetTableBody');
+            $tbody.empty();
+
+            if (!data || data.length === 0) {
+                $('#noAssetData').removeClass('d-none');
+                $('#AssetTable').addClass('d-none');
+                return;
+            }
+
+            $('#noAssetData').addClass('d-none');
+            $('#AssetTable').removeClass('d-none');
+
+            const searchTerm = $('#assetSearch').val().trim();
+
+            data.forEach((item, index) => {
+                // Status badge
+                const isActive = item.IsActive === 'Y' || item.IsActive === '1' || item.IsActive === true;
+                const statusBadge = isActive
+                    ? '<span class="badge-active">Active</span>'
+                    : '<span class="badge-inactive">Inactive</span>';
+
+                // Current Status badge
+                let statusClass = 'badge-status';
+                let statusColor = '';
+                switch (item.CurrentStatus) {
+                    case 'In Use':
+                        statusColor = '#3b82f6';
+                        break;
+                    case 'Available':
+                        statusColor = '#10b981';
+                        break;
+                    case 'Under Maintenance':
+                        statusColor = '#f59e0b';
+                        break;
+                    case 'Damaged':
+                        statusColor = '#ef4444';
+                        break;
+                    case 'Disposed':
+                        statusColor = '#6b7280';
+                        break;
+                    default:
+                        statusColor = '#6c757d';
+                }
+                const currentStatusBadge = `<span class="badge-status" style="background: ${statusColor}20; color: ${statusColor}; border: 1px solid ${statusColor}40;">${item.CurrentStatus || '-'}</span>`;
+
+                // Format currency
+                const purchaseValue = item.PurchaseValue
+                    ? parseFloat(item.PurchaseValue).toLocaleString('en-IN', { style: 'currency', currency: 'INR' })
+                    : '-';
+
+                // Highlight text
+                const highlight = (text) => {
+                    if (!text || !searchTerm) return escapeHtml(text);
+                    const regex = new RegExp(`(${escapeHtml(searchTerm)})`, 'gi');
+                    return escapeHtml(text).replace(regex, '<span class="highlight">$1</span>');
+                };
+
+                const row = `
+                    <tr data-assetid="${item.AssetID}" class="${searchTerm && isSearchMatch(item, searchTerm) ? 'search-match-row' : ''}">
+                        <td class="text-center">${index + 1}</td>
+                        <td class="text-center">
+                            <button class="action-btn edit-asset" title="Edit" data-id="${item.AssetID}">
+                                <i class="bi bi-pencil"></i>
+                            </button>
+                            <button class="action-btn delete-asset" title="Delete" data-id="${item.AssetID}">
+                                <i class="bi bi-trash"></i>
+                            </button>
+                        </td>
+                        <td>${highlight(item.CompanyName||'-')}</td>
+                        <td>${highlight(item.BranchName||'-')}</td>
+                        <td>${highlight(item.AssetCode||'-')}</td>
+                        <td>${highlight(item.AssetName||'-')}</td>
+                        <td>${escapeHtml(item.AssetCategory || '-')}</td>
+                        <td>${escapeHtml(item.AssetType || '-')}</td>
+                        <td>${escapeHtml(item.AssetModel || '-')}</td>
+                        <td>${escapeHtml(item.Brand || '-')}</td>
+                        <td>${escapeHtml(item.SerialNumber || '-')}</td>
+                        <td>${escapeHtml(item.AssetTag || '-')}</td>
+                        <td>${item.PurchaseDate || '-'}</td>
+                        <td class="text-end">${purchaseValue}</td>
+                        <td>${escapeHtml(item.VendorName || '-')}</td>
+                        <td>${currentStatusBadge}</td>
+                        <td>${escapeHtml(item.CurrentLocation || '-')}</td>
+                        <td>${escapeHtml(item.Condition || '-')}</td>
+                        <td>${item.WarrantyExpiryDate || '-'}</td>
+                        <td class="text-center">${statusBadge}</td>
+                    </tr>
+                `;
+                $tbody.append(row);
+            });
+
+            bindTableActions();
+        }
+
+        // ================= SEARCH MATCH CHECK =================
+        function isSearchMatch(item, searchTerm) {
+            if (!searchTerm) return false;
+            const term = searchTerm.toLowerCase();
+            return (item.AssetCode || '').toLowerCase().includes(term) ||
+                   (item.CompanyName || '').toLowerCase().includes(term) ||
+                   (item.BranchName || '').toLowerCase().includes(term) ||
+                   (item.AssetName || '').toLowerCase().includes(term) ||
+                   (item.SerialNumber || '').toLowerCase().includes(term) ||
+                   (item.CurrentStatus || '').toLowerCase().includes(term) ||
+                   (item.IsActive || '').toLowerCase().includes(term);
+        }
+
+        // ================= BIND TABLE ACTIONS =================
+        function bindTableActions() {
+            $('.edit-asset').off('click').on('click', function () {
+                const id = $(this).data('id');
+                editAsset(id);
+            });
+
+            $('.delete-asset').off('click').on('click', function () {
+                const id = $(this).data('id');
+                deleteAsset(id);
+            });
+
+            $('.view-asset').off('click').on('click', function () {
+                const id = $(this).data('id');
+                viewAsset(id);
+            });
+        }
+        // ================= HANDLE CURRENT STATUS CHANGE =================
+        function handleCurrentStatusChange() {
+            const currentStatus = $('#CurrentStatus').val();
+            const $returnDate = $('#ReturnDate');
+            const $returnRemark = $('#ReturnRemark');
+
+            if (currentStatus === 'Return') {
+                // Enable fields - remove both disabled and readonly
+                $returnDate.prop('disabled', false);
+                $returnDate.prop('readonly', false);  // Remove readonly
+                $returnRemark.prop('disabled', false);
+                $returnRemark.prop('readonly', false); // Remove readonly
+
+                if (!$returnDate.val()) {
+                    $returnDate.val(UniversalDate.getToday());
+                }
+
+                // Make fields required if needed (optional)
+                $returnDate.prop('required', true);
+                $returnRemark.prop('required', false); // Remark optional, change to true if needed
+
+                // Show asterisk indicators if you have them
+                $('#returnDateRequired').show();
+                $('#returnRemarkRequired').hide(); // Hide if not required
+            } else {
+                // Disable fields - add both disabled and readonly
+                $returnDate.prop('disabled', true);
+                $returnDate.prop('readonly', true);
+                $returnRemark.prop('disabled', true);
+                $returnRemark.prop('readonly', true);
+
+                // Remove required attribute
+                $returnDate.prop('required', false);
+                $returnRemark.prop('required', false);
+
+                // Hide asterisk indicators
+                $('#returnDateRequired').hide();
+                $('#returnRemarkRequired').hide();
+            }
+        }
+
+        // ================= EDIT ASSET =================
+        function editAsset(id) {
+            const asset = assetData.find(a => a.AssetID == id);
+            if (asset) {
+                currentAssetId = id;
+                populateFormForEdit(asset);
+                showFormView();
+                $('#btnDeleteAsset').removeClass('d-none');
+                $('#btnSaveAsset').html('<i class="bi bi-pencil me-1"></i> Update');
+            }
+        }
+
+        // ================= VIEW ASSET =================
+        function viewAsset(id) {
+            const asset = assetData.find(a => a.AssetID == id);
+            if (asset) {
+                populateFormForEdit(asset);
+                showFormView();
+                $('#btnDeleteAsset').addClass('d-none');
+                $('#btnSaveAsset').addClass('d-none');
+                $('#btnCancelAsset').html('<i class="bi bi-arrow-left me-1"></i> Back');
+                $('#btnResetAsset').addClass('d-none');
+                disableFormFields(true);
+            }
+        }
+        // ================= POPULATE FORM FOR EDIT =================
+        function populateFormForEdit(asset) {
+            $('#AssetID').val(asset.AssetID);
+            $('.companydropdown').val(asset.CompanyID || '');
+            $('#AssetCode').val(asset.AssetCode || '');
+            $('#AssetName').val(asset.AssetName || '');
+            $('#AssetType').val(asset.AssetType || '');
+            $('#AssetCategory').val(asset.AssetCategory || '');
+            $('#AssetModel').val(asset.AssetModel || '');
+            $('#Brand').val(asset.Brand || '');
+            $('#SerialNumber').val(asset.SerialNumber || '');
+            $('#AssetTag').val(asset.AssetTag || '');
+            $('#PurchaseDate').val(UniversalDate.formatForInput(asset.PurchaseDate));
+            $('#PurchaseValue').val(asset.PurchaseValue || '');
+            $('#VendorName').val(asset.VendorName || '');
+            $('#InvoiceNumber').val(asset.InvoiceNumber || '');
+            $('#WarrantyExpiryDate').val(UniversalDate.formatForInput(asset.WarrantyExpiryDate));
+            $('#WarrantyDetails').val(asset.WarrantyDetails || '');
+            $('#DepreciationRate').val(asset.DepreciationRate || '');
+            $('#InsuranceDetails').val(asset.InsuranceDetails || '');
+            $('#CurrentStatus').val(asset.CurrentStatus || '');
+            $('#CurrentLocation').val(asset.CurrentLocation || '');
+            $('#Condition').val(asset.Condition || '');
+            $('#Specifications').val(asset.Specifications || '');
+            $('#Accessories').val(asset.Accessories || '');
+            $('#ReturnDate').val(UniversalDate.formatForInput(asset.ReturnDate));
+            $('#ReturnRemark').val(asset.ReturnRemark || '');
+            setTimeout(() => {
+                $('#BranchID').val(asset.BranchID || '');
+            },300)
+            // IsActive as string "Y" or "N"
+            $('#IsActive').prop('checked', asset.IsActive === 'Y' || asset.IsActive === '1' || asset.IsActive === 1);
+
+            // 🔥 NEW: Handle return fields based on current status
+            handleCurrentStatusChange();
+
+            disableFormFields(false);
+            $('#btnSaveAsset').show();
+            $('#btnResetAsset').show();
+            $('#btnCancelAsset').html('<i class="bi bi-x-circle me-1"></i> Cancel');
+        }
+        // ================= DISABLE/ENABLE FORM FIELDS =================
+        function disableFormFields(disable) {
+            $('#AssetCode').prop('disabled', disable);
+            $('.companydropdown').prop('disabled', disable);
+            $('#AssetName').prop('disabled', disable);
+            $('#AssetType').prop('disabled', disable);
+            $('#AssetCategory').prop('disabled', disable);
+            $('#AssetModel').prop('disabled', disable);
+            $('#Brand').prop('disabled', disable);
+            $('#SerialNumber').prop('disabled', disable);
+            $('#AssetTag').prop('disabled', disable);
+            $('#PurchaseDate').prop('disabled', disable);
+            $('#PurchaseValue').prop('disabled', disable);
+            $('#VendorName').prop('disabled', disable);
+            $('#InvoiceNumber').prop('disabled', disable);
+            $('#WarrantyExpiryDate').prop('disabled', disable);
+            $('#WarrantyDetails').prop('disabled', disable);
+            $('#DepreciationRate').prop('disabled', disable);
+            $('#InsuranceDetails').prop('disabled', disable);
+            $('#CurrentStatus').prop('disabled', disable);
+            $('#CurrentLocation').prop('disabled', disable);
+            $('#Condition').prop('disabled', disable);
+            $('#Specifications').prop('disabled', disable);
+            $('#Accessories').prop('disabled', disable);
+            $('#IsActive').prop('disabled', disable);
+            // Only disable them if the entire form is disabled (view mode)
+            if (disable) {
+                $('#ReturnDate').prop('disabled', true).prop('readonly', true);
+                $('#ReturnRemark').prop('disabled', true).prop('readonly', true);
+            } else {
+                // If form is being enabled, let status determine the state
+                handleCurrentStatusChange();
+            }
+        }
+        // ================= BIND EVENTS =================
+        function bindEvents() {
+            $('#btnAddAsset').on('click', function () {
+                resetForm();
+                showFormView();
+            });
+
+            $('#assetForm').off('submit').on('submit', function (e) {
+                e.preventDefault();
+                if (validateForm()) {
+                    saveAsset();
+                }
+            });
+
+            $('#btnSaveAsset').off('click').on('click', function (e) {
+                e.preventDefault();
+                if (validateForm()) {
+                    saveAsset();
+                }
+            });
+
+            $('#btnCancelAsset').off('click').on('click', function () {
+                showlistView();
+                resetForm();
+                disableFormFields(false);
+            });
+
+            $('#btnResetAsset').off('click').on('click', function () {
+                resetForm();
+            });
+
+            $('#btnDeleteAsset').off('click').on('click', function () {
+                if (currentAssetId > 0) {
+                    deleteAsset(currentAssetId);
+                }
+            });
+            $('.companydropdown').on('change', function () {
+                const companyId = $(this).val();
+
+                if (companyId) {
+                    loadBranchByCompany(companyId, function () {
+                        $('#BranchID').val('');
+                    });
+                } else {
+                    branchData = [];
+                    populateBranchDropdown();
+                    $('#BranchID').val('');
+                }
+            });
+            // 🔥 NEW: Handle Current Status change
+            $('#CurrentStatus').off('change').on('change', function () {
+                handleCurrentStatusChange();
+            });
+
+            // Search with debounce
+            let searchTimer;
+            $('#assetSearch').off('keyup').on('keyup', function () {
+                clearTimeout(searchTimer);
+                const searchTerm = $(this).val().trim();
+                searchTimer = setTimeout(function () {
+                    filterTable(searchTerm);
+                }, 300);
+            });
+
+            // Clear search button (if you add one)
+            $('#clearSearch').off('click').on('click', function () {
+                $('#assetSearch').val('');
+                filterTable('');
+            });
+        }
+
+        // ================= VALIDATE FORM =================
+        function validateForm() {
+            let isValid = true;
+            $('.is-invalid').removeClass('is-invalid');
+
+            if (!$('#AssetCode').val() || $('#AssetCode').val().trim() === '') {
+                $('#AssetCode').addClass('is-invalid');
+                isValid = false;
+            }
+
+            if (!$('#AssetName').val() || $('#AssetName').val().trim() === '') {
+                $('#AssetName').addClass('is-invalid');
+                isValid = false;
+            }
+
+            return isValid;
+        }
+
+        // ================= SAVE ASSET =================
+        function saveAsset() {
+            const payload = createPayload();
+
+            if (!payload) {
+                $('#btnSaveAsset').prop('disabled', false).removeClass('btn-loading');
+                return;
+            }
+
+            $('#btnSaveAsset').prop('disabled', true).addClass('btn-loading');
+
+            $.ajax({
+                url: '@Url.Action("INSERTASSET", "Masters")',
+                type: 'POST',
+                contentType: 'application/json',
+                data: JSON.stringify(payload),
+                success: function (response) {
+                    $('#btnSaveAsset').prop('disabled', false).removeClass('btn-loading');
+
+                    if (response.Success || response.success) {
+                        showToast(response.Message || 'Asset saved successfully', 'success');
+                        setTimeout(function () {
+                            loadAssetData();
+                        }, 500);
+                        showlistView();
+                        resetForm();
+                    } else {
+                        showToast(response.Message || 'Error occurred while saving', 'error');
+                    }
+                },
+                error: function (xhr) {
+                    $('#btnSaveAsset').prop('disabled', false).removeClass('btn-loading');
+                    let errorMsg = 'Server error occurred.';
+                    try {
+                        const response = JSON.parse(xhr.responseText);
+                        errorMsg = response.Message || response.error || errorMsg;
+                    } catch (e) { }
+                    showToast(errorMsg, 'error');
+                }
+            });
+        }
+
+        // ================= CREATE PAYLOAD =================
+    function createPayload() {
+        const assetCode = $('#AssetCode').val().trim();
+        const assetName = $('#AssetName').val().trim();
+
+        if (!assetCode) {
+            showToast('Please enter Asset Code.', 'error');
+            $('#AssetCode').addClass('is-invalid');
+            return null;
+        }
+
+        if (!assetName) {
+            showToast('Please enter Asset Name.', 'error');
+            $('#AssetName').addClass('is-invalid');
+            return null;
+        }
+
+        const parseDecimal = (val) => {
+            if (!val || val === '') return null;
+            const num = parseFloat(val);
+            return isNaN(num) ? null : num;
+        };
+
+        const payload = {
+            "AssetID": parseInt($('#AssetID').val()) || 0,
+            "CompanyID": parseInt($('.companydropdown').val()) || 0,
+            "AssetCode": assetCode,
+            "AssetName": assetName,
+            "AssetType": $('#AssetType').val() || null,
+            "BranchID": $('#BranchID').val() || 0,
+            "AssetCategory": $('#AssetCategory').val() || null,
+            "AssetModel": $('#AssetModel').val() || null,
+            "Brand": $('#Brand').val() || null,
+            "SerialNumber": $('#SerialNumber').val() || null,
+            "AssetTag": $('#AssetTag').val() || null,
+            "PurchaseDate": UniversalDate.formatForServer($('#PurchaseDate').val()) || null,
+            "PurchaseValue": parseDecimal($('#PurchaseValue').val()),
+            "VendorName": $('#VendorName').val() || null,
+            "InvoiceNumber": $('#InvoiceNumber').val() || null,
+            "WarrantyExpiryDate": UniversalDate.formatForServer($('#WarrantyExpiryDate').val()) || null,
+            "WarrantyDetails": $('#WarrantyDetails').val() || null,
+            "DepreciationRate": parseDecimal($('#DepreciationRate').val()),
+            "InsuranceDetails": $('#InsuranceDetails').val() || null,
+            "CurrentStatus": $('#CurrentStatus').val() || null,
+            "CurrentLocation": $('#CurrentLocation').val() || null,
+            "Condition": $('#Condition').val() || null,
+            "Specifications": $('#Specifications').val() || null,
+            "Accessories": $('#Accessories').val() || null,
+            "ReturnDate": UniversalDate.formatForServer($('#ReturnDate').val()) || null,
+            "ReturnRemark": $('#ReturnRemark').val() || null,
+            // 🔥 FIX: Send as boolean instead of "Y"/"N"
+            "IsActive": $('#IsActive').is(':checked') // true/false
+        };
+        return payload;
+    }
+             // ================= DELETE ASSET =================
+    function deleteAsset(id) {
+        const asset = assetData.find(a => a.AssetID == id);
+        if (!asset) {
+            Swal.fire({
+                title: 'Error!',
+                text: 'Record not found.',
+                icon: 'error',
+                confirmButtonColor: '#f15e8c'
+            });
+            return;
+        }
+
+        Swal.fire({
+            title: 'Delete Asset?',
+            html: `<p style="color: #dc3545; margin-top: 15px;">⚠️ This action cannot be undone!</p>`,
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonText: 'Yes, delete it!',
+            cancelButtonText: 'Cancel',
+            confirmButtonColor: '#f15e8c',
+            cancelButtonColor: '#6c757d',
+            width: '450px',
+            reverseButtons: true
+        }).then((result) => {
+            if (result.isConfirmed) {
+                // Show loading
+                Swal.fire({
+                    title: 'Deleting...',
+                    text: 'Please wait',
+                    allowOutsideClick: false,
+                    didOpen: () => {
+                        Swal.showLoading();
+                    }
+                });
+
+                // 🔥 FIX: Pass ID as query parameter, not in body
+                $.ajax({
+                    url: '@Url.Action("DELETEASSET", "Masters")',
+                    type: 'POST',
+                    data: { id: id }, // This will be sent as form data
+                    traditional: true,
+                    success: function (response) {
+                        if (response.Success || response.success) {
+                            Swal.fire({
+                                title: 'Deleted!',
+                                text: 'Asset has been deleted successfully.',
+                                icon: 'success',
+                                confirmButtonColor: '#f15e8c',
+                                timer: 1500,
+                                showConfirmButton: false
+                            });
+
+                            // Reload data
+                            loadAssetData();
+
+                            // If currently editing this asset, return to list view
+                            if (currentAssetId == id) {
+                                showlistView();
+                                resetForm();
+                            }
+                        } else {
+                            Swal.fire({
+                                title: 'Error!',
+                                text: response.Message || response.message || 'Failed to delete asset.',
+                                icon: 'error',
+                                confirmButtonColor: '#f15e8c'
+                            });
+                        }
+                    },
+                    error: function (xhr) {
+                        let errorMsg = 'Failed to delete asset.';
+                        try {
+                            const response = JSON.parse(xhr.responseText);
+                            errorMsg = response.Message || response.message || response.error || errorMsg;
+                        } catch (e) {
+                            errorMsg = 'Server error occurred. Please try again.';
+                        }
+                        Swal.fire({
+                            title: 'Error!',
+                            text: errorMsg,
+                            icon: 'error',
+                            confirmButtonColor: '#f15e8c'
+                        });
+                    }
+                });
+            }
+        });
+    }
+
+        // ================= FILTER TABLE =================
+        function filterTable(searchTerm) {
+            if (!searchTerm) {
+                renderAssetTable(assetData);
+                return;
+            }
+            const filteredData = assetData.filter(item => isSearchMatch(item, searchTerm));
+            renderAssetTable(filteredData);
+        }
+
+        // ================= VIEW MANAGEMENT =================
+        function showFormView() {
+            $('#listView').addClass('d-none');
+            $('#assetFormView').removeClass('d-none');
+
+        }
+
+        function showlistView() {
+            $('#assetFormView').addClass('d-none');
+            $('#listView').removeClass('d-none');
+            currentAssetId = 0;
+        }
+
+        // ================= FORM RESET =================
+        // ================= FORM RESET =================
+        function resetForm() {
+            currentAssetId = 0;
+            $('#assetForm')[0].reset();
+            $('#AssetID').val(0);
+            $('#IsActive').prop('checked', true);
+            $('#btnDeleteAsset').addClass('d-none');
+            $('#btnSaveAsset').removeClass('d-none').html('<i class="bi bi-save me-1"></i> Save');
+            $('#btnCancelAsset').html('<i class="bi bi-x-circle me-1"></i> Cancel');
+            $('#btnResetAsset').removeClass('d-none');
+            $('.is-invalid').removeClass('is-invalid');
+            disableFormFields(false);
+
+            // 🔥 NEW: Initialize return fields based on current status
+            handleCurrentStatusChange();
+        }
+
+        // ================= SHOW TOAST =================
+        function showToast(message, type = 'success') {
+            const toast = $('#assetSuccessToast');
+            const toastBody = $('#assetToastMsg');
+            toast.removeClass('text-bg-success text-bg-danger text-bg-warning')
+                .addClass(type === 'success' ? 'text-bg-success' :
+                    type === 'error' ? 'text-bg-danger' : 'text-bg-warning');
+            toastBody.text(message);
+            const bsToast = new bootstrap.Toast(toast[0], { autohide: true, delay: 3000 });
+            bsToast.show();
+        }
+
+        // ================= ESCAPE HTML =================
+        function escapeHtml(text) {
+            if (!text) return text;
+            const map = {
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#039;'
+            };
+            return text.toString().replace(/[&<>"']/g, function (m) { return map[m]; });
+        }
+
+        // Initialize events
+        bindEvents();
+
+            // ================= FILTER TABLE =================
+    function filterTable(searchTerm) {
+        if (!searchTerm) {
+            renderAssetTable(assetData);
+            return;
+        }
+
+        searchTerm = searchTerm.toLowerCase();
+        const filteredData = assetData.filter(item => {
+            return (
+                (item.AssetCode && item.AssetCode.toLowerCase().includes(searchTerm)) ||
+                (item.CompanyName && item.CompanyName.toLowerCase().includes(searchTerm)) ||
+                (item.BranchName && item.BranchName.toLowerCase().includes(searchTerm)) ||
+                (item.AssetName && item.AssetName.toLowerCase().includes(searchTerm)) ||
+                (item.SerialNumber && item.SerialNumber.toLowerCase().includes(searchTerm)) ||
+                (item.CurrentStatus && item.CurrentStatus.toLowerCase().includes(searchTerm)) ||
+                (item.AssetType && item.AssetType.toLowerCase().includes(searchTerm)) ||
+                (item.AssetCategory && item.AssetCategory.toLowerCase().includes(searchTerm)) ||
+                (item.Brand && item.Brand.toLowerCase().includes(searchTerm)) ||
+                (item.AssetModel && item.AssetModel.toLowerCase().includes(searchTerm))
+            );
+        });
+
+        renderAssetTable(filteredData, searchTerm);
+    }
+
+    // ================= RENDER ASSET TABLE =================
+    function renderAssetTable(data, searchTerm = '') {
+        const $tbody = $('#AssetTableBody');
+        $tbody.empty();
+        if (!data || data.length === 0) {
+            $('#noAssetData').removeClass('d-none');
+            $('#AssetTable').addClass('d-none');
+            return;
+        }
+
+        $('#noAssetData').addClass('d-none');
+        $('#AssetTable').removeClass('d-none');
+
+        // Get current search term from input if not provided
+        if (!searchTerm) {
+            searchTerm = $('#assetSearch').val().trim().toLowerCase();
+        }
+
+        data.forEach((item, index) => {
+            // Status badge
+            const isActive = item.IsActive === 1 ||item.IsActive === 'Y' || item.IsActive === '1' || item.IsActive === true;
+            const statusBadge = isActive
+                ? '<span class="badge-active">Active</span>'
+                : '<span class="badge-inactive">Inactive</span>';
+
+            // Current Status badge
+            let statusColor = '#6c757d';
+            switch (item.CurrentStatus) {
+                case 'In Use':
+                    statusColor = '#3b82f6';
+                    break;
+                case 'Available':
+                    statusColor = '#10b981';
+                    break;
+                case 'Under Maintenance':
+                    statusColor = '#f59e0b';
+                    break;
+                case 'Damaged':
+                    statusColor = '#ef4444';
+                    break;
+                case 'Disposed':
+                    statusColor = '#6b7280';
+                    break;
+            }
+            const currentStatusBadge = `<span class="badge-status" style="background: ${statusColor}20; color: ${statusColor}; border: 1px solid ${statusColor}40;">${escapeHtml(item.CurrentStatus || '-')}</span>`;
+
+            // Format currency
+            const purchaseValue = item.PurchaseValue
+                ? parseFloat(item.PurchaseValue).toLocaleString('en-IN', { style: 'currency', currency: 'INR' })
+                : '-';
+
+            // 🔥 FIX: Better highlight function
+            const highlightText = (text) => {
+                if (!text || text === '-' || !searchTerm) return escapeHtml(text);
+                text = text.toString();
+                const escapedText = escapeHtml(text);
+                const escapedSearchTerm = escapeHtml(searchTerm);
+
+                if (escapedText.toLowerCase().includes(escapedSearchTerm.toLowerCase())) {
+                    const regex = new RegExp(`(${escapedSearchTerm.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
+                    return escapedText.replace(regex, '<span class="highlight">$1</span>');
+                }
+                return escapedText;
+            };
+
+            // Check if this row matches search (for highlighting)
+            const isMatch = searchTerm && isSearchMatch(item, searchTerm);
+
+            const row = `
+                <tr data-assetid="${item.AssetID}" class="${isMatch ? 'search-match-row' : ''}">
+                    <td class="text-center">${index + 1}</td>
+                    <td class="text-center">
+                        <button class="action-btn edit-asset" title="Edit" data-id="${item.AssetID}">
+                            <i class="bi bi-pencil"></i>
+                        </button>
+                        <button class="action-btn delete-asset" title="Delete" data-id="${item.AssetID}">
+                            <i class="bi bi-trash"></i>
+                        </button>
+                    </td>
+                    <td>${highlightText(item.CompanyName||'-')}</td>
+                    <td>${highlightText(item.BranchName||'-')}</td>
+                    <td>${highlightText(item.AssetCode||'-')}</td>
+                    <td>${highlightText(item.AssetName||'-')}</td>
+                    <td>${highlightText(item.AssetCategory) || '-'}</td>
+                    <td>${highlightText(item.AssetType) || '-'}</td>
+                    <td>${highlightText(item.AssetModel) || '-'}</td>
+                    <td>${highlightText(item.Brand) || '-'}</td>
+                    <td>${highlightText(item.SerialNumber) || '-'}</td>
+                    <td>${highlightText(item.AssetTag) || '-'}</td>
+                    <td>${highlightText(item.PurchaseDate ? UniversalDate.formatDisplay(item.PurchaseDate) : '-')}</td>
+                    <td class="text-end">${purchaseValue}</td>
+                    <td>${highlightText(item.VendorName) || '-'}</td>
+                    <td>${currentStatusBadge}</td>
+                    <td>${highlightText(item.CurrentLocation) || '-'}</td>
+                    <td>${highlightText(item.Condition) || '-'}</td>
+                    <td>${highlightText(item.WarrantyExpiryDate ? UniversalDate.formatDisplay(item.WarrantyExpiryDate) : '-')}</td>
+                    <td class="text-center">${statusBadge}</td>
+                </tr>
+            `;
+            $tbody.append(row);
+        });
+
+        bindTableActions();
+
+        // Show result count
+        const resultCount = data.length;
+        const totalCount = assetData.length;
+        if (searchTerm) {
+        }
+    }
+
+    // ================= SEARCH MATCH CHECK =================
+    function isSearchMatch(item, searchTerm) {
+        if (!searchTerm) return false;
+        const term = searchTerm.toString().toLowerCase();
+        return (
+            (item.AssetCode && item.AssetCode.toString().toLowerCase().includes(term)) ||
+            (item.CompanyName && item.CompanyName.toString().toLowerCase().includes(term)) ||
+            (item.BranchName && item.BranchName.toString().toLowerCase().includes(term)) ||
+            (item.AssetName && item.AssetName.toString().toLowerCase().includes(term)) ||
+            (item.SerialNumber && item.SerialNumber.toString().toLowerCase().includes(term)) ||
+            (item.CurrentStatus && item.CurrentStatus.toString().toLowerCase().includes(term)) ||
+            (item.AssetType && item.AssetType.toString().toLowerCase().includes(term)) ||
+            (item.AssetCategory && item.AssetCategory.toString().toLowerCase().includes(term)) ||
+            (item.Brand && item.Brand.toString().toLowerCase().includes(term)) ||
+            (item.AssetModel && item.AssetModel.toString().toLowerCase().includes(term)) ||
+            (item.AssetTag && item.AssetTag.toString().toLowerCase().includes(term)) ||
+            (item.VendorName && item.VendorName.toString().toLowerCase().includes(term)) ||
+            (item.InvoiceNumber && item.InvoiceNumber.toString().toLowerCase().includes(term)) ||
+            (item.CurrentLocation && item.CurrentLocation.toString().toLowerCase().includes(term)) ||
+            (item.Condition && item.Condition.toString().toLowerCase().includes(term))
+        );
+    }
+    });
+</script>
